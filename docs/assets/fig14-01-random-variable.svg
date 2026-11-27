@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 348" role="img" aria-labelledby="title desc">
+  <title id="title">確率変数，事象，確率</title>
+  <desc id="desc">確率変数 X を，標本空間 Ω から実数への関数として描いた図．事象 X ≥ c は，X の値が c 以上になる ω の集合であり，Ω の部分集合である．X が可測であれば，この集合は可測集合である．その確率は，測度 P でこの集合を測った値である．図の下に，教科書の書き方と Mathlib の書き方を並べる．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; font-size: 14px; }
+    .math { font-family: "STIX Two Text", "STIXGeneral", "Cambria Math", "Times New Roman", serif; font-size: 20px; }
+    .v { font-style: italic; }
+    .omega { fill: #f6f7f9; stroke: #4a4f57; stroke-width: 1.8; }
+    .event { fill: #e8f0fc; stroke: #1f5fbf; stroke-width: 2; }
+    .t-ev { fill: #1f5fbf; }
+    .axis { stroke: #4a4f57; stroke-width: 1.8; fill: none; }
+    .half { stroke: #1f5fbf; stroke-width: 6; stroke-linecap: round; }
+    .ar { fill: none; stroke: #4a4f57; stroke-width: 2; }
+    .ar-e { fill: none; stroke: #1f5fbf; stroke-width: 2; }
+    .panel { fill: #ffffff; stroke: #9aa1ab; stroke-width: 1.5; }
+    .th { font-size: 14px; fill: #4a4f57; font-weight: 700; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a4f57"/></marker>
+    <marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/></marker>
+  </defs>
+
+  <!-- Ω -->
+  <ellipse class="omega" cx="170" cy="112" rx="156" ry="92"/>
+  <text class="math v" x="14" y="20" style="font-style: normal">Ω</text>
+  <text class="s" x="40" y="18">標本空間</text>
+  <text class="s" x="14" y="216">確率測度 P が，Ω の部分集合を測る</text>
+  <path class="event" d="M170,22 C262,24 326,62 326,112 C326,162 262,200 170,204 C200,150 200,74 170,22 Z"/>
+  <text class="c b t-ev" x="254" y="100">事象</text>
+  <text class="c code t-ev" x="258" y="124" style="font-size: 13px">{ω | c ≤ X ω}</text>
+  <circle cx="110" cy="130" r="3.5" fill="#1b1d21"/>
+  <text class="s" x="92" y="154">ω</text>
+  <text class="c s" x="96" y="96"><tspan class="math v" style="font-size: 16px">X</tspan> の値が</text>
+  <text class="c s" x="96" y="114"><tspan class="math v" style="font-size: 16px">c</tspan> より小さい</text>
+
+  <!-- 実数直線 -->
+  <line class="axis" x1="600" y1="206" x2="600" y2="18" marker-end="url(#a)"/>
+  <text class="math" x="612" y="30">ℝ</text>
+  <line class="half" x1="600" y1="112" x2="600" y2="34"/>
+  <line class="axis" x1="592" y1="112" x2="608" y2="112"/>
+  <text class="math v" x="616" y="118">c</text>
+  <text class="s t-ev" x="616" y="66"><tspan class="math v" style="font-size: 16px">c</tspan> 以上の値</text>
+  <circle cx="600" cy="160" r="3.5" fill="#1b1d21"/>
+  <text class="s" x="612" y="165">X ω</text>
+
+  <!-- X -->
+  <text class="c code b" x="462" y="38">X : Ω → ℝ</text>
+  <text class="c s" x="462" y="58">確率変数は関数</text>
+  <path class="ar-e" d="M328,96 C420,70 500,62 592,70" marker-end="url(#ae)"/>
+  <path class="ar" d="M116,132 C260,190 460,184 592,162" marker-end="url(#a)"/>
+
+  <!-- 対応 -->
+  <rect class="panel" x="20" y="226" width="680" height="112" rx="10"/>
+  <text class="th" x="36" y="250">用語</text>
+  <text class="th" x="156" y="250">教科書</text>
+  <text class="th" x="310" y="250">Mathlib</text>
+  <text x="36" y="276">確率変数</text>
+  <text class="math" x="156" y="278" style="font-size: 17px"><tspan class="v">X</tspan></text>
+  <text class="code" x="310" y="276">X : Ω → ℝ</text>
+  <text class="s" x="500" y="276">関数．可測性は別の仮定</text>
+  <text x="36" y="302">事象</text>
+  <text class="math" x="156" y="304" style="font-size: 17px">{<tspan class="v">X</tspan> ≥ <tspan class="v">c</tspan>}</text>
+  <text class="code t-ev" x="310" y="302">{ω | c ≤ X ω}</text>
+  <text class="s" x="500" y="302"><tspan class="code">X</tspan> が可測なら，可測集合</text>
+  <text x="36" y="328">確率</text>
+  <text class="math" x="156" y="330" style="font-size: 17px"><tspan class="v">P</tspan>(<tspan class="v">X</tspan> ≥ <tspan class="v">c</tspan>)</text>
+  <text class="code" x="310" y="328">P {ω | c ≤ X ω}</text>
+  <text class="s" x="500" y="328">測度でその集合を測った値</text>
+</svg>

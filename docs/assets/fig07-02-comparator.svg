@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 434" role="img" aria-labelledby="title desc">
+  <title id="title">Comparator による主張の照合</title>
+  <desc id="desc">lake comparator の入力は 3 つある．依頼者が主張だけを書いたチャレンジ，依頼者が照合する定理の名前と許可する公理を挙げた設定，相手が証明を付けたソリューションである．lake comparator は，設定に挙げた定理ごとに，主張が一致するか，許可した公理だけを使っているか，カーネルの検査を通るかの 3 つを確かめる．人間が読むのは，チャレンジと，チャレンジが読み込むファイルと，設定である．ソリューションは読まなくてよい．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .h { font-size: 18px; font-weight: 700; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; font-size: 14px; }
+    .trust { fill: #e8f0fc; stroke: #1f5fbf; stroke-width: 3.5; }
+    .untrust { fill: #fbf1dc; stroke: #b98400; stroke-width: 2; stroke-dasharray: 7 5; }
+    .human { fill: #f3ecfc; stroke: #7b3fc4; stroke-width: 2; }
+    .ok { fill: #e6f4ea; stroke: #17803d; stroke-width: 2; }
+    .t-trust { fill: #1f5fbf; }
+    .t-untrust { fill: #8a5a00; }
+    .t-human { fill: #6a2fb0; }
+    .t-ok { fill: #17803d; }
+    .num { fill: #1f5fbf; }
+    .numt { fill: #ffffff; font-weight: 700; font-size: 14px; text-anchor: middle; }
+    .ar { stroke: #4a4f57; stroke-width: 2; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a4f57"/>
+    </marker>
+    <marker id="a-ok" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#17803d"/>
+    </marker>
+  </defs>
+
+  <!-- チャレンジ -->
+  <rect class="human" x="10" y="10" width="220" height="158" rx="14"/>
+  <text class="h t-human" x="26" y="40">チャレンジ</text>
+  <text class="code" x="26" y="62">Challenge.lean</text>
+  <text x="26" y="90">依頼者が書く</text>
+  <text x="26" y="112">主張だけを書き，</text>
+  <text x="26" y="134">証明は <tspan class="code">sorry</tspan> にする</text>
+  <text class="b t-human" x="26" y="158" style="font-size: 14px">人間が読む（その import も）</text>
+
+  <!-- 設定 -->
+  <rect class="human" x="250" y="10" width="220" height="158" rx="14"/>
+  <text class="h t-human" x="266" y="40">照合の設定</text>
+  <text class="code" x="266" y="62">comparator.json</text>
+  <text x="266" y="90">依頼者が書く</text>
+  <text x="266" y="112">照合する定理の名前と，</text>
+  <text x="266" y="134">許可する公理を挙げる</text>
+  <text class="b t-human" x="266" y="158" style="font-size: 14px">人間が読む</text>
+
+  <!-- ソリューション -->
+  <rect class="untrust" x="490" y="10" width="220" height="158" rx="14"/>
+  <text class="h t-untrust" x="506" y="40">ソリューション</text>
+  <text class="code" x="506" y="62">Solution.lean</text>
+  <text x="506" y="90">相手が書く</text>
+  <text x="506" y="112">同じ主張に証明を付ける</text>
+  <text x="506" y="134">何を読み込んでもよい</text>
+  <text class="s" x="506" y="158">読まなくてよい</text>
+
+  <line class="ar" x1="120" y1="170" x2="120" y2="196" marker-end="url(#a)"/>
+  <line class="ar" x1="360" y1="170" x2="360" y2="196" marker-end="url(#a)"/>
+  <line class="ar" x1="600" y1="170" x2="600" y2="196" marker-end="url(#a)"/>
+
+  <!-- lake comparator -->
+  <rect class="trust" x="60" y="200" width="600" height="156" rx="14"/>
+  <text class="code b t-trust" x="80" y="230" style="font-size: 17px">lake comparator</text>
+  <text class="s" x="252" y="230">隔離された環境でビルドする</text>
+  <text class="s" x="80" y="254">設定に挙げた定理ごとに，次の 3 つを確かめる</text>
+
+  <circle class="num" cx="92" cy="277" r="11"/><text class="numt" x="92" y="282">1</text>
+  <text x="114" y="282">ソリューションの主張は，チャレンジの主張と一致するか</text>
+  <circle class="num" cx="92" cy="305" r="11"/><text class="numt" x="92" y="310">2</text>
+  <text x="114" y="310">証明は，設定で許可した公理だけを使っているか</text>
+  <circle class="num" cx="92" cy="333" r="11"/><text class="numt" x="92" y="338">3</text>
+  <text x="114" y="338">証明は，カーネルの検査を通るか</text>
+
+  <line x1="360" y1="359" x2="360" y2="384" stroke="#17803d" stroke-width="2" marker-end="url(#a-ok)"/>
+
+  <!-- 結果 -->
+  <rect class="ok" x="170" y="388" width="380" height="36" rx="18"/>
+  <text class="c b t-ok" x="360" y="411">3 つとも成り立てば，成功する</text>
+</svg>

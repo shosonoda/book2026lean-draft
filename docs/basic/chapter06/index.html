@@ -1,0 +1,2380 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="コードで数学を検証する　実践Lean言語入門　Mathlibと生成AIで進める定理証明（出版前のドラフト）">
+      
+      
+      
+        <link rel="canonical" href="https://shosonoda.github.io/book2026lean-draft/basic/chapter06/">
+      
+      
+        <link rel="prev" href="../chapter05/">
+      
+      
+        <link rel="next" href="../chapter07/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>6. Lean の仕組み - 実践Lean言語入門（ドラフト）</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/print.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#6-lean" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="../.." title="実践Lean言語入門（ドラフト）" class="md-header__button md-logo" aria-label="実践Lean言語入門（ドラフト）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            実践Lean言語入門（ドラフト）
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              6. Lean の仕組み
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="検索" placeholder="検索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="検索">
+        
+        <button type="reset" class="md-search__icon md-icon" title="クリア" aria-label="クリア" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            検索を初期化
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="実践Lean言語入門（ドラフト）" class="md-nav__button md-logo" aria-label="実践Lean言語入門（ドラフト）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    実践Lean言語入門（ドラフト）
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    トップ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../preface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    まえがき
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基礎編
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    基礎編
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter00/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0. 導入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 基本構文
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. プログラミング言語としての Lean
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. タクティクを用いた証明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Mathlib の使い方
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Lean プロジェクトの作り方
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Lean の仕組み
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Lean の仕組み
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#61" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 全体像
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#62" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 構文解析と記法の拡張
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.2 構文解析と記法の拡張">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        構文木
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        記法を追加する
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#63" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 エラボレーション
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.3 エラボレーション">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        省略された情報を補う
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        エラーを段階に対応づける
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#64" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 カーネルと型理論
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.4 カーネルと型理論">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        カーネルが検査するもの
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定義による等しさ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        帰納型と再帰子
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#65" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 公理
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.5 公理">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lean-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lean の 3 つの公理
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定理が依存する公理を調べる
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        公理を追加できてしまうこと
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lean の論理は矛盾しないか
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#66-olean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 環境と .olean ファイル
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#67-lean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7 エディタを使わずに Lean と対話する
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#68" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8 検査されることと検査されないこと
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.8 検査されることと検査されないこと">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        検査されること
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        検査されないこと
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        演習問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 生成 AI と進める形式化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    実践編
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    実践編
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 高校数学を証明する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. 数を定義する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. 集合と位相
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. 微分積分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. 線形代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. 代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. 確率
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. AI と進める形式化の実際
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    付録
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    付録
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendix/appendixA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A. Mathlib の概観
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendix/appendixB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    B. Mathlib に何があるかを調べる
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    参考文献
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../print_page/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    印刷用ページ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#61" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 全体像
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#62" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 構文解析と記法の拡張
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.2 構文解析と記法の拡張">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        構文木
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        記法を追加する
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#63" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 エラボレーション
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.3 エラボレーション">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        省略された情報を補う
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        エラーを段階に対応づける
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#64" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 カーネルと型理論
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.4 カーネルと型理論">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        カーネルが検査するもの
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定義による等しさ
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        帰納型と再帰子
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#65" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 公理
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.5 公理">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lean-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lean の 3 つの公理
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定理が依存する公理を調べる
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        公理を追加できてしまうこと
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lean の論理は矛盾しないか
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#66-olean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 環境と .olean ファイル
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#67-lean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7 エディタを使わずに Lean と対話する
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#68" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8 検査されることと検査されないこと
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6.8 検査されることと検査されないこと">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        検査されること
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        検査されないこと
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        演習問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="6-lean">第 6 章　Lean の仕組み<a class="headerlink" href="#6-lean" title="Permanent link">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">この章で学ぶ内容</p>
+<p>この章では，Lean が証明を検査する仕組みを説明します．
+ここまでの章では Lean を「証明を書くための言語」として使ってきました．
+この章では Lean を「ソースコードを読み，証明項を作り，検査するシステム」として眺めます．
+はじめに，ソースコードが検査済みの定理になるまでの流れを確認します．
+次に，その流れの各段階である構文解析，エラボレーション，カーネルによる検査を順に見ます．
+続いて，Lean が前提としている公理と，定理が依存する公理の調べ方を説明します．
+規則と公理が矛盾しないことについて，何が分かっているかも紹介します．
+最後に，Lean の検査が保証することと，保証しないことを整理します．
+Lean の証明を受け取る人が何を信頼することになるかも，そこでまとめます．
+この章の知識はエラーの原因を切り分けるときと，AI が書いた証明の信頼性を判断するときに役立ちます．</p>
+</div>
+<h2 id="61">6.1　全体像<a class="headerlink" href="#61" title="Permanent link">&para;</a></h2>
+<p>Lean がソースファイルを処理する流れを，図 6.1 に示します．
+図 0.10 を，段階を分けて描き直したものです．
+図は概略です．
+実際には，マクロ展開とエラボレーションは，互いに呼び出し合いながら進みます．</p>
+<p><img alt="ソースコードが構文木，コア言語の式，環境を経て .olean ファイルになる流れ" src="../../assets/fig06-01-pipeline.svg" /></p>
+<p><strong>図 6.1</strong>　Lean の処理の流れ</p>
+<p>図 0.10 と同じく，信頼しなくてよい処理を橙色の破線で，信頼しなければならない処理を青色の太線で囲んでいます．
+各段階の役割は次のとおりです．</p>
+<ul>
+<li><strong>構文解析</strong>（parsing）は，文字列を<strong>構文木</strong>に変換します．この段階では，記号の並びの構造だけが決まり，意味は決まりません．</li>
+<li><strong>マクロ展開</strong>（macro expansion）は，便利な記法をより基本的な記法に書き換えます．</li>
+<li><strong>エラボレーション</strong>（elaboration）は，構文木を<strong>コア言語</strong>（core language）の式に変換します．利用者が省略した情報は，この段階で補われます．タクティクが実行されるのも，この段階です．</li>
+<li><strong>カーネル</strong>（kernel）は，コア言語の式が型理論の規則に従っているかを検査します．検査には，それまでに登録された定義と定理を使います．</li>
+<li>検査を通った定義と定理は，<strong>環境</strong>（environment）に登録され，<code>.olean</code> ファイルに保存されます．環境には，<code>import</code> で読み込んだモジュールの定義と定理も含まれます．</li>
+</ul>
+<p>Lean は，ファイル全体をまとめて処理するのではなく，<code>def</code> や <code>theorem</code> などのコマンドを，上から 1 つずつ，この流れに沿って処理します．
+あるコマンドで定義された名前や記法は，その次のコマンドから使えます．</p>
+<p>この流れの中では，エラボレーションとカーネルの役割の違いが重要です．
+エラボレーションを行う<strong>エラボレータ</strong>（elaborator）は，大きく複雑なプログラムです．
+カーネルは小さく単純なプログラムです．
+利用者の書きやすさはエラボレータが支え，証明の正しさはカーネルが保証します．</p>
+<p>Lean の内部では，構文木，コア言語の式，環境が，それぞれ Lean 自身のデータ型として定義されています．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">open</span><span class="w"> </span><span class="n">Lean</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c">/-</span><span class="cm"> info: Lean.Syntax : Type -/</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">#check</span><span class="w"> </span><span class="n">Lean.Syntax</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c">/-</span><span class="cm"> info: Lean.Expr : Type -/</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">#check</span><span class="w"> </span><span class="n">Lean.Expr</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="c">/-</span><span class="cm"> info: Lean.Environment : Type -/</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">#check</span><span class="w"> </span><span class="n">Lean.Environment</span>
+</code></pre></div>
+<h2 id="62">6.2　構文解析と記法の拡張<a class="headerlink" href="#62" title="Permanent link">&para;</a></h2>
+<h3 id="_1">構文木<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<p>構文解析は文字列を構文木に変換します．
+Lean の構文解析器を直接呼び出して，<code>x + y</code> という文字列の構文木を表示してみます．
+次のコードの書き方は理解できなくて構いません．
+出力だけを見てください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c">/-</span><span class="cm"> info: («term_+_» `x &quot;+&quot; `y) -/</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">#eval</span><span class="w"> </span><span class="k">show</span><span class="w"> </span><span class="n">CoreM</span><span class="w"> </span><span class="n">Unit</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="k">do</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="k">let</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Lean.Parser.runParserCategory</span><span class="w"> </span><span class="o">(</span><span class="bp">←</span><span class="w"> </span><span class="n">getEnv</span><span class="o">)</span><span class="w"> </span><span class="ss">`term</span><span class="w"> </span><span class="s2">&quot;x + y&quot;</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="k">match</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="k">with</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="bp">.</span><span class="n">ok</span><span class="w"> </span><span class="n">stx</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">IO.println</span><span class="w"> </span><span class="n">stx</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="bp">.</span><span class="n">error</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">IO.println</span><span class="w"> </span><span class="n">e</span>
+</code></pre></div>
+<p>出力は，「<code>x</code> と <code>+</code> と <code>y</code> が，足し算の形に並んでいる」という構造を表しています．
+この段階では，<code>x</code> と <code>y</code> が何であるかも，<code>+</code> が自然数の足し算なのか実数の足し算なのかも，決まっていません．
+構文木は記号の並び方を記録したものにすぎません．</p>
+<h3 id="_2">記法を追加する<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>Lean の構文は，利用者が拡張できます．
+<code>notation</code> と <code>infix</code> は新しい記法を定義するコマンドです．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="sd">/-- 2 つの実数の差の 2 乗． -/</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kd">def</span><span class="w"> </span><span class="n">sqDist</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="kd">infix</span><span class="o">:</span><span class="mi">70</span><span class="w"> </span><span class="s2">&quot; ⊹ &quot;</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">sqDist</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">⊹</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">  </span><span class="n">unfold</span><span class="w"> </span><span class="n">sqDist</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">  </span><span class="n">norm_num</span>
+</code></pre></div>
+<p><code>infix:70 " ⊹ " =&gt; sqDist</code> は <code>a ⊹ b</code> という記法を <code>sqDist a b</code> の略記として定義します．
+<code>70</code> は他の演算子との結合の強さを表す数です．
+<code>ℝ</code>，<code>∑</code>，<code>∈</code>，<code>‖x‖</code> のような Mathlib の記法も，同じ仕組みで定義されています．</p>
+<p><code>macro_rules</code> は構文木を別の構文木に書き換える規則を定義します．
+この書き換えが，マクロ展開です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">syntax</span><span class="w"> </span><span class="s2">&quot;myTrue&quot;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">term</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">macro_rules</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="bp">`</span><span class="o">(</span><span class="n">myTrue</span><span class="o">)</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="bp">`</span><span class="o">(</span><span class="n">True</span><span class="o">)</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="c">/-</span><span class="cm"> info: True : Prop -/</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">#check</span><span class="w"> </span><span class="n">myTrue</span>
+</code></pre></div>
+<p><code>myTrue</code> という新しい構文を定義し，それを <code>True</code> に書き換える規則を与えました．
+タクティクの多くも，マクロとして定義されています．
+Lean の文法がこのように拡張できることは，Mathlib が数学の記法を自由に導入できる理由の 1 つです．</p>
+<p>記法を拡張できることには，注意すべき面もあります．
+見慣れた記号が自分の想定とは別の定義を指しているかもしれません．
+記号の意味が気になったら，エディタ上で記号にカーソルを合わせて，元の定義を確かめてください．</p>
+<h2 id="63">6.3　エラボレーション<a class="headerlink" href="#63" title="Permanent link">&para;</a></h2>
+<h3 id="_3">省略された情報を補う<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>エラボレーションは，利用者が書いた式を，コア言語の式に変換します．
+コア言語の式では，すべての情報が明示されていなければなりません．
+利用者が省略した情報は，エラボレータが補います．</p>
+<p>エラボレータが補った情報は，<code>set_option pp.all true</code> で表示できます．
+<code>fun n : Nat =&gt; n + 1</code> という短い式を例にします．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c">/-</span><span class="cm"> info: fun n ↦ n + 1 : ℕ → ℕ -/</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">#check</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="kd">set_option</span><span class="w"> </span><span class="n">pp.all</span><span class="w"> </span><span class="n">true</span><span class="w"> </span><span class="k">in</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="c">/-</span><span class="cm"> info: fun (n : Nat) ↦</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="cm">  @HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="cm">    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) : (n : Nat) → Nat -/</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="k">#check</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span>
+</code></pre></div>
+<p>1 つ目の出力は通常の表示です．
+2 つ目の出力は，同じ式を省略なしで表示したものです．
+<code>n + 1</code> というわずか 3 文字の式に，次の情報が補われています．</p>
+<ul>
+<li><code>+</code> は <code>HAdd.hAdd</code> という関数の略記である．</li>
+<li><code>HAdd.hAdd</code> の引数として，3 つの型 <code>Nat</code>，<code>Nat</code>，<code>Nat</code> と，足し算のインスタンス <code>instHAdd</code> が補われている．このインスタンスは，型クラス解決によって見つけられた．</li>
+<li>数字の <code>1</code> は <code>OfNat.ofNat</code> という関数を通じて，<code>Nat</code> 型の式として解釈されている．</li>
+</ul>
+<p>エラボレータが行う主な処理を，表 6.1 にまとめます．</p>
+<p><strong>表 6.1</strong>　エラボレータが行う処理</p>
+<table>
+<thead>
+<tr>
+<th>処理</th>
+<th>内容</th>
+<th>関連する章</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>型の推論</td>
+<td>型注釈が省略された式の型を決める</td>
+<td>第 2 章</td>
+</tr>
+<tr>
+<td>暗黙の引数の補完</td>
+<td>波括弧の引数を，他の引数から推論する</td>
+<td>第 2 章</td>
+</tr>
+<tr>
+<td>型クラス解決</td>
+<td>角括弧の引数を，登録されたインスタンスから探す</td>
+<td>第 2 章，第 4 章</td>
+</tr>
+<tr>
+<td>型強制の挿入</td>
+<td><code>ℕ</code> から <code>ℝ</code> への埋め込みなどを自動的に挿入する</td>
+<td>第 4 章</td>
+</tr>
+<tr>
+<td>記法の解決</td>
+<td><code>+</code> や <code>≤</code> を，型に応じた関数に置き換える</td>
+<td>第 2 章</td>
+</tr>
+<tr>
+<td>タクティクの実行</td>
+<td><code>by</code> の後ろのタクティクを実行して，証明項を作る</td>
+<td>第 3 章</td>
+</tr>
+<tr>
+<td>再帰の変換</td>
+<td><code>match</code> と再帰による定義を，コア言語の基本的な操作に変換する</td>
+<td>第 2 章</td>
+</tr>
+</tbody>
+</table>
+<p>型強制の挿入も <code>pp.all</code> を使わずに確かめられます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c">/-</span><span class="cm"> info: fun n ↦ ↑n + 1 : ℕ → ℝ -/</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">#check</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span>
+</code></pre></div>
+<p>出力の <code>↑n</code> が，エラボレータが挿入した型強制です．</p>
+<h3 id="_4">エラーを段階に対応づける<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>Lean のエラーは，図 6.1 のどの段階で起きたかによって性質が異なります．
+エラーが起きた段階が分かると，原因を絞り込めます．
+以下は典型的な対応です．
+同じ種類の誤りが，書き方によって別の段階で見つかることもあります．</p>
+<p><strong>構文解析のエラー．</strong>
+括弧の対応が取れていない，キーワードの綴りが違う，といった場合です．
+エラーメッセージは <code>unexpected token</code> のように，「ここにこの記号が来るとは期待していなかった」という形になります．
+このエラーが出たら，エラーの位置とその直前の書き方を確かめます．</p>
+<p><strong>エラボレーションのエラー．</strong>
+ほとんどのエラーはこの段階で起きます．
+第 3 章で見た <code>Type mismatch</code> や <code>unsolved goals</code> は，エラボレーションのエラーです．
+型クラス解決に失敗したときには，次のようなエラーが出ます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="bp">#</span><span class="n">synth</span><span class="w"> </span><span class="n">Group</span><span class="w"> </span><span class="n">ℝ</span>
+</code></pre></div>
+<div class="language-text highlight"><span class="filename">エラー</span><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>failed to synthesize
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>  Group ℝ
+</code></pre></div>
+<p>このエラーは，「<code>ℝ</code> に対する <code>Group</code> のインスタンスが見つからなかった」と読みます．
+このエラーが出たら，対象の型が必要な構造をもっているか，必要な型クラスの仮定を書き忘れていないかを確かめます．</p>
+<p><strong>カーネルのエラー．</strong>
+エラボレータが作った証明項が，カーネルの検査で拒否される場合です．
+通常の証明を書いているかぎり，このエラーに出会うことはまずありません．
+このエラーが出た場合は，タクティクかエラボレータに不具合がある可能性があります．
+不具合があっても，誤った証明はカーネルが必ず拒否する，という点が重要です．</p>
+<h2 id="64">6.4　カーネルと型理論<a class="headerlink" href="#64" title="Permanent link">&para;</a></h2>
+<h3 id="_5">カーネルが検査するもの<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>カーネルはコア言語の式について，「式 <code>t</code> は型 <code>T</code> をもつ」という関係を検査するプログラムです．
+定理 <code>theorem foo : P := t</code> に対しては，証明項 <code>t</code> が命題 <code>P</code> を型としてもつことを検査します．
+この検査に通った定理だけが，環境に登録されます．</p>
+<p>カーネルの検査には，タクティクも，型クラス解決も，暗黙の引数も現れません．
+カーネルが扱うのは，すべての情報が明示されたコア言語の式だけです．
+コア言語は次の少数の要素からなります．</p>
+<ul>
+<li>関数型と依存関数型，および関数の作成と適用</li>
+<li>帰納型と，そのコンストラクタ</li>
+<li>宇宙の階層 <code>Prop</code>，<code>Type</code>，<code>Type 1</code>，…</li>
+<li>商型と，少数の公理</li>
+</ul>
+<p>第 2 章で見た <code>structure</code>，<code>class</code>，<code>match</code>，再帰的な定義は，コア言語の要素ではありません．
+これらはエラボレータによって，上の要素の組み合わせに変換されます．
+コア言語が小さいので，カーネルも小さく保てます．
+小さなプログラムは，人間が読んで確かめることも，別の人が独立に実装し直すこともできます．
+実際，Lean のカーネルとは別に実装された検査プログラムが複数あり，同じ証明を独立に検査できます．</p>
+<p>環境に登録された定義や定理は，<code>#print</code> で表示できます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">and_swap</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="n">constructor</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">exact</span><span class="w"> </span><span class="n">h.right</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">exact</span><span class="w"> </span><span class="n">h.left</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="c">/-</span><span class="cm"> info: theorem Chapter06.and_swap : ∀ (P Q : Prop), P ∧ Q → Q ∧ P :=</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="cm">fun P Q h ↦ ⟨h.right, h.left⟩ -/</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="k">#print</span><span class="w"> </span><span class="n">and_swap</span>
+</code></pre></div>
+<p>表示されているのは，ソースコードの文字列ではなく環境に登録された証明項です．
+タクティクで書いた証明が，証明項に変換されていることが分かります．</p>
+<h3 id="_6">定義による等しさ<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>第 2 章で，<code>rfl</code> で証明できる等式と，できない等式があることを見ました．
+この違いはカーネルの検査の仕方から説明できます．</p>
+<p>カーネルは，2 つの式が「計算すれば同じ式になる」かどうかを判定します．
+この関係が<strong>定義による等しさ</strong>（definitional equality）です．
+カーネルが行う計算は主に次の 3 種類です．</p>
+<ul>
+<li>関数の適用を計算する．<code>(fun x =&gt; x + 1) 2</code> は，<code>2 + 1</code> になる．</li>
+<li>定義を展開する．<code>double 3</code> は，<code>double</code> の定義に従って <code>3 + 3</code> になる．</li>
+<li>コンストラクタに対する場合分けを計算する．<code>match</code> や再帰的な定義の計算は，これにあたる．</li>
+</ul>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="sd">/-- 自然数を 2 倍する． -/</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="kd">def</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">  </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">n</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">  </span><span class="n">rfl</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="w">  </span><span class="n">rfl</span>
+</code></pre></div>
+<p><code>rfl</code> は <code>a = a</code> の証明です．
+カーネルは <code>double 3 = 6</code> の両辺を計算し，どちらも <code>6</code> になることを確かめたうえで，<code>rfl</code> をこの等式の証明として受け入れます．</p>
+<p>定義による等しさには，もう 1 つ重要な規則があります．
+同じ命題の 2 つの証明は，常に等しいとみなされます．
+この規則を<strong>証明の無関係性</strong>（proof irrelevance）と呼びます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h₁</span><span class="w"> </span><span class="n">h₂</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">h₁</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">h₂</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="n">rfl</span>
+</code></pre></div>
+<p>証明の無関係性は，「命題については，証明があるかどうかだけが問題であり，どの証明であるかは問題にしない」という数学の習慣に対応しています．</p>
+<p>定義による等しさは，Lean の中で等式として述べる命題ではなく，カーネルが内部で判定する関係です．
+両辺が定義によって等しければ，<code>rfl</code> が等式の証明になります．
+定理を使えば，定義によっては等しくない式の間の等式も証明できます．
+たとえば，変数 <code>a b : ℕ</code> についての <code>a + b = b + a</code> は，<code>rfl</code> では証明できません．
+この等式は，定理 <code>Nat.add_comm a b</code> で証明します．</p>
+<h3 id="_7">帰納型と再帰子<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>コア言語には <code>match</code> も再帰もありません．
+帰納型を定義すると，その型についての場合分けと再帰を表す関数が，1 つだけ自動的に作られます．
+この関数を<strong>再帰子</strong>（recursor）と呼びます．
+自然数の再帰子は <code>Nat.rec</code> です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c">/-</span><span class="cm"> info: @Nat.rec : {motive : ℕ → Sort u_1} → motive Nat.zero → ((n : ℕ) → motive n → motive n.succ) → (t : ℕ) → motive t -/</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">Nat.rec</span>
+</code></pre></div>
+<p><code>Nat.rec</code> の型は次のように読めます．
+「<code>motive 0</code> の値と，<code>motive n</code> の値から <code>motive (n + 1)</code> の値を作る方法が与えられれば，すべての <code>t</code> に対して <code>motive t</code> の値が得られる．」
+<code>motive</code> が命題を返す場合，これは数学的帰納法の原理そのものです．
+<code>motive</code> がデータ型を返す場合，これは漸化式による関数の定義です．
+帰納法による証明と，再帰による定義は，コア言語では同じ 1 つの関数で表されます．</p>
+<p><code>induction</code> タクティクや，<code>match</code> を使った再帰的な定義は，エラボレータによって，再帰子を使った式に変換されます．</p>
+<h2 id="65">6.5　公理<a class="headerlink" href="#65" title="Permanent link">&para;</a></h2>
+<h3 id="lean-3">Lean の 3 つの公理<a class="headerlink" href="#lean-3" title="Permanent link">&para;</a></h3>
+<p>コア言語の規則だけでは，通常の数学を展開するには足りません．
+<strong>公理</strong>（axiom）は，証明なしに正しいと認める命題です．
+Lean は次の 3 つの公理を前提にしています．
+本書では，この 3 つを<strong>標準的な公理</strong>と呼びます．</p>
+<p><strong>表 6.2</strong>　Lean の標準的な公理</p>
+<table>
+<thead>
+<tr>
+<th>公理</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>propext</code></td>
+<td>命題の外延性．同値な命題は等しい</td>
+</tr>
+<tr>
+<td><code>Quot.sound</code></td>
+<td>商の健全性．関係 <code>r</code> で関係づけられた要素は，<code>r</code> による商の中で等しい</td>
+</tr>
+<tr>
+<td><code>Classical.choice</code></td>
+<td>選択の原理．型が空でないことの証明から，その型の要素を 1 つ取り出せる</td>
+</tr>
+</tbody>
+</table>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c">/-</span><span class="cm"> info: @propext : ∀ {a b : Prop}, (a ↔ b) → a = b -/</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">propext</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="c">/-</span><span class="cm"> info: @Quot.sound : ∀ {α : Sort u_1} {r : α → α → Prop} {a b : α}, r a b → Quot.mk r a = Quot.mk r b -/</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">Quot.sound</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="c">/-</span><span class="cm"> info: @Classical.choice : {α : Sort u_1} → Nonempty α → α -/</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">Classical.choice</span>
+</code></pre></div>
+<p><strong><code>propext</code></strong> は <code>P ↔ Q</code> から <code>P = Q</code> を導きます．
+この公理により，同値な命題を，式の中で互いに置き換えられます．
+第 3 章で，同値を <code>rw</code> に使えたのは，この公理のおかげです．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">↔</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span><span class="n">propext</span><span class="w"> </span><span class="n">h</span>
+</code></pre></div>
+<p><strong><code>Quot.sound</code></strong> は商型に関する公理です．
+数学では同値関係で割った商集合を頻繁に使います．
+整数の剰余類，有理数，実数は，いずれも商として構成されます．
+Lean では型 <code>α</code> と関係 <code>r</code> から，商型 <code>Quot r</code> を作れます．
+<code>Quot.sound</code> は，<code>r a b</code> が成り立つならば，<code>a</code> と <code>b</code> の属する類が等しいことを述べます．
+上の <code>#check</code> の出力のとおり，<code>r</code> は任意の 2 項関係でよく，同値関係であることは要求されません．
+同値関係は，その典型的な場合です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="sd">/-- 2 で割った余りが等しい． -/</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="kd">def</span><span class="w"> </span><span class="n">SameParity</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">  </span><span class="n">a</span><span class="w"> </span><span class="bp">%</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">%</span><span class="w"> </span><span class="mi">2</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Quot.mk</span><span class="w"> </span><span class="n">SameParity</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">Quot.mk</span><span class="w"> </span><span class="n">SameParity</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">  </span><span class="n">Quot.sound</span><span class="w"> </span><span class="n">rfl</span>
+</code></pre></div>
+<p><code>Quot.mk SameParity 0</code> は <code>0</code> の属する類です．
+<code>0</code> と <code>2</code> は，自然数としては異なりますが，商の中では等しくなります．</p>
+<p><strong><code>Classical.choice</code></strong> は，型が空でないことの証明から，その型の要素を 1 つ取り出します．
+<code>Nonempty α</code> は「<code>α</code> は空でない」という命題です．
+この公理は，「存在することが分かっているものを 1 つ選ぶ」という，数学で日常的に行う操作を可能にします．
+集合論の選択公理にあたる主張は，この公理から，定理 <code>Classical.axiomOfChoice</code> として証明されています．</p>
+<p>第 1 章の排中律は，Lean では公理ではなく上の 3 つの公理から証明される定理です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c">/-</span><span class="cm"> info: Classical.em (p : Prop) : p ∨ ¬p -/</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="k">#check</span><span class="w"> </span><span class="n">Classical.em</span>
+</code></pre></div>
+<p><code>Classical.choice</code> で取り出した要素は，具体的に計算できません．
+「存在する」という事実から，要素を作り出しているからです．
+そのため，<code>Classical.choice</code> を使った定義には，<code>noncomputable</code> という印を付けます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="sd">/-- 存在が保証された自然数を 1 つ選ぶ． -/</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="kd">noncomputable</span><span class="w"> </span><span class="kd">def</span><span class="w"> </span><span class="n">chosen</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">,</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">  </span><span class="n">Classical.choose</span><span class="w"> </span><span class="n">h</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">,</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">chosen</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="w">  </span><span class="n">Classical.choose_spec</span><span class="w"> </span><span class="n">h</span>
+</code></pre></div>
+<p><code>Classical.choose h</code> は存在命題 <code>h</code> から証拠を 1 つ選びます．
+<code>Classical.choose_spec h</code> は，選んだ証拠が条件を満たすことの証明です．
+Mathlib の実数や積分に関する定義の多くは，<code>noncomputable</code> です．
+<code>noncomputable</code> は「この定義は <code>#eval</code> で計算できない」という意味であり，証明の正しさとは関係がありません．</p>
+<h3 id="_8">定理が依存する公理を調べる<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p><code>#print axioms</code> は，定理が依存している公理を一覧します．
+このコマンドは，指定した定理の主張と証明に現れる定義と定理を，その依存先まで順にたどって，使われている公理を集めます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c">/-</span><span class="cm"> info: &#39;Chapter06.and_swap&#39; does not depend on any axioms -/</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="k">#print</span><span class="w"> </span><span class="kd">axioms</span><span class="w"> </span><span class="n">and_swap</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">sq_nonneg&#39;</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="w">  </span><span class="n">sq_nonneg</span><span class="w"> </span><span class="n">x</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="c">/-</span><span class="cm"> info: &#39;Chapter06.sq_nonneg&#39;&#39; depends on axioms: [propext, Classical.choice, Quot.sound] -/</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="k">#print</span><span class="w"> </span><span class="kd">axioms</span><span class="w"> </span><span class="n">sq_nonneg&#39;</span>
+</code></pre></div>
+<p><code>and_swap</code> はどの公理にも依存していません．
+この定理は第 1 章の基本的な規則だけで証明されているからです．
+<code>sq_nonneg'</code> は 3 つの公理すべてに依存しています．
+実数の構成に，商と選択公理が使われているからです．
+Mathlib の定理のほとんどは，この 3 つの公理に依存しています．</p>
+<p>このように，出力に現れる公理の数は定理によって異なります．
+確かめるべきことは，出力が標準的な公理の範囲に収まっていることです．
+<code>#print axioms</code> の出力に，3 つの標準的な公理以外の名前が現れたら，注意が必要です．
+最も重要な例は <code>sorry</code> です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">unfinished</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">  </span><span class="gr">sorry</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="c">/-</span><span class="cm"> info: &#39;Chapter06.unfinished&#39; depends on axioms: [sorryAx] -/</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="k">#print</span><span class="w"> </span><span class="kd">axioms</span><span class="w"> </span><span class="n">unfinished</span>
+</code></pre></div>
+<p><code>sorry</code> を含む証明は <code>sorryAx</code> という特別な公理に依存します．
+<code>sorryAx</code> は任意の命題を証明済みとみなす公理です．
+上の <code>unfinished</code> は，「任意の命題 <code>P</code> が成り立つ」という偽の主張ですが，<code>sorry</code> を使えば受け入れられてしまいます．
+<code>#print axioms</code> の出力に <code>sorryAx</code> があれば，その定理の証明のどこかに <code>sorry</code> が残っています．
+定理そのものに <code>sorry</code> が書かれていなくても，その定理が使っている補題に <code>sorry</code> があれば，<code>sorryAx</code> は出力に現れます．
+<code>sorryAx</code> が出力に現れるのは，調べている定理の依存先に <code>sorry</code> がある場合だけです．
+同じファイルの別の定理に <code>sorry</code> があっても，調べている定理の出力は変わりません．
+<code>#print axioms</code> は，定理ごとに実行するコマンドです．</p>
+<p>標準的な公理以外の名前が現れる例を，もう 1 つ挙げます．
+<code>native_decide</code> は，命題の真偽を判定するプログラムをコンパイルして実行し，その結果を証明として使うタクティクです．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">proofByNative</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="mi">20</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">  </span><span class="n">native_decide</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="c">/-</span><span class="cm"> info: &#39;Chapter06.proofByNative&#39; depends on axioms: [proofByNative._native.native_decide.ax_1_1] -/</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="k">#print</span><span class="w"> </span><span class="kd">axioms</span><span class="w"> </span><span class="n">proofByNative</span>
+</code></pre></div>
+<p>出力に現れた公理は，「コンパイルしたプログラムの実行結果は正しい」という仮定を表します．
+この計算はカーネルが検査したものではありません．
+したがって，この定理を信頼するには，カーネルに加えて，Lean のコンパイラも信頼しなければなりません．
+この理由から，Mathlib は <code>native_decide</code> の使用を認めていません．
+コンパイルされたコードの誤りが，<code>native_decide</code> を通じて証明に入り込む例は，7.4 節で見ます．</p>
+<h3 id="_9">公理を追加できてしまうこと<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p>Lean では，利用者が <code>axiom</code> コマンドで新しい公理を追加できます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kd">axiom</span><span class="w"> </span><span class="n">my_axiom</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">,</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">x</span>
+</code></pre></div>
+<p>このように宣言すると，どんな命題でも，証明なしで使えるようになります．
+この例の公理に <code>x = 2</code> を代入すると，<code>4 = 2</code> が得られます．
+これは実数についての既存の定理と矛盾します．
+追加した公理と既存の定理から矛盾が導かれると，そこからどんな命題でも証明できます．
+したがって，形式化の成果を確認するときには，<code>axiom</code> で追加された公理がないことを確かめなければなりません．
+<code>#print axioms</code> は，利用者が追加した公理も一覧します．</p>
+<p>主定理について <code>#print axioms</code> を実行し，出力に現れる公理が <code>propext</code>，<code>Classical.choice</code>，<code>Quot.sound</code> の範囲に収まっていることを確かめる．
+これが，形式化の成果を確認するときの基本の手順です．
+<code>and_swap</code> のように，3 つのうちの一部しか現れない場合や，公理に依存しない場合も，この確認に合格します．</p>
+<h3 id="lean">Lean の論理は矛盾しないか<a class="headerlink" href="#lean" title="Permanent link">&para;</a></h3>
+<p>カーネルが検査するのは，証明項がコア言語の規則と公理に従っていることだけです．
+規則と公理そのものが矛盾していれば，この検査は意味を失います．
+仮定を 1 つも置かずに <code>False</code> の証明項が作れると，偽の除去によって，どんな命題も証明できるからです．
+標準的な公理だけを使い，仮定を 1 つも置かない状態では，<code>False</code> を型としてもつ式が存在しないこと．
+これを，Lean の論理の<strong>無矛盾性</strong>と呼びます．
+これは 0.2 節の無矛盾性を，Lean の論理について述べたものです．
+「仮定を置かずに」という限定は必要です．
+仮定 <code>h : False</code> を置けば，<code>h</code> そのものが <code>False</code> の証明項だからです．</p>
+<p>無矛盾性は，カーネルを動かしても確かめられません．
+カーネルにできるのは，与えられた 1 つの証明項を検査することです．
+<code>False</code> の証明項がどこにも存在しないことは，個々の証明項をいくら検査しても分かりません．</p>
+<p>そこで，0.2 節の「健全であれば無矛盾である」という考え方を使います．
+Lean の論理に対しては，集合論の中で意味を与えます．
+型を集合として，式をその集合の要素として解釈します．
+命題は，空集合か，要素が 1 つだけの集合として解釈されます．
+図 0.7 は，この解釈を絵にしたものでした．
+このような解釈を，型理論の<strong>モデル</strong>（model）と呼びます．
+規則と公理がすべてモデルの中で成り立つことを示せば，型 <code>T</code> をもつ式は，<code>T</code> に対応する集合の要素として解釈されます．
+<code>False</code> に対応する集合は空集合です．
+空集合には要素がないので，<code>False</code> を型としてもつ式は存在しません．
+この議論を，図 6.2 に示します．</p>
+<p><img alt="Lean の論理の型と式を，集合と要素に解釈する図" src="../../assets/fig06-02-model.svg" /></p>
+<p><strong>図 6.2</strong>　集合論の中のモデルによる無矛盾性の示し方</p>
+<p>図 6.2 は，図 0.6 と同じ構図をしています．
+左側が構文論，右側が意味論で，真理値表の代わりに集合論の中のモデルを置いています．</p>
+<p>Lean のコア言語は，<strong>CIC</strong>（Calculus of Inductive Constructions）と呼ばれる型理論の一種です．
+CIC と Lean の論理の無矛盾性については，表 6.3 の結果が知られています．
+文献の書誌は巻末の参考文献に掲げます．</p>
+<p><strong>表 6.3</strong>　Lean の論理の無矛盾性に関する結果</p>
+<table>
+<thead>
+<tr>
+<th>文献</th>
+<th>対象</th>
+<th>示されたこと</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Werner (1997)</td>
+<td>宇宙の階層をもつ CIC の一種と，それに対応する集合論</td>
+<td>型理論と集合論は，互いに相手を解釈できる</td>
+</tr>
+<tr>
+<td>Carneiro (2019)</td>
+<td>Lean 3 の型理論</td>
+<td>3 つの公理を含めた型理論のモデルを，集合論の中に構成した</td>
+</tr>
+<tr>
+<td>con-leche (2026)</td>
+<td>Lean 4 の検査プログラム con-leche が受け入れる入力</td>
+<td>con-leche が受け入れた定義と定理は，集合論の中にモデルをもつ．したがって，con-leche は <code>False</code> を主張する定理を受け入れない．このことが Lean で形式的に証明されている</td>
+</tr>
+<tr>
+<td>Bresolin–Mamino (2026)</td>
+<td>自然数と，自然数の集合についての命題（2 階算術の文）</td>
+<td>論文が定める翻訳のもとで，Lean 4 の型理論（論文の記号で <span class="arithmatex">\(\mathrm{CIC}^{+}\)</span>）で証明できることと，下で述べる集合論（<span class="arithmatex">\(\mathrm{ZFC}_\infty\)</span>）で証明できることは一致する</td>
+</tr>
+</tbody>
+</table>
+<p>Lean 4 のコア言語には，Lean 3 のコア言語になかった機能が加わっています．
+そのため，Lean 3 についての証明を，Lean 4 にそのまま当てはめることはできません．
+Lean 4 については，Lean のカーネルとは独立に，Lean 自身で書かれた検査プログラムが複数あります．
+Lean4Lean はその 1 つで，検査プログラムの正しさの一部が Lean で証明されています（<a href="https://arxiv.org/abs/2403.14064">https://arxiv.org/abs/2403.14064</a>）．
+con-leche も Lean で書かれた検査プログラムで，Lean 4.35.0 に付属しています（<a href="https://github.com/leanprover/con-leche">https://github.com/leanprover/con-leche</a>）．
+表の con-leche の結果は，この検査プログラムが受け入れる入力についての定理です．
+Lean のカーネルそのものについての定理ではありません．
+Bresolin と Mamino の結果は <a href="https://arxiv.org/abs/2610.30433">https://arxiv.org/abs/2610.30433</a> にあります．</p>
+<p>これらの結果が示しているのは，仮定つきの無矛盾性です．
+無矛盾性の結果は，「ある集合論が無矛盾であれば，Lean の論理も無矛盾である」という形をしています．
+Carneiro の結果では，この集合論は，通常の数学の基礎である ZFC に<strong>到達不能基数</strong>（inaccessible cardinal）の存在を仮定として加えたものです．
+到達不能基数は，ZFC の中では存在を証明できないほど大きな無限です．
+この仮定は，宇宙の階層 <code>Type</code>，<code>Type 1</code>，<code>Type 2</code>，… を集合として解釈するために使われます．
+正確には，「到達不能基数が <span class="arithmatex">\(n\)</span> 個以上存在する」という仮定を，自然数 <span class="arithmatex">\(n\)</span> ごとに 1 つずつ置きます．
+1 つの証明に現れる宇宙は有限個なので，1 つの証明を解釈するために必要な到達不能基数も有限個です．
+con-leche の証明も，宇宙の階層を解釈するための仮定を置いています．
+こちらは，Grothendieck 宇宙と呼ばれる集合の無限の列が存在するという仮定です．
+仮定の正確な形は，結果ごとに異なります．</p>
+<p>Lean の無矛盾性は，ZFC の無矛盾性だけからは導けません．
+Lean の論理は ZFC よりも強いからです．
+実際，Lean の中で ZFC のモデルを構成できます．
+Mathlib の <code>ZFSet</code>（<code>Mathlib/SetTheory/ZFC/Basic.lean</code>）は ZFC の集合を表す型です．
+この型について，対，和集合，冪集合，分出，置換，無限，正則性といった ZFC の公理にあたる性質が，定理として証明されています．</p>
+<p>無矛盾性が仮定つきで示されるという事情は，Lean の論理に特有のものではありません．
+Gödel の第 2 不完全性定理によれば，公理を機械的に列挙でき，自然数の算術を含む無矛盾な体系は，自分自身の無矛盾性を，その体系の中では証明できません．
+そのため，上の結果はどれも，Lean の論理の外にある集合論を前提にして，その中で Lean の論理を解釈しています．
+この事情は ZFC でも同じです．
+通常の数学も，ZFC が無矛盾であるという前提の上に成り立っています．</p>
+<p>まとめると，Lean の論理の無矛盾性は，ZFC に到達不能基数の仮定を加えた集合論の無矛盾性に帰着されます．
+通常の数学が前提にしている ZFC との違いは，到達不能基数の仮定です．
+到達不能基数の存在は，圏論や代数幾何で使われてきた Grothendieck 宇宙のうち，無限集合を含むものの存在と同値です．
+Lean を使うために，数学でこれまで使われてこなかった種類の原理を，新たに信じる必要はありません．</p>
+<p>この無矛盾性について，注意が 2 つあります．
+1 つ目に，無矛盾性が示されているのは，コア言語の規則と 3 つの公理までです．
+利用者が <code>axiom</code> で追加した公理には，この結果は及びません．
+主定理について <code>#print axioms</code> を確かめる理由は，ここにもあります．
+2 つ目に，論理が無矛盾であることと，カーネルというプログラムが規則どおりに実装されていることは，別の問題です．
+後者については 6.8 節で述べます．</p>
+<h2 id="66-olean">6.6　環境と <code>.olean</code> ファイル<a class="headerlink" href="#66-olean" title="Permanent link">&para;</a></h2>
+<p>カーネルの検査を通った定義と定理は，環境に登録されます．
+1 つのモジュールの処理が終わると，Lean はその環境を <code>.olean</code> ファイルに保存します．
+他のモジュールがこのモジュールを <code>import</code> したときには，Lean はソースコードを処理し直さずに，<code>.olean</code> ファイルを読み込みます．
+4.1 節で，Mathlib の定理は利用のたびに検査し直されるわけではないと述べたのは，この仕組みのことです．</p>
+<p>第 5 章のプロジェクトをビルドすると，次のファイルが作られます．</p>
+<div class="language-text highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>.lake/build/lib/lean/MyProject.olean
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>.lake/build/lib/lean/MyProject/Defs.olean
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>.lake/build/lib/lean/MyProject/Lemmas.olean
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>.lake/build/lib/lean/MyProject/Main.olean
+</code></pre></div>
+<p>同じ場所に，<code>.ilean</code> という拡張子のファイルも作られます．
+<code>.ilean</code> ファイルは，エディタが「定義へ移動」などの機能を提供するための索引です．</p>
+<p><code>lake exe cache get</code> が取得する「Mathlib のビルド済みファイル」とは，Mathlib の各モジュールの <code>.olean</code> ファイルのことです．
+Mathlib の <code>.olean</code> ファイルがあれば，Mathlib の証明を手元で検査し直す必要がありません．</p>
+<p>ここに，信頼に関する 1 つの論点があります．
+<code>.olean</code> ファイルを読み込むとき，Lean は，その中の定理を検査済みのものとして扱います．
+取得した <code>.olean</code> ファイルが改ざんされていれば，検査されていない定理が紛れ込む可能性があります．
+通常の利用では Mathlib の公式の配布元を信頼すれば十分です．
+より厳密な確認が必要な場合の方法は，6.8 節と第 7 章で述べます．</p>
+<h2 id="67-lean">6.7　エディタを使わずに Lean と対話する<a class="headerlink" href="#67-lean" title="Permanent link">&para;</a></h2>
+<p>VS Code の Lean 拡張機能は，Lean を使うための画面の 1 つにすぎません．
+Lean はコマンドラインからも使えます．
+以下のコマンドはプロジェクトのルートで実行します．</p>
+<p>1 つのファイルを検査するには，<code>lake lean</code> を使います．</p>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>lake<span class="w"> </span>lean<span class="w"> </span>MyProject/Main.lean
+</code></pre></div>
+<p>エラーも警告もなければ，何も出力されません．</p>
+<p><code>lean</code> コマンドに <code>--json</code> を付けると，エラーや出力が，プログラムで処理しやすい形式で得られます．
+<code>lake env</code> は，プロジェクトが依存するライブラリを使える状態にして，後ろのコマンドを実行します．</p>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>lake<span class="w"> </span>env<span class="w"> </span>lean<span class="w"> </span>--json<span class="w"> </span>MyProject/Main.lean
+</code></pre></div>
+<div class="language-text highlight"><span class="filename">出力</span><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>{&quot;severity&quot;:&quot;error&quot;,&quot;pos&quot;:{&quot;line&quot;:1,&quot;column&quot;:19},&quot;data&quot;:&quot;Type mismatch\n  rfl\nhas type\n  ?m.8 = ?m.8\nbut is expected to have type\n  1 = 2&quot;, ...}
+</code></pre></div>
+<p>出力には，エラーの種類，位置，メッセージが含まれます．</p>
+<p>コマンドラインからの利用は，人間よりも，プログラムにとって重要です．
+AI が Lean の証明を書くときには，AI はこれらのコマンドを通じて Lean を実行します．
+AI は，コードを書き，Lean を実行し，エラーメッセージを読み，コードを直す，という操作を繰り返します．
+人間が Infoview を見ながら行っている作業と，同じことをしています．
+エディタの拡張機能も，内部では <code>lake serve</code> というコマンドで Lean を起動し，同じ情報をやり取りしています．</p>
+<h2 id="68">6.8　検査されることと検査されないこと<a class="headerlink" href="#68" title="Permanent link">&para;</a></h2>
+<h3 id="_10">検査されること<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p>Lean が保証することを整理します．</p>
+<p><code>lake build</code> が成功し，<code>sorry</code> の警告がなく，主定理についての <code>#print axioms</code> の出力が標準的な 3 つの公理の範囲に収まっていれば，次のことが言えます．</p>
+<blockquote>
+<p>主定理の証明項は，読み込んだ環境と 3 つの公理のもとで，定理の主張を型としてもつ．</p>
+</blockquote>
+<p>これは「規則に従った証明が存在する」という，構文論の側の事実です．
+この事実を「定理が正しい」と読むまでには，3 つの問いがあります．
+問いごとに，答える者と，答えが依存するものが異なります．</p>
+<ol>
+<li><strong>証明項は，定理の主張を型としてもつか．</strong> カーネルが判定します．この判定は，カーネルが正しく実装されていることと，読み込んだ <code>.olean</code> ファイルが正しく検査されたものであることに依存します．</li>
+<li><strong>規則と公理から，矛盾が導かれないか．</strong> 6.5 節のモデルによる議論が答えます．この答えは，集合論の無矛盾性に依存します．</li>
+<li><strong>定理の主張は，意図した数学を表しているか．</strong> 人間が読んで判断します．これは次の項で扱います．</li>
+</ol>
+<p>タクティク，エラボレータ，Mathlib の証明の書き方は，どの問いにも現れません．
+それらに誤りがあっても，誤った証明項はカーネルに拒否されるからです．</p>
+<p>1 の判定を確かめ直す方法も用意されています．
+Lean には <code>.olean</code> ファイルに保存された定義と定理を，カーネルで検査し直すプログラム <code>leanchecker</code> が付属しています．</p>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>lake<span class="w"> </span>env<span class="w"> </span>leanchecker<span class="w"> </span>MyProject.Main
+</code></pre></div>
+<p><code>leanchecker</code> は，問題がなければ何も出力せずに終了します．
+このコマンドは，<code>MyProject.Main</code> が読み込むモジュールを環境として読み込み，その上で <code>MyProject.Main</code> の定義と定理を検査し直します．
+<code>--fresh</code> を付けると，読み込むモジュールの定義と定理も含めて，空の環境から検査し直します．
+どちらの場合も，検査に使うのは Lean のカーネルです．
+さらに，Lean のカーネルとは独立に実装された検査プログラムで，同じ証明を検査することもできます．
+独立した複数のプログラムが同じ証明を受け入れれば，1 つのプログラムの不具合によって誤った証明が通る可能性は小さくなります．
+これらの道具の使い方は，第 7 章で紹介します．</p>
+<h3 id="_11">検査されないこと<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<p>Lean が保証しないことを整理します．</p>
+<p><strong>定理の主張が意図した数学的主張であること．</strong>
+Lean が検査するのは，書かれた命題が証明されたことだけです．
+書かれた命題が論文の定理と同じ内容であるかどうかは，Lean には判定できません．
+第 4 章で見た便宜上の値は，この食い違いの典型的な原因です．</p>
+<p><strong>定義が意図した概念を表していること．</strong>
+定理の主張は定義を通じて意味をもちます．
+<code>IsEven</code> という名前の定義が，本当に偶数を表しているかどうかは，定義を読んで初めて分かります．</p>
+<p><strong>名前と注釈が内容と一致していること．</strong>
+定理の名前，ドキュメントコメント，注釈は，検査の対象ではありません．
+<code>riemann_hypothesis</code> という名前の定理が，<code>1 + 1 = 2</code> を主張していても，Lean はそれを受け入れます．</p>
+<p><strong>仮定が満たされうること．</strong>
+仮定が互いに矛盾している定理は，どんな結論でも証明できます．
+たとえば，<code>(h : x &lt; 0) (h' : 0 &lt; x)</code> という 2 つの仮定をもつ定理は，中身のない主張です．</p>
+<p>これらはすべて，人間が読んで判断しなければなりません．
+読むべきものは，主定理の主張と，その主張に現れる定義，および <code>#print axioms</code> の出力です．
+正しさを確かめるためであれば，証明そのものを読む必要はありません．
+証明は，カーネルが検査しているからです．</p>
+<p>この役割分担が形式化の最大の利点です．
+紙の上の数学では，読者は証明のすべての行を追って，正しさを確かめなければなりません．
+形式化された数学では，主定理と，そこに現れる定義と，許す公理を決めれば，証明がどれだけ長くなっても，人間が証明の各行を検査し直す必要はありません．
+ただし，主張に現れる定義が多ければ，読む量は増えます．
+その実例は 7.6 節で見ます．</p>
+<p>この節の内容を，図 6.3 にまとめます．</p>
+<p><img alt="信頼しなくてよいもの，信頼するもの，人間が読むものの 3 つの枠" src="../../assets/fig06-03-trust-base.svg" /></p>
+<p><strong>図 6.3</strong>　信頼しなくてよいもの，信頼するもの，人間が読むもの</p>
+<p>中央の枠の 3 つが，上の問い 1 と問い 2 の答えが依存するものです．
+第 0 章の言葉で言えば，Lean の証明を受け取る人が信頼するものです．
+右の枠が，問い 3 のために人間が読むものです．
+信頼するものの全体は，英語で trusted computing base と呼ばれます．
+証明支援系は，これを小さく保つように設計されています．
+Lean では，タクティクを追加しても，証明が何万行になっても，中央の枠の中身は増えません．
+たとえば <code>IsEven 6</code> という主張を受け取った人は，<code>IsEven</code> の定義を開いて，それが偶数を表していることを自分で確かめます．</p>
+<h2 id="_12">演習問題<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
+<p><strong>演習 6.1</strong>　次の式について，<code>set_option pp.all true</code> を使って，エラボレータが補った情報を表示してください．型強制がどこに挿入されているかを答えてください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="c">/-</span><span class="cm"> info: fun n x ↦ ↑n * x : ℕ → ℝ → ℝ -/</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="k">#check</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span>
+</code></pre></div>
+<p><strong>演習 6.2</strong>　次の 2 つの等式のうち，<code>rfl</code> で証明できるのはどちらですか．6.4 節の説明に基づいて理由を答えてください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="w">  </span><span class="gr">sorry</span>
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>
+<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 6.3</strong>　次の定理が依存する公理を，<code>#print axioms</code> で調べてください．結果の違いを説明してください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">ex₁</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hQ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">  </span><span class="o">⟨</span><span class="n">hP</span><span class="o">,</span><span class="w"> </span><span class="n">hQ</span><span class="o">⟩</span>
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">ex₂</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="w">  </span><span class="n">intro</span><span class="w"> </span><span class="n">h</span>
+<a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a><span class="w">  </span><span class="n">by_contra</span><span class="w"> </span><span class="n">hn</span>
+<a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="n">hn</span>
+<a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a>
+<a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">ex₃</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-28-10" name="__codelineno-28-10" href="#__codelineno-28-10"></a><span class="w">  </span><span class="n">simp</span>
+</code></pre></div>
+<p><strong>演習 6.4</strong>　自分で書いた定理に <code>sorry</code> を 1 つ入れて，<code>#print axioms</code> の出力がどう変わるかを確かめてください．次に，その定理を別の定理の証明の中で使い，後者の定理について <code>#print axioms</code> を実行してください．</p>
+<p><strong>演習 6.5</strong>　第 5 章で作ったプロジェクトで，<code>lake lean</code> と <code>lake env lean --json</code> を実行してください．わざと誤りを入れたファイルに対して，出力がどう変わるかを確かめてください．</p>
+<p><strong>演習 6.6</strong>　次の定理は，Lean の検査を通ります．この定理の主張の問題点を説明してください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">suspicious</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h₁</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h₂</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">42</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">  </span><span class="n">linarith</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../chapter05/" class="md-footer__link md-footer__link--prev" aria-label="前: 5. Lean プロジェクトの作り方">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                5. Lean プロジェクトの作り方
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../chapter07/" class="md-footer__link md-footer__link--next" aria-label="次: 7. 生成 AI と進める形式化">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                7. 生成 AI と進める形式化
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.sections", "navigation.top", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

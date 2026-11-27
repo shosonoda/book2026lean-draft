@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 396" role="img" aria-labelledby="title desc">
+  <title id="title">平均値の定理</title>
+  <desc id="desc">関数 f のグラフと，点 (a, f(a)) と点 (b, f(b)) を結ぶ直線，および点 c での接線を描いた図．接線は，2 点を結ぶ直線と平行である．平均値の定理は，a が b より小さく，閉区間で連続で開区間で微分可能な関数について，このような点 c が開区間の中に存在することを述べる．図の下に，Mathlib の定理 exists_deriv_eq_slope の仮定と結論を示す．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; font-size: 14px; }
+    .math { font-family: "STIX Two Text", "STIXGeneral", "Cambria Math", "Times New Roman", serif; font-size: 17px; }
+    .v { font-style: italic; }
+    .axis { stroke: #4a4f57; stroke-width: 1.6; fill: none; }
+    .curve { stroke: #1b1d21; stroke-width: 2.6; fill: none; }
+    .sec { stroke: #0b6bcb; stroke-width: 2.2; }
+    .tan { stroke: #b3261e; stroke-width: 2.2; }
+    .drop { stroke: #9aa1ab; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .t-sec { fill: #0b6bcb; }
+    .t-tan { fill: #b3261e; }
+    .ivl { stroke: #17803d; stroke-width: 5; stroke-linecap: round; }
+    .panel { fill: #f6f7f9; stroke: #9aa1ab; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a4f57"/>
+    </marker>
+  </defs>
+
+  <!-- 軸 -->
+  <line class="axis" x1="60" y1="232" x2="470" y2="232" marker-end="url(#a)"/>
+  <line class="axis" x1="80" y1="246" x2="80" y2="20" marker-end="url(#a)"/>
+
+  <!-- 垂線 -->
+  <line class="drop" x1="120" y1="203.2" x2="120" y2="232"/>
+  <line class="drop" x1="233.9" y1="149.9" x2="233.9" y2="232"/>
+  <line class="drop" x1="420" y1="124.0" x2="420" y2="232"/>
+
+  <!-- 区間 -->
+  <line class="ivl" x1="120" y1="232" x2="420" y2="232"/>
+
+  <!-- 割線と接線 -->
+  <line class="sec" x1="120" y1="203.2" x2="420" y2="124.0"/>
+  <line class="tan" x1="150" y1="172.1" x2="330" y2="124.6"/>
+
+  <!-- グラフ -->
+  <path class="curve" d="M120,203.2 C220,131.2 320,138.4 420,124.0"/>
+  <circle cx="120" cy="203.2" r="4.5" fill="#0b6bcb"/>
+  <circle cx="420" cy="124.0" r="4.5" fill="#0b6bcb"/>
+  <circle cx="233.9" cy="149.9" r="5" fill="#b3261e"/>
+
+  <!-- 軸のラベル -->
+  <text class="c math v" x="120" y="254">a</text>
+  <text class="c math v t-tan" x="233.9" y="254" style="font-weight: 700">c</text>
+  <text class="c math v" x="420" y="254">b</text>
+  <text class="math" x="428" y="112"><tspan class="v">y</tspan> = <tspan class="v">f</tspan>(<tspan class="v">x</tspan>)</text>
+
+  <!-- 説明 -->
+  <line class="tan" x1="486" y1="48" x2="516" y2="48"/>
+  <text class="b t-tan" x="524" y="53">点 <tspan class="math v">c</tspan> での接線</text>
+  <text class="code t-tan" x="524" y="76">deriv f c</text>
+  <line class="sec" x1="486" y1="118" x2="516" y2="118"/>
+  <text class="b t-sec" x="524" y="123">2 点を結ぶ直線</text>
+  <text class="code t-sec" x="524" y="146" style="font-size: 13.5px">(f b - f a) / (b - a)</text>
+  <text class="s" x="486" y="186">2 本の直線は平行．</text>
+  <text class="s" x="486" y="206">傾きが等しい</text>
+
+  <!-- Lean の主張 -->
+  <rect class="panel" x="10" y="272" width="700" height="116" rx="10"/>
+  <text class="s" x="24" y="296">仮定</text>
+  <text class="code" x="76" y="296">a &lt; b</text>
+  <text class="s" x="440" y="296"><tspan class="math v" style="font-size: 15px">a</tspan> は <tspan class="math v" style="font-size: 15px">b</tspan> より小さい</text>
+  <text class="code" x="76" y="320">ContinuousOn f (Set.Icc a b)</text>
+  <text class="s" x="440" y="320">閉区間 [<tspan class="math v" style="font-size: 15px">a</tspan>, <tspan class="math v" style="font-size: 15px">b</tspan>] で連続</text>
+  <text class="code" x="76" y="344">DifferentiableOn ℝ f (Set.Ioo a b)</text>
+  <text class="s" x="440" y="344">開区間 (<tspan class="math v" style="font-size: 15px">a</tspan>, <tspan class="math v" style="font-size: 15px">b</tspan>) で微分可能</text>
+  <text class="s" x="24" y="372">結論</text>
+  <text class="code b" x="76" y="372">∃ c ∈ Set.Ioo a b, deriv f c = (f b - f a) / (b - a)</text>
+</svg>

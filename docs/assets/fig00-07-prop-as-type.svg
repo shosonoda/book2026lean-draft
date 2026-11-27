@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-labelledby="title desc">
+  <title id="title">命題は型，証明はその要素</title>
+  <desc id="desc">Prop に属する命題を，それぞれ集合として描いた図．証明がある命題は証明を要素にもつ．証明がない命題は要素のない型である．未解決の命題は，要素があるかどうかを私たちがまだ知らない．Type に属するデータの型は，要素をいくつもっていてもよい．型を集合に見立てた絵である．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; }
+    .prop { fill: #f3f8ff; stroke: #7fa8e6; stroke-width: 1.8; }
+    .type { fill: #fffaf0; stroke: #dcb968; stroke-width: 1.8; }
+    .has { fill: #ffffff; stroke: #17803d; stroke-width: 2.2; }
+    .none { fill: #ffffff; stroke: #c62828; stroke-width: 2.2; }
+    .open { fill: #ffffff; stroke: #9a6700; stroke-width: 2.2; stroke-dasharray: 6 5; }
+    .data { fill: #ffffff; stroke: #a15c00; stroke-width: 2.2; }
+    .t-prop { fill: #1f5fbf; }
+    .t-type { fill: #a15c00; }
+    .t-ok { fill: #17803d; }
+    .t-ng { fill: #c62828; }
+    .t-open { fill: #9a6700; }
+    .faint { fill: #aab0b9; }
+  </style>
+
+  <!-- Prop -->
+  <rect class="prop" x="10" y="10" width="478" height="340" rx="16"/>
+  <text x="28" y="40"><tspan class="code b t-prop" style="font-size: 18px">Prop</tspan><tspan dx="12">命題の全体．命題はそれぞれが型</tspan></text>
+
+  <!-- 証明がある命題 -->
+  <text class="c code" x="128" y="72">IsEven 6</text>
+  <ellipse class="has" cx="128" cy="122" rx="100" ry="40"/>
+  <circle cx="128" cy="112" r="5.5" fill="#17803d"/>
+  <text class="c code t-ok" x="128" y="140">⟨3, rfl⟩</text>
+
+  <text class="c code" x="368" y="72">2 + 2 = 4</text>
+  <ellipse class="has" cx="368" cy="122" rx="100" ry="40"/>
+  <circle cx="368" cy="112" r="5.5" fill="#17803d"/>
+  <text class="c code t-ok" x="368" y="140">rfl</text>
+
+  <text class="c b t-ok" x="248" y="186" style="font-size: 14px">証明がある命題：証明を要素にもつ</text>
+
+  <!-- 証明がない命題 -->
+  <text class="c code" x="88" y="220">2 = 3</text>
+  <ellipse class="none" cx="88" cy="254" rx="66" ry="27"/>
+  <text class="c faint" x="88" y="259">空</text>
+
+  <text class="c code" x="248" y="220">False</text>
+  <ellipse class="none" cx="248" cy="254" rx="66" ry="27"/>
+  <text class="c faint" x="248" y="259">空</text>
+
+  <text class="c b t-ng" x="168" y="306" style="font-size: 14px">証明がない命題：要素のない型</text>
+
+  <!-- 未解決の命題 -->
+  <text class="c" x="408" y="220">双子素数予想</text>
+  <ellipse class="open" cx="408" cy="254" rx="66" ry="27"/>
+  <text class="c b t-open" x="408" y="261" style="font-size: 20px">？</text>
+  <text class="c b t-open" x="408" y="306" style="font-size: 14px">未解決の命題</text>
+  <text class="c s" x="408" y="328">まだ誰も知らない</text>
+
+  <!-- Type -->
+  <rect class="type" x="500" y="10" width="210" height="340" rx="16"/>
+  <text x="516" y="40"><tspan class="code b t-type" style="font-size: 18px">Type</tspan><tspan dx="10">データの型</tspan></text>
+
+  <text class="c code" x="605" y="72">ℕ</text>
+  <ellipse class="data" cx="605" cy="122" rx="90" ry="40"/>
+  <g fill="#a15c00">
+    <circle cx="545" cy="112" r="4.5"/><circle cx="578" cy="112" r="4.5"/><circle cx="611" cy="112" r="4.5"/><circle cx="644" cy="112" r="4.5"/>
+  </g>
+  <g class="code" text-anchor="middle">
+    <text x="545" y="138">0</text><text x="578" y="138">1</text><text x="611" y="138">2</text><text x="644" y="138">3</text><text x="670" y="126">…</text>
+  </g>
+
+  <text class="c code" x="605" y="220">Bool</text>
+  <ellipse class="data" cx="605" cy="254" rx="90" ry="27"/>
+  <g fill="#a15c00"><circle cx="570" cy="246" r="4.5"/><circle cx="640" cy="246" r="4.5"/></g>
+  <g class="code" text-anchor="middle" style="font-size: 14px"><text x="570" y="268">true</text><text x="640" y="268">false</text></g>
+
+  <text class="c b t-type" x="605" y="306" style="font-size: 14px">データの型の要素は</text>
+  <text class="c b t-type" x="605" y="328" style="font-size: 14px">いくつあってもよい</text>
+</svg>

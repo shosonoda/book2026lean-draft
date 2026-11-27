@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 298" role="img" aria-labelledby="title desc">
+  <title id="title">ふつうの証明の行間と，形式証明での推論規則の列</title>
+  <desc id="desc">「偶数と偶数の和は偶数である」の証明を 2 通りに描いた図．ふつうの証明は「と書ける」「すると」「よって」の 3 つの言葉で主張から主張へ飛び移る．形式証明は同じ道のりを，推論規則の適用に置き換える．この図の導出では 16 回になる．下段は，規則の適用を上段の言葉ごとにまとめて並べている．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .h { font-size: 17px; font-weight: 700; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .math { font-family: "STIX Two Text", "STIXGeneral", "Cambria Math", "Times New Roman", serif; font-size: 17px; }
+    .v { font-style: italic; }
+    .t-trust { fill: #1f5fbf; }
+    .gap { fill: none; stroke: #b98400; stroke-width: 2.2; stroke-dasharray: 7 6; }
+    .chip { fill: #fff3c4; stroke: #e0a800; stroke-width: 1.2; }
+    .step { stroke: #1f5fbf; stroke-width: 2; }
+    .joint { fill: #ffffff; stroke: #1f5fbf; stroke-width: 1.5; }
+    .guide { stroke: #c9ced6; stroke-width: 1.5; stroke-dasharray: 3 4; }
+  </style>
+  <defs>
+    <marker id="a-gap" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b98400"/>
+    </marker>
+    <marker id="a-step" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/>
+    </marker>
+  </defs>
+
+  <text class="h" x="10" y="24">ふつうの証明</text>
+  <text class="h t-trust" x="10" y="180">形式証明</text>
+
+  <!-- 上下を結ぶ補助線 -->
+  <line class="guide" x1="110" y1="120" x2="110" y2="196"/>
+  <line class="guide" x1="290" y1="120" x2="290" y2="196"/>
+  <line class="guide" x1="470" y1="120" x2="470" y2="196"/>
+  <line class="guide" x1="650" y1="120" x2="650" y2="196"/>
+
+  <!-- ふつうの証明：3 つの飛躍 -->
+  <path class="gap" d="M120,78 Q200,18 279,76" marker-end="url(#a-gap)"/>
+  <path class="gap" d="M300,78 Q380,18 459,76" marker-end="url(#a-gap)"/>
+  <path class="gap" d="M480,78 Q560,18 639,76" marker-end="url(#a-gap)"/>
+  <rect class="chip" x="152" y="35" width="96" height="27" rx="5"/>
+  <text class="c" x="200" y="54">「と書ける」</text>
+  <rect class="chip" x="332" y="35" width="96" height="27" rx="5"/>
+  <text class="c" x="380" y="54">「すると」</text>
+  <rect class="chip" x="512" y="35" width="96" height="27" rx="5"/>
+  <text class="c" x="560" y="54">「よって」</text>
+
+  <circle cx="110" cy="84" r="6.5" fill="#4a4f57"/>
+  <circle cx="290" cy="84" r="6.5" fill="#4a4f57"/>
+  <circle cx="470" cy="84" r="6.5" fill="#4a4f57"/>
+  <circle cx="650" cy="84" r="6.5" fill="#4a4f57"/>
+  <text class="c" x="110" y="112"><tspan class="math v">m</tspan>，<tspan class="math v">n</tspan> は偶数</text>
+  <text class="c math" x="290" y="112"><tspan class="v">m</tspan> = 2<tspan class="v">a</tspan>，<tspan class="v">n</tspan> = 2<tspan class="v">b</tspan></text>
+  <text class="c math" x="470" y="112"><tspan class="v">m</tspan> + <tspan class="v">n</tspan> = 2(<tspan class="v">a</tspan> + <tspan class="v">b</tspan>)</text>
+  <text class="c" x="650" y="112"><tspan class="math"><tspan class="v">m</tspan> + <tspan class="v">n</tspan></tspan> は偶数</text>
+
+  <!-- 形式証明：規則の適用 16 回 -->
+  <!-- 区間 1：2 回 -->
+  <line class="step" x1="119" y1="206" x2="196" y2="206" marker-end="url(#a-step)"/>
+  <line class="step" x1="204" y1="206" x2="281" y2="206" marker-end="url(#a-step)"/>
+  <circle class="joint" cx="200" cy="206" r="3"/>
+  <!-- 区間 2：9 回 -->
+  <line class="step" x1="299" y1="206" x2="313" y2="206" marker-end="url(#a-step)"/>
+  <line class="step" x1="321" y1="206" x2="331" y2="206" marker-end="url(#a-step)"/>
+  <line class="step" x1="339" y1="206" x2="349" y2="206" marker-end="url(#a-step)"/>
+  <line class="step" x1="357" y1="206" x2="367" y2="206" marker-end="url(#a-step)"/>
+  <line class="step" x1="375" y1="206" x2="385" y2="206" marker-end="url(#a-step)"/>
+  <line class="step" x1="393" y1="206" x2="403" y2="206" marker-end="url(#a-step)"/>
+  <line class="step" x1="411" y1="206" x2="421" y2="206" marker-end="url(#a-step)"/>
+  <line class="step" x1="429" y1="206" x2="439" y2="206" marker-end="url(#a-step)"/>
+  <line class="step" x1="447" y1="206" x2="461" y2="206" marker-end="url(#a-step)"/>
+  <circle class="joint" cx="317" cy="206" r="3"/>
+  <circle class="joint" cx="335" cy="206" r="3"/>
+  <circle class="joint" cx="353" cy="206" r="3"/>
+  <circle class="joint" cx="371" cy="206" r="3"/>
+  <circle class="joint" cx="389" cy="206" r="3"/>
+  <circle class="joint" cx="407" cy="206" r="3"/>
+  <circle class="joint" cx="425" cy="206" r="3"/>
+  <circle class="joint" cx="443" cy="206" r="3"/>
+  <!-- 区間 3：5 回 -->
+  <line class="step" x1="479" y1="206" x2="507.4" y2="206" marker-end="url(#a-step)"/>
+  <line class="step" x1="515.4" y1="206" x2="539.8" y2="206" marker-end="url(#a-step)"/>
+  <line class="step" x1="547.8" y1="206" x2="572.2" y2="206" marker-end="url(#a-step)"/>
+  <line class="step" x1="580.2" y1="206" x2="604.6" y2="206" marker-end="url(#a-step)"/>
+  <line class="step" x1="612.6" y1="206" x2="641" y2="206" marker-end="url(#a-step)"/>
+  <circle class="joint" cx="511.4" cy="206" r="3"/>
+  <circle class="joint" cx="543.8" cy="206" r="3"/>
+  <circle class="joint" cx="576.2" cy="206" r="3"/>
+  <circle class="joint" cx="608.6" cy="206" r="3"/>
+
+  <circle cx="110" cy="206" r="6.5" fill="#1f5fbf"/>
+  <circle cx="290" cy="206" r="6.5" fill="#1f5fbf"/>
+  <circle cx="470" cy="206" r="6.5" fill="#1f5fbf"/>
+  <circle cx="650" cy="206" r="6.5" fill="#1f5fbf"/>
+
+  <!-- 使った規則 -->
+  <text class="c t-trust" x="200" y="236" style="font-size: 14px">∃ 除去 ×2</text>
+  <text class="c t-trust" x="380" y="236" style="font-size: 14px">＝ 導入 ×2，＝ 除去 ×4</text>
+  <text class="c t-trust" x="380" y="256" style="font-size: 14px">∀ 除去 ×3</text>
+  <text class="c t-trust" x="560" y="236" style="font-size: 14px">∃ 導入，→ 導入 ×2</text>
+  <text class="c t-trust" x="560" y="256" style="font-size: 14px">∀ 導入 ×2</text>
+
+  <text class="c s" x="380" y="288">矢印 1 本が，推論規則 1 回の適用を表す．この導出では全部で 16 回</text>
+</svg>

@@ -1,0 +1,3042 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="コードで数学を検証する　実践Lean言語入門　Mathlibと生成AIで進める定理証明（出版前のドラフト）">
+      
+      
+      
+        <link rel="canonical" href="https://shosonoda.github.io/book2026lean-draft/practice/chapter08/">
+      
+      
+        <link rel="prev" href="../../basic/chapter07/">
+      
+      
+        <link rel="next" href="../chapter09/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>8. 高校数学を証明する - 実践Lean言語入門（ドラフト）</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/print.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#8" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="../.." title="実践Lean言語入門（ドラフト）" class="md-header__button md-logo" aria-label="実践Lean言語入門（ドラフト）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            実践Lean言語入門（ドラフト）
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              8. 高校数学を証明する
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="検索" placeholder="検索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="検索">
+        
+        <button type="reset" class="md-search__icon md-icon" title="クリア" aria-label="クリア" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            検索を初期化
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="実践Lean言語入門（ドラフト）" class="md-nav__button md-logo" aria-label="実践Lean言語入門（ドラフト）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    実践Lean言語入門（ドラフト）
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    トップ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../preface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    まえがき
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基礎編
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    基礎編
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic/chapter00/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0. 導入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic/chapter01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 基本構文
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic/chapter02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. プログラミング言語としての Lean
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic/chapter03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. タクティクを用いた証明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic/chapter04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Mathlib の使い方
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic/chapter05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Lean プロジェクトの作り方
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic/chapter06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Lean の仕組み
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic/chapter07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 生成 AI と進める形式化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    実践編
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    実践編
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 高校数学を証明する
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 高校数学を証明する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#81" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 対応表
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#82" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 式の計算と因数分解
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.2 式の計算と因数分解">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        恒等式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        条件のある等式
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#83" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 方程式を解く
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.3 方程式を解く">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        「解く」とは同値を示すこと
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二次方程式を因数分解で解く
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        解の公式
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#84" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 不等式
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.4 不等式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2 乗は非負である
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        平方完成と最小値
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        絶対値を含む不等式
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#85" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 数学的帰納法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.5 数学的帰納法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        和の公式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        不等式と整除
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#86" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6 整数の性質
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.6 整数の性質">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        偶数と奇数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        具体的な数の計算
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        合同式
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#87" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.7 背理法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.7 背理法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        素数は無限に存在する
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sqrt2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        \(\sqrt{2}\) は無理数である
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mathlib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathlib の定理との関係
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#88" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.8 三角関数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.8 三角関数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定義の所在
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        加法定理
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        公式を導く
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        特殊角の値
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#89" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9 微分と積分の計算
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.9 微分と積分の計算">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        導関数の計算
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定積分の計算
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#810" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.10 例題：相加平均と相乗平均の不等式
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.10 例題：相加平均と相乗平均の不等式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        主張を書く
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        証明の方針を立てる
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        補題を探す
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        証明を書く
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        この例題の要点
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#811" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.11 この章で使った定理
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        演習問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. 数を定義する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. 集合と位相
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. 微分積分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. 線形代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. 代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. 確率
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. AI と進める形式化の実際
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    付録
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    付録
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendix/appendixA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A. Mathlib の概観
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendix/appendixB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    B. Mathlib に何があるかを調べる
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    参考文献
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../print_page/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    印刷用ページ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#81" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 対応表
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#82" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 式の計算と因数分解
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.2 式の計算と因数分解">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        恒等式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        条件のある等式
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#83" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 方程式を解く
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.3 方程式を解く">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        「解く」とは同値を示すこと
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二次方程式を因数分解で解く
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        解の公式
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#84" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 不等式
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.4 不等式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2 乗は非負である
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        平方完成と最小値
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        絶対値を含む不等式
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#85" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 数学的帰納法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.5 数学的帰納法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        和の公式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        不等式と整除
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#86" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6 整数の性質
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.6 整数の性質">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        偶数と奇数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        具体的な数の計算
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        合同式
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#87" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.7 背理法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.7 背理法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        素数は無限に存在する
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sqrt2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        \(\sqrt{2}\) は無理数である
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mathlib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathlib の定理との関係
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#88" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.8 三角関数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.8 三角関数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定義の所在
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        加法定理
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        公式を導く
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        特殊角の値
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#89" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.9 微分と積分の計算
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.9 微分と積分の計算">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        導関数の計算
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定積分の計算
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#810" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.10 例題：相加平均と相乗平均の不等式
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8.10 例題：相加平均と相乗平均の不等式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        主張を書く
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        証明の方針を立てる
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        補題を探す
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        証明を書く
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        この例題の要点
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#811" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.11 この章で使った定理
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        演習問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="8">第 8 章　高校数学を証明する<a class="headerlink" href="#8" title="Permanent link">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">この章で学ぶ内容</p>
+<p>実践編の最初の章では中学と高校で学ぶ数学を題材にします．
+式の計算，方程式，不等式，数学的帰納法，背理法，整数の性質，三角関数，微分と積分の計算を，順に Lean で書きます．
+どの題材も，紙の上では数行で済む証明です．
+この章の目的は，その数行が Lean ではどう書かれるかを知ることです．
+題材ごとに，「この種類の証明はこう書く」という型を 1 つずつ示します．
+これらの型は後の章の証明の部品になります．
+章の後半では，<span class="arithmatex">\(\sqrt{2}\)</span> が無理数であることの証明の核心となる補題と，相加平均と相乗平均の不等式を，まとまった長さの例題として証明します．</p>
+</div>
+<h2 id="81">8.1　対応表<a class="headerlink" href="#81" title="Permanent link">&para;</a></h2>
+<p>この章で扱う概念が Mathlib のどこにあるかを表 8.1 に示します．
+ファイルの場所は <code>.lake/packages/mathlib/</code> からの相対パスです．
+<code>Nat.gcd</code> のように Lean 本体で定義されているものは，Lean 本体のファイルを示しています．</p>
+<p><strong>表 8.1</strong>　この章の概念の所在</p>
+<table>
+<thead>
+<tr>
+<th>数学の用語</th>
+<th>Mathlib の名前</th>
+<th>ファイル</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>判別式，解の公式</td>
+<td><code>discrim</code>，<code>quadratic_eq_zero_iff</code></td>
+<td><code>Mathlib/Algebra/QuadraticDiscriminant.lean</code></td>
+</tr>
+<tr>
+<td>絶対値</td>
+<td><code>abs</code>，<code>abs_lt</code></td>
+<td><code>Mathlib/Algebra/Order/Group/Unbundled/Abs.lean</code></td>
+</tr>
+<tr>
+<td>平方根</td>
+<td><code>Real.sqrt</code>，<code>Real.sq_sqrt</code></td>
+<td><code>Mathlib/Analysis/Real/Sqrt.lean</code></td>
+</tr>
+<tr>
+<td>有限和</td>
+<td><code>Finset.sum</code></td>
+<td><code>Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean</code></td>
+</tr>
+<tr>
+<td>有限和の漸化式</td>
+<td><code>Finset.sum_range_succ</code></td>
+<td><code>Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean</code></td>
+</tr>
+<tr>
+<td>偶数，奇数</td>
+<td><code>Even</code>，<code>Odd</code></td>
+<td><code>Mathlib/Algebra/Group/Even.lean</code>，<code>Mathlib/Algebra/Ring/Parity.lean</code></td>
+</tr>
+<tr>
+<td>素数</td>
+<td><code>Nat.Prime</code></td>
+<td><code>Mathlib/Data/Nat/Prime/Defs.lean</code></td>
+</tr>
+<tr>
+<td>素数の無限性</td>
+<td><code>Nat.exists_infinite_primes</code></td>
+<td><code>Mathlib/Data/Nat/Prime/Infinite.lean</code></td>
+</tr>
+<tr>
+<td>最大公約数</td>
+<td><code>Nat.gcd</code></td>
+<td><code>lean4/src/lean/Init/Data/Nat/Gcd.lean</code></td>
+</tr>
+<tr>
+<td>合同式</td>
+<td><code>Int.ModEq</code></td>
+<td><code>Mathlib/Data/Int/ModEq.lean</code></td>
+</tr>
+<tr>
+<td>無理数</td>
+<td><code>Irrational</code>，<code>irrational_sqrt_two</code></td>
+<td><code>Mathlib/NumberTheory/Real/Irrational.lean</code></td>
+</tr>
+<tr>
+<td>三角関数，加法定理</td>
+<td><code>Real.sin</code>，<code>Real.sin_add</code></td>
+<td><code>Mathlib/Analysis/Complex/Trigonometric.lean</code></td>
+</tr>
+<tr>
+<td>円周率，特殊角の値</td>
+<td><code>Real.pi</code>，<code>Real.sin_pi_div_six</code></td>
+<td><code>Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean</code></td>
+</tr>
+<tr>
+<td>導関数</td>
+<td><code>deriv</code></td>
+<td><code>Mathlib/Analysis/Calculus/Deriv/Basic.lean</code></td>
+</tr>
+<tr>
+<td>定積分</td>
+<td><code>intervalIntegral</code>，<code>integral_sin</code></td>
+<td><code>Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean</code>，<code>Mathlib/Analysis/SpecialFunctions/Integrals/Basic.lean</code></td>
+</tr>
+</tbody>
+</table>
+<p>この章のコードでは実数の関数を短く書くために，<code>Real</code> の名前空間を開いています．
+<code>Real.sin</code> を <code>sin</code>，<code>Real.sqrt</code> を <code>sqrt</code> と書けます．
+平方根は <code>√x</code> という記法でも書けます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">open</span><span class="w"> </span><span class="n">Real</span>
+</code></pre></div>
+<h2 id="82">8.2　式の計算と因数分解<a class="headerlink" href="#82" title="Permanent link">&para;</a></h2>
+<h3 id="_1">恒等式<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<p>展開や因数分解の公式は，文字にどんな値を入れても成り立つ等式です．
+このような等式を恒等式と呼びます．
+足し算，引き算，掛け算，自然数乗だけからなる恒等式は，<code>ring</code> で証明できます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="n">ring</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">3</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="n">ring</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">  </span><span class="n">ring</span>
+</code></pre></div>
+<p>2 つ目と 3 つ目は因数分解です．
+<code>ring</code> は両辺を展開して一致することを確かめます．
+<code>ring</code> は因数分解そのものを見つけてはくれません．
+<code>(x - 2) * (x - 3)</code> という答えは，人間が与えます．
+Lean は，その答えが正しいことを検査します．</p>
+<p>「答えを見つけること」と「答えが正しいことを確かめること」を分けて考えるのは，Lean での証明の基本です．
+答えを見つける作業は，紙の上で行っても，数式処理ソフトウェアで行っても，AI に任せても構いません．
+どの方法で見つけた答えでも，Lean が検査を通せば正しいと分かります．</p>
+<h3 id="_2">条件のある等式<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>仮定のもとで成り立つ等式は，<code>ring</code> だけでは証明できません．
+<code>ring</code> は仮定を使わないからです．
+次の例は <span class="arithmatex">\(a + b = 1\)</span> のとき <span class="arithmatex">\(a^2 + b^2 = 1 - 2ab\)</span> であることを示します．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">hb</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">linarith</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">hb</span><span class="o">]</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="n">ring</span>
+</code></pre></div>
+<p>紙の上の計算と同じく，仮定を使って文字を 1 つ消去しています．
+<code>have hb : b = 1 - a</code> で <code>b</code> を <code>a</code> の式で表し，<code>rw [hb]</code> で代入します．
+代入した後は恒等式なので，<code>ring</code> で証明できます．</p>
+<p>同じ証明を <code>linear_combination</code> というタクティクでも書けます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="n">linear_combination</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">h</span>
+</code></pre></div>
+<p><code>linear_combination (a + b + 1) * h</code> は「仮定 <code>h</code> の両辺に <code>a + b + 1</code> を掛けた等式から，ゴールの等式が <code>ring</code> で導ける」と主張しています．
+実際，<span class="arithmatex">\((a + b + 1)(a + b) = (a + b + 1) \cdot 1\)</span> を整理すると，<span class="arithmatex">\(a^2 + b^2 = 1 - 2ab\)</span> になります．
+掛ける式 <code>a + b + 1</code> は，人間が見つけて与えます．</p>
+<h2 id="83">8.3　方程式を解く<a class="headerlink" href="#83" title="Permanent link">&para;</a></h2>
+<h3 id="_3">「解く」とは同値を示すこと<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>「方程式 <span class="arithmatex">\(2x + 3 = 7\)</span> を解くと <span class="arithmatex">\(x = 2\)</span> である」という文は，次の 2 つのことを述べています．</p>
+<ul>
+<li><span class="arithmatex">\(2x + 3 = 7\)</span> ならば，<span class="arithmatex">\(x = 2\)</span> である．</li>
+<li><span class="arithmatex">\(x = 2\)</span> ならば，<span class="arithmatex">\(2x + 3 = 7\)</span> である．</li>
+</ul>
+<p>1 つ目は「解があるとすれば 2 だけである」ことを，2 つ目は「2 は実際に解である」ことを意味します．
+高校数学では 1 つ目だけを計算し，2 つ目は「代入すれば確かめられる」として省略することがよくあります．
+Lean では，両方を示して，同値として述べます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="bp">↔</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="n">constructor</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">intro</span><span class="w"> </span><span class="n">h</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="n">linarith</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">intro</span><span class="w"> </span><span class="n">h</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">h</span><span class="o">]</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="n">norm_num</span>
+</code></pre></div>
+<p><code>constructor</code> で 2 つの向きに分けます．
+左から右は一次式の計算なので <code>linarith</code> で示せます．
+右から左は <code>x</code> に <code>2</code> を代入して，数値の計算を <code>norm_num</code> で確かめます．</p>
+<p>連立方程式も同じ型で書けます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">↔</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="n">constructor</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">rintro</span><span class="w"> </span><span class="o">⟨</span><span class="n">h₁</span><span class="o">,</span><span class="w"> </span><span class="n">h₂</span><span class="o">⟩</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="n">constructor</span><span class="w"> </span><span class="bp">&lt;;&gt;</span><span class="w"> </span><span class="n">linarith</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">rintro</span><span class="w"> </span><span class="o">⟨</span><span class="n">rfl</span><span class="o">,</span><span class="w"> </span><span class="n">rfl</span><span class="o">⟩</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="n">constructor</span><span class="w"> </span><span class="bp">&lt;;&gt;</span><span class="w"> </span><span class="n">norm_num</span>
+</code></pre></div>
+<p>右から左の <code>rintro ⟨rfl, rfl⟩</code> は仮定 <code>x = 3</code> と <code>y = 2</code> を取り出すと同時に，<code>x</code> と <code>y</code> を <code>3</code> と <code>2</code> に置き換えています．</p>
+<h3 id="_4">二次方程式を因数分解で解く<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>二次方程式 <span class="arithmatex">\(x^2 - 5x + 6 = 0\)</span> を解きます．
+紙の上では左辺を <span class="arithmatex">\((x - 2)(x - 3)\)</span> と因数分解し，「積が 0 ならば，どちらかが 0 である」ことを使います．
+Lean でも同じ手順をとります．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">↔</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">3</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">ring</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">h</span><span class="o">,</span><span class="w"> </span><span class="n">mul_eq_zero</span><span class="o">,</span><span class="w"> </span><span class="n">sub_eq_zero</span><span class="o">,</span><span class="w"> </span><span class="n">sub_eq_zero</span><span class="o">]</span>
+</code></pre></div>
+<p>証明の各段階で，ゴールは次のように変わります．</p>
+<ol>
+<li><code>rw [h]</code> で，左辺を因数分解した形に書き換える．ゴールは <code>(x - 2) * (x - 3) = 0 ↔ x = 2 ∨ x = 3</code> になる．</li>
+<li><code>rw [mul_eq_zero]</code> で，「積が 0」を「どちらかが 0」に書き換える．ゴールは <code>x - 2 = 0 ∨ x - 3 = 0 ↔ x = 2 ∨ x = 3</code> になる．</li>
+<li><code>rw [sub_eq_zero]</code> を 2 回使い，<code>x - 2 = 0</code> を <code>x = 2</code> に，<code>x - 3 = 0</code> を <code>x = 3</code> に書き換える．</li>
+</ol>
+<p>最後に両辺が同じ形になるので，<code>rw</code> が自動的にゴールを閉じます．</p>
+<p><code>mul_eq_zero</code> は <code>a * b = 0 ↔ a = 0 ∨ b = 0</code> という定理です．
+この定理は実数のように「0 でない数どうしの積は 0 でない」という性質をもつ型で成り立ちます．
+同値の形の定理を <code>rw</code> で使うと，両方の向きを一度に処理できます．</p>
+<h3 id="_5">解の公式<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>Mathlib には，二次方程式の解の公式が用意されています．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c">/-</span><span class="cm"> info: @quadratic_eq_zero_iff : ∀ {K : Type u_1} [inst : Field K] [NeZero 2] {a b c : K},</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="cm">  a ≠ 0 →</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="cm">    ∀ {s : K},</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="cm">      discrim a b c = s * s → ∀ (x : K), a * (x * x) + b * x + c = 0 ↔ x = (-b + s) / (2 * a) ∨ x = (-b - s) / (2 * a) -/</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">quadratic_eq_zero_iff</span>
+</code></pre></div>
+<p>この主張は次のように読みます．</p>
+<ul>
+<li><code>a ≠ 0</code>：2 次の係数は 0 でない．</li>
+<li><code>discrim a b c = s * s</code>：判別式 <span class="arithmatex">\(b^2 - 4ac\)</span> が，ある数 <code>s</code> の 2 乗に等しい．</li>
+<li>このとき，<code>a * (x * x) + b * x + c = 0</code> は，<code>x = (-b + s) / (2 * a)</code> または <code>x = (-b - s) / (2 * a)</code> と同値である．</li>
+</ul>
+<p>高校で学ぶ公式には <span class="arithmatex">\(\sqrt{b^2 - 4ac}\)</span> が現れます．
+Mathlib の定理は，平方根の代わりに，「2 乗すると判別式になる数 <code>s</code>」を仮定としています．
+こうすると，判別式が負の場合の平方根について悩む必要がありません．
+第 4 章で見たように，負の数の平方根は便宜上 0 と定義されているので，平方根を直接使うと，判別式が負の場合に誤った主張になるおそれがあります．
+この定理はその危険を仮定の書き方で避けています．</p>
+<p>型クラスの仮定 <code>[Field K] [NeZero 2]</code> は，「<code>K</code> は体で，<code>2</code> は <code>0</code> でない」という意味です．
+この公式は，実数に限らず，2 で割れる任意の体で成り立ちます．</p>
+<p>実数解をもたない方程式については，「解がない」ことを否定の形で述べます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">≠</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="n">positivity</span>
+</code></pre></div>
+<p><code>positivity</code> は，<code>x ^ 2 + 1</code> が正であることを示し，そこから 0 でないことを導いています．</p>
+<h2 id="84">8.4　不等式<a class="headerlink" href="#84" title="Permanent link">&para;</a></h2>
+<h3 id="2">2 乗は非負である<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<p>高校で学ぶ不等式の証明の多くは，「実数の 2 乗は 0 以上である」という事実に帰着します．
+Lean ではこの事実を <code>sq_nonneg</code> という定理で使います．
+<code>nlinarith</code> に，鍵になる 2 乗の式を渡すのが定番の書き方です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">  </span><span class="n">nlinarith</span><span class="w"> </span><span class="o">[</span><span class="n">sq_nonneg</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">b</span><span class="o">)]</span>
+</code></pre></div>
+<p><code>sq_nonneg (a - b)</code> は <span class="arithmatex">\(0 \le (a - b)^2\)</span> の証明です．
+<code>nlinarith</code> はこの不等式を展開した <span class="arithmatex">\(0 \le a^2 - 2ab + b^2\)</span> から，ゴールを導きます．
+どの式の 2 乗を使うかは，人間が与えます．
+紙の上の証明で「<span class="arithmatex">\((a - b)^2 \ge 0\)</span> より」と書くところを，<code>[sq_nonneg (a - b)]</code> と書いていると考えてください．</p>
+<h3 id="_6">平方完成と最小値<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>二次関数 <span class="arithmatex">\(x^2 - 4x + 5\)</span> の最小値を求めます．
+紙の上では <span class="arithmatex">\((x - 2)^2 + 1\)</span> と平方完成して，最小値が 1 であることを読み取ります．</p>
+<p>「最小値が 1 である」という主張は，2 つの部分からなります．</p>
+<ul>
+<li>すべての <span class="arithmatex">\(x\)</span> について，<span class="arithmatex">\(x^2 - 4x + 5 \ge 1\)</span> である．</li>
+<li><span class="arithmatex">\(x^2 - 4x + 5 = 1\)</span> となる <span class="arithmatex">\(x\)</span> が存在する．</li>
+</ul>
+<p>Mathlib では，「集合 <code>s</code> の最小の要素が <code>a</code> である」ことを <code>IsLeast s a</code> と書きます．
+関数の値の全体は <code>Set.range f</code> と書きます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">IsLeast</span><span class="w"> </span><span class="o">(</span><span class="n">Set.range</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">5</span><span class="o">)</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="n">constructor</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">exact</span><span class="w"> </span><span class="o">⟨</span><span class="mi">2</span><span class="o">,</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">norm_num</span><span class="o">⟩</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">rintro</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">⟨</span><span class="n">x</span><span class="o">,</span><span class="w"> </span><span class="n">rfl</span><span class="o">⟩</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">    </span><span class="n">dsimp</span><span class="w"> </span><span class="n">only</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">    </span><span class="n">nlinarith</span><span class="w"> </span><span class="o">[</span><span class="n">sq_nonneg</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">2</span><span class="o">)]</span>
+</code></pre></div>
+<p><code>IsLeast s a</code> は <code>a ∈ s ∧ a ∈ lowerBounds s</code> と定義されています．
+<code>constructor</code> で 2 つの部分に分けます．</p>
+<p>1 つ目のゴールは，<code>1</code> が関数の値であることです．
+<code>x = 2</code> のときに値が <code>1</code> になるので，<code>⟨2, by norm_num⟩</code> で示します．</p>
+<p>2 つ目のゴールは，<code>1</code> がすべての値以下であることです．
+<code>rintro y ⟨x, rfl⟩</code> で，関数の値 <code>y</code> を，ある <code>x</code> での値として取り出します．
+残るのは <code>1 ≤ x ^ 2 - 4 * x + 5</code> という不等式で，<span class="arithmatex">\((x - 2)^2 \ge 0\)</span> から示せます．</p>
+<p>「すべての <span class="arithmatex">\(x\)</span> について 1 以上である」ことだけを示して，「最小値は 1」と結論するのは，よくある誤りです．
+<code>IsLeast</code> を使って主張を書くと，値が実際に取られることの証明も求められるので，この誤りを防げます．</p>
+<h3 id="_7">絶対値を含む不等式<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>絶対値を含む不等式は <code>abs_lt</code> などの定理で，絶対値のない不等式に書き換えます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">|</span><span class="n">x</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">1</span><span class="bp">|</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">↔</span><span class="w"> </span><span class="bp">-</span><span class="mi">1</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">abs_lt</span><span class="o">]</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span><span class="n">constructor</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">rintro</span><span class="w"> </span><span class="o">⟨</span><span class="n">h₁</span><span class="o">,</span><span class="w"> </span><span class="n">h₂</span><span class="o">⟩</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">    </span><span class="n">constructor</span><span class="w"> </span><span class="bp">&lt;;&gt;</span><span class="w"> </span><span class="n">linarith</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">rintro</span><span class="w"> </span><span class="o">⟨</span><span class="n">h₁</span><span class="o">,</span><span class="w"> </span><span class="n">h₂</span><span class="o">⟩</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">    </span><span class="n">constructor</span><span class="w"> </span><span class="bp">&lt;;&gt;</span><span class="w"> </span><span class="n">linarith</span>
+</code></pre></div>
+<p><code>abs_lt</code> は <code>|a| &lt; b ↔ -b &lt; a ∧ a &lt; b</code> という定理です．
+<code>rw [abs_lt]</code> の後，ゴールは <code>-2 &lt; x - 1 ∧ x - 1 &lt; 2 ↔ -1 &lt; x ∧ x &lt; 3</code> になります．
+残りは一次不等式の変形です．</p>
+<h2 id="85">8.5　数学的帰納法<a class="headerlink" href="#85" title="Permanent link">&para;</a></h2>
+<p>数学的帰納法は，Lean では <code>induction</code> タクティクで書きます．
+図 8.1 に，紙の上の帰納法と <code>induction</code> タクティクの対応を示します．</p>
+<p><img alt="命題 P(0)，P(1)，… の列と，induction タクティクが作る 2 つのゴールを対応させた図" src="../../assets/fig08-01-induction.svg" /></p>
+<p><strong>図 8.1</strong>　数学的帰納法と <code>induction</code> タクティク</p>
+<p><code>zero</code> の場合で，最初の命題 <span class="arithmatex">\(P(0)\)</span> を示します．
+<code>succ</code> の場合で，<span class="arithmatex">\(P(n)\)</span> から <span class="arithmatex">\(P(n + 1)\)</span> を導きます．
+このとき，<span class="arithmatex">\(P(n)\)</span> は帰納法の仮定 <code>ih</code> として使えます．
+図の上段の矢印はすべて，<code>succ</code> の場合の 1 つの証明から得られます．</p>
+<h3 id="_8">和の公式<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>第 3 章で，<span class="arithmatex">\(0\)</span> から <span class="arithmatex">\(n\)</span> までの自然数の和の公式を，帰納法で証明しました．
+ここでは高校で学ぶ形 <span class="arithmatex">\(\sum_{i=0}^{n} i = \frac{n(n+1)}{2}\)</span> のまま証明します．
+右辺に割り算があるので，有理数の等式として述べます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∑</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">Finset.range</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">),</span><span class="w"> </span><span class="o">(</span><span class="n">i</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℚ</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="n">induction</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">with</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">zero</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">simp</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">succ</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="n">ih</span><span class="w"> </span><span class="bp">=&gt;</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">    </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">Finset.sum_range_succ</span><span class="o">,</span><span class="w"> </span><span class="n">ih</span><span class="o">]</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">    </span><span class="n">push_cast</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">    </span><span class="n">ring</span>
+</code></pre></div>
+<p>主張の <code>(i : ℚ)</code> は自然数 <code>i</code> を有理数とみなす型強制です．
+右辺の <code>n</code> も有理数とみなされています．
+自然数のまま <code>n * (n + 1) / 2</code> と書くと，割り算が自然数の割り算になり，余りが切り捨てられます．
+この式の場合は <code>n * (n + 1)</code> が常に偶数なので結果は変わりませんが，証明は面倒になります．
+割り算を含む公式は，有理数か実数の等式として述べるのが安全です．</p>
+<p>帰納段階の証明は次のように進みます．</p>
+<ol>
+<li><code>Finset.sum_range_succ</code> で，和の最後の項 <code>n + 1</code> を取り出す．</li>
+<li>帰納法の仮定 <code>ih</code> で，残りの和を <code>n * (n + 1) / 2</code> に置き換える．</li>
+<li><code>push_cast</code> で，<code>((n + 1 : ℕ) : ℚ)</code> を <code>(n : ℚ) + 1</code> に直す．</li>
+<li>残った等式は <code>n</code> についての恒等式なので，<code>ring</code> で示す．</li>
+</ol>
+<p>2 乗の和の公式もまったく同じ証明で示せます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="bp">∑</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">Finset.range</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">),</span><span class="w"> </span><span class="o">(</span><span class="n">i</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℚ</span><span class="o">)</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">  </span><span class="n">induction</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">with</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">zero</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">simp</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">succ</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="n">ih</span><span class="w"> </span><span class="bp">=&gt;</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">    </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">Finset.sum_range_succ</span><span class="o">,</span><span class="w"> </span><span class="n">ih</span><span class="o">]</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="w">    </span><span class="n">push_cast</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="w">    </span><span class="n">ring</span>
+</code></pre></div>
+<p>和の公式の証明は「最後の項を取り出す，帰納法の仮定を使う，型強制を整理する，<code>ring</code> で仕上げる」という 4 つの手順で書けます．</p>
+<h3 id="_9">不等式と整除<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p>帰納法は不等式や整除の証明にも使います．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">  </span><span class="n">induction</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">with</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">zero</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">norm_num</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">succ</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="n">ih</span><span class="w"> </span><span class="bp">=&gt;</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">    </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">pow_succ</span><span class="o">]</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">    </span><span class="n">omega</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">∣</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="w">  </span><span class="n">induction</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">with</span>
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">zero</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">norm_num</span>
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">succ</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="n">ih</span><span class="w"> </span><span class="bp">=&gt;</span>
+<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a><span class="w">    </span><span class="n">obtain</span><span class="w"> </span><span class="o">⟨</span><span class="n">k</span><span class="o">,</span><span class="w"> </span><span class="n">hk</span><span class="o">⟩</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">ih</span>
+<a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="w">    </span><span class="n">use</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span>
+<a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a><span class="w">    </span><span class="n">linear_combination</span><span class="w"> </span><span class="n">hk</span>
+</code></pre></div>
+<p>1 つ目の例の帰納段階では，<code>pow_succ</code> で <code>2 ^ (n + 1)</code> を <code>2 ^ n * 2</code> に書き換えます．
+その後のゴール <code>n + 1 &lt; 2 ^ n * 2</code> は，帰納法の仮定 <code>n &lt; 2 ^ n</code> から，自然数の一次不等式として <code>omega</code> で示せます．
+<code>omega</code> は <code>2 ^ n</code> を 1 つの変数とみなして処理します．</p>
+<p>2 つ目の例の <code>3 ∣ m</code> は，「3 は <code>m</code> を割り切る」という命題で，<code>∃ c, m = 3 * c</code> と定義されています．
+記号 <code>∣</code> は <code>\|</code> で入力します．
+帰納法の仮定から <code>n ^ 3 + 2 * n = 3 * k</code> となる <code>k</code> を取り出し，<span class="arithmatex">\((n + 1)^3 + 2(n + 1) = 3(k + n^2 + n + 1)\)</span> を示します．</p>
+<h2 id="86">8.6　整数の性質<a class="headerlink" href="#86" title="Permanent link">&para;</a></h2>
+<h3 id="_10">偶数と奇数<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p>Mathlib では偶数であることを <code>Even n</code>，奇数であることを <code>Odd n</code> と書きます．
+<code>Even n</code> は <code>∃ r, n = r + r</code> と，<code>Odd n</code> は <code>∃ m, n = 2 * m + 1</code> と定義されています．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Even</span><span class="w"> </span><span class="o">(</span><span class="mi">6</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℤ</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">  </span><span class="n">decide</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℤ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Even</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="n">Odd</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">  </span><span class="n">Int.even_or_odd</span><span class="w"> </span><span class="n">n</span>
+</code></pre></div>
+<p>整数の性質の証明では，偶数の場合と奇数の場合に分けることがよくあります．
+次の例は「整数の 2 乗を 4 で割った余りは，0 か 1 である」ことを示します．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℤ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">%</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">%</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">  </span><span class="n">rcases</span><span class="w"> </span><span class="n">Int.even_or_odd&#39;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="o">⟨</span><span class="n">k</span><span class="o">,</span><span class="w"> </span><span class="n">rfl</span><span class="w"> </span><span class="bp">|</span><span class="w"> </span><span class="n">rfl</span><span class="o">⟩</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">left</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">    </span><span class="n">ring_nf</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="w">    </span><span class="n">omega</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">right</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="w">    </span><span class="n">ring_nf</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="w">    </span><span class="n">omega</span>
+</code></pre></div>
+<p><code>Int.even_or_odd' n</code> は <code>∃ k, n = 2 * k ∨ n = 2 * k + 1</code> という定理です．
+<code>rcases</code> で，<code>n</code> を <code>2 * k</code> か <code>2 * k + 1</code> に置き換えます．
+<code>ring_nf</code> で式を展開し，<code>omega</code> で余りについての主張を示します．
+<code>%</code> は割り算の余りを表す演算です．</p>
+<h3 id="_11">具体的な数の計算<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<p>具体的な整数についての主張は，計算で確かめられます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat.gcd</span><span class="w"> </span><span class="mi">12</span><span class="w"> </span><span class="mi">18</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">  </span><span class="n">decide</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">17</span><span class="w"> </span><span class="bp">%</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="w">  </span><span class="n">norm_num</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat.Prime</span><span class="w"> </span><span class="mi">97</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="w">  </span><span class="n">norm_num</span>
+</code></pre></div>
+<p><code>decide</code> は，有限の計算で真偽が決まる命題を，実際に計算して証明します．
+<code>norm_num</code> は素数であることの判定のように，専用の計算手順が用意されている命題も証明できます．</p>
+<h3 id="_12">合同式<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<p>「<span class="arithmatex">\(a\)</span> と <span class="arithmatex">\(b\)</span> は <span class="arithmatex">\(n\)</span> を法として合同である」ことを，Mathlib では <code>a ≡ b [ZMOD n]</code> と書きます．
+合同式は，足し算，掛け算，累乗と両立します．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℤ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">≡</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">[</span><span class="n">ZMOD</span><span class="w"> </span><span class="mi">3</span><span class="o">])</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">≡</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">[</span><span class="n">ZMOD</span><span class="w"> </span><span class="mi">3</span><span class="o">]</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">  </span><span class="n">h.pow</span><span class="w"> </span><span class="mi">2</span>
+</code></pre></div>
+<p><code>h.pow 2</code> は <code>Int.ModEq.pow</code> という定理を <code>h</code> に適用した式です．
+合同式についての定理は，<code>Int.ModEq</code> という名前空間にまとめられています．</p>
+<h2 id="87">8.7　背理法<a class="headerlink" href="#87" title="Permanent link">&para;</a></h2>
+<h3 id="_13">素数は無限に存在する<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<p>「素数は無限に存在する」という定理は，Mathlib では次のように述べられています．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="c">/-</span><span class="cm"> info: Nat.exists_infinite_primes (n : ℕ) : ∃ p, n ≤ p ∧ Nat.Prime p -/</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="k">#check</span><span class="w"> </span><span class="n">Nat.exists_infinite_primes</span>
+</code></pre></div>
+<p>主張は「どんな自然数 <code>n</code> に対しても，<code>n</code> 以上の素数 <code>p</code> が存在する」です．
+「無限に存在する」という日本語の文を，「いくらでも大きいものが存在する」という形で表しています．
+「無限」という言葉を使わずに，全称と存在だけで書かれていることに注目してください．
+定理の主張を Lean で書くときには，このような言い換えがよく必要になります．</p>
+<h3 id="sqrt2"><span class="arithmatex">\(\sqrt{2}\)</span> は無理数である<a class="headerlink" href="#sqrt2" title="Permanent link">&para;</a></h3>
+<p>背理法の代表的な例として，<span class="arithmatex">\(\sqrt{2}\)</span> が無理数であることの証明を取り上げます．
+紙の上では，無理数であることまで証明します．
+Lean では，その証明の核心となる，自然数についての補題を証明します．
+最後に，Mathlib に用意されている定理 <code>irrational_sqrt_two</code> の主張を確かめます．</p>
+<p>高校で学ぶ証明は次のとおりです．</p>
+<blockquote>
+<p><span class="arithmatex">\(\sqrt{2} = m / n\)</span> と，互いに素な自然数 <span class="arithmatex">\(m\)</span>，<span class="arithmatex">\(n\)</span> で表せたとする．
+両辺を 2 乗して分母を払うと，<span class="arithmatex">\(m^2 = 2n^2\)</span> である．
+<span class="arithmatex">\(m^2\)</span> は偶数なので，<span class="arithmatex">\(m\)</span> も偶数である．
+<span class="arithmatex">\(m = 2k\)</span> とおくと，<span class="arithmatex">\(4k^2 = 2n^2\)</span>，すなわち <span class="arithmatex">\(2k^2 = n^2\)</span> である．
+<span class="arithmatex">\(n^2\)</span> は偶数なので，<span class="arithmatex">\(n\)</span> も偶数である．
+<span class="arithmatex">\(m\)</span> と <span class="arithmatex">\(n\)</span> がともに偶数であることは，<span class="arithmatex">\(m\)</span> と <span class="arithmatex">\(n\)</span> が互いに素であることに反する．</p>
+</blockquote>
+<p>この証明の核心は「互いに素な自然数 <span class="arithmatex">\(m\)</span>，<span class="arithmatex">\(n\)</span> について，<span class="arithmatex">\(m^2 = 2n^2\)</span> は成り立たない」という主張です．
+平方根も分数も使わない，自然数だけの主張です．
+まず，この主張を証明します．</p>
+<p>証明の中で，「<span class="arithmatex">\(m^2\)</span> が偶数ならば，<span class="arithmatex">\(m\)</span> も偶数である」という事実を 2 回使います．
+2 回使う事実は補題として先に証明しておきます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">two_dvd_of_two_dvd_sq</span><span class="w"> </span><span class="o">{</span><span class="n">m</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">∣</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">∣</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">pow_two</span><span class="o">,</span><span class="w"> </span><span class="n">Nat.prime_two.dvd_mul</span><span class="o">]</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="n">h</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="w">  </span><span class="n">rcases</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="bp">|</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="bp">&lt;;&gt;</span><span class="w"> </span><span class="n">exact</span><span class="w"> </span><span class="n">h</span>
+</code></pre></div>
+<p><code>pow_two</code> で <code>m ^ 2</code> を <code>m * m</code> に書き換えます．
+<code>Nat.prime_two.dvd_mul</code> は，「素数 2 が積を割り切ることは，どちらかの因数を割り切ることと同値である」という定理です．
+書き換えた後の仮定は <code>2 ∣ m ∨ 2 ∣ m</code> なので，どちらの場合でも結論が得られます．</p>
+<p>この補題を使って，本体を証明します．
+<code>m.Coprime n</code> は「<code>m</code> と <code>n</code> は互いに素である」という命題で，<code>Nat.gcd m n = 1</code> と定義されています．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">sq_ne_two_mul_sq</span><span class="w"> </span><span class="o">{</span><span class="n">m</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">hmn</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">m.Coprime</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">≠</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">  </span><span class="n">intro</span><span class="w"> </span><span class="n">h</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="w">  </span><span class="c1">-- m は偶数である</span>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">hm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">∣</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="w">    </span><span class="n">apply</span><span class="w"> </span><span class="n">two_dvd_of_two_dvd_sq</span>
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="w">    </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">h</span><span class="o">]</span>
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="w">    </span><span class="n">exact</span><span class="w"> </span><span class="n">dvd_mul_right</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span>
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="w">  </span><span class="c1">-- m = 2 * k とおく</span>
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="w">  </span><span class="n">obtain</span><span class="w"> </span><span class="o">⟨</span><span class="n">k</span><span class="o">,</span><span class="w"> </span><span class="n">rfl</span><span class="o">⟩</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">hm</span>
+<a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a><span class="w">  </span><span class="c1">-- 2 * k ^ 2 = n ^ 2 である</span>
+<a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">h&#39;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a><span class="w">    </span><span class="k">have</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a><span class="w">      </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="bp">←</span><span class="w"> </span><span class="n">h</span><span class="o">]</span>
+<a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a><span class="w">      </span><span class="n">ring</span>
+<a id="__codelineno-21-15" name="__codelineno-21-15" href="#__codelineno-21-15"></a><span class="w">    </span><span class="n">omega</span>
+<a id="__codelineno-21-16" name="__codelineno-21-16" href="#__codelineno-21-16"></a><span class="w">  </span><span class="c1">-- n も偶数である</span>
+<a id="__codelineno-21-17" name="__codelineno-21-17" href="#__codelineno-21-17"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">hn</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">∣</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-21-18" name="__codelineno-21-18" href="#__codelineno-21-18"></a><span class="w">    </span><span class="n">apply</span><span class="w"> </span><span class="n">two_dvd_of_two_dvd_sq</span>
+<a id="__codelineno-21-19" name="__codelineno-21-19" href="#__codelineno-21-19"></a><span class="w">    </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="bp">←</span><span class="w"> </span><span class="n">h&#39;</span><span class="o">]</span>
+<a id="__codelineno-21-20" name="__codelineno-21-20" href="#__codelineno-21-20"></a><span class="w">    </span><span class="n">exact</span><span class="w"> </span><span class="n">dvd_mul_right</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">(</span><span class="n">k</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span>
+<a id="__codelineno-21-21" name="__codelineno-21-21" href="#__codelineno-21-21"></a><span class="w">  </span><span class="c1">-- 2 は m と n の最大公約数を割り切る</span>
+<a id="__codelineno-21-22" name="__codelineno-21-22" href="#__codelineno-21-22"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">h2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">∣</span><span class="w"> </span><span class="n">Nat.gcd</span><span class="w"> </span><span class="o">(</span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">k</span><span class="o">)</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Nat.dvd_gcd</span><span class="w"> </span><span class="o">(</span><span class="n">dvd_mul_right</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="n">k</span><span class="o">)</span><span class="w"> </span><span class="n">hn</span>
+<a id="__codelineno-21-23" name="__codelineno-21-23" href="#__codelineno-21-23"></a><span class="w">  </span><span class="c1">-- 最大公約数は 1 なので，矛盾する</span>
+<a id="__codelineno-21-24" name="__codelineno-21-24" href="#__codelineno-21-24"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">hmn</span><span class="o">]</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="n">h2</span>
+<a id="__codelineno-21-25" name="__codelineno-21-25" href="#__codelineno-21-25"></a><span class="w">  </span><span class="n">norm_num</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="n">h2</span>
+</code></pre></div>
+<p>証明の各段階を紙の上の証明と対応させます．</p>
+<ul>
+<li><code>intro h</code>：ゴールは <code>m ^ 2 ≠ 2 * n ^ 2</code> で，これは <code>m ^ 2 = 2 * n ^ 2 → False</code> の略記である．等式を仮定して，矛盾を導く．</li>
+<li><code>have hm</code>：「<span class="arithmatex">\(m^2\)</span> は偶数なので，<span class="arithmatex">\(m\)</span> も偶数である．」補題を使う．</li>
+<li><code>obtain ⟨k, rfl⟩ := hm</code>：「<span class="arithmatex">\(m = 2k\)</span> とおく．」<code>rfl</code> により，以降の <code>m</code> はすべて <code>2 * k</code> に置き換わる．</li>
+<li><code>have h'</code>：「<span class="arithmatex">\(2k^2 = n^2\)</span> である．」<span class="arithmatex">\(2(2k^2) = 2n^2\)</span> を <code>ring</code> で示し，両辺を 2 で割る部分を <code>omega</code> に任せている．</li>
+<li><code>have hn</code>：「<span class="arithmatex">\(n\)</span> も偶数である．」</li>
+<li><code>have h2</code>：2 が <span class="arithmatex">\(m\)</span> と <span class="arithmatex">\(n\)</span> の両方を割り切るので，最大公約数も割り切る．<code>Nat.dvd_gcd</code> は，この事実を述べる定理である．</li>
+<li>最後の 2 行：仮定 <code>hmn</code> により最大公約数は 1 なので，<code>h2</code> は <code>2 ∣ 1</code> になる．<code>norm_num</code> がこれを偽と判定して，証明が終わる．</li>
+</ul>
+<p>紙の上の証明の 1 文が，Lean の 1 つの <code>have</code> に対応しています．
+Lean の証明のほうが長いのは，紙の上では 1 語で済ませている部分を，定理の名前を挙げて書いているからです．
+「<span class="arithmatex">\(m^2\)</span> は偶数なので」は <code>dvd_mul_right</code> に，「互いに素であることに反する」は <code>Nat.dvd_gcd</code> に対応します．</p>
+<p>この証明は古典論理を使っていますが，<code>by_contra</code> は使っていません．
+ゴールが否定の形 <code>≠</code> なので，第 1 章の否定の導入 <code>intro</code> で足ります．
+「背理法」と呼ばれる証明の多くは，Lean では否定の導入として書かれます．</p>
+<h3 id="mathlib">Mathlib の定理との関係<a class="headerlink" href="#mathlib" title="Permanent link">&para;</a></h3>
+<p>Mathlib の定理 <code>irrational_sqrt_two</code> の主張は，<code>Irrational √2</code> です．
+<code>Irrational x</code> は，「<code>x</code> は，どの有理数とも等しくない」と定義されています．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="c">/-</span><span class="cm"> info: irrational_sqrt_two : Irrational √2 -/</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="k">#check</span><span class="w"> </span><span class="n">irrational_sqrt_two</span>
+</code></pre></div>
+<p>上で証明した <code>sq_ne_two_mul_sq</code> から <code>Irrational √2</code> を導くには，実数の等式 <span class="arithmatex">\(\sqrt{2} = q\)</span> を，自然数の等式 <span class="arithmatex">\(m^2 = 2n^2\)</span> に直す作業が必要です．
+この作業では，有理数 <span class="arithmatex">\(q\)</span> を互いに素な分子と分母で表すことと，分母が 0 でないことを使います．
+型強制の整理も必要になるので，本書では省略します．
+Mathlib では，素数 <span class="arithmatex">\(p\)</span> について <span class="arithmatex">\(\sqrt{p}\)</span> が無理数であることが，一般的な定理 <code>Nat.Prime.irrational_sqrt</code> として証明されています．
+<code>irrational_sqrt_two</code> はその特別な場合です．</p>
+<p>自分で証明を書くことは，Lean の練習として有益です．
+しかし，実際の形式化では，Mathlib に定理があれば，それを使います．
+証明を書きはじめる前に，Mathlib に同じ定理がないかを探す習慣をつけてください．</p>
+<h2 id="88">8.8　三角関数<a class="headerlink" href="#88" title="Permanent link">&para;</a></h2>
+<h3 id="_14">定義の所在<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
+<p>高校では三角関数を単位円上の点の座標として定義します．
+Mathlib は三角関数を複素数の指数関数を使って定義しています．
+複素数 <span class="arithmatex">\(z\)</span> に対して，正弦と余弦を次の式で定義します．</p>
+<div class="arithmatex">\[
+\sin z = \frac{e^{-iz} - e^{iz}}{2} \cdot i, \qquad \cos z = \frac{e^{iz} + e^{-iz}}{2}
+\]</div>
+<p>実数 <span class="arithmatex">\(x\)</span> に対する <code>Real.sin x</code> は，複素数としての <span class="arithmatex">\(\sin x\)</span> の実部として定義されています．
+定義は <code>Mathlib/Analysis/Complex/Trigonometric.lean</code> にあります．</p>
+<p>円周率 <code>Real.pi</code> も図形を使わずに定義されています．
+Mathlib は，<span class="arithmatex">\(\cos\)</span> が区間 <span class="arithmatex">\([1, 2]\)</span> に零点をもつことを証明し，その零点の 2 倍を円周率と定義しています．
+定義は <code>Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean</code> にあります．
+円周率は <code>π</code> と書けます．
+<code>π</code> は <code>\pi</code> で入力します．</p>
+<p>定義の仕方は高校と異なりますが，高校で学ぶ公式は，すべて定理として証明されています．
+利用者は定義の中身を知らなくても，公式を使えます．</p>
+<h3 id="_15">加法定理<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
+<p>三角関数の加法定理は次の名前で用意されています．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="c">/-</span><span class="cm"> info: Real.sin_add (x y : ℝ) : sin (x + y) = sin x * cos y + cos x * sin y -/</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="k">#check</span><span class="w"> </span><span class="n">Real.sin_add</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="c">/-</span><span class="cm"> info: Real.cos_add (x y : ℝ) : cos (x + y) = cos x * cos y - sin x * sin y -/</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="k">#check</span><span class="w"> </span><span class="n">Real.cos_add</span>
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="c">/-</span><span class="cm"> info: Real.sin_sq_add_cos_sq (x : ℝ) : sin x ^ 2 + cos x ^ 2 = 1 -/</span>
+<a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="k">#check</span><span class="w"> </span><span class="n">Real.sin_sq_add_cos_sq</span>
+</code></pre></div>
+<p>3 つ目は <span class="arithmatex">\(\sin^2 x + \cos^2 x = 1\)</span> です．
+Lean では，<code>sin x ^ 2</code> は <code>(sin x) ^ 2</code> を表します．</p>
+<p>Mathlib での加法定理の証明は，指数法則 <span class="arithmatex">\(e^{z + w} = e^z e^w\)</span> からの計算です．
+三角関数を指数関数で定義しておくと，加法定理が指数法則から直ちに導かれます．
+これが，Mathlib がこの定義を採用している理由の 1 つです．</p>
+<h3 id="_16">公式を導く<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
+<p>加法定理から，倍角の公式を導きます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="o">(</span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">cos</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">two_mul</span><span class="o">,</span><span class="w"> </span><span class="n">sin_add</span><span class="o">]</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">  </span><span class="n">ring</span>
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>
+<a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">cos</span><span class="w"> </span><span class="o">(</span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">two_mul</span><span class="o">,</span><span class="w"> </span><span class="n">cos_add</span><span class="o">]</span>
+<a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">sin_sq_add_cos_sq</span><span class="w"> </span><span class="n">x</span>
+<a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a><span class="w">  </span><span class="n">linarith</span>
+</code></pre></div>
+<p>1 つ目の証明は紙の上の計算と同じです．
+<code>two_mul</code> で <code>2 * x</code> を <code>x + x</code> に書き換え，<code>sin_add</code> で加法定理を適用します．
+ゴールは <code>sin x * cos x + cos x * sin x = 2 * sin x * cos x</code> になり，<code>ring</code> で示せます．</p>
+<p>2 つ目の証明では，加法定理を適用した後のゴールは <code>cos x * cos x - sin x * sin x = 1 - 2 * sin x ^ 2</code> です．
+このゴールは恒等式ではありません．
+<span class="arithmatex">\(\sin^2 x + \cos^2 x = 1\)</span> という関係を使う必要があります．
+<code>have h := sin_sq_add_cos_sq x</code> でこの関係をローカルコンテキストに加えると，<code>linarith</code> が証明を完成させます．
+<code>linarith</code> は <span class="arithmatex">\(\sin^2 x\)</span> と <span class="arithmatex">\(\cos^2 x\)</span> をそれぞれ 1 つの変数とみなして，一次式として処理します．</p>
+<p>倍角の公式そのものも，Mathlib に <code>Real.sin_two_mul</code>，<code>Real.cos_two_mul</code> として用意されています．
+これらを使って，3 倍角の公式を導きます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="o">(</span><span class="mi">3</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">h3</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="mi">3</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">ring</span>
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">h3</span><span class="o">,</span><span class="w"> </span><span class="n">sin_add</span><span class="o">,</span><span class="w"> </span><span class="n">sin_two_mul</span><span class="o">,</span><span class="w"> </span><span class="n">cos_two_mul</span><span class="o">]</span>
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">hc</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">cos</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="w">    </span><span class="k">have</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">sin_sq_add_cos_sq</span><span class="w"> </span><span class="n">x</span>
+<a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a><span class="w">    </span><span class="n">linarith</span>
+<a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="w">  </span><span class="n">linear_combination</span><span class="w"> </span><span class="o">(</span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">hc</span>
+</code></pre></div>
+<p><code>3 * x</code> を <code>2 * x + x</code> と書き直し，加法定理と倍角の公式で展開します．
+展開した後のゴールは <code>sin x</code> と <code>cos x</code> の多項式の等式です．
+この等式は <code>cos x ^ 2 = 1 - sin x ^ 2</code> を代入すれば成り立ちます．
+最後の <code>linear_combination</code> は「<code>hc</code> の両辺に <code>4 * sin x</code> を掛けた等式から，ゴールが導ける」と主張しています．</p>
+<p>三角関数の等式の証明は，「加法定理などで展開する，<span class="arithmatex">\(\sin^2 x + \cos^2 x = 1\)</span> を使って整理する」という 2 段階で書けます．</p>
+<h3 id="_17">特殊角の値<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
+<p>特殊角での値は定理として用意されています．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="o">(</span><span class="n">π</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">6</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">  </span><span class="n">Real.sin_pi_div_six</span>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">cos</span><span class="w"> </span><span class="o">(</span><span class="n">π</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">3</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="w">  </span><span class="n">Real.cos_pi_div_three</span>
+<a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a>
+<a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="n">π</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a><span class="w">  </span><span class="n">Real.sin_pi</span>
+</code></pre></div>
+<p>定理の名前は，命名規則のとおりです．
+<span class="arithmatex">\(\sin(\pi / 6)\)</span> の値についての定理は <code>sin_pi_div_six</code>，<span class="arithmatex">\(\cos(\pi / 3)\)</span> の値についての定理は <code>cos_pi_div_three</code> です．</p>
+<h2 id="89">8.9　微分と積分の計算<a class="headerlink" href="#89" title="Permanent link">&para;</a></h2>
+<h3 id="_18">導関数の計算<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<p>Mathlib では関数 <code>f</code> の点 <code>x</code> での微分係数を <code>deriv f x</code> と書きます．
+多項式や三角関数の導関数は，<code>simp</code> で計算できます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">deriv</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="w">  </span><span class="n">simp</span>
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>
+<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">deriv</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">exp</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">cos</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">exp</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">exp</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="w">  </span><span class="n">simp</span>
+<a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a>
+<a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">deriv</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">))</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">cos</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a><span class="w">  </span><span class="n">simp</span>
+<a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a>
+<a id="__codelineno-27-10" name="__codelineno-27-10" href="#__codelineno-27-10"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">deriv</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">cos</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-27-11" name="__codelineno-27-11" href="#__codelineno-27-11"></a><span class="w">  </span><span class="n">Real.deriv_sin</span>
+</code></pre></div>
+<p>和の微分，積の微分，合成関数の微分，累乗の微分，三角関数の微分などの公式は，<code>simp</code> が使う定理として登録されています．
+<code>simp</code> はこれらの公式を繰り返し適用して，導関数を計算します．</p>
+<p>第 4 章で注意したように，<code>deriv f x</code> は，<code>f</code> が <code>x</code> で微分可能でないときには <code>0</code> と定義されています．
+そのため，微分の公式には，微分可能性の仮定が付いています．
+和の微分の公式を見てみます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="c">/-</span><span class="cm"> info: @deriv_fun_add : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {F : Type u_2} [inst_1 : NormedAddCommGroup F]</span>
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="cm">  [inst_2 : NormedSpace 𝕜 F] {f g : 𝕜 → F} {x : 𝕜},</span>
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="cm">  DifferentiableAt 𝕜 f x → DifferentiableAt 𝕜 g x → deriv (fun y ↦ f y + g y) x = deriv f x + deriv g x -/</span>
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">deriv_fun_add</span>
+</code></pre></div>
+<p><code>deriv_fun_add</code> は，「<code>f</code> と <code>g</code> が <code>x</code> で微分可能ならば，和の微分係数は微分係数の和である」という定理です．
+<code>DifferentiableAt 𝕜 f x</code> が「<code>f</code> は <code>x</code> で微分可能である」という命題です．
+<code>simp</code> は公式を適用するときに，この仮定も自動的に示そうとします．</p>
+<p><code>simp</code> が計算に失敗することもあります．
+その場合には，公式を明示して使います．
+微分可能性の仮定は <code>fun_prop</code> で示せます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">deriv</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">deriv_fun_add</span><span class="w"> </span><span class="o">(</span><span class="kd">by</span><span class="w"> </span><span class="n">fun_prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="kd">by</span><span class="w"> </span><span class="n">fun_prop</span><span class="o">)]</span>
+<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="w">  </span><span class="n">simp</span>
+</code></pre></div>
+<p><code>rw [deriv_fun_add …]</code> で，和の微分を 2 つの微分に分けます．
+2 つの <code>by fun_prop</code> は，<code>x ^ 3</code> と <code>2 * x</code> がそれぞれ微分可能であることの証明です．
+分けた後の <code>deriv (fun x =&gt; x ^ 3) x</code> と <code>deriv (fun x =&gt; 2 * x) x</code> は，<code>simp</code> で計算できます．</p>
+<p>自動化タクティクが失敗したときに，手で 1 段階だけ進めてから再び自動化に任せる，という進め方は，微分の計算に限らずよく使います．
+微分の定義と，微分可能性の扱いは，第 11 章で説明します．</p>
+<h3 id="_19">定積分の計算<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
+<p>Mathlib では定積分 <span class="arithmatex">\(\int_a^b f(x)\,dx\)</span> を <code>∫ x in a..b, f x</code> と書きます．
+<code>∫</code> は <code>\int</code> で入力します．
+べき関数や三角関数の定積分には，公式が用意されています．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="c">/-</span><span class="cm"> info: @integral_pow : ∀ {a b : ℝ} (n : ℕ), ∫ (x : ℝ) in a..b, x ^ n = (b ^ (n + 1) - a ^ (n + 1)) / (↑n + 1) -/</span>
+<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">integral_pow</span>
+<a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="c">/-</span><span class="cm"> info: @integral_sin : ∀ {a b : ℝ}, ∫ (x : ℝ) in a..b, sin x = cos a - cos b -/</span>
+<a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">integral_sin</span>
+<a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a>
+<a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∫</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">(</span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="bp">..</span><span class="mi">1</span><span class="o">,</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">integral_pow</span><span class="o">]</span>
+<a id="__codelineno-30-8" name="__codelineno-30-8" href="#__codelineno-30-8"></a><span class="w">  </span><span class="n">norm_num</span>
+<a id="__codelineno-30-9" name="__codelineno-30-9" href="#__codelineno-30-9"></a>
+<a id="__codelineno-30-10" name="__codelineno-30-10" href="#__codelineno-30-10"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∫</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">(</span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="bp">..</span><span class="n">π</span><span class="o">,</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-30-11" name="__codelineno-30-11" href="#__codelineno-30-11"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">integral_sin</span><span class="o">]</span>
+<a id="__codelineno-30-12" name="__codelineno-30-12" href="#__codelineno-30-12"></a><span class="w">  </span><span class="n">simp</span>
+<a id="__codelineno-30-13" name="__codelineno-30-13" href="#__codelineno-30-13"></a><span class="w">  </span><span class="n">norm_num</span>
+</code></pre></div>
+<p><code>integral_pow</code> は <span class="arithmatex">\(\int_a^b x^n\,dx = \frac{b^{n+1} - a^{n+1}}{n + 1}\)</span> という公式です．
+<code>integral_sin</code> は <span class="arithmatex">\(\int_a^b \sin x\,dx = \cos a - \cos b\)</span> という公式です．
+公式で書き換えた後は，数値の計算です．
+2 つ目の例では，<code>simp</code> が <span class="arithmatex">\(\cos 0 = 1\)</span> と <span class="arithmatex">\(\cos \pi = -1\)</span> を使って式を整理し，<code>norm_num</code> が残りの計算をします．</p>
+<p>高校で学ぶ定積分の計算は，原始関数を見つけて，両端での値の差をとるものでした．
+この計算の根拠は微分積分学の基本定理です．
+<code>integral_pow</code> や <code>integral_sin</code> は微分積分学の基本定理を使って，あらかじめ証明されています．
+微分積分学の基本定理そのものは，第 11 章で扱います．</p>
+<h2 id="810">8.10　例題：相加平均と相乗平均の不等式<a class="headerlink" href="#810" title="Permanent link">&para;</a></h2>
+<p>この章のまとめとして，相加平均と相乗平均の不等式を証明します．</p>
+<blockquote>
+<p>非負の実数 <span class="arithmatex">\(a\)</span>，<span class="arithmatex">\(b\)</span> について，<span class="arithmatex">\(\sqrt{ab} \le \dfrac{a + b}{2}\)</span> が成り立つ．</p>
+</blockquote>
+<h3 id="_20">主張を書く<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
+<p>最初に，主張を Lean で書きます．
+この主張には平方根が現れます．
+第 4 章で見たように，負の数の平方根は，便宜上 0 と定義されています．
+そのため，仮定の書き方に注意が必要です．</p>
+<p>仮定 <span class="arithmatex">\(a \ge 0\)</span>，<span class="arithmatex">\(b \ge 0\)</span> を書き忘れると，どうなるでしょうか．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">am_gm_wrong</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">√</span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p>この主張は偽です．
+<span class="arithmatex">\(a = b = -1\)</span> のとき，左辺は <span class="arithmatex">\(\sqrt{1} = 1\)</span> で，右辺は <span class="arithmatex">\(-1\)</span> です．
+偽の主張は証明できないので，Lean は証明を受け入れません．
+この場合には，仮定の書き忘れに，証明の途中で気づけます．</p>
+<p>しかし，仮定を書き忘れた主張が，便宜上の値のおかげで証明できてしまう場合もあります．
+主張を書いた時点で，「この主張は，仮定を満たさない値に対してはどうなるか」を考える習慣が大切です．</p>
+<p>正しい主張は次のとおりです．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">am_gm</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">ha</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">a</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hb</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">√</span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span>
+</code></pre></div>
+<h3 id="_21">証明の方針を立てる<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h3>
+<p>紙の上の証明を確認します．</p>
+<blockquote>
+<p>両辺は非負なので，両辺を 2 乗した不等式 <span class="arithmatex">\(ab \le \left(\dfrac{a + b}{2}\right)^2\)</span> を示せば十分である．
+この不等式は，<span class="arithmatex">\((a - b)^2 \ge 0\)</span> から従う．</p>
+</blockquote>
+<p>図 8.2 の左は，この不等式を面積で説明したものです．
+一辺 <span class="arithmatex">\(a + b\)</span> の正方形から，面積 <span class="arithmatex">\(ab\)</span> の長方形を 4 つ取り除きます．
+中央に残る正方形の一辺は <span class="arithmatex">\(|a - b|\)</span> です．
+残る面積 <span class="arithmatex">\((a - b)^2\)</span> は 0 以上なので，<span class="arithmatex">\((a + b)^2 \ge 4ab\)</span> が成り立ちます．
+<span class="arithmatex">\(a = b\)</span> のときには，残る面積が 0 になり，もとの不等式で等号が成り立ちます．</p>
+<p><img alt="一辺 a + b の正方形を，面積 ab の長方形 4 つと，中央の面積 (a − b)² の正方形に分けた図．右に，面積の差が 0 以上であること，平方根の単調性，2 乗の平方根を外すことに対応する Lean の式を並べる" src="../../assets/fig08-02-am-gm-area.svg" /></p>
+<p><strong>図 8.2</strong>　相加・相乗平均の不等式を，面積と Lean の証明で読む</p>
+<p>図の右には，証明の 3 つの段と，それぞれで使う Lean の式を並べました．
+1 段目の 2 乗した不等式は，8.4 節の型で示せます．
+2 段目と 3 段目で，もとの不等式に戻ります．
+そのために，平方根についての定理を探します．</p>
+<h3 id="_22">補題を探す<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h3>
+<p>「<span class="arithmatex">\(x \le y\)</span> ならば <span class="arithmatex">\(\sqrt{x} \le \sqrt{y}\)</span>」という定理が必要です．
+命名規則から，名前は <code>Real.sqrt_le_sqrt</code> と推測できます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="c">/-</span><span class="cm"> info: @sqrt_le_sqrt : ∀ {x y : ℝ}, x ≤ y → √x ≤ √y -/</span>
+<a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">Real.sqrt_le_sqrt</span>
+<a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="c">/-</span><span class="cm"> info: @sqrt_sq : ∀ {x : ℝ}, 0 ≤ x → √(x ^ 2) = x -/</span>
+<a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">Real.sqrt_sq</span>
+</code></pre></div>
+<p>推測は当たりました．
+<code>Real.sqrt_le_sqrt</code> は平方根の単調性です．
+<code>Real.sqrt_sq</code> は「<code>0 ≤ a</code> ならば <code>√(a ^ 2) = a</code>」という定理です．
+<code>Real.sqrt_sq</code> には，<code>0 ≤ a</code> という仮定があります．
+仮定のない一般の場合には，<span class="arithmatex">\(\sqrt{a^2}\)</span> は <span class="arithmatex">\(|a|\)</span> に等しく，<span class="arithmatex">\(a\)</span> が負のときには <span class="arithmatex">\(a\)</span> と異なります．</p>
+<p>2 つの定理を組み合わせると，次の連鎖が得られます．</p>
+<div class="arithmatex">\[
+\sqrt{ab} \le \sqrt{\left(\frac{a + b}{2}\right)^2} = \frac{a + b}{2}
+\]</div>
+<h3 id="_23">証明を書く<a class="headerlink" href="#_23" title="Permanent link">&para;</a></h3>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">am_gm</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">ha</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">a</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hb</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">√</span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="o">((</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="w">    </span><span class="n">nlinarith</span><span class="w"> </span><span class="o">[</span><span class="n">sq_nonneg</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">b</span><span class="o">)]</span>
+<a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a><span class="w">  </span><span class="k">calc</span><span class="w"> </span><span class="bp">√</span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="o">)</span>
+<a id="__codelineno-34-5" name="__codelineno-34-5" href="#__codelineno-34-5"></a><span class="w">      </span><span class="bp">≤</span><span class="w"> </span><span class="bp">√</span><span class="o">(((</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Real.sqrt_le_sqrt</span><span class="w"> </span><span class="n">h</span>
+<a id="__codelineno-34-6" name="__codelineno-34-6" href="#__codelineno-34-6"></a><span class="w">    </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Real.sqrt_sq</span><span class="w"> </span><span class="o">(</span><span class="kd">by</span><span class="w"> </span><span class="n">positivity</span><span class="o">)</span>
+</code></pre></div>
+<p><code>have h</code> で，2 乗した不等式を示します．
+<code>calc</code> で，上の連鎖をそのまま書きます．
+2 行目の <code>Real.sqrt_sq</code> には，<code>0 ≤ (a + b) / 2</code> の証明を渡す必要があります．
+この証明は <code>positivity</code> で作れます．
+<code>positivity</code> はローカルコンテキストの <code>ha</code> と <code>hb</code> を使って，<code>(a + b) / 2</code> が非負であることを示します．</p>
+<p>仮定 <code>ha</code> と <code>hb</code> が証明のどこで使われたかを確かめてください．
+2 乗した不等式 <code>h</code> の証明には，使われていません．
+<span class="arithmatex">\(ab \le \left(\frac{a+b}{2}\right)^2\)</span> はすべての実数 <span class="arithmatex">\(a\)</span>，<span class="arithmatex">\(b\)</span> について成り立つからです．
+仮定が使われたのは，最後の <code>positivity</code> だけです．
+つまり，この定理の仮定は，<span class="arithmatex">\(a + b \ge 0\)</span> まで弱められます．
+形式化の過程で，仮定がどこで必要になるかが明確になり，定理を強められることがあります．</p>
+<h3 id="_24">この例題の要点<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<ul>
+<li>主張を書くときに，便宜上の値をもつ演算（ここでは平方根）に注意する．</li>
+<li>紙の上の証明を独立した部分に分ける．</li>
+<li>必要な定理の名前を命名規則から推測する．定理の仮定を確かめる．</li>
+<li>機械的な計算は <code>nlinarith</code> や <code>positivity</code> に任せる．</li>
+</ul>
+<h2 id="811">8.11　この章で使った定理<a class="headerlink" href="#811" title="Permanent link">&para;</a></h2>
+<p><strong>表 8.2</strong>　この章で使った主な定理</p>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>主張</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mul_eq_zero</code></td>
+<td><code>a * b = 0 ↔ a = 0 ∨ b = 0</code></td>
+</tr>
+<tr>
+<td><code>sub_eq_zero</code></td>
+<td><code>a - b = 0 ↔ a = b</code></td>
+</tr>
+<tr>
+<td><code>quadratic_eq_zero_iff</code></td>
+<td>二次方程式の解の公式</td>
+</tr>
+<tr>
+<td><code>sq_nonneg</code></td>
+<td><code>0 ≤ a ^ 2</code></td>
+</tr>
+<tr>
+<td><code>abs_lt</code></td>
+<td><code>&#124;a&#124; &lt; b ↔ -b &lt; a ∧ a &lt; b</code></td>
+</tr>
+<tr>
+<td><code>Finset.sum_range_succ</code></td>
+<td>和の最後の項を取り出す</td>
+</tr>
+<tr>
+<td><code>pow_succ</code></td>
+<td><code>a ^ (n + 1) = a ^ n * a</code></td>
+</tr>
+<tr>
+<td><code>Int.even_or_odd</code></td>
+<td>整数は偶数か奇数である</td>
+</tr>
+<tr>
+<td><code>Nat.Prime.dvd_mul</code></td>
+<td>素数が積を割り切るならば，どちらかの因数を割り切る</td>
+</tr>
+<tr>
+<td><code>Nat.dvd_gcd</code></td>
+<td>公約数は最大公約数を割り切る</td>
+</tr>
+<tr>
+<td><code>Nat.exists_infinite_primes</code></td>
+<td>素数は無限に存在する</td>
+</tr>
+<tr>
+<td><code>irrational_sqrt_two</code></td>
+<td><span class="arithmatex">\(\sqrt{2}\)</span> は無理数である</td>
+</tr>
+<tr>
+<td><code>Real.sin_add</code>，<code>Real.cos_add</code></td>
+<td>加法定理</td>
+</tr>
+<tr>
+<td><code>Real.sin_sq_add_cos_sq</code></td>
+<td><span class="arithmatex">\(\sin^2 x + \cos^2 x = 1\)</span></td>
+</tr>
+<tr>
+<td><code>Real.sin_two_mul</code>，<code>Real.cos_two_mul</code></td>
+<td>倍角の公式</td>
+</tr>
+<tr>
+<td><code>integral_pow</code>，<code>integral_sin</code></td>
+<td>べき関数と正弦関数の定積分</td>
+</tr>
+<tr>
+<td><code>Real.sqrt_le_sqrt</code></td>
+<td>平方根の単調性</td>
+</tr>
+<tr>
+<td><code>Real.sqrt_sq</code></td>
+<td><code>0 ≤ a</code> ならば <code>√(a ^ 2) = a</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>表 8.3</strong>　この章の証明の型</p>
+<table>
+<thead>
+<tr>
+<th>証明の種類</th>
+<th>型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>恒等式</td>
+<td><code>ring</code></td>
+</tr>
+<tr>
+<td>条件のある等式</td>
+<td>仮定を代入して <code>ring</code>，または <code>linear_combination</code></td>
+</tr>
+<tr>
+<td>方程式を解く</td>
+<td>同値として述べる．<code>constructor</code> で分け，<code>linarith</code> と代入</td>
+</tr>
+<tr>
+<td>二次方程式</td>
+<td>因数分解して <code>mul_eq_zero</code></td>
+</tr>
+<tr>
+<td>2 乗に帰着する不等式</td>
+<td><code>nlinarith [sq_nonneg …]</code></td>
+</tr>
+<tr>
+<td>最小値</td>
+<td><code>IsLeast</code> で述べる．値を取ることと，下界であることを示す</td>
+</tr>
+<tr>
+<td>和の公式</td>
+<td><code>induction</code>，<code>Finset.sum_range_succ</code>，<code>push_cast</code>，<code>ring</code></td>
+</tr>
+<tr>
+<td>偶奇による場合分け</td>
+<td><code>Int.even_or_odd'</code> と <code>rcases</code></td>
+</tr>
+<tr>
+<td>具体的な数の計算</td>
+<td><code>norm_num</code>，<code>decide</code></td>
+</tr>
+<tr>
+<td>三角関数の等式</td>
+<td>加法定理で展開し，<span class="arithmatex">\(\sin^2 x + \cos^2 x = 1\)</span> で整理</td>
+</tr>
+<tr>
+<td>導関数の計算</td>
+<td><code>simp</code>．失敗したら <code>deriv_fun_add</code> などを明示し，<code>fun_prop</code> で微分可能性を示す</td>
+</tr>
+<tr>
+<td>定積分の計算</td>
+<td>公式で書き換えて <code>norm_num</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_25">演習問題<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h2>
+<p><strong>演習 8.1</strong>　因数分解を自分で見つけて，方程式を解いてください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">↔</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="bp">-</span><span class="mi">3</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 8.2</strong>　<span class="arithmatex">\(a + b = 3\)</span> かつ <span class="arithmatex">\(ab = 1\)</span> のとき，<span class="arithmatex">\(a^2 + b^2 = 7\)</span> であることを証明してください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h₁</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">3</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h₂</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 8.3</strong>　二次関数 <span class="arithmatex">\(-x^2 + 6x - 5\)</span> の最大値が 4 であることを証明してください．<code>IsGreatest</code> は，最大値について <code>IsLeast</code> と同じことを述べる述語です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">IsGreatest</span><span class="w"> </span><span class="o">(</span><span class="n">Set.range</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="bp">-</span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">5</span><span class="o">)</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 8.4</strong>　3 乗の和の公式を，帰納法で証明してください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="w">    </span><span class="bp">∑</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">Finset.range</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">),</span><span class="w"> </span><span class="o">(</span><span class="n">i</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℚ</span><span class="o">)</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 8.5</strong>　<span class="arithmatex">\(n \ge 4\)</span> のとき <span class="arithmatex">\(2^n \ge n^2\)</span> であることを証明してください．
+ヒント：<code>Nat.le_induction</code> を使うと，<span class="arithmatex">\(n = 4\)</span> から始まる帰納法を書けます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hn</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 8.6</strong>　整数の 2 乗を 3 で割った余りは，0 か 1 であることを証明してください．
+ヒント：<code>n % 3</code> の値で場合分けします．<code>Int.emod_emod_of_dvd</code> や <code>omega</code> が使えます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℤ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">%</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">%</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 8.7</strong>　余弦の 3 倍角の公式を証明してください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">cos</span><span class="w"> </span><span class="o">(</span><span class="mi">3</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">cos</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">cos</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 8.8</strong>　定積分を計算してください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∫</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">(</span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="bp">..</span><span class="mi">2</span><span class="o">,</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 8.9</strong>　8.10 節の定理 <code>am_gm</code> の仮定を，<span class="arithmatex">\(a + b \ge 0\)</span> に弱めた定理を述べて，証明してください．この定理は，<span class="arithmatex">\(a\)</span> と <span class="arithmatex">\(b\)</span> の一方が負の場合には，何を主張していますか．</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../../basic/chapter07/" class="md-footer__link md-footer__link--prev" aria-label="前: 7. 生成 AI と進める形式化">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                7. 生成 AI と進める形式化
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../chapter09/" class="md-footer__link md-footer__link--next" aria-label="次: 9. 数を定義する">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                9. 数を定義する
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.sections", "navigation.top", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

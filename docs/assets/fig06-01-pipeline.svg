@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 546" role="img" aria-labelledby="title desc">
+  <title id="title">Lean の処理の流れ</title>
+  <desc id="desc">ソースコードは構文解析で構文木になり，マクロ展開とエラボレーションでコア言語の式になる．コア言語の式はカーネルで検査され，検査を通った定義と定理が環境に登録されて，.olean ファイルに保存される．構文解析とエラボレーションは信頼しなくてよい部分であり，信頼しなければならないのはカーネルである．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; }
+    .node { fill: #ffffff; stroke: #9aa1ab; stroke-width: 1.5; }
+    .ok { fill: #e6f4ea; stroke: #17803d; stroke-width: 2; }
+    .trust { fill: #e8f0fc; stroke: #1f5fbf; stroke-width: 3.5; }
+    .untrust { fill: #fbf1dc; stroke: #b98400; stroke-width: 2; stroke-dasharray: 7 5; }
+    .t-trust { fill: #1f5fbf; font-weight: 700; }
+    .t-untrust { fill: #8a5a00; font-weight: 700; }
+    .t-ok { fill: #17803d; font-weight: 700; }
+    .t-ng { fill: #c62828; font-weight: 700; }
+    .flow { stroke: #4a4f57; stroke-width: 2; }
+    .lead { stroke: #c9ced6; stroke-width: 1.5; stroke-dasharray: 3 4; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a4f57"/>
+    </marker>
+  </defs>
+
+  <!-- ソースコード -->
+  <rect class="node" x="35" y="10" width="250" height="44" rx="8"/>
+  <text class="c b" x="160" y="37">ソースコード（文字列）</text>
+  <line class="flow" x1="160" y1="54" x2="160" y2="73" marker-end="url(#a)"/>
+
+  <!-- 構文解析 -->
+  <rect class="untrust" x="85" y="76" width="150" height="36" rx="18"/>
+  <text class="c" x="160" y="99">構文解析</text>
+  <line class="flow" x1="160" y1="113" x2="160" y2="132" marker-end="url(#a)"/>
+  <line class="lead" x1="239" y1="94" x2="316" y2="94"/>
+  <text class="t-untrust" x="326" y="90">信頼しなくてよい</text>
+  <text class="s" x="326" y="112">エラーの例：<tspan class="code">unexpected token</tspan></text>
+
+  <!-- 構文木 -->
+  <rect class="node" x="35" y="134" width="250" height="44" rx="8"/>
+  <text class="c b" x="160" y="161">構文木（<tspan class="code">Syntax</tspan>）</text>
+  <line class="flow" x1="160" y1="178" x2="160" y2="197" marker-end="url(#a)"/>
+
+  <!-- マクロ展開，エラボレーション -->
+  <rect class="untrust" x="50" y="200" width="220" height="60" rx="14"/>
+  <text class="c" x="160" y="225">マクロ展開</text>
+  <text class="c" x="160" y="247">エラボレーション</text>
+  <line class="flow" x1="160" y1="261" x2="160" y2="280" marker-end="url(#a)"/>
+  <line class="lead" x1="274" y1="230" x2="316" y2="230"/>
+  <text class="t-untrust" x="326" y="212">信頼しなくてよい：大きく，拡張できる</text>
+  <text class="s" x="326" y="234">タクティクの実行，省略された情報の補完</text>
+  <text class="s" x="326" y="256">エラーの例：<tspan class="code">Type mismatch</tspan>，<tspan class="code">unsolved goals</tspan></text>
+
+  <!-- コア言語の式 -->
+  <rect class="node" x="35" y="282" width="250" height="44" rx="8"/>
+  <text class="c b" x="160" y="309">コア言語の式（<tspan class="code">Expr</tspan>）</text>
+  <line class="flow" x1="160" y1="326" x2="160" y2="345" marker-end="url(#a)"/>
+
+  <!-- カーネル -->
+  <rect class="trust" x="65" y="349" width="190" height="40" rx="10"/>
+  <text class="c b" x="160" y="374">カーネルによる検査</text>
+  <line class="flow" x1="160" y1="392" x2="160" y2="411" marker-end="url(#a)"/>
+  <line class="lead" x1="259" y1="369" x2="316" y2="369"/>
+  <text class="t-trust" x="326" y="352">信頼する：小さい</text>
+  <text class="s" x="326" y="374">環境のもとで，式が規則に従っているかを検査する</text>
+  <text class="t-ng" x="326" y="396" style="font-size: 14px">誤った式は，ここで拒否される</text>
+
+  <!-- 環境 -->
+  <rect class="ok" x="35" y="414" width="250" height="56" rx="8"/>
+  <text class="c t-ok" x="160" y="438">環境（<tspan class="code">Environment</tspan>）</text>
+  <text class="c s" x="160" y="459">検査を通った定義と定理</text>
+  <line class="lead" x1="289" y1="442" x2="316" y2="442"/>
+  <text class="s" x="326" y="447">import したモジュールの定義と定理も含む</text>
+  <line class="flow" x1="160" y1="471" x2="160" y2="495" marker-end="url(#a)"/>
+  <text class="s" x="174" y="488">保存</text>
+
+  <!-- .olean -->
+  <rect class="node" x="35" y="498" width="250" height="40" rx="8"/>
+  <text class="c b" x="160" y="523"><tspan class="code">.olean</tspan> ファイル</text>
+  <line class="lead" x1="289" y1="518" x2="316" y2="518"/>
+  <text class="s" x="326" y="523">ほかのモジュールは，ここから読み込む</text>
+</svg>

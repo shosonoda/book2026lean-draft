@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="title desc">
+  <title id="title">証明図と証明項の対応</title>
+  <desc id="desc">命題 P ∧ Q → Q ∧ P の証明図と，証明項 fun h => ⟨h.2, h.1⟩ を並べた図．含意の導入は fun h => に，連言の導入は ⟨ , ⟩ に，連言の除去は h.2 と h.1 に，仮定は変数 h に対応する．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .h { font-size: 17px; font-weight: 700; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; }
+    .math { font-family: "STIX Two Text", "STIXGeneral", "Cambria Math", "Times New Roman", serif; font-size: 17px; }
+    .v { font-style: italic; }
+    .r { font-size: 15px; }
+    .imp { fill: #b3261e; }   .l-imp { stroke: #b3261e; }
+    .and { fill: #0b6bcb; }   .l-and { stroke: #0b6bcb; }
+    .e2 { fill: #17803d; }    .l-e2 { stroke: #17803d; }
+    .e1 { fill: #b45309; }    .l-e1 { stroke: #b45309; }
+    .hyp { fill: #7b3fc4; }   .l-hyp { stroke: #7b3fc4; }
+    line { stroke-width: 2; }
+  </style>
+
+  <text class="h" x="10" y="24">証明図</text>
+  <text class="h" x="420" y="24">証明項</text>
+
+  <!-- 証明図 -->
+  <line class="l-hyp" x1="44" y1="50" x2="166" y2="50"/>
+  <text class="math r hyp" x="170" y="55">(Hyp)</text>
+  <line class="l-hyp" x1="224" y1="50" x2="346" y2="50"/>
+  <text class="math r hyp" x="350" y="55">(Hyp)</text>
+  <text class="c math" x="105" y="72"><tspan class="v">P</tspan> ∧ <tspan class="v">Q</tspan> ⊢ <tspan class="v">P</tspan> ∧ <tspan class="v">Q</tspan></text>
+  <text class="c math" x="285" y="72"><tspan class="v">P</tspan> ∧ <tspan class="v">Q</tspan> ⊢ <tspan class="v">P</tspan> ∧ <tspan class="v">Q</tspan></text>
+
+  <line class="l-e2" x1="44" y1="82" x2="166" y2="82"/>
+  <text class="math r e2" x="170" y="87">(∧E₂)</text>
+  <line class="l-e1" x1="224" y1="82" x2="346" y2="82"/>
+  <text class="math r e1" x="350" y="87">(∧E₁)</text>
+  <text class="c math" x="105" y="104"><tspan class="v">P</tspan> ∧ <tspan class="v">Q</tspan> ⊢ <tspan class="v">Q</tspan></text>
+  <text class="c math" x="285" y="104"><tspan class="v">P</tspan> ∧ <tspan class="v">Q</tspan> ⊢ <tspan class="v">P</tspan></text>
+
+  <line class="l-and" x1="44" y1="114" x2="346" y2="114"/>
+  <text class="math r and" x="350" y="119">(∧I)</text>
+  <text class="c math" x="195" y="136"><tspan class="v">P</tspan> ∧ <tspan class="v">Q</tspan> ⊢ <tspan class="v">Q</tspan> ∧ <tspan class="v">P</tspan></text>
+
+  <line class="l-imp" x1="112" y1="146" x2="278" y2="146"/>
+  <text class="math r imp" x="282" y="151">(→I)</text>
+  <text class="c math" x="195" y="168">⊢ <tspan class="v">P</tspan> ∧ <tspan class="v">Q</tspan> → <tspan class="v">Q</tspan> ∧ <tspan class="v">P</tspan></text>
+
+  <!-- 証明項 -->
+  <text class="code b" x="436" y="68" style="font-size: 22px"><tspan class="imp">fun</tspan><tspan class="hyp" dx="13">h</tspan><tspan class="imp" dx="13">=&gt;</tspan><tspan class="and" dx="13">⟨</tspan><tspan class="e2">h.2</tspan><tspan class="and">,</tspan><tspan class="e1" dx="13">h.1</tspan><tspan class="and">⟩</tspan></text>
+
+  <!-- 対応 -->
+  <line x1="420" y1="88" x2="710" y2="88" stroke="#c9ced6" stroke-width="1.2"/>
+  <text class="code b imp" x="430" y="114">fun h =&gt; …</text>
+  <text class="math r imp" x="556" y="114">(→I)</text>
+  <text class="s" x="616" y="114">関数を作る</text>
+
+  <text class="code b and" x="430" y="142">⟨… , …⟩</text>
+  <text class="math r and" x="556" y="142">(∧I)</text>
+  <text class="s" x="616" y="142">組を作る</text>
+
+  <text class="code b e2" x="430" y="170">h.2</text>
+  <text class="math r e2" x="556" y="170">(∧E₂)</text>
+  <text class="s" x="616" y="170">第 2 成分</text>
+
+  <text class="code b e1" x="430" y="198">h.1</text>
+  <text class="math r e1" x="556" y="198">(∧E₁)</text>
+  <text class="s" x="616" y="198">第 1 成分</text>
+
+  <text class="code b hyp" x="430" y="226">h</text>
+  <text class="math r hyp" x="556" y="226">(Hyp)</text>
+  <text class="s" x="616" y="226">仮定（変数）</text>
+
+  <!-- 要点 -->
+  <rect x="130" y="250" width="460" height="40" rx="10" fill="#e8f0fc" stroke="#1f5fbf" stroke-width="2"/>
+  <text class="c b" x="360" y="276">証明図を検査する ＝ 式の型を検査する</text>
+</svg>

@@ -1,0 +1,2459 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="コードで数学を検証する　実践Lean言語入門　Mathlibと生成AIで進める定理証明（出版前のドラフト）">
+      
+      
+      
+        <link rel="canonical" href="https://shosonoda.github.io/book2026lean-draft/practice/chapter14/">
+      
+      
+        <link rel="prev" href="../chapter13/">
+      
+      
+        <link rel="next" href="../chapter15/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>14. 確率 - 実践Lean言語入門（ドラフト）</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/print.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#14" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="../.." title="実践Lean言語入門（ドラフト）" class="md-header__button md-logo" aria-label="実践Lean言語入門（ドラフト）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            実践Lean言語入門（ドラフト）
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              14. 確率
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="検索" placeholder="検索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="検索">
+        
+        <button type="reset" class="md-search__icon md-icon" title="クリア" aria-label="クリア" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            検索を初期化
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="実践Lean言語入門（ドラフト）" class="md-nav__button md-logo" aria-label="実践Lean言語入門（ドラフト）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    実践Lean言語入門（ドラフト）
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    トップ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../preface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    まえがき
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基礎編
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    基礎編
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic/chapter00/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0. 導入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic/chapter01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 基本構文
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic/chapter02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. プログラミング言語としての Lean
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic/chapter03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. タクティクを用いた証明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic/chapter04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Mathlib の使い方
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic/chapter05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Lean プロジェクトの作り方
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic/chapter06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Lean の仕組み
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic/chapter07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 生成 AI と進める形式化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    実践編
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    実践編
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 高校数学を証明する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. 数を定義する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. 集合と位相
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. 微分積分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. 線形代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. 代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. 確率
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. 確率
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#141" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.1 対応表
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#142" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.2 確率空間
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.2 確率空間">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        確率空間の書き方
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        事象と確率
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        確率変数
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#143" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.3 期待値と分散
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.3 期待値と分散">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        期待値は積分である
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        分散
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#144-chebyshev" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.4 Chebyshev の不等式
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#145" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.5 独立性
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.5 独立性">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定義
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        独立な確率変数の和の分散
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#146" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.6 例題：大数の弱法則
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.6 例題：大数の弱法則">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        証明の方針を立てる
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定義と仮定を書く
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        補題 1：標本平均は 2 乗可積分である
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        補題 2：標本平均の期待値
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        補題 3：標本平均の分散
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定理：大数の弱法則
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        系：確率が 0 に収束する
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        仮定はどこで使われたか
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        大数の強法則
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        この例題の要点
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#147" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.7 この章で使った定理
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        演習問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. AI と進める形式化の実際
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    付録
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    付録
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendix/appendixA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A. Mathlib の概観
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendix/appendixB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    B. Mathlib に何があるかを調べる
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    参考文献
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../print_page/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    印刷用ページ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#141" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.1 対応表
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#142" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.2 確率空間
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.2 確率空間">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        確率空間の書き方
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        事象と確率
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        確率変数
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#143" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.3 期待値と分散
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.3 期待値と分散">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        期待値は積分である
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        分散
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#144-chebyshev" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.4 Chebyshev の不等式
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#145" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.5 独立性
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.5 独立性">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定義
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        独立な確率変数の和の分散
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#146" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.6 例題：大数の弱法則
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14.6 例題：大数の弱法則">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        証明の方針を立てる
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定義と仮定を書く
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        補題 1：標本平均は 2 乗可積分である
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        補題 2：標本平均の期待値
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        補題 3：標本平均の分散
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定理：大数の弱法則
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        系：確率が 0 に収束する
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        仮定はどこで使われたか
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        大数の強法則
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        この例題の要点
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#147" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14.7 この章で使った定理
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        演習問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="14">第 14 章　確率<a class="headerlink" href="#14" title="Permanent link">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">この章で学ぶ内容</p>
+<p>この章では確率論を題材にします．
+Mathlib の確率論は，測度論にもとづいています．
+確率は測度であり，確率変数は可測関数であり，期待値は積分です．
+この章では，測度と積分の構成には立ち入らず，確率論の定理の主張を読み，使うために必要な範囲で導入します．
+はじめに，確率空間，事象，確率変数の書き方を確認します．
+次に，期待値と分散について，可積分性の仮定の渡し方を学びます．
+続いて，Chebyshev の不等式と，独立性の定義を読みます．
+最後に，Chebyshev の不等式から，大数の弱法則を証明します．
+確率論の定理は，仮定が多くなりがちです．
+どの仮定が証明のどこで必要になるかを，例題を通じて確かめます．</p>
+</div>
+<h2 id="141">14.1　対応表<a class="headerlink" href="#141" title="Permanent link">&para;</a></h2>
+<p><strong>表 14.1</strong>　この章の概念の所在</p>
+<table>
+<thead>
+<tr>
+<th>数学の用語</th>
+<th>Mathlib の名前</th>
+<th>ファイル</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可測空間，可測集合，可測関数</td>
+<td><code>MeasurableSpace</code>，<code>MeasurableSet</code>，<code>Measurable</code></td>
+<td><code>Mathlib/MeasureTheory/MeasurableSpace/Defs.lean</code></td>
+</tr>
+<tr>
+<td>測度</td>
+<td><code>MeasureTheory.Measure</code></td>
+<td><code>Mathlib/MeasureTheory/Measure/MeasureSpaceDef.lean</code></td>
+</tr>
+<tr>
+<td>確率測度</td>
+<td><code>MeasureTheory.IsProbabilityMeasure</code></td>
+<td><code>Mathlib/MeasureTheory/Measure/Typeclasses/Probability.lean</code></td>
+</tr>
+<tr>
+<td>無限大を含む非負の実数</td>
+<td><code>ENNReal</code>（記法 <code>ℝ≥0∞</code>）</td>
+<td><code>Mathlib/Basic/ENNReal/Basic.lean</code></td>
+</tr>
+<tr>
+<td>積分（期待値）</td>
+<td><code>MeasureTheory.integral</code></td>
+<td><code>Mathlib/MeasureTheory/Integral/Bochner/Basic.lean</code></td>
+</tr>
+<tr>
+<td>可積分性</td>
+<td><code>MeasureTheory.Integrable</code></td>
+<td><code>Mathlib/MeasureTheory/Function/L1Space/Integrable.lean</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(p\)</span> 乗可積分性</td>
+<td><code>MeasureTheory.MemLp</code></td>
+<td><code>Mathlib/MeasureTheory/Function/LpSeminorm/Defs.lean</code></td>
+</tr>
+<tr>
+<td>分布（像測度）</td>
+<td><code>MeasureTheory.Measure.map</code></td>
+<td><code>Mathlib/MeasureTheory/Measure/Map.lean</code></td>
+</tr>
+<tr>
+<td>分散</td>
+<td><code>ProbabilityTheory.variance</code></td>
+<td><code>Mathlib/Probability/Moments/Variance.lean</code></td>
+</tr>
+<tr>
+<td>Markov の不等式</td>
+<td><code>MeasureTheory.mul_meas_ge_le_integral_of_nonneg</code></td>
+<td><code>Mathlib/MeasureTheory/Integral/Bochner/Basic.lean</code></td>
+</tr>
+<tr>
+<td>Chebyshev の不等式</td>
+<td><code>ProbabilityTheory.meas_ge_le_variance_div_sq</code></td>
+<td><code>Mathlib/Probability/Moments/Variance.lean</code></td>
+</tr>
+<tr>
+<td>独立性</td>
+<td><code>ProbabilityTheory.IndepFun</code>，<code>ProbabilityTheory.iIndepFun</code></td>
+<td><code>Mathlib/Probability/Independence/Basic.lean</code></td>
+</tr>
+<tr>
+<td>同分布</td>
+<td><code>ProbabilityTheory.IdentDistrib</code></td>
+<td><code>Mathlib/Probability/IdentDistrib.lean</code></td>
+</tr>
+<tr>
+<td>大数の強法則</td>
+<td><code>ProbabilityTheory.strong_law_ae</code></td>
+<td><code>Mathlib/Probability/StrongLaw.lean</code></td>
+</tr>
+</tbody>
+</table>
+<p>測度と積分に関する定義は <code>MeasureTheory</code> の名前空間に，確率論に固有の定義は <code>ProbabilityTheory</code> の名前空間にあります．
+この章のコードでは両方の名前空間を開いています．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">open</span><span class="w"> </span><span class="n">MeasureTheory</span><span class="w"> </span><span class="n">ProbabilityTheory</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="kn">open</span><span class="w"> </span><span class="n">scoped</span><span class="w"> </span><span class="n">ENNReal</span>
+</code></pre></div>
+<h2 id="142">14.2　確率空間<a class="headerlink" href="#142" title="Permanent link">&para;</a></h2>
+<h3 id="_1">確率空間の書き方<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<p>確率空間は標本空間 <span class="arithmatex">\(\Omega\)</span>，事象の全体 <span class="arithmatex">\(\mathcal{F}\)</span>，確率測度 <span class="arithmatex">\(P\)</span> の 3 つ組 <span class="arithmatex">\((\Omega, \mathcal{F}, P)\)</span> です．
+Mathlib ではこの 3 つを次のように書きます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">variable</span><span class="w"> </span><span class="o">{</span><span class="n">Ω</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="bp">*</span><span class="o">}</span><span class="w"> </span><span class="o">[</span><span class="n">MeasurableSpace</span><span class="w"> </span><span class="n">Ω</span><span class="o">]</span><span class="w"> </span><span class="o">{</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Measure</span><span class="w"> </span><span class="n">Ω</span><span class="o">}</span><span class="w"> </span><span class="o">[</span><span class="n">IsProbabilityMeasure</span><span class="w"> </span><span class="n">P</span><span class="o">]</span>
+</code></pre></div>
+<ul>
+<li><code>{Ω : Type*}</code>：標本空間 <span class="arithmatex">\(\Omega\)</span> は型である．</li>
+<li><code>[MeasurableSpace Ω]</code>：<span class="arithmatex">\(\Omega\)</span> の上に，<span class="arithmatex">\(\sigma\)</span>-加法族 <span class="arithmatex">\(\mathcal{F}\)</span> が与えられている．</li>
+<li><code>{P : Measure Ω}</code>：<span class="arithmatex">\(P\)</span> は <span class="arithmatex">\(\Omega\)</span> の上の測度である．</li>
+<li><code>[IsProbabilityMeasure P]</code>：<span class="arithmatex">\(P\)</span> は確率測度である．すなわち，全体の測度が 1 である．</li>
+</ul>
+<p><span class="arithmatex">\(\sigma\)</span>-加法族は型クラスで，測度は通常の変数で与えられています．
+1 つの標本空間の上で，複数の確率測度を考えることがあるからです．
+統計学では母数ごとに異なる確率測度を考えます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kd">variable</span><span class="w"> </span><span class="o">{</span><span class="n">Ω</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="bp">*</span><span class="o">}</span><span class="w"> </span><span class="o">[</span><span class="n">MeasurableSpace</span><span class="w"> </span><span class="n">Ω</span><span class="o">]</span><span class="w"> </span><span class="o">{</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Measure</span><span class="w"> </span><span class="n">Ω</span><span class="o">}</span>
+</code></pre></div>
+<p>この章では <code>[IsProbabilityMeasure P]</code> を，必要な定理ごとに明示して書きます．
+こうすると，確率測度であるという仮定を，どの定理が使っているかが分かります．</p>
+<h3 id="_2">事象と確率<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>事象は，<span class="arithmatex">\(\mathcal{F}\)</span> に属する <span class="arithmatex">\(\Omega\)</span> の部分集合です．
+Lean では，<span class="arithmatex">\(\Omega\)</span> の部分集合を <code>A : Set Ω</code> と書きます．
+<code>A</code> が <span class="arithmatex">\(\mathcal{F}\)</span> に属すること，すなわち <code>A</code> が可測集合であることは，<code>MeasurableSet A</code> と書きます．
+<code>A</code> の確率は <code>P A</code> と書きます．
+測度を，集合に適用する関数として使います．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">[</span><span class="n">IsProbabilityMeasure</span><span class="w"> </span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">Set.univ</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="n">measure_univ</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">[</span><span class="n">IsProbabilityMeasure</span><span class="w"> </span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">A</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Set</span><span class="w"> </span><span class="n">Ω</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span><span class="n">prob_le_one</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">A</span><span class="w"> </span><span class="n">B</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Set</span><span class="w"> </span><span class="n">Ω</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="bp">⊆</span><span class="w"> </span><span class="n">B</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">B</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">  </span><span class="n">measure_mono</span><span class="w"> </span><span class="n">h</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">A</span><span class="w"> </span><span class="n">B</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Set</span><span class="w"> </span><span class="n">Ω</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">(</span><span class="n">A</span><span class="w"> </span><span class="bp">∪</span><span class="w"> </span><span class="n">B</span><span class="o">)</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">B</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">  </span><span class="n">measure_union_le</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="n">B</span>
+</code></pre></div>
+<p>確率の値 <code>P A</code> の型は，実数 <code>ℝ</code> ではなく <code>ℝ≥0∞</code> です．
+<code>ℝ≥0∞</code> は第 4 章で紹介した，無限大を含む非負の実数の型です．
+一般の測度は無限大の値をとりうるので，測度の値はこの型で定義されています．
+確率測度の値は 1 以下ですが，型は <code>ℝ≥0∞</code> のままです．</p>
+<p><code>ℝ≥0∞</code> の値を実数として扱いたいときには，<code>.toReal</code> を使います．
+<code>P.real A</code> という書き方もあり，これは <code>(P A).toReal</code> と同じ意味です．
+逆に，実数を <code>ℝ≥0∞</code> の値に変換するには，<code>ENNReal.ofReal</code> を使います．
+<code>ENNReal.ofReal</code> は負の実数を 0 に写します．</p>
+<p>余事象の確率の公式には，可測性の仮定が付きます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">[</span><span class="n">IsProbabilityMeasure</span><span class="w"> </span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">A</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Set</span><span class="w"> </span><span class="n">Ω</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hA</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">MeasurableSet</span><span class="w"> </span><span class="n">A</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">P</span><span class="w"> </span><span class="n">A</span><span class="bp">ᶜ</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="n">prob_compl_eq_one_sub</span><span class="w"> </span><span class="n">hA</span>
+</code></pre></div>
+<p>はじめの 4 つの例には，可測性の仮定がありませんでした．
+Mathlib の測度は，可測でない集合に対しても値をもつからです．
+可測でない集合の測度は，外測度として定義されています．
+そのため，<code>P A</code> はどの集合 <code>A</code> についても書けて，単調性や劣加法性は，可測性の仮定なしで成り立ちます．
+一方，加法性にもとづく公式には，可測性の仮定が必要です．</p>
+<h3 id="_3">確率変数<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>確率変数は <span class="arithmatex">\(\Omega\)</span> から実数への関数 <code>X : Ω → ℝ</code> です．
+教科書では確率変数を「可測関数」と定義します．
+Mathlib では，関数 <code>X</code> と，可測性の仮定 <code>Measurable X</code> を，別々に書きます．</p>
+<p>確率変数についての事象は，集合の内包的記法で書きます．
+「<span class="arithmatex">\(X\)</span> が <span class="arithmatex">\(c\)</span> 以上である」という事象 <span class="arithmatex">\(\{X \ge c\}\)</span> は，<code>{ω | c ≤ X ω}</code> です．
+その確率は <code>P {ω | c ≤ X ω}</code> です．
+教科書の <span class="arithmatex">\(P(X \ge c)\)</span> という略記は使えないので，<span class="arithmatex">\(\omega\)</span> を明示して書きます．
+<code>X</code> が可測であれば，この集合は可測集合です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">X</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Ω</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hX</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Measurable</span><span class="w"> </span><span class="n">X</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">c</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">MeasurableSet</span><span class="w"> </span><span class="o">{</span><span class="n">ω</span><span class="w"> </span><span class="bp">|</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">ω</span><span class="o">}</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="n">measurableSet_le</span><span class="w"> </span><span class="n">measurable_const</span><span class="w"> </span><span class="n">hX</span>
+</code></pre></div>
+<p>確率変数，事象，確率の関係を，図 14.1 に示します．</p>
+<p><img alt="標本空間から実数への関数として確率変数を描き，事象を標本空間の部分集合として示した図" src="../../assets/fig14-01-random-variable.svg" /></p>
+<p><strong>図 14.1</strong>　確率変数，事象，確率</p>
+<h2 id="143">14.3　期待値と分散<a class="headerlink" href="#143" title="Permanent link">&para;</a></h2>
+<h3 id="_4">期待値は積分である<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>確率変数 <code>X</code> の期待値は，<code>P</code> に関する積分 <code>∫ ω, X ω ∂P</code> です．
+確率論の名前空間を開くと，<code>P[X]</code> という記法が使えます．
+教科書の <span class="arithmatex">\(E[X]\)</span> にあたります．
+どの確率測度に関する期待値であるかを，記法の中に明示します．</p>
+<p>期待値の線形性は積分の線形性です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">X</span><span class="w"> </span><span class="n">Y</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Ω</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hX</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Integrable</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hY</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Integrable</span><span class="w"> </span><span class="n">Y</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="n">P</span><span class="o">[</span><span class="n">X</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">Y</span><span class="o">]</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">P</span><span class="o">[</span><span class="n">X</span><span class="o">]</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">P</span><span class="o">[</span><span class="n">Y</span><span class="o">]</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="n">integral_add</span><span class="w"> </span><span class="n">hX</span><span class="w"> </span><span class="n">hY</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">X</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Ω</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">c</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">[</span><span class="k">fun</span><span class="w"> </span><span class="n">ω</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">ω</span><span class="o">]</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">P</span><span class="o">[</span><span class="n">X</span><span class="o">]</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">  </span><span class="n">integral_const_mul</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="n">X</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="kd">example</span><span class="w"> </span><span class="o">[</span><span class="n">IsProbabilityMeasure</span><span class="w"> </span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">c</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">[</span><span class="k">fun</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Ω</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">c</span><span class="o">]</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">  </span><span class="n">simp</span>
+</code></pre></div>
+<p>第 11 章で見たように，和の積分の公式には，可積分性の仮定が付きます．
+<code>Integrable X P</code> は「<code>X</code> は <code>P</code> に関して可積分である」という命題です．
+確率論の言葉では，「<code>X</code> は期待値をもつ」ことにあたります．
+可積分でない関数の積分は，便宜上 0 と定義されています．</p>
+<p>定数倍の公式には，可積分性の仮定がありません．
+<code>X</code> が可積分でなければ，両辺がともに 0 になり，等式が成り立つからです．</p>
+<p>3 つ目の例は定数の期待値です．
+この等式は，<code>P</code> が確率測度であるときに成り立ちます．
+一般の測度では，定数 <code>c</code> の積分は，<code>c</code> に全体の測度を掛けた値です．</p>
+<h3 id="_5">分散<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>確率変数 <code>X</code> の分散は，<code>Var[X; P]</code> と書きます．
+教科書では，分散を <span class="arithmatex">\(E[(X - E[X])^2]\)</span> と定義します．
+Mathlib の定義は，これと形が少し異なります．
+Mathlib は，まず <code>ℝ≥0∞</code> に値をとる分散 <code>evariance</code> を定義し，それを実数に変換したものを分散 <code>variance</code> としています．
+定義は <code>Mathlib/Probability/Moments/Variance.lean</code> にあります．
+教科書の式との関係は，定理 <code>variance_eq_integral</code> が与えます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">X</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Ω</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hX</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">AEMeasurable</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="n">Var</span><span class="o">[</span><span class="n">X</span><span class="bp">;</span><span class="w"> </span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="bp">∫</span><span class="w"> </span><span class="n">ω</span><span class="o">,</span><span class="w"> </span><span class="o">(</span><span class="n">X</span><span class="w"> </span><span class="n">ω</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">P</span><span class="o">[</span><span class="n">X</span><span class="o">])</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">∂</span><span class="n">P</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">  </span><span class="n">variance_eq_integral</span><span class="w"> </span><span class="n">hX</span>
+</code></pre></div>
+<p>仮定 <code>AEMeasurable X P</code> は，<code>X</code> が測度 0 の集合を除いて可測関数に一致するという条件です．
+この条件のもとで，分散は教科書と同じ積分の式で表されます．
+分散が有限でないときには，右辺の積分は便宜上の値 0 になります．
+よく使う公式も，定理として用意されています．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">[</span><span class="n">IsProbabilityMeasure</span><span class="w"> </span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">X</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Ω</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hX</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">MemLp</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="n">Var</span><span class="o">[</span><span class="n">X</span><span class="bp">;</span><span class="w"> </span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">P</span><span class="o">[</span><span class="n">X</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">]</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">P</span><span class="o">[</span><span class="n">X</span><span class="o">]</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span><span class="n">variance_eq_sub</span><span class="w"> </span><span class="n">hX</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">X</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Ω</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">Var</span><span class="o">[</span><span class="n">X</span><span class="bp">;</span><span class="w"> </span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">  </span><span class="n">variance_nonneg</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">P</span>
+</code></pre></div>
+<p>1 つ目の例は <span class="arithmatex">\(V[X] = E[X^2] - E[X]^2\)</span> という公式です．
+仮定 <code>MemLp X 2 P</code> は「<code>X</code> は 2 乗可積分である」という命題です．
+確率論の言葉では，「<code>X</code> は有限な 2 次モーメントをもつ」ことにあたります．
+分散についての定理の多くは，この仮定を必要とします．</p>
+<p>確率測度のもとでは，2 乗可積分な確率変数は可積分です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">[</span><span class="n">IsProbabilityMeasure</span><span class="w"> </span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">X</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Ω</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hX</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">MemLp</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Integrable</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">  </span><span class="n">hX.integrable</span><span class="w"> </span><span class="n">one_le_two</span>
+</code></pre></div>
+<p><code>MemLp.integrable</code> は「<span class="arithmatex">\(p \ge 1\)</span> について <span class="arithmatex">\(p\)</span> 乗可積分ならば，可積分である」という定理です．
+<code>one_le_two</code> は <span class="arithmatex">\(1 \le 2\)</span> の証明です．
+この定理は，測度が有限であることを仮定しています．
+確率測度は有限な測度なので，仮定は自動的に満たされます．</p>
+<h2 id="144-chebyshev">14.4　Chebyshev の不等式<a class="headerlink" href="#144-chebyshev" title="Permanent link">&para;</a></h2>
+<p>Chebyshev の不等式は，次のように述べられています．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c">/-</span><span class="cm"> info: @meas_ge_le_variance_div_sq : ∀ {Ω : Type u_2} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsFiniteMeasure μ] {X : Ω → ℝ},</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="cm">  MemLp X 2 μ → ∀ {c : ℝ}, 0 &lt; c → μ {ω | c ≤ |X ω - ∫ (x : Ω), X x ∂μ|} ≤ ENNReal.ofReal (Var[X; μ] / c ^ 2) -/</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">meas_ge_le_variance_div_sq</span>
+</code></pre></div>
+<p>主張は次のとおりです．</p>
+<blockquote>
+<p><code>X</code> が 2 乗可積分で，<code>0 &lt; c</code> ならば，
+<code>μ {ω | c ≤ |X ω - μ[X]|} ≤ ENNReal.ofReal (Var[X; μ] / c ^ 2)</code> である．</p>
+</blockquote>
+<p>教科書の <span class="arithmatex">\(P(|X - E[X]| \ge c) \le \dfrac{V[X]}{c^2}\)</span> と同じ形をしています．
+左辺は，集合 <code>{ω | c ≤ |X ω - μ[X]|}</code> の <code>μ</code> による測度で，型は <code>ℝ≥0∞</code> です．
+<code>μ</code> が確率測度であれば，これを事象の確率と読めます．
+右辺は実数の式なので，<code>ENNReal.ofReal</code> で <code>ℝ≥0∞</code> に変換されています．</p>
+<p>仮定 <code>[IsFiniteMeasure μ]</code> は「<code>μ</code> は有限な測度である」という条件です．
+確率測度はこの条件を満たします．
+Mathlib の定理は，確率測度に限らず，有限な測度について述べられています．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">[</span><span class="n">IsProbabilityMeasure</span><span class="w"> </span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">X</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Ω</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hX</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">MemLp</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">c</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hc</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">c</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="n">P</span><span class="w"> </span><span class="o">{</span><span class="n">ω</span><span class="w"> </span><span class="bp">|</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="bp">|</span><span class="n">X</span><span class="w"> </span><span class="n">ω</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">P</span><span class="o">[</span><span class="n">X</span><span class="o">]</span><span class="bp">|</span><span class="o">}</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">ENNReal.ofReal</span><span class="w"> </span><span class="o">(</span><span class="n">Var</span><span class="o">[</span><span class="n">X</span><span class="bp">;</span><span class="w"> </span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span><span class="n">meas_ge_le_variance_div_sq</span><span class="w"> </span><span class="n">hX</span><span class="w"> </span><span class="n">hc</span>
+</code></pre></div>
+<h2 id="145">14.5　独立性<a class="headerlink" href="#145" title="Permanent link">&para;</a></h2>
+<h3 id="_6">定義<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>2 つの確率変数 <code>X</code> と <code>Y</code> が独立であることを，<code>IndepFun X Y P</code> と書きます．
+確率論の名前空間を開くと，<code>X ⟂ᵢ[P] Y</code> という記法も使えます．</p>
+<p>Mathlib の独立性の定義は，確率変数が生成する <span class="arithmatex">\(\sigma\)</span>-加法族の独立性として与えられています．
+教科書の定義と同値であることは，次の定理で確かめられます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c">/-</span><span class="cm"> info: @indepFun_iff_measure_inter_preimage_eq_mul : ∀ {Ω : Type u_2} {β : Type u_3} {β&#39; : Type u_4} {_mΩ : MeasurableSpace Ω}</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="cm">  {μ : Measure Ω} {f : Ω → β} {g : Ω → β&#39;} {mβ : MeasurableSpace β} {mβ&#39; : MeasurableSpace β&#39;},</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="cm">  f ⟂ᵢ[μ] g ↔</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="cm">    ∀ (s : Set β) (t : Set β&#39;), MeasurableSet s → MeasurableSet t → μ (f ⁻¹&#39; s ∩ g ⁻¹&#39; t) = μ (f ⁻¹&#39; s) * μ (g ⁻¹&#39; t) -/</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">indepFun_iff_measure_inter_preimage_eq_mul</span>
+</code></pre></div>
+<p>右辺は「どの可測集合 <code>s</code>，<code>t</code> についても，<span class="arithmatex">\(P(X \in s, Y \in t) = P(X \in s)\,P(Y \in t)\)</span>」です．
+<code>f ⁻¹' s</code> は逆像 <span class="arithmatex">\(\{\omega \mid f(\omega) \in s\}\)</span> で，事象 <span class="arithmatex">\(\{X \in s\}\)</span> にあたります．</p>
+<h3 id="_7">独立な確率変数の和の分散<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>独立な確率変数の和の分散は，分散の和です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c">/-</span><span class="cm"> info: @IndepFun.variance_add : ∀ {Ω : Type u_2} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {X Y : Ω → ℝ},</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="cm">  MemLp X 2 μ → MemLp Y 2 μ → X ⟂ᵢ[μ] Y → Var[X + Y; μ] = Var[X; μ] + Var[Y; μ] -/</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">IndepFun.variance_add</span>
+</code></pre></div>
+<p>この定理には，2 つの確率変数がそれぞれ 2 乗可積分であるという仮定と，独立であるという仮定があります．</p>
+<p>有限個の確率変数の和については，<code>IndepFun.variance_sum</code> という定理があります．
+この定理は，確率変数が「どの 2 つも独立である」ことを仮定します．
+3 つ以上の確率変数の独立性には，「どの 2 つも独立である」ことと，「全体として独立である」ことの区別があります．
+前者は後者より弱い条件です．
+分散の加法性には前者で足ります．
+Mathlib の定理は，弱いほうの仮定で述べられています．</p>
+<h2 id="146">14.6　例題：大数の弱法則<a class="headerlink" href="#146" title="Permanent link">&para;</a></h2>
+<p>この章のまとめとして，大数の弱法則を証明します．</p>
+<blockquote>
+<p><span class="arithmatex">\(X_0, X_1, X_2, \ldots\)</span> を，どの 2 つも独立な確率変数の列とする．
+すべての <span class="arithmatex">\(i\)</span> について，<span class="arithmatex">\(E[X_i] = m\)</span>，<span class="arithmatex">\(V[X_i] = v\)</span> とする．
+標本平均を <span class="arithmatex">\(\bar{X}_n = \dfrac{1}{n} \sum_{i=0}^{n-1} X_i\)</span> とおく．
+このとき，任意の <span class="arithmatex">\(\varepsilon &gt; 0\)</span> と <span class="arithmatex">\(n \ge 1\)</span> について，</p>
+<div class="arithmatex">\[P(|\bar{X}_n - m| \ge \varepsilon) \le \frac{v}{n \varepsilon^2}\]</div>
+<p>が成り立つ．
+とくに，<span class="arithmatex">\(n \to \infty\)</span> のとき，左辺は 0 に収束する．</p>
+</blockquote>
+<p>図 14.2 は，この定理の内容を数値実験で確かめたものです．
+公平なコインを独立に <span class="arithmatex">\(n\)</span> 回投げ，表を 1，裏を 0 とします．
+標本平均は，表の割合です．
+左は，<span class="arithmatex">\(n = 40\)</span> としてこの実験を 2 万回繰り返した結果です．
+表の割合が 0.4 以下または 0.6 以上になったのは 5,275 回でした．
+斜線の棒の高さを足すと，右の最初の点（約 26.4%）になります．</p>
+<p><img alt="左はコインを 40 回投げたときの標本平均の頻度分布．右は試行回数ごとの両裾の頻度を点で，真の偏差確率の上界 25/n を破線で示す" src="../../assets/fig14-02-weak-law.svg" /></p>
+<p><strong>図 14.2</strong>　公平なコインの標本平均が 0.5 から 0.1 以上離れる割合（各 <span class="arithmatex">\(n\)</span> で 2 万回の実験）</p>
+<p>右の破線は，<span class="arithmatex">\(m = 1/2\)</span>，<span class="arithmatex">\(v = 1/4\)</span>，<span class="arithmatex">\(\varepsilon = 1/10\)</span> を定理に代入して得られる上界 <span class="arithmatex">\(25/n\)</span> です．
+この上界が抑えるのは，両裾に入る真の確率です．
+点の高さは，その確率を実験で推定した値です．
+実験は定理の内容を確かめる例であり，証明ではありません．
+Lean が検査するのは，以下で証明する一般の定理です．</p>
+<h3 id="_8">証明の方針を立てる<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>紙の上の証明は次のとおりです．</p>
+<blockquote>
+<p>期待値の線形性により，<span class="arithmatex">\(E[\bar{X}_n] = m\)</span> である．
+独立性により，<span class="arithmatex">\(V[\bar{X}_n] = \dfrac{1}{n^2} \sum_{i=0}^{n-1} V[X_i] = \dfrac{v}{n}\)</span> である．
+<span class="arithmatex">\(\bar{X}_n\)</span> に Chebyshev の不等式を適用すると，</p>
+<div class="arithmatex">\[P(|\bar{X}_n - m| \ge \varepsilon) \le \frac{V[\bar{X}_n]}{\varepsilon^2} = \frac{v}{n \varepsilon^2}\]</div>
+<p>を得る．</p>
+</blockquote>
+<p>この証明は 3 つの部分からなります．</p>
+<ol>
+<li>標本平均の期待値を計算する．</li>
+<li>標本平均の分散を計算する．</li>
+<li>Chebyshev の不等式を適用する．</li>
+</ol>
+<p>1 と 2 を補題として証明してから，3 で組み合わせます．
+Chebyshev の不等式を適用するには，標本平均が 2 乗可積分であることも必要です．
+これも補題にします．</p>
+<h3 id="_9">定義と仮定を書く<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p>最初に，標本平均を定義します．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="sd">/-- 標本平均． -/</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="kd">noncomputable</span><span class="w"> </span><span class="kd">def</span><span class="w"> </span><span class="n">sampleMean</span><span class="w"> </span><span class="o">(</span><span class="n">X</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Ω</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Ω</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">  </span><span class="k">fun</span><span class="w"> </span><span class="n">ω</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="bp">⁻¹</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="bp">∑</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">Finset.range</span><span class="w"> </span><span class="n">n</span><span class="o">,</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="n">ω</span>
+</code></pre></div>
+<p>確率変数の列は <code>X : ℕ → Ω → ℝ</code> と書きます．
+<code>X i</code> が <span class="arithmatex">\(i\)</span> 番目の確率変数です．
+実数の逆数を使っているので，定義に <code>noncomputable</code> を付けています．</p>
+<p><span class="arithmatex">\(n = 0\)</span> のとき，<code>(0 : ℝ)⁻¹</code> は便宜上 0 なので，<code>sampleMean X 0</code> は恒等的に 0 です．
+以下の定理では <code>0 &lt; n</code> を仮定して，この場合を除きます．</p>
+<p>定理の仮定は次の 4 つです．</p>
+<ul>
+<li><code>hX : ∀ i, MemLp (X i) 2 P</code>：各 <span class="arithmatex">\(X_i\)</span> は 2 乗可積分である．</li>
+<li><code>hindep : Pairwise fun i j =&gt; X i ⟂ᵢ[P] X j</code>：どの 2 つも独立である．</li>
+<li><code>hm : ∀ i, P[X i] = m</code>：期待値はすべて <span class="arithmatex">\(m\)</span> である．</li>
+<li><code>hv : ∀ i, Var[X i; P] = v</code>：分散はすべて <span class="arithmatex">\(v\)</span> である．</li>
+</ul>
+<p><code>Pairwise r</code> は，「異なる <code>i</code>，<code>j</code> について，常に <code>r i j</code> が成り立つ」という命題です．</p>
+<p>紙の上の主張には，2 乗可積分性の仮定が書かれていませんでした．
+「分散が <span class="arithmatex">\(v\)</span> である」と書いた時点で，分散が有限であることを暗黙に仮定しているからです．
+Lean では，分散は便宜上の値をもつので，「分散が <span class="arithmatex">\(v\)</span> である」という仮定から 2 乗可積分性は導けません．
+2 乗可積分性を，独立した仮定として書く必要があります．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kd">variable</span><span class="w"> </span><span class="o">{</span><span class="n">X</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Ω</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">}</span><span class="w"> </span><span class="o">{</span><span class="n">m</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">}</span>
+</code></pre></div>
+<h3 id="1-2">補題 1：標本平均は 2 乗可積分である<a class="headerlink" href="#1-2" title="Permanent link">&para;</a></h3>
+<p>2 乗可積分な関数の有限和と定数倍は，2 乗可積分です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">memLp_sampleMean</span><span class="w"> </span><span class="o">(</span><span class="n">hX</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">i</span><span class="o">,</span><span class="w"> </span><span class="n">MemLp</span><span class="w"> </span><span class="o">(</span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="o">)</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="n">MemLp</span><span class="w"> </span><span class="o">(</span><span class="n">sampleMean</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">  </span><span class="o">(</span><span class="n">memLp_finsetSum</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">hX</span><span class="w"> </span><span class="n">i</span><span class="o">)</span><span class="bp">.</span><span class="n">const_mul</span><span class="w"> </span><span class="n">_</span>
+</code></pre></div>
+<p><code>memLp_finsetSum</code> は有限和についての定理です．
+<code>.const_mul</code> は定数倍についての定理です．
+この補題には，<code>P</code> が確率測度であるという仮定が要りません．</p>
+<h3 id="2">補題 2：標本平均の期待値<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">integral_sampleMean</span><span class="w"> </span><span class="o">[</span><span class="n">IsProbabilityMeasure</span><span class="w"> </span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">hX</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">i</span><span class="o">,</span><span class="w"> </span><span class="n">MemLp</span><span class="w"> </span><span class="o">(</span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="o">)</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="n">P</span><span class="o">)</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="o">(</span><span class="n">hm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">i</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="o">[</span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">m</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">hn</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">[</span><span class="n">sampleMean</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">n</span><span class="o">]</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">hint</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">Finset.range</span><span class="w"> </span><span class="n">n</span><span class="o">,</span><span class="w"> </span><span class="n">Integrable</span><span class="w"> </span><span class="o">(</span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="o">)</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">    </span><span class="k">fun</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="o">(</span><span class="n">hX</span><span class="w"> </span><span class="n">i</span><span class="o">)</span><span class="bp">.</span><span class="n">integrable</span><span class="w"> </span><span class="n">one_le_two</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="w">  </span><span class="n">unfold</span><span class="w"> </span><span class="n">sampleMean</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">integral_const_mul</span><span class="o">,</span><span class="w"> </span><span class="n">integral_finsetSum</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="n">hint</span><span class="o">]</span>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="w">  </span><span class="n">simp</span><span class="w"> </span><span class="n">only</span><span class="w"> </span><span class="o">[</span><span class="n">hm</span><span class="o">,</span><span class="w"> </span><span class="n">Finset.sum_const</span><span class="o">,</span><span class="w"> </span><span class="n">Finset.card_range</span><span class="o">,</span><span class="w"> </span><span class="n">nsmul_eq_mul</span><span class="o">]</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="w">  </span><span class="n">field_simp</span>
+</code></pre></div>
+<p>証明は紙の上の計算 <span class="arithmatex">\(E[\bar{X}_n] = \dfrac{1}{n} \sum_i E[X_i] = \dfrac{1}{n} \cdot n m = m\)</span> をたどります．</p>
+<ul>
+<li><code>have hint</code>：和の積分の公式を使うために，各 <span class="arithmatex">\(X_i\)</span> が可積分であることを用意する．ここで，<code>P</code> が確率測度であることを使う．</li>
+<li><code>unfold sampleMean</code>：標本平均の定義を展開する．</li>
+<li><code>rw [integral_const_mul, integral_finsetSum _ hint]</code>：定数倍を積分の外に出し，和と積分を交換する．</li>
+<li><code>simp only […]</code>：各項の期待値を <code>m</code> に置き換え，同じ値 <code>m</code> の <code>n</code> 個の和を <code>n * m</code> に直す．</li>
+<li><code>field_simp</code>：<span class="arithmatex">\(n^{-1} \cdot (n \cdot m) = m\)</span> を示す．<code>0 &lt; n</code> という仮定から，<span class="arithmatex">\(n \ne 0\)</span> が自動的に導かれる．</li>
+</ul>
+<h3 id="3">補題 3：標本平均の分散<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">variance_sampleMean</span><span class="w"> </span><span class="o">(</span><span class="n">hX</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">i</span><span class="o">,</span><span class="w"> </span><span class="n">MemLp</span><span class="w"> </span><span class="o">(</span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="o">)</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="n">P</span><span class="o">)</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span><span class="o">(</span><span class="n">hindep</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Pairwise</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">⟂ᵢ</span><span class="o">[</span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">j</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hv</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">i</span><span class="o">,</span><span class="w"> </span><span class="n">Var</span><span class="o">[</span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="bp">;</span><span class="w"> </span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">v</span><span class="o">)</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">    </span><span class="o">{</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">hn</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Var</span><span class="o">[</span><span class="n">sampleMean</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">n</span><span class="bp">;</span><span class="w"> </span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">hsum</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Var</span><span class="o">[</span><span class="bp">∑</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">Finset.range</span><span class="w"> </span><span class="n">n</span><span class="o">,</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="bp">;</span><span class="w"> </span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="bp">∑</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">Finset.range</span><span class="w"> </span><span class="n">n</span><span class="o">,</span><span class="w"> </span><span class="n">Var</span><span class="o">[</span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="bp">;</span><span class="w"> </span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="w">    </span><span class="n">IndepFun.variance_sum</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">hX</span><span class="w"> </span><span class="n">i</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="n">hij</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">hindep</span><span class="w"> </span><span class="n">hij</span><span class="o">)</span>
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">hfun</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">sampleMean</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">ω</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="bp">⁻¹</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="bp">∑</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">Finset.range</span><span class="w"> </span><span class="n">n</span><span class="o">,</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="o">)</span><span class="w"> </span><span class="n">ω</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="w">    </span><span class="n">funext</span><span class="w"> </span><span class="n">ω</span>
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="w">    </span><span class="n">simp</span><span class="w"> </span><span class="o">[</span><span class="n">sampleMean</span><span class="o">]</span>
+<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">hfun</span><span class="o">,</span><span class="w"> </span><span class="n">variance_const_mul</span><span class="o">,</span><span class="w"> </span><span class="n">hsum</span><span class="o">]</span>
+<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="w">  </span><span class="n">simp</span><span class="w"> </span><span class="n">only</span><span class="w"> </span><span class="o">[</span><span class="n">hv</span><span class="o">,</span><span class="w"> </span><span class="n">Finset.sum_const</span><span class="o">,</span><span class="w"> </span><span class="n">Finset.card_range</span><span class="o">,</span><span class="w"> </span><span class="n">nsmul_eq_mul</span><span class="o">]</span>
+<a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a><span class="w">  </span><span class="n">field_simp</span>
+</code></pre></div>
+<ul>
+<li><code>have hsum</code>：独立性から，和の分散は分散の和である．<code>IndepFun.variance_sum</code> を使う．</li>
+<li><code>have hfun</code>：標本平均を「関数の和 <code>∑ i, X i</code> の定数倍」の形に書き直す．定義では「値の和 <code>∑ i, X i ω</code>」と書いたので，定理が使える形に合わせる必要がある．</li>
+<li><code>rw [hfun, variance_const_mul, hsum]</code>：定数倍の分散の公式 <span class="arithmatex">\(V[cX] = c^2 V[X]\)</span> と，<code>hsum</code> を使う．</li>
+<li>残りは <span class="arithmatex">\(\left(n^{-1}\right)^2 \cdot (n \cdot v) = v / n\)</span> の計算である．</li>
+</ul>
+<p><code>hfun</code> のような書き直しは，数学的には内容のない操作です．
+「関数の和」と「値の和を返す関数」は，同じ関数です．
+しかし，Lean の定理は式の形に合わせて適用されるので，式の形を揃える作業が必要になります．
+形式化では，このような作業に一定の時間がかかります．</p>
+<p>この補題にも，<code>P</code> が確率測度であるという仮定は要りません．</p>
+<h3 id="_10">定理：大数の弱法則<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p>3 つの補題と，Chebyshev の不等式を組み合わせます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">weak_law</span><span class="w"> </span><span class="o">[</span><span class="n">IsProbabilityMeasure</span><span class="w"> </span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">hX</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">i</span><span class="o">,</span><span class="w"> </span><span class="n">MemLp</span><span class="w"> </span><span class="o">(</span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="o">)</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="n">P</span><span class="o">)</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="o">(</span><span class="n">hindep</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Pairwise</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">⟂ᵢ</span><span class="o">[</span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">j</span><span class="o">)</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="w">    </span><span class="o">(</span><span class="n">hm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">i</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="o">[</span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">m</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hv</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">i</span><span class="o">,</span><span class="w"> </span><span class="n">Var</span><span class="o">[</span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="bp">;</span><span class="w"> </span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">v</span><span class="o">)</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="w">    </span><span class="o">{</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">hn</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="n">ε</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">hε</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">ε</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="w">    </span><span class="n">P</span><span class="w"> </span><span class="o">{</span><span class="n">ω</span><span class="w"> </span><span class="bp">|</span><span class="w"> </span><span class="n">ε</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="bp">|</span><span class="n">sampleMean</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="n">ω</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">m</span><span class="bp">|</span><span class="o">}</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">ENNReal.ofReal</span><span class="w"> </span><span class="o">(</span><span class="n">v</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">ε</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">))</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">meas_ge_le_variance_div_sq</span><span class="w"> </span><span class="o">(</span><span class="n">memLp_sampleMean</span><span class="w"> </span><span class="n">hX</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="n">hε</span>
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">integral_sampleMean</span><span class="w"> </span><span class="n">hX</span><span class="w"> </span><span class="n">hm</span><span class="w"> </span><span class="n">hn</span><span class="o">,</span><span class="w"> </span><span class="n">variance_sampleMean</span><span class="w"> </span><span class="n">hX</span><span class="w"> </span><span class="n">hindep</span><span class="w"> </span><span class="n">hv</span><span class="w"> </span><span class="n">hn</span><span class="o">]</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="n">h</span>
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="w">  </span><span class="n">rwa</span><span class="w"> </span><span class="o">[</span><span class="n">div_div</span><span class="o">]</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="n">h</span>
+</code></pre></div>
+<ul>
+<li><code>have h</code>：標本平均に Chebyshev の不等式を適用する．2 乗可積分性は補題 1 から得る．</li>
+<li><code>rw […] at h</code>：<code>h</code> の中の期待値を，補題 2 により <code>m</code> に置き換える．分散を，補題 3 により <code>v / n</code> に置き換える．</li>
+<li><code>rwa [div_div] at h</code>：<code>v / n / ε ^ 2</code> を <code>v / (n * ε ^ 2)</code> に直す．<code>rwa</code> は，書き換えた後の <code>h</code> がゴールと一致することを確かめて，証明を終える．</li>
+</ul>
+<p>補題を用意しておいたので，定理の証明は 3 行で済みます．</p>
+<h3 id="0">系：確率が 0 に収束する<a class="headerlink" href="#0" title="Permanent link">&para;</a></h3>
+<p>上の不等式から，確率が 0 に収束することを導きます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">weak_law_tendsto</span><span class="w"> </span><span class="o">[</span><span class="n">IsProbabilityMeasure</span><span class="w"> </span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">hX</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">i</span><span class="o">,</span><span class="w"> </span><span class="n">MemLp</span><span class="w"> </span><span class="o">(</span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="o">)</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="n">P</span><span class="o">)</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="o">(</span><span class="n">hindep</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Pairwise</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">⟂ᵢ</span><span class="o">[</span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">j</span><span class="o">)</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="w">    </span><span class="o">(</span><span class="n">hm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">i</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="o">[</span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">m</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hv</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">i</span><span class="o">,</span><span class="w"> </span><span class="n">Var</span><span class="o">[</span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="bp">;</span><span class="w"> </span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">v</span><span class="o">)</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="w">    </span><span class="o">{</span><span class="n">ε</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">hε</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">ε</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="w">    </span><span class="n">Filter.Tendsto</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">{</span><span class="n">ω</span><span class="w"> </span><span class="bp">|</span><span class="w"> </span><span class="n">ε</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="bp">|</span><span class="n">sampleMean</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="n">ω</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">m</span><span class="bp">|</span><span class="o">})</span>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="w">      </span><span class="n">Filter.atTop</span><span class="w"> </span><span class="o">(</span><span class="n">nhds</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">hlim</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Filter.Tendsto</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">ENNReal.ofReal</span><span class="w"> </span><span class="o">(</span><span class="n">v</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">ε</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)))</span>
+<a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a><span class="w">      </span><span class="n">Filter.atTop</span><span class="w"> </span><span class="o">(</span><span class="n">nhds</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a><span class="w">    </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="bp">←</span><span class="w"> </span><span class="n">ENNReal.ofReal_zero</span><span class="o">]</span>
+<a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a><span class="w">    </span><span class="n">apply</span><span class="w"> </span><span class="n">ENNReal.tendsto_ofReal</span>
+<a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a><span class="w">    </span><span class="k">have</span><span class="w"> </span><span class="n">heq</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">ε</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">))</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="o">(</span><span class="n">v</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="n">ε</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="mi">1</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">))</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a><span class="w">      </span><span class="n">funext</span><span class="w"> </span><span class="n">n</span>
+<a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a><span class="w">      </span><span class="n">field_simp</span>
+<a id="__codelineno-20-14" name="__codelineno-20-14" href="#__codelineno-20-14"></a><span class="w">    </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">heq</span><span class="o">]</span>
+<a id="__codelineno-20-15" name="__codelineno-20-15" href="#__codelineno-20-15"></a><span class="w">    </span><span class="n">simpa</span><span class="w"> </span><span class="n">using</span><span class="w"> </span><span class="o">(</span><span class="n">tendsto_one_div_atTop_nhds_zero_nat</span><span class="w"> </span><span class="o">(</span><span class="n">𝕜</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">ℝ</span><span class="o">))</span><span class="bp">.</span><span class="n">const_mul</span><span class="w"> </span><span class="o">(</span><span class="n">v</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="n">ε</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span>
+<a id="__codelineno-20-16" name="__codelineno-20-16" href="#__codelineno-20-16"></a><span class="w">  </span><span class="n">apply</span><span class="w"> </span><span class="n">tendsto_of_tendsto_of_tendsto_of_le_of_le&#39;</span><span class="w"> </span><span class="n">tendsto_const_nhds</span><span class="w"> </span><span class="n">hlim</span>
+<a id="__codelineno-20-17" name="__codelineno-20-17" href="#__codelineno-20-17"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">exact</span><span class="w"> </span><span class="n">Filter.Eventually.of_forall</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">zero_le</span>
+<a id="__codelineno-20-18" name="__codelineno-20-18" href="#__codelineno-20-18"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">filter_upwards</span><span class="w"> </span><span class="o">[</span><span class="n">Filter.eventually_gt_atTop</span><span class="w"> </span><span class="mi">0</span><span class="o">]</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="n">hn</span>
+<a id="__codelineno-20-19" name="__codelineno-20-19" href="#__codelineno-20-19"></a><span class="w">    </span><span class="n">exact</span><span class="w"> </span><span class="n">weak_law</span><span class="w"> </span><span class="n">hX</span><span class="w"> </span><span class="n">hindep</span><span class="w"> </span><span class="n">hm</span><span class="w"> </span><span class="n">hv</span><span class="w"> </span><span class="n">hn</span><span class="w"> </span><span class="n">hε</span>
+</code></pre></div>
+<p>証明は，はさみうちの原理を使います．</p>
+<ul>
+<li><code>have hlim</code>：上界 <span class="arithmatex">\(\dfrac{v}{n \varepsilon^2}\)</span> が 0 に収束することを示す．実数の列としての収束を，<code>ℝ≥0∞</code> の中での収束に移している．</li>
+<li><code>apply tendsto_of_tendsto_of_tendsto_of_le_of_le'</code>：はさみうちの原理．下界として定数 0 を，上界として <code>hlim</code> の列を使う．</li>
+<li>1 つ目のゴール：確率は 0 以上である．</li>
+<li>2 つ目のゴール：十分大きい <span class="arithmatex">\(n\)</span> について，確率は上界以下である．<code>filter_upwards [Filter.eventually_gt_atTop 0] with n hn</code> は，「<span class="arithmatex">\(n &gt; 0\)</span> であるような <span class="arithmatex">\(n\)</span> について示せばよい」という形にゴールを帰着する．</li>
+</ul>
+<p><code>weak_law</code> は <span class="arithmatex">\(n &gt; 0\)</span> を仮定しているので，すべての <span class="arithmatex">\(n\)</span> についての不等式は得られません．
+はさみうちの原理には，「十分大きい <span class="arithmatex">\(n\)</span> について不等式が成り立てばよい」という形のものがあります．
+ここではその形のものを使っています．</p>
+<p>この系の証明は，確率論の議論ではなく極限の議論です．
+<code>ℝ≥0∞</code> の中での極限を扱うので，証明は少し煩雑になります．</p>
+<h3 id="_11">仮定はどこで使われたか<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<p>4 つの仮定と，確率測度であるという仮定が，どこで使われたかを確かめます．</p>
+<p><strong>表 14.2</strong>　仮定が使われた場所</p>
+<table>
+<thead>
+<tr>
+<th>仮定</th>
+<th>使われた場所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 乗可積分性 <code>hX</code></td>
+<td>補題 1，2，3 のすべて</td>
+</tr>
+<tr>
+<td>独立性 <code>hindep</code></td>
+<td>補題 3（分散の加法性）だけ</td>
+</tr>
+<tr>
+<td>期待値が等しい <code>hm</code></td>
+<td>補題 2 だけ</td>
+</tr>
+<tr>
+<td>分散が等しい <code>hv</code></td>
+<td>補題 3 だけ</td>
+</tr>
+<tr>
+<td>確率測度である</td>
+<td>補題 2（2 乗可積分ならば可積分）と，Chebyshev の不等式</td>
+</tr>
+</tbody>
+</table>
+<p>独立性は分散の計算にだけ使われています．
+しかも，使われているのは「どの 2 つも独立である」という弱い形です．
+教科書では，大数の弱法則を「独立同分布で，分散が有限な確率変数列」について述べることが多いのですが，上の証明は，それより弱い仮定で成り立っています．
+同分布であることは使っておらず，期待値と分散が共通であることだけを使っています．</p>
+<p>確率測度であるという仮定も，そのままの形では使われていません．
+表の 2 か所で使われているのは，確率測度から得られる「有限な測度である」という性質だけです．
+実際，この節の定理の <code>[IsProbabilityMeasure P]</code> を <code>[IsFiniteMeasure P]</code> に書き換えても，証明はそのまま通ります．
+本書では，確率論の定理として読めるように，確率測度の仮定のまま述べています．</p>
+<p>形式化では仮定を主張に明示するので，証明に必要な仮定が何であるかが，このように明らかになります．</p>
+<h3 id="_12">大数の強法則<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<p>Mathlib には，大数の強法則が用意されています．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="c">/-</span><span class="cm"> info: @strong_law_ae : ∀ {Ω : Type u_2} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {E : Type u_3} [inst : NormedAddCommGroup E]</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="cm">  [inst_1 : NormedSpace ℝ E] [CompleteSpace E] [inst_3 : MeasurableSpace E] [BorelSpace E] (X : ℕ → Ω → E),</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="cm">  Integrable (X 0) μ →</span>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="cm">    Pairwise (Function.onFun (fun x1 x2 ↦ x1 ⟂ᵢ[μ] x2) X) →</span>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="cm">      (∀ (i : ℕ), IdentDistrib (X i) (X 0) μ μ) →</span>
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="cm">        ∀ᵐ (ω : Ω) ∂μ,</span>
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="cm">          Filter.Tendsto (fun n ↦ (↑n)⁻¹ • ∑ i ∈ Finset.range n, X i ω) Filter.atTop (nhds (∫ (x : Ω), X 0 x ∂μ)) -/</span>
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">strong_law_ae</span>
+</code></pre></div>
+<p>主張は次のとおりです．</p>
+<blockquote>
+<p><code>X 0</code> が可積分で，<code>X i</code> がどの 2 つも独立で，すべての <code>X i</code> が <code>X 0</code> と同分布ならば，ほとんどすべての <code>ω</code> について，標本平均 <code>(n : ℝ)⁻¹ • ∑ i ∈ Finset.range n, X i ω</code> は期待値 <code>∫ x, X 0 x ∂μ</code> に収束する．</p>
+</blockquote>
+<p><code>∀ᵐ ω ∂μ, …</code> は「<code>μ</code> に関してほとんどすべての <code>ω</code> について」と読みます．
+確率論の「ほとんど確実に」にあたります．
+<code>∀ᵐ</code> は <code>\ae</code> で入力します．</p>
+<p>強法則は，弱法則と比べて，次の点が異なります．</p>
+<ul>
+<li>結論が強い．確率の収束ではなくほとんど確実な収束である．</li>
+<li>2 乗可積分性を仮定していない．可積分性だけを仮定している．</li>
+<li>同分布であることを仮定している．</li>
+</ul>
+<p>主張の中の <code>E</code> は確率変数の値の空間です．
+この定理は実数値の確率変数に限らず，Banach 空間に値をとる確率変数について述べられています．</p>
+<p>強法則の証明は弱法則の証明よりはるかに長く，Mathlib の <code>Mathlib/Probability/StrongLaw.lean</code> で数百行を占めています．
+利用者は証明を読まなくても，主張を読めれば，この定理を使えます．</p>
+<h3 id="_13">この例題の要点<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<ul>
+<li>紙の上の証明を独立した補題に分ける．各補題に，必要な仮定だけを付ける．</li>
+<li>可積分性の仮定を定理ごとに用意する．確率測度のもとでは，2 乗可積分性から可積分性が従う．</li>
+<li>式の形を定理に合わせるための，数学的には内容のない書き直しが必要になる．</li>
+<li>確率の値は <code>ℝ≥0∞</code> なので，実数との変換に注意する．</li>
+</ul>
+<h2 id="147">14.7　この章で使った定理<a class="headerlink" href="#147" title="Permanent link">&para;</a></h2>
+<p><strong>表 14.3</strong>　この章で使った主な定理</p>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>主張</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>measure_univ</code></td>
+<td>確率測度の全体の測度は 1</td>
+</tr>
+<tr>
+<td><code>measure_mono</code></td>
+<td><code>A ⊆ B</code> ならば <code>P A ≤ P B</code></td>
+</tr>
+<tr>
+<td><code>measure_union_le</code></td>
+<td><code>P (A ∪ B) ≤ P A + P B</code></td>
+</tr>
+<tr>
+<td><code>prob_compl_eq_one_sub</code></td>
+<td>可測集合 <code>A</code> について <code>P Aᶜ = 1 - P A</code></td>
+</tr>
+<tr>
+<td><code>integral_add</code></td>
+<td>期待値の加法性（可積分性の仮定つき）</td>
+</tr>
+<tr>
+<td><code>integral_const_mul</code></td>
+<td>期待値の定数倍</td>
+</tr>
+<tr>
+<td><code>integral_finsetSum</code></td>
+<td>有限和の期待値</td>
+</tr>
+<tr>
+<td><code>MemLp.integrable</code></td>
+<td>有限測度のもとで，2 乗可積分ならば可積分</td>
+</tr>
+<tr>
+<td><code>variance_eq_sub</code></td>
+<td><span class="arithmatex">\(V[X] = E[X^2] - E[X]^2\)</span></td>
+</tr>
+<tr>
+<td><code>variance_const_mul</code></td>
+<td><span class="arithmatex">\(V[cX] = c^2 V[X]\)</span></td>
+</tr>
+<tr>
+<td><code>IndepFun.variance_add</code>，<code>IndepFun.variance_sum</code></td>
+<td>独立な確率変数の和の分散は，分散の和</td>
+</tr>
+<tr>
+<td><code>meas_ge_le_variance_div_sq</code></td>
+<td>Chebyshev の不等式</td>
+</tr>
+<tr>
+<td><code>strong_law_ae</code></td>
+<td>大数の強法則</td>
+</tr>
+</tbody>
+</table>
+<p><strong>表 14.4</strong>　確率論の用語と Mathlib の書き方</p>
+<table>
+<thead>
+<tr>
+<th>確率論の用語</th>
+<th>Mathlib の書き方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>確率空間 <span class="arithmatex">\((\Omega, \mathcal{F}, P)\)</span></td>
+<td><code>[MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]</code></td>
+</tr>
+<tr>
+<td>事象 <span class="arithmatex">\(A\)</span> の確率 <span class="arithmatex">\(P(A)\)</span></td>
+<td><code>P A</code>（型は <code>ℝ≥0∞</code>）</td>
+</tr>
+<tr>
+<td>確率変数 <span class="arithmatex">\(X\)</span></td>
+<td><code>X : Ω → ℝ</code> と <code>Measurable X</code></td>
+</tr>
+<tr>
+<td>事象 <span class="arithmatex">\(\{X \ge c\}\)</span></td>
+<td><code>{ω &#124; c ≤ X ω}</code></td>
+</tr>
+<tr>
+<td>期待値 <span class="arithmatex">\(E[X]\)</span></td>
+<td><code>P[X]</code>，<code>∫ ω, X ω ∂P</code></td>
+</tr>
+<tr>
+<td>期待値をもつ</td>
+<td><code>Integrable X P</code></td>
+</tr>
+<tr>
+<td>有限な分散をもつ</td>
+<td><code>MemLp X 2 P</code></td>
+</tr>
+<tr>
+<td>分散 <span class="arithmatex">\(V[X]\)</span></td>
+<td><code>Var[X; P]</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(X\)</span> と <span class="arithmatex">\(Y\)</span> は独立</td>
+<td><code>X ⟂ᵢ[P] Y</code>，<code>IndepFun X Y P</code></td>
+</tr>
+<tr>
+<td>ほとんど確実に</td>
+<td><code>∀ᵐ ω ∂P, …</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(X\)</span> の分布</td>
+<td><code>P.map X</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_14">演習問題<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
+<p><strong>演習 14.1</strong>　事象の確率についての不等式を証明してください．
+ヒント：<code>measure_mono</code> と，集合の包含関係 <code>Set.inter_subset_left</code> を使います．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">A</span><span class="w"> </span><span class="n">B</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Set</span><span class="w"> </span><span class="n">Ω</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">(</span><span class="n">A</span><span class="w"> </span><span class="bp">∩</span><span class="w"> </span><span class="n">B</span><span class="o">)</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">A</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 14.2</strong>　期待値の線形性を使って証明してください．
+ヒント：<code>integral_add</code> と <code>integral_const_mul</code> を使います．可積分性の仮定をどう渡すかを考えてください．定数倍が可積分であることは，<code>Integrable.const_mul</code> で示せます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">X</span><span class="w"> </span><span class="n">Y</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Ω</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hX</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Integrable</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hY</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Integrable</span><span class="w"> </span><span class="n">Y</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">    </span><span class="n">P</span><span class="o">[</span><span class="k">fun</span><span class="w"> </span><span class="n">ω</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">ω</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">Y</span><span class="w"> </span><span class="n">ω</span><span class="o">]</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">P</span><span class="o">[</span><span class="n">X</span><span class="o">]</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">P</span><span class="o">[</span><span class="n">Y</span><span class="o">]</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 14.3</strong>　Chebyshev の不等式を使って証明してください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">[</span><span class="n">IsProbabilityMeasure</span><span class="w"> </span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">X</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Ω</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hX</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">MemLp</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="n">P</span><span class="o">)</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">    </span><span class="o">(</span><span class="n">hm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">[</span><span class="n">X</span><span class="o">]</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hv</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Var</span><span class="o">[</span><span class="n">X</span><span class="bp">;</span><span class="w"> </span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">    </span><span class="n">P</span><span class="w"> </span><span class="o">{</span><span class="n">ω</span><span class="w"> </span><span class="bp">|</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="bp">|</span><span class="n">X</span><span class="w"> </span><span class="n">ω</span><span class="bp">|</span><span class="o">}</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">ENNReal.ofReal</span><span class="w"> </span><span class="o">(</span><span class="mi">1</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">4</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 14.4</strong>　14.6 節の補題 <code>variance_sampleMean</code> の証明の中で，<code>hindep</code> が使われている箇所を特定してください．仮定 <code>hindep</code> を主張から取り除くと，どのようなエラーになるかを，実際に試して確かめてください．</p>
+<p><strong>演習 14.5</strong>　14.6 節の定理 <code>weak_law</code> を使って，次の主張を証明してください．分散が 1 の独立な確率変数 100 個の標本平均が，期待値から 1 以上離れる確率は，<span class="arithmatex">\(1/100\)</span> 以下です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">[</span><span class="n">IsProbabilityMeasure</span><span class="w"> </span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">hX</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">i</span><span class="o">,</span><span class="w"> </span><span class="n">MemLp</span><span class="w"> </span><span class="o">(</span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="o">)</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="n">P</span><span class="o">)</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">    </span><span class="o">(</span><span class="n">hindep</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Pairwise</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">⟂ᵢ</span><span class="o">[</span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">j</span><span class="o">)</span>
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="w">    </span><span class="o">(</span><span class="n">hm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">i</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="o">[</span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">m</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hv</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">i</span><span class="o">,</span><span class="w"> </span><span class="n">Var</span><span class="o">[</span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="bp">;</span><span class="w"> </span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="w">    </span><span class="n">P</span><span class="w"> </span><span class="o">{</span><span class="n">ω</span><span class="w"> </span><span class="bp">|</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="bp">|</span><span class="n">sampleMean</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="n">ω</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">m</span><span class="bp">|</span><span class="o">}</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">ENNReal.ofReal</span><span class="w"> </span><span class="o">(</span><span class="mi">1</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">100</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 14.6</strong>　大数の強法則 <code>strong_law_ae</code> の主張と，14.6 節の <code>weak_law_tendsto</code> の主張を比べてください．仮定と結論のそれぞれについて，どちらが強いかを答えてください．</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../chapter13/" class="md-footer__link md-footer__link--prev" aria-label="前: 13. 代数">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                13. 代数
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../chapter15/" class="md-footer__link md-footer__link--next" aria-label="次: 15. AI と進める形式化の実際">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                15. AI と進める形式化の実際
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.sections", "navigation.top", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

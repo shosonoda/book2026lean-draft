@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-labelledby="title desc">
+  <title id="title">モジュールの読み込みの関係</title>
+  <desc id="desc">プロジェクトのモジュールが互いに読み込む関係を矢印で示した図．MyProject.Main は MyProject.Lemmas を，MyProject.Lemmas は MyProject.Defs を，MyProject.Defs は Mathlib を読み込む．ルートモジュール MyProject は 3 つのモジュールを読み込む．lake build は，ルートモジュールから矢印を辿って到達できるモジュールをビルドする．どこからも読み込まれていない MyProject.Draft は，ビルドの対象にならない．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; font-size: 14px; }
+    .mod { fill: #f3f8ff; stroke: #5b8bd6; stroke-width: 1.8; }
+    .lib { fill: #e6f4ea; stroke: #17803d; stroke-width: 2; }
+    .root { fill: #e8f0fc; stroke: #1f5fbf; stroke-width: 2.6; }
+    .orphan { fill: #fdecea; stroke: #c62828; stroke-width: 1.8; stroke-dasharray: 6 4; }
+    .t-ng { fill: #c62828; }
+    .t-ok { fill: #17803d; }
+    .t-trust { fill: #1f5fbf; }
+    .imp { fill: none; stroke: #4a4f57; stroke-width: 1.8; }
+    .build { fill: none; stroke: #1f5fbf; stroke-width: 2.6; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a4f57"/>
+    </marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/>
+    </marker>
+  </defs>
+
+  <!-- 上段：依存の鎖 -->
+  <rect class="lib" x="10" y="46" width="120" height="62" rx="10"/>
+  <text class="c code b" x="70" y="72">Mathlib</text>
+  <text class="c s t-ok" x="70" y="94">ライブラリ</text>
+
+  <rect class="mod" x="170" y="46" width="153" height="62" rx="10"/>
+  <text class="c code b" x="246" y="72">MyProject.Defs</text>
+  <text class="c s" x="246" y="94">定義</text>
+
+  <rect class="mod" x="363" y="46" width="153" height="62" rx="10"/>
+  <text class="c code b" x="439" y="72">MyProject.Lemmas</text>
+  <text class="c s" x="439" y="94">補題</text>
+
+  <rect class="mod" x="556" y="46" width="153" height="62" rx="10"/>
+  <text class="c code b" x="632" y="72">MyProject.Main</text>
+  <text class="c s" x="632" y="94">主定理</text>
+
+  <line class="imp" x1="168" y1="77" x2="134" y2="77" marker-end="url(#a)"/>
+  <line class="imp" x1="361" y1="77" x2="327" y2="77" marker-end="url(#a)"/>
+  <line class="imp" x1="554" y1="77" x2="520" y2="77" marker-end="url(#a)"/>
+  <text class="s" x="170" y="30">矢印 <tspan class="code">A</tspan> → <tspan class="code">B</tspan> は「<tspan class="code">A</tspan> が <tspan class="code">B</tspan> を読み込む（<tspan class="code">import B</tspan>）」を表す</text>
+
+  <!-- 下段：ルートモジュール -->
+  <rect class="root" x="330" y="190" width="186" height="62" rx="10"/>
+  <text class="c code b" x="423" y="216">MyProject</text>
+  <text class="c s t-trust b" x="423" y="238">ルートモジュール</text>
+
+  <path class="imp" d="M366,188 L270,112" marker-end="url(#a)"/>
+  <path class="imp" d="M426,188 L436,112" marker-end="url(#a)"/>
+  <path class="imp" d="M486,188 L606,112" marker-end="url(#a)"/>
+
+  <!-- lake build -->
+  <line class="build" x1="232" y1="221" x2="324" y2="221" marker-end="url(#ab)"/>
+  <text class="c code b t-trust" x="120" y="216">lake build</text>
+  <text class="c s" x="120" y="240">ルートモジュールから</text>
+  <text class="c s" x="120" y="258">辿れるモジュールをビルド</text>
+
+  <!-- 読み込まれないファイル -->
+  <rect class="orphan" x="566" y="190" width="144" height="62" rx="10"/>
+  <text class="c code b" x="638" y="216" style="font-size: 13.5px">MyProject.Draft</text>
+  <text class="c s t-ng b" x="638" y="238">ビルドされない</text>
+
+  <!-- 注 -->
+  <text class="s" x="14" y="296">読み込みは推移的：<tspan class="code">MyProject.Main</tspan> では，<tspan class="code">MyProject.Defs</tspan> と <tspan class="code">Mathlib</tspan> の内容も使える</text>
+  <text class="s" x="14" y="320"><tspan class="code">MyProject.Draft</tspan> はどこからも読み込まれていないので，誤りがあっても <tspan class="code">lake build</tspan> は成功する</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 318" role="img" aria-labelledby="title desc">
+  <title id="title">AI が証明を書き，Lean が検査する</title>
+  <desc id="desc">人間が証明したい主張を示し，AI が証明を書き，Lean が検査する．Lean はエラーと残ったゴールを AI に返し，検査に通るまで繰り返す．人間は，検査を通った定理の主張と定義を読む．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .h { font-size: 18px; font-weight: 700; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .trust { fill: #e8f0fc; stroke: #1f5fbf; stroke-width: 3.5; }
+    .untrust { fill: #fbf1dc; stroke: #b98400; stroke-width: 2; stroke-dasharray: 7 5; }
+    .human { fill: #f3ecfc; stroke: #7b3fc4; stroke-width: 2; }
+    .t-trust { fill: #1f5fbf; font-weight: 700; }
+    .t-untrust { fill: #8a5a00; font-weight: 700; }
+    .t-human { fill: #6a2fb0; font-weight: 700; }
+    .t-ok { fill: #17803d; font-weight: 700; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a4f57"/>
+    </marker>
+    <marker id="a-human" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7b3fc4"/>
+    </marker>
+    <marker id="a-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#17803d"/>
+    </marker>
+  </defs>
+
+  <!-- 人間 -->
+  <rect class="human" x="70" y="10" width="580" height="72" rx="12"/>
+  <text class="c h t-human" x="360" y="40">人間</text>
+  <text class="c" x="360" y="66">主張と定義を読み，意図どおりかを確かめる（証明は読まなくてよい）</text>
+
+  <!-- 人間 → AI，Lean → 人間 -->
+  <line x1="150" y1="84" x2="150" y2="141" stroke="#7b3fc4" stroke-width="2" marker-end="url(#a-human)"/>
+  <text x="162" y="118">証明したい主張</text>
+  <line x1="570" y1="144" x2="570" y2="87" stroke="#17803d" stroke-width="2" marker-end="url(#a-ok)"/>
+  <text class="e" x="558" y="118">検査を通った定理</text>
+
+  <!-- AI -->
+  <rect class="untrust" x="40" y="146" width="220" height="84" rx="12"/>
+  <text class="c h" x="150" y="182">AI</text>
+  <text class="c" x="150" y="208">証明を書く，書き直す</text>
+
+  <!-- Lean -->
+  <rect class="trust" x="460" y="146" width="220" height="84" rx="12"/>
+  <text class="c h" x="570" y="182">Lean</text>
+  <text class="c" x="570" y="208">証明を検査する</text>
+
+  <!-- 往復 -->
+  <line x1="264" y1="172" x2="454" y2="172" stroke="#4a4f57" stroke-width="2" marker-end="url(#a)"/>
+  <text class="c" x="360" y="162">Lean で書いた証明</text>
+  <line x1="456" y1="206" x2="266" y2="206" stroke="#4a4f57" stroke-width="2" marker-end="url(#a)"/>
+  <text class="c" x="360" y="228">エラー，残ったゴール</text>
+  <text class="c s" x="360" y="250">検査に通るまで繰り返す</text>
+
+  <!-- 探索と検査の非対称 -->
+  <text class="c t-untrust" x="150" y="262">証明を探す：難しい</text>
+  <text class="c s" x="150" y="284">誰がどう探してもよい</text>
+  <text class="c t-trust" x="570" y="262">証明を検査する：機械的</text>
+  <text class="c s" x="570" y="284">誤った証明は通らない</text>
+</svg>

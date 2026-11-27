@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 404" role="img" aria-labelledby="title desc">
+  <title id="title">論理の用語の整理</title>
+  <desc id="desc">論理学の用語を 5 つの観点で整理した図．どの観点にも選択肢は 2 つより多くあり，図には代表的なものだけを挙げている．言語の観点では，命題論理，一階述語論理，高階論理があり，Lean は高階論理である．証明体系の観点では，Hilbert 流，自然演繹，シーケント計算があり，本書は自然演繹を使う．論理の観点では，直観主義論理と古典論理があり，Lean では古典論理を公理から導く．証明の進め方の観点では，自動定理証明と対話型定理証明があり，Lean は対話型である．数学の基礎の観点では，集合論，単純型理論，依存型理論があり，Lean の基礎は依存型理論である．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .b { font-weight: 700; }
+    .math { font-family: "STIX Two Text", "STIXGeneral", "Cambria Math", "Times New Roman", serif; font-size: 18px; fill: #4a4f57; }
+    .chip { fill: #ffffff; stroke: #9aa1ab; stroke-width: 1.5; }
+    .pick { fill: #e8f0fc; stroke: #1f5fbf; stroke-width: 2.6; }
+    .more { fill: none; stroke: #9aa1ab; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .t-pick { fill: #1f5fbf; }
+    .sep { stroke: #d9dde3; stroke-width: 1; }
+  </style>
+
+  <!-- 言語 -->
+  <text class="b" x="12" y="37">言語</text>
+  <text class="s" x="12" y="57">どんな式を書けるか</text>
+  <rect class="chip" x="178" y="17" width="92" height="48" rx="8"/>
+  <text class="c" x="224" y="46">命題論理</text>
+  <text class="c math" x="282" y="47">⊂</text>
+  <rect class="chip" x="294" y="17" width="122" height="48" rx="8"/>
+  <text class="c" x="355" y="46">一階述語論理</text>
+  <text class="c math" x="428" y="47">⊂</text>
+  <rect class="pick" x="440" y="17" width="160" height="48" rx="8"/>
+  <text class="c b t-pick" x="520" y="37">高階論理</text>
+  <text class="c s t-pick" x="520" y="56">述語にも量化できる</text>
+  <rect class="more" x="654" y="17" width="54" height="48" rx="8"/>
+  <text class="c s" x="681" y="46">ほか</text>
+  <line class="sep" x1="10" y1="73" x2="710" y2="73"/>
+
+  <!-- 証明体系 -->
+  <text class="b" x="12" y="103">証明体系</text>
+  <text class="s" x="12" y="123">どの規則で証明するか</text>
+  <rect class="chip" x="178" y="83" width="104" height="48" rx="8"/>
+  <text class="c" x="230" y="112">Hilbert 流</text>
+  <rect class="pick" x="292" y="83" width="150" height="48" rx="8"/>
+  <text class="c b t-pick" x="367" y="103">自然演繹</text>
+  <text class="c s t-pick" x="367" y="122">本書が説明に使う</text>
+  <rect class="chip" x="452" y="83" width="136" height="48" rx="8"/>
+  <text class="c" x="520" y="112">シーケント計算</text>
+  <rect class="more" x="654" y="83" width="54" height="48" rx="8"/>
+  <text class="c s" x="681" y="112">ほか</text>
+  <line class="sep" x1="10" y1="139" x2="710" y2="139"/>
+
+  <!-- 論理 -->
+  <text class="b" x="12" y="169">論理</text>
+  <text class="s" x="12" y="189">どの原理を認めるか</text>
+  <rect class="chip" x="178" y="149" width="122" height="48" rx="8"/>
+  <text class="c" x="239" y="178">直観主義論理</text>
+  <text class="c math" x="312" y="179">⊂</text>
+  <rect class="pick" x="324" y="149" width="178" height="48" rx="8"/>
+  <text class="c b t-pick" x="413" y="169">古典論理</text>
+  <text class="c s t-pick" x="413" y="188">Lean では公理から導く</text>
+  <rect class="more" x="654" y="149" width="54" height="48" rx="8"/>
+  <text class="c s" x="681" y="178">ほか</text>
+  <line class="sep" x1="10" y1="205" x2="710" y2="205"/>
+
+  <!-- 証明の進め方 -->
+  <text class="b" x="12" y="235">証明の進め方</text>
+  <text class="s" x="12" y="255">誰が証明を探すか</text>
+  <rect class="chip" x="178" y="215" width="122" height="48" rx="8"/>
+  <text class="c" x="239" y="244">自動定理証明</text>
+  <rect class="pick" x="310" y="215" width="152" height="48" rx="8"/>
+  <text class="c b t-pick" x="386" y="235">対話型定理証明</text>
+  <text class="c s t-pick" x="386" y="254">Lean はこの方式</text>
+  <rect class="more" x="654" y="215" width="54" height="48" rx="8"/>
+  <text class="c s" x="681" y="244">ほか</text>
+  <line class="sep" x1="10" y1="271" x2="710" y2="271"/>
+
+  <!-- 数学の基礎 -->
+  <text class="b" x="12" y="301">数学の基礎</text>
+  <text class="s" x="12" y="321">対象を何で表すか</text>
+  <rect class="chip" x="178" y="281" width="166" height="48" rx="8"/>
+  <text class="c" x="261" y="310">集合論（ZFC など）</text>
+  <rect class="chip" x="354" y="281" width="106" height="48" rx="8"/>
+  <text class="c" x="407" y="310">単純型理論</text>
+  <rect class="pick" x="470" y="281" width="132" height="48" rx="8"/>
+  <text class="c b t-pick" x="536" y="301">依存型理論</text>
+  <text class="c s t-pick" x="536" y="320">Lean の基礎</text>
+  <rect class="more" x="654" y="281" width="54" height="48" rx="8"/>
+  <text class="c s" x="681" y="310">ほか</text>
+
+  <!-- 凡例 -->
+  <rect class="pick" x="12" y="354" width="26" height="18" rx="5"/>
+  <text class="s" x="46" y="368">Lean と本書での選択</text>
+  <rect class="more" x="216" y="354" width="26" height="18" rx="5"/>
+  <text class="s" x="250" y="368">ここに挙げたもののほかにも，選択肢がある</text>
+  <text class="s" x="12" y="394"><tspan class="math" style="font-size: 16px">⊂</tspan>　右のほうが，書ける式や，証明できる命題が多い</text>
+</svg>

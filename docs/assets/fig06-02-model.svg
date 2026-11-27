@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 344" role="img" aria-labelledby="title desc">
+  <title id="title">集合論の中のモデルによる無矛盾性の示し方</title>
+  <desc id="desc">Lean の論理の型を集合に，式をその集合の要素に解釈する図．命題は空集合か 1 点だけの集合に，False は空集合に解釈される．空集合に要素はないので，仮定なしに False を型としてもつ式は存在しない．この議論は，規則と 3 つの公理がモデルで成り立つことと，モデルを作る集合論が無矛盾であることを前提とする．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .h { font-size: 18px; font-weight: 700; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; }
+    .syn { fill: #f3f8ff; stroke: #1f5fbf; stroke-width: 2.5; }
+    .sem { fill: #eef8f6; stroke: #0f766e; stroke-width: 2; }
+    .t-syn { fill: #1f5fbf; }
+    .t-sem { fill: #0f766e; }
+    .t-ng { fill: #c62828; }
+    .bridge { stroke: #4a4f57; stroke-width: 2; }
+    .hl { fill: #fdecea; stroke: #c62828; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a4f57"/>
+    </marker>
+  </defs>
+
+  <!-- Lean の論理 -->
+  <rect class="syn" x="10" y="10" width="290" height="236" rx="14"/>
+  <text class="h t-syn" x="28" y="42">Lean の論理</text>
+  <text class="s" x="28" y="66">型と式．カーネルが検査する</text>
+
+  <!-- 集合論の中のモデル -->
+  <rect class="sem" x="420" y="10" width="290" height="236" rx="14"/>
+  <text class="h t-sem" x="438" y="42">集合論の中のモデル</text>
+  <text class="s" x="438" y="66">集合と要素．意味を与える</text>
+
+  <!-- False の行を強調 -->
+  <rect class="hl" x="20" y="198" width="270" height="34" rx="8"/>
+  <rect class="hl" x="430" y="198" width="270" height="34" rx="8"/>
+
+  <!-- 対応 -->
+  <text class="c b" x="360" y="88">解釈する</text>
+
+  <text x="34" y="110">型 <tspan class="code b" dx="6">T</tspan></text>
+  <line class="bridge" x1="308" y1="105" x2="412" y2="105" marker-end="url(#a)"/>
+  <text x="444" y="110">集合</text>
+
+  <text x="34" y="146">式 <tspan class="code b" dx="6">t : T</tspan></text>
+  <line class="bridge" x1="308" y1="141" x2="412" y2="141" marker-end="url(#a)"/>
+  <text x="444" y="146">その集合の要素</text>
+
+  <text x="34" y="182">命題 <tspan class="code b" dx="6">P</tspan></text>
+  <line class="bridge" x1="308" y1="177" x2="412" y2="177" marker-end="url(#a)"/>
+  <text x="444" y="182">空集合か，1 点だけの集合</text>
+
+  <text class="code b" x="34" y="220">False</text>
+  <line class="bridge" x1="308" y1="215" x2="412" y2="215" marker-end="url(#a)"/>
+  <text class="b" x="444" y="220">空集合</text>
+
+  <!-- 結論 -->
+  <text class="c b" x="360" y="280">空集合に要素はない．だから，仮定なしに <tspan class="code t-ng">False</tspan> を型としてもつ式は存在しない</text>
+  <text class="c s" x="360" y="308">前提：規則と 3 つの公理がモデルで成り立つこと．モデルを作る集合論</text>
+  <text class="c s" x="360" y="328">（ZFC に到達不能基数を加えたもの）が無矛盾であること</text>
+</svg>

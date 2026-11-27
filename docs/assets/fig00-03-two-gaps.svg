@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 206" role="img" aria-labelledby="title desc">
+  <title id="title">Lean が保証する範囲と，人間が確かめる範囲</title>
+  <desc id="desc">意図した数学，Lean の主張と定義，Lean の証明の 3 つを並べた図．主張と証明の間は Lean が検査する．意図した数学と Lean の主張の間は，人間が読んで確かめる．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .h { font-size: 17px; font-weight: 700; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .plain { fill: #f6f7f9; stroke: #9aa1ab; stroke-width: 1.5; }
+    .untrust { fill: #fbf1dc; stroke: #b98400; stroke-width: 2; stroke-dasharray: 7 5; }
+    .human { fill: #f3ecfc; stroke: #7b3fc4; stroke-width: 2; }
+    .t-trust { fill: #1f5fbf; font-weight: 700; }
+    .t-human { fill: #6a2fb0; font-weight: 700; }
+  </style>
+  <defs>
+    <marker id="a-trust" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/>
+    </marker>
+    <marker id="a-human" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7b3fc4"/>
+    </marker>
+  </defs>
+
+  <!-- 3 つの箱 -->
+  <rect class="plain" x="10" y="34" width="190" height="84" rx="10"/>
+  <text class="c h" x="105" y="70">意図した数学</text>
+  <text class="c s" x="105" y="96">論文，教科書，頭の中</text>
+
+  <rect class="human" x="265" y="34" width="190" height="84" rx="10"/>
+  <text class="c h" x="360" y="70">Lean の主張と定義</text>
+  <text class="c s" x="360" y="96">短い．人間が読む</text>
+
+  <rect class="untrust" x="520" y="34" width="190" height="84" rx="10"/>
+  <text class="c h" x="615" y="70">Lean の証明</text>
+  <text class="c s" x="615" y="96">長くても，読まなくてよい</text>
+
+  <!-- 左の隙間：人間 -->
+  <line x1="206" y1="76" x2="259" y2="76" stroke="#7b3fc4" stroke-width="2.5" stroke-dasharray="5 4" marker-start="url(#a-human)" marker-end="url(#a-human)"/>
+  <text class="c t-human" x="232" y="62" style="font-size: 22px">？</text>
+
+  <!-- 右の隙間：Lean -->
+  <line x1="461" y1="76" x2="514" y2="76" stroke="#1f5fbf" stroke-width="3" marker-start="url(#a-trust)" marker-end="url(#a-trust)"/>
+  <path d="M478,53 l7,8 l13,-16" fill="none" stroke="#1f5fbf" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 担当 -->
+  <path d="M105,126 v12 h246 v-12" fill="none" stroke="#7b3fc4" stroke-width="2"/>
+  <text class="c t-human" x="228" y="164">人間が読んで確かめる</text>
+  <text class="c s" x="228" y="188">Lean には判定できない</text>
+
+  <path d="M369,126 v12 h246 v-12" fill="none" stroke="#1f5fbf" stroke-width="2"/>
+  <text class="c t-trust" x="492" y="164">Lean が検査する</text>
+  <text class="c s" x="492" y="188">カーネルが機械的に保証する</text>
+
+  <!-- 見出し -->
+  <text class="c s" x="232" y="20">主張は意図どおりか</text>
+  <text class="c s" x="487" y="20">証明は主張を導くか</text>
+</svg>

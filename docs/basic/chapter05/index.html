@@ -1,0 +1,2091 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="コードで数学を検証する　実践Lean言語入門　Mathlibと生成AIで進める定理証明（出版前のドラフト）">
+      
+      
+      
+        <link rel="canonical" href="https://shosonoda.github.io/book2026lean-draft/basic/chapter05/">
+      
+      
+        <link rel="prev" href="../chapter04/">
+      
+      
+        <link rel="next" href="../chapter06/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>5. Lean プロジェクトの作り方 - 実践Lean言語入門（ドラフト）</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/print.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#5-lean" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="../.." title="実践Lean言語入門（ドラフト）" class="md-header__button md-logo" aria-label="実践Lean言語入門（ドラフト）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            実践Lean言語入門（ドラフト）
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              5. Lean プロジェクトの作り方
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="検索" placeholder="検索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="検索">
+        
+        <button type="reset" class="md-search__icon md-icon" title="クリア" aria-label="クリア" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            検索を初期化
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="実践Lean言語入門（ドラフト）" class="md-nav__button md-logo" aria-label="実践Lean言語入門（ドラフト）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    実践Lean言語入門（ドラフト）
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    トップ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../preface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    まえがき
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基礎編
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    基礎編
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter00/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0. 導入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 基本構文
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. プログラミング言語としての Lean
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. タクティクを用いた証明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Mathlib の使い方
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Lean プロジェクトの作り方
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Lean プロジェクトの作り方
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#51" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 プロジェクトの中身
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 3 つの道具
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 既存のプロジェクトを開く
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3 既存のプロジェクトを開く">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        取得とビルド
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        エディタで開く
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 新しいプロジェクトを作る
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.4 新しいプロジェクトを作る">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mathlib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathlib を使うプロジェクト
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mathlib_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathlib を使わないプロジェクト
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#55" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 複数のファイルに分ける
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.5 複数のファイルに分ける">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        モジュールとファイル
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例：3 つのファイルに分ける
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        import の規則
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        モジュールと名前空間
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        分け方の指針
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#56" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 バージョンを固定する
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.6 バージョンを固定する">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        バージョンを固定する理由
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lean-mathlib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lean と Mathlib のバージョンの対応
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        バージョンを更新する
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#57-lake" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 Lake の基本操作
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#58" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8 よくある失敗と警告
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        演習問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Lean の仕組み
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 生成 AI と進める形式化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    実践編
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    実践編
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 高校数学を証明する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. 数を定義する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. 集合と位相
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. 微分積分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. 線形代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. 代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. 確率
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. AI と進める形式化の実際
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    付録
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    付録
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendix/appendixA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A. Mathlib の概観
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendix/appendixB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    B. Mathlib に何があるかを調べる
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    参考文献
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../print_page/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    印刷用ページ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#51" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 プロジェクトの中身
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 3 つの道具
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 既存のプロジェクトを開く
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3 既存のプロジェクトを開く">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        取得とビルド
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        エディタで開く
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 新しいプロジェクトを作る
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.4 新しいプロジェクトを作る">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mathlib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathlib を使うプロジェクト
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mathlib_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathlib を使わないプロジェクト
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#55" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 複数のファイルに分ける
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.5 複数のファイルに分ける">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        モジュールとファイル
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例：3 つのファイルに分ける
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#import" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        import の規則
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        モジュールと名前空間
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        分け方の指針
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#56" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 バージョンを固定する
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.6 バージョンを固定する">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        バージョンを固定する理由
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lean-mathlib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lean と Mathlib のバージョンの対応
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        バージョンを更新する
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#57-lake" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 Lake の基本操作
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#58" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8 よくある失敗と警告
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        演習問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="5-lean">第 5 章　Lean プロジェクトの作り方<a class="headerlink" href="#5-lean" title="Permanent link">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">この章で学ぶ内容</p>
+<p>この章では Lean のファイルをプロジェクトとして管理する方法を説明します．
+ここまでの章では 1 つのファイルの中で証明を書いてきました．
+論文 1 本分の証明を形式化するには，定義と定理を複数のファイルに分ける必要があります．
+はじめに，プロジェクトを構成するファイルと，プロジェクトを扱う道具を確認します．
+次に，既存のプロジェクトを開く手順と，新しいプロジェクトを作る手順を説明します．
+続いて，証明を複数のファイルに分ける方法を説明します．
+最後に，Lean と Mathlib のバージョンを固定して，証明の再現性を保つ方法を説明します．
+この章のコマンドは Lean 4.35.0 で動作を確認しています．</p>
+</div>
+<h2 id="51">5.1　プロジェクトの中身<a class="headerlink" href="#51" title="Permanent link">&para;</a></h2>
+<p>Lean のファイルは，通常，<strong>プロジェクト</strong>の中に置きます．
+プロジェクトは Lean のソースファイルと，それらをビルドするための設定をまとめたディレクトリです．
+Mathlib を使うプロジェクトは，次のような構成をしています．</p>
+<div class="language-text highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>my_project/
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  lean-toolchain        使用する Lean の版
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  lakefile.toml         プロジェクトの設定と，依存するライブラリ
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>  lake-manifest.json    依存するライブラリの正確な版
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>  MyProject.lean        ルートモジュール
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>  MyProject/            ソースファイルを置くディレクトリ
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    Basic.lean
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>  .lake/                取得したライブラリと，ビルドの生成物
+</code></pre></div>
+<p>各ファイルの役割は次のとおりです．</p>
+<ul>
+<li><code>lean-toolchain</code> は，このプロジェクトが使う Lean のバージョンを 1 行で指定します．</li>
+<li><code>lakefile.toml</code> はプロジェクトの名前，依存するライブラリ，ビルドの対象を記述します．</li>
+<li><code>lake-manifest.json</code> は依存するライブラリの正確なバージョンを記録します．このファイルは自動的に生成されます．</li>
+<li><code>MyProject.lean</code> はプロジェクトのほかのファイルを読み込むファイルです．このファイルを<strong>ルートモジュール</strong>と呼びます．</li>
+<li><code>.lake/</code> は取得した Mathlib と，ビルドで生成されたファイルを格納します．</li>
+</ul>
+<p><code>.lake/</code> 以外のファイルは，Git などのバージョン管理の対象にします．
+<code>.lake/</code> は他のファイルから再生成できるので，バージョン管理の対象にしません．</p>
+<h2 id="52-3">5.2　3 つの道具<a class="headerlink" href="#52-3" title="Permanent link">&para;</a></h2>
+<p>プロジェクトを扱うときには，3 つのプログラムを使います．</p>
+<p><strong>表 5.1</strong>　Lean の道具</p>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>elan</code></td>
+<td>Lean のバージョンを管理する．<code>lean-toolchain</code> に書かれたバージョンの Lean を，自動的に取得して切り替える</td>
+</tr>
+<tr>
+<td><code>lean</code></td>
+<td>Lean 本体．ファイルを読み，証明を検査する</td>
+</tr>
+<tr>
+<td><code>lake</code></td>
+<td>ビルドツール．プロジェクトの作成，ライブラリの取得，ビルドを行う</td>
+</tr>
+</tbody>
+</table>
+<p>第 0 章の手順で Lean をインストールすると，3 つとも使えるようになります．
+利用者が直接実行するのは，ほとんどの場合 <code>lake</code> です．</p>
+<p>現在のディレクトリで使われる Lean のバージョンは，次のコマンドで確かめられます．</p>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>lean<span class="w"> </span>--version
+</code></pre></div>
+<div class="language-text highlight"><span class="filename">出力</span><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+</code></pre></div>
+<p>出力の細部は計算機の種類によって異なります．</p>
+<h2 id="53">5.3　既存のプロジェクトを開く<a class="headerlink" href="#53" title="Permanent link">&para;</a></h2>
+<p>最初に行うことが多いのは，他の人が作ったプロジェクトを開くことです．</p>
+<h3 id="_1">取得とビルド<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<p>GitHub で公開されているプロジェクトは，次の手順で取得してビルドします．</p>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/OWNER/REPOSITORY.git
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">cd</span><span class="w"> </span>REPOSITORY
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>lake<span class="w"> </span>exe<span class="w"> </span>cache<span class="w"> </span>get
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>lake<span class="w"> </span>build
+</code></pre></div>
+<p>各コマンドの役割は次のとおりです．</p>
+<ol>
+<li><code>git clone</code> はプロジェクトを手元に複製します．</li>
+<li><code>cd</code> はプロジェクトのディレクトリに移動します．以降のコマンドは，<code>lakefile.toml</code> があるディレクトリで実行します．</li>
+<li><code>lake exe cache get</code> は Mathlib のビルド済みファイルを取得します．</li>
+<li><code>lake build</code> はプロジェクトをビルドします．ビルドの過程で，すべての証明が検査されます．</li>
+</ol>
+<p>3 のコマンドを初めて実行すると，<code>elan</code> が必要なバージョンの Lean を取得し，<code>lake</code> が Mathlib のソースコードを取得します．
+その後，Mathlib のビルド済みファイルがダウンロードされます．</p>
+<div class="admonition warning">
+<p class="admonition-title">Mathlib は必ずビルド済みファイルを取得する</p>
+<p><code>lake exe cache get</code> を実行せずに <code>lake build</code> を実行すると，Mathlib 全体を手元でビルドしはじめます．
+Mathlib 全体のビルドには，数時間かかります．
+ビルドが Mathlib のファイルを 1 つずつ処理しはじめたら，中断して <code>lake exe cache get</code> を実行してください．</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">ディスクの空き容量</p>
+<p>Mathlib を使うプロジェクトの <code>.lake/</code> は，約 7 GB の容量を占めます（Mathlib v4.35.0 での実測値）．
+プロジェクトごとに同じ容量が必要です．</p>
+</div>
+<h3 id="_2">エディタで開く<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>VS Code でプロジェクトを開くときには，<code>lakefile.toml</code> があるディレクトリを開きます．
+ソースファイルを単独で開いたり，下位のディレクトリを開いたりすると，Lean は依存するライブラリを見つけられません．</p>
+<h2 id="54">5.4　新しいプロジェクトを作る<a class="headerlink" href="#54" title="Permanent link">&para;</a></h2>
+<h3 id="mathlib">Mathlib を使うプロジェクト<a class="headerlink" href="#mathlib" title="Permanent link">&para;</a></h3>
+<p>Mathlib を使うプロジェクトは，次のコマンドで作ります．</p>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>lake<span class="w"> </span>new<span class="w"> </span>my_project<span class="w"> </span>math
+</code></pre></div>
+<p><code>my_project</code> はプロジェクトの名前です．
+最後の <code>math</code> は Mathlib を使うプロジェクトのひな形を指定しています．
+このコマンドは <code>my_project/</code> というディレクトリを作り，5.1 節のファイル一式を生成します．
+さらに，Mathlib のソースコードとビルド済みファイルの取得まで，自動的に行います．</p>
+<p>生成された <code>lakefile.toml</code> は次のようになっています．</p>
+<div class="language-toml highlight"><span class="filename">lakefile.toml</span><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;my_project&quot;</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;0.1.0&quot;</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">keywords</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;math&quot;</span><span class="p">]</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">defaultTargets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;MyProject&quot;</span><span class="p">]</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="k">[leanOptions]</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="n">pp</span><span class="p">.</span><span class="n">unicode</span><span class="p">.</span><span class="n">fun</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="c1"># pretty-prints `fun a ↦ b`</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="n">relaxedAutoImplicit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="n">weak</span><span class="p">.</span><span class="n">linter</span><span class="p">.</span><span class="n">mathlibStandardSet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="n">maxSynthPendingDepth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="k">[[require]]</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;mathlib&quot;</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="n">scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;leanprover-community&quot;</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="n">rev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;v4.35.0&quot;</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="k">[[lean_lib]]</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;MyProject&quot;</span>
+</code></pre></div>
+<ul>
+<li><code>[[require]]</code> の部分は依存するライブラリの指定です．ここでは，Mathlib の <code>v4.35.0</code> を指定しています．</li>
+<li><code>[[lean_lib]]</code> の部分は，このプロジェクトが提供するライブラリの指定です．<code>name = "MyProject"</code> は，ルートモジュールが <code>MyProject.lean</code> であることを意味します．</li>
+<li><code>[leanOptions]</code> の部分は Lean の動作の設定です．</li>
+</ul>
+<p>プロジェクトを作ったら，ビルドできることを確かめます．</p>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">cd</span><span class="w"> </span>my_project
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>lake<span class="w"> </span>build
+</code></pre></div>
+<div class="language-text highlight"><span class="filename">出力</span><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Build completed successfully (4 jobs).
+</code></pre></div>
+<h3 id="mathlib_1">Mathlib を使わないプロジェクト<a class="headerlink" href="#mathlib_1" title="Permanent link">&para;</a></h3>
+<p>最後の <code>math</code> を省くと，Mathlib を使わないプロジェクトが作られます．</p>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>lake<span class="w"> </span>new<span class="w"> </span>my_project
+</code></pre></div>
+<p>本書では Mathlib を使うプロジェクトだけを扱います．</p>
+<h2 id="55">5.5　複数のファイルに分ける<a class="headerlink" href="#55" title="Permanent link">&para;</a></h2>
+<h3 id="_3">モジュールとファイル<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>Lean のソースファイル 1 つを，<strong>モジュール</strong>（module）と呼びます．
+モジュールの名前は，プロジェクトのルートからのファイルの位置で決まります．</p>
+<p><strong>表 5.2</strong>　ファイルとモジュール名の対応</p>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>モジュール名</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MyProject.lean</code></td>
+<td><code>MyProject</code></td>
+</tr>
+<tr>
+<td><code>MyProject/Basic.lean</code></td>
+<td><code>MyProject.Basic</code></td>
+</tr>
+<tr>
+<td><code>MyProject/Analysis/Limit.lean</code></td>
+<td><code>MyProject.Analysis.Limit</code></td>
+</tr>
+</tbody>
+</table>
+<p>ディレクトリの区切りが，モジュール名のピリオドに対応します．</p>
+<p>他のモジュールの定義や定理を使うには，ファイルの先頭に <code>import</code> を書きます．
+これまで書いてきた <code>import Mathlib</code> は，Mathlib のルートモジュールを読み込む指示でした．</p>
+<h3 id="3">例：3 つのファイルに分ける<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<p>偶数についての定義と定理を，3 つのファイルに分けます．</p>
+<div class="language-text highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>my_project/
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>  MyProject.lean
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>  MyProject/
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    Defs.lean
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    Lemmas.lean
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    Main.lean
+</code></pre></div>
+<p><code>Defs.lean</code> には定義だけを書きます．</p>
+<div class="language-lean highlight"><span class="filename">MyProject/Defs.lean</span><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="sd">/-- 自然数 `n` が偶数である． -/</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="kd">def</span><span class="w"> </span><span class="n">IsEven</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">  </span><span class="bp">∃</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">k</span>
+</code></pre></div>
+<p><code>Lemmas.lean</code> には補題を書きます．
+先頭で <code>MyProject.Defs</code> を読み込みます．</p>
+<div class="language-lean highlight"><span class="filename">MyProject/Lemmas.lean</span><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">MyProject.Defs</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">isEven_double</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">IsEven</span><span class="w"> </span><span class="o">(</span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">  </span><span class="o">⟨</span><span class="n">n</span><span class="o">,</span><span class="w"> </span><span class="n">rfl</span><span class="o">⟩</span>
+</code></pre></div>
+<p><code>Main.lean</code> には主定理を書きます．</p>
+<div class="language-lean highlight"><span class="filename">MyProject/Main.lean</span><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">MyProject.Lemmas</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">isEven_six</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">IsEven</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">  </span><span class="n">isEven_double</span><span class="w"> </span><span class="mi">3</span>
+</code></pre></div>
+<p>ルートモジュール <code>MyProject.lean</code> には，すべてのモジュールの <code>import</code> を並べます．</p>
+<div class="language-lean highlight"><span class="filename">MyProject.lean</span><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">MyProject.Defs</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="kn">import</span><span class="w"> </span><span class="n">MyProject.Lemmas</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="kn">import</span><span class="w"> </span><span class="n">MyProject.Main</span>
+</code></pre></div>
+<p><code>lake build</code> はルートモジュールと，そこから読み込まれるすべてのモジュールをビルドします．</p>
+<h3 id="import"><code>import</code> の規則<a class="headerlink" href="#import" title="Permanent link">&para;</a></h3>
+<p><code>import</code> について，次の 4 点を覚えておいてください．
+1・2・4 は，本書の書き方と，<code>lake new</code> が作る設定での規則です．
+5.8 節で触れる新しいモジュール形式や，設定を変えたプロジェクトでは，異なることがあります．</p>
+<ol>
+<li><code>import</code> はファイルの先頭に書きます．本書の書き方では，<code>import</code> の前に書けるのは注釈だけです．新しいモジュール形式では，<code>import</code> の前に <code>module</code> という語を置きます．</li>
+<li><code>import</code> は推移的です．<code>Main.lean</code> は <code>MyProject.Lemmas</code> だけを読み込んでいますが，<code>Lemmas.lean</code> が読み込んでいる <code>MyProject.Defs</code> と <code>Mathlib</code> の内容も使えます．</li>
+<li><code>import</code> は循環できません．<code>A</code> が <code>B</code> を読み込み，<code>B</code> が <code>A</code> を読み込むことはできません．定義を先に，それを使う定理を後に置く順序が，ファイルの間でも必要です．</li>
+<li>ルートモジュールから読み込まれないファイルは，<code>lake build</code> でビルドされません．新しいファイルを追加したら，ルートモジュールに <code>import</code> を追加してください．追加を忘れると，そのファイルに誤りがあっても，<code>lake build</code> は成功してしまいます．</li>
+</ol>
+<p>上の例のモジュールが互いに読み込む関係を，図 5.1 に示します．
+図の <code>MyProject.Draft</code> は，規則 4 を説明するために書き加えたモジュールです．
+どのモジュールからも読み込まれていないので，<code>lake build</code> の対象になりません．</p>
+<p><img alt="モジュールの読み込みの関係と，lake build がビルドする範囲を示した図" src="../../assets/fig05-01-import-graph.svg" /></p>
+<p><strong>図 5.1</strong>　モジュールの読み込みの関係</p>
+<h3 id="_4">モジュールと名前空間<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>モジュールと，第 2 章で説明した名前空間とは，別の仕組みです．</p>
+<ul>
+<li>モジュールはファイルを単位とする，読み込みの単位です．</li>
+<li>名前空間は名前の接頭辞を整理する仕組みです．</li>
+</ul>
+<p><code>MyProject/Defs.lean</code> で定義した <code>IsEven</code> の名前は，<code>MyProject.Defs.IsEven</code> ではなく <code>IsEven</code> です．
+名前に接頭辞を付けたいときには，ファイルの中で <code>namespace</code> を使います．
+1 つのファイルの中に複数の名前空間を置くことも，複数のファイルに同じ名前空間の定義を置くこともできます．</p>
+<h3 id="_5">分け方の指針<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>ファイルの分け方に決まりはありませんが，次の指針が役に立ちます．</p>
+<ul>
+<li>定義と定理を分ける．主定理の主張を理解するために読む必要があるのは，定義のファイルと主定理の主張だけです．定義のファイルを短く保つと，他の人が形式化の内容を確認しやすくなります．</li>
+<li>主定理を 1 つのファイルにまとめる．論文の定理に対応する主張を 1 か所に集めておくと，「何が証明されたか」が一目で分かります．</li>
+<li>一般的な補題を分ける．特定の論文に依存しない補題は，別のファイルに置きます．そのような補題は，後で Mathlib に提供できる可能性があります．</li>
+</ul>
+<p>ファイルを分けると，ビルドの時間も短くなります．
+<code>lake build</code> は変更されたファイルと，そのファイルに依存するファイルだけを再びビルドします．
+1 つの大きなファイルにすべてを書くと，1 行の変更のたびに全体が検査し直されます．</p>
+<h2 id="56">5.6　バージョンを固定する<a class="headerlink" href="#56" title="Permanent link">&para;</a></h2>
+<h3 id="_6">バージョンを固定する理由<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>Lean と Mathlib は，活発に開発が続いています．
+Mathlib では，定理の名前が変わったり，定義が変更されたりすることが日常的にあります．
+あるバージョンで検査を通った証明が，別のバージョンでは通らないことが，よくあります．
+そのため，形式化の成果を公開するときには，使用した Lean と Mathlib のバージョンを固定します．</p>
+<p>バージョンは次の 3 つのファイルで固定されます．</p>
+<p><strong>表 5.3</strong>　バージョンを固定するファイル</p>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>固定するもの</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lean-toolchain</code></td>
+<td>Lean のバージョン</td>
+<td><code>leanprover/lean4:v4.35.0</code></td>
+</tr>
+<tr>
+<td><code>lakefile.toml</code></td>
+<td>依存するライブラリのバージョンの指定</td>
+<td><code>rev = "v4.35.0"</code></td>
+</tr>
+<tr>
+<td><code>lake-manifest.json</code></td>
+<td>依存するライブラリの正確なコミット</td>
+<td>自動生成</td>
+</tr>
+</tbody>
+</table>
+<p>この 3 つのファイルをバージョン管理の対象にしておけば，他の人が同じバージョンでプロジェクトをビルドできます．</p>
+<h3 id="lean-mathlib">Lean と Mathlib のバージョンの対応<a class="headerlink" href="#lean-mathlib" title="Permanent link">&para;</a></h3>
+<p>Mathlib の各バージョンは，特定のバージョンの Lean を前提にしています．
+Lean のバージョンと Mathlib のバージョンが対応していないと，ビルドは失敗します．
+Lean の正式版 <code>v4.35.0</code> に対しては，Mathlib にも <code>v4.35.0</code> というタグが用意されています．
+<code>lean-toolchain</code> のバージョンと，<code>lakefile.toml</code> の <code>rev</code> のバージョンを一致させてください．</p>
+<h3 id="_7">バージョンを更新する<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>プロジェクトのバージョンを上げるには，次の手順をとります．</p>
+<ol>
+<li><code>lean-toolchain</code> のバージョンを書き換える．</li>
+<li><code>lakefile.toml</code> の <code>rev</code> を対応する Mathlib のバージョンに書き換える．</li>
+<li><code>lake update</code> を実行する．</li>
+<li><code>lake build</code> を実行し，通らなくなった証明を直す．</li>
+</ol>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>lake<span class="w"> </span>update
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>lake<span class="w"> </span>build
+</code></pre></div>
+<p><code>lake update</code> は <code>lakefile.toml</code> の指定に従って依存するライブラリを取得し直し，<code>lake-manifest.json</code> を書き換えます．
+Mathlib のビルド済みファイルも，このときに取得されます．</p>
+<p><code>lake update</code> は意図せずに実行しないよう注意してください．
+<code>rev</code> にバージョンを指定していないプロジェクトで <code>lake update</code> を実行すると，Mathlib が最新版に更新されます．
+その結果，それまで通っていた証明が通らなくなることがあります．
+<code>lake update</code> を実行する前に，プロジェクトの状態をバージョン管理に記録しておくことを勧めます．</p>
+<p>本書のコードは Lean <code>v4.35.0</code> と Mathlib <code>v4.35.0</code> で検査しています．
+本書のコードが手元で通らないときには，まず <code>lean-toolchain</code> の内容を確かめてください．</p>
+<h2 id="57-lake">5.7　Lake の基本操作<a class="headerlink" href="#57-lake" title="Permanent link">&para;</a></h2>
+<p>よく使う <code>lake</code> のコマンドを，表 5.4 にまとめます．
+どのコマンドも，<code>lakefile.toml</code> があるディレクトリで実行します．</p>
+<p><strong>表 5.4</strong>　Lake のコマンド</p>
+<table>
+<thead>
+<tr>
+<th>コマンド</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lake new 名前 math</code></td>
+<td>Mathlib を使うプロジェクトを新しく作る</td>
+</tr>
+<tr>
+<td><code>lake build</code></td>
+<td>プロジェクト全体をビルドする</td>
+</tr>
+<tr>
+<td><code>lake build MyProject.Lemmas</code></td>
+<td>指定したモジュールと，その依存先だけをビルドする</td>
+</tr>
+<tr>
+<td><code>lake lean MyProject/Main.lean</code></td>
+<td>1 つのファイルを検査する．生成物は保存しない</td>
+</tr>
+<tr>
+<td><code>lake exe cache get</code></td>
+<td>Mathlib のビルド済みファイルを取得する</td>
+</tr>
+<tr>
+<td><code>lake update</code></td>
+<td>依存するライブラリを取得し直し，<code>lake-manifest.json</code> を更新する</td>
+</tr>
+<tr>
+<td><code>lake clean</code></td>
+<td>このプロジェクトのビルドの生成物を削除する</td>
+</tr>
+</tbody>
+</table>
+<p><code>lake build</code> の出力には，警告とエラーが表示されます．
+証明に <code>sorry</code> が残っていると，次の警告が出ます．</p>
+<div class="language-text highlight"><span class="filename">出力</span><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>warning: MyProject/Main.lean:3:8: declaration uses `sorry`
+</code></pre></div>
+<p><code>lake build</code> が成功しても，この警告が出ている定理は証明されていません．
+形式化が完成したかどうかを判断するときには，ビルドの成功だけでなくこの警告がないことを確かめてください．</p>
+<h2 id="58">5.8　よくある失敗と警告<a class="headerlink" href="#58" title="Permanent link">&para;</a></h2>
+<p>プロジェクトの操作でよくある失敗を挙げます．</p>
+<p><strong>ビルドが終わらない．</strong>
+Mathlib のビルド済みファイルを取得していません．
+ビルドを中断して，<code>lake exe cache get</code> を実行してください．</p>
+<p><strong><code>import Mathlib</code> でエラーになる．</strong>
+VS Code で開いているディレクトリが，プロジェクトのルートではない可能性があります．
+<code>lakefile.toml</code> があるディレクトリを開き直してください．</p>
+<p><strong><code>lake update</code> の後，証明が通らなくなった．</strong>
+Mathlib のバージョンが変わりました．
+<code>lake-manifest.json</code> をバージョン管理で元に戻し，<code>lake exe cache get</code> を実行すると，以前のバージョンに戻ります．</p>
+<p><strong>ファイルを追加したのに，エラーが報告されない．</strong>
+追加したファイルがルートモジュールから読み込まれていません．
+ルートモジュールに <code>import</code> を追加してください．</p>
+<p><strong>ディスクの空き容量が足りない．</strong>
+不要になったプロジェクトは，ディレクトリごと削除して構いません．
+<code>.lake/</code> だけを削除した場合には，<code>lake exe cache get</code> で再び取得できます．</p>
+<p>Lean 4.35.0 で新しく作ったプロジェクトでは，次の 2 種類の警告が出ることがあります．
+どちらの警告も，証明の正しさには影響しません．</p>
+<p><strong>モジュールシステムに関する警告．</strong>
+<code>import Mathlib</code> と書いたファイルをビルドすると，次の警告が出ます．</p>
+<div class="language-text highlight"><span class="filename">出力</span><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>warning: MyProject/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+</code></pre></div>
+<p>Lean にはモジュールごとに公開する範囲を細かく制御する，新しい仕組みが導入されています．
+この警告はその仕組みを使うことを勧めるものです．
+本書のコードはこの仕組みを使わない従来の書き方をしています．</p>
+<p><strong>書式に関する警告．</strong>
+<code>lake new 名前 math</code> で作ったプロジェクトでは，Mathlib 自身の開発で使われている書式の検査が有効になっています．
+そのため，ファイルの先頭に著作権表示がない，といった警告が出ます．
+この検査を止めるには，<code>lakefile.toml</code> の <code>[leanOptions]</code> に次の 1 行を加えます．</p>
+<div class="language-toml highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">weak</span><span class="p">.</span><span class="n">linter</span><span class="p">.</span><span class="n">style</span><span class="p">.</span><span class="n">header</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
+</code></pre></div>
+<p>困ったときには，次のコマンドで状況を確かめてください．</p>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nb">pwd</span><span class="w">                  </span><span class="c1"># 現在のディレクトリ</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>ls<span class="w">                   </span><span class="c1"># lakefile.toml があるか</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>cat<span class="w"> </span>lean-toolchain<span class="w">   </span><span class="c1"># Lean の版</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>lake<span class="w"> </span>build<span class="w">           </span><span class="c1"># エラーメッセージ</span>
+</code></pre></div>
+<h2 id="_8">演習問題<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p><strong>演習 5.1</strong>　ディスクの空き容量を確かめたうえで，<code>lake new</code> で Mathlib を使うプロジェクトを作り，<code>lake build</code> が成功することを確かめてください．</p>
+<p><strong>演習 5.2</strong>　作ったプロジェクトの <code>lean-toolchain</code>，<code>lakefile.toml</code>，<code>lake-manifest.json</code> を開いてください．Lean のバージョンと，Mathlib のバージョンが，それぞれどこに書かれているかを確かめてください．</p>
+<p><strong>演習 5.3</strong>　5.5 節の 3 つのファイルを作り，ルートモジュールに <code>import</code> を追加して，<code>lake build</code> が成功することを確かめてください．</p>
+<p><strong>演習 5.4</strong>　演習 5.3 のプロジェクトで，<code>Main.lean</code> の証明を <code>sorry</code> に書き換えてください．<code>lake build</code> の出力がどう変わるかを確かめてください．</p>
+<p><strong>演習 5.5</strong>　演習 5.3 のプロジェクトで，ルートモジュールから <code>import MyProject.Main</code> の行を削除してください．その後，<code>Main.lean</code> の証明をわざと誤ったものに書き換えて，<code>lake build</code> を実行してください．エラーが報告されるかどうかを確かめ，理由を説明してください．</p>
+<p><strong>演習 5.6</strong>　第 3 章の <code>ConvergesTo</code> の定義と，定理 <code>convergesTo_const</code>，<code>convergesTo_add</code> を，定義のファイルと定理のファイルに分けて，自分のプロジェクトに書き写してください．</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../chapter04/" class="md-footer__link md-footer__link--prev" aria-label="前: 4. Mathlib の使い方">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                4. Mathlib の使い方
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../chapter06/" class="md-footer__link md-footer__link--next" aria-label="次: 6. Lean の仕組み">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                6. Lean の仕組み
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.sections", "navigation.top", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

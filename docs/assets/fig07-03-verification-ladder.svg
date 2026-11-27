@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 282" role="img" aria-labelledby="title desc">
+  <title id="title">検証の 4 つの段階と，人間の確認</title>
+  <desc id="desc">検証の段階を階段として描いた図．下から順に，lake build，#print axioms，lake check，lake comparator の 4 段を機械が確かめる．その上の最後の 1 段，主張と定義が意図した数学であるかどうかは，人間が確かめる．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .d { font-size: 14.5px; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; font-size: 14px; font-weight: 700; }
+    .step { fill: #e8f0fc; stroke: #1f5fbf; stroke-width: 2; }
+    .human { fill: #f3ecfc; stroke: #7b3fc4; stroke-width: 2.5; }
+    .t-trust { fill: #1f5fbf; }
+    .t-human { fill: #6a2fb0; }
+  </style>
+
+  <!-- 人間の 1 段 -->
+  <rect class="human" x="330" y="10" width="380" height="46" rx="8"/>
+  <text class="b t-human" x="346" y="39">人間</text>
+  <text class="d" x="396" y="39">主張と定義が，意図した数学か</text>
+  <text class="b t-human" x="10" y="39">最後の 1 段は人間が確かめる</text>
+
+  <!-- 第 4 段階 -->
+  <rect class="step" x="250" y="64" width="460" height="46" rx="8"/>
+  <text class="b t-trust" x="266" y="93">4</text>
+  <text class="code" x="288" y="93">lake comparator</text>
+  <text class="d" x="430" y="93">主張が，依頼者の主張と一致する</text>
+  <text class="b t-trust" x="10" y="93">下の 4 段は機械が確かめる</text>
+
+  <!-- 第 3 段階 -->
+  <rect class="step" x="170" y="118" width="540" height="46" rx="8"/>
+  <text class="b t-trust" x="186" y="147">3</text>
+  <text class="code" x="208" y="147">lake check</text>
+  <text class="d" x="350" y="147">保存された証明が，カーネルの再検査を通る</text>
+  <text class="s" x="10" y="138">用途に応じて，</text>
+  <text class="s" x="10" y="158">必要な段まで行う</text>
+
+  <!-- 第 2 段階 -->
+  <rect class="step" x="90" y="172" width="620" height="46" rx="8"/>
+  <text class="b t-trust" x="106" y="201">2</text>
+  <text class="code" x="128" y="201">#print axioms</text>
+  <text class="d" x="270" y="201">主定理が，<tspan class="code" style="font-weight: 400">sorry</tspan> と独自の公理に依存しない</text>
+
+  <!-- 第 1 段階 -->
+  <rect class="step" x="10" y="226" width="700" height="46" rx="8"/>
+  <text class="b t-trust" x="26" y="255">1</text>
+  <text class="code" x="48" y="255">lake build</text>
+  <text class="d" x="190" y="255">エラーと，<tspan class="code" style="font-weight: 400">sorry</tspan> の警告がない</text>
+</svg>

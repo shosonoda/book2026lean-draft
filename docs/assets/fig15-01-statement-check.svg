@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" role="img" aria-labelledby="title desc">
+  <title id="title">教科書の主張と Lean の主張の照合</title>
+  <desc id="desc">大数の弱法則について，教科書の主張と，AI が書いた Lean の主張を，項目ごとに並べた図．独立であるという仮定は，どの 2 つも独立であるという仮定に弱められている．同じ分布に従い，期待値が m，分散が v であるという仮定は，期待値と分散が共通であるという仮定に弱められている．有限な分散をもつという条件は，2 乗可積分であるという仮定に書き直されている．結論と，n と ε の条件は一致している．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; font-size: 14px; }
+    .math { font-family: "STIX Two Text", "STIXGeneral", "Cambria Math", "Times New Roman", serif; font-size: 17px; }
+    .v { font-style: italic; }
+    .book { fill: #f3ecfc; stroke: #7b3fc4; stroke-width: 1.8; }
+    .lean { fill: #f3f8ff; stroke: #5b8bd6; stroke-width: 1.8; }
+    .row { stroke: #c3c8cf; stroke-width: 1; }
+    .tag-w { fill: #fbf1dc; stroke: #b98400; stroke-width: 1.6; }
+    .tag-a { fill: #fdecea; stroke: #c62828; stroke-width: 1.6; }
+    .tag-s { fill: #e6f4ea; stroke: #17803d; stroke-width: 1.6; }
+    .t-w { fill: #8a5a00; }
+    .t-a { fill: #c62828; }
+    .t-s { fill: #17803d; }
+  </style>
+
+  <!-- 枠 -->
+  <rect class="book" x="10" y="10" width="196" height="330" rx="10"/>
+  <text class="c b" x="108" y="36">教科書の主張</text>
+  <rect class="lean" x="322" y="10" width="388" height="330" rx="10"/>
+  <text class="c b" x="516" y="36">Lean の主張（AI が書いた）</text>
+  <text class="c b" x="264" y="36" style="fill: #4a4f57">照合</text>
+
+  <!-- 行 1：独立 -->
+  <text x="26" y="72">独立である</text>
+  <rect class="tag-w" x="214" y="54" width="100" height="28" rx="14"/>
+  <text class="c b t-w" x="264" y="73" style="font-size: 14px">弱くなった</text>
+  <text class="code" x="336" y="66">hindep : Pairwise fun i j =&gt;</text>
+  <text class="code" x="336" y="86" xml:space="preserve">  X i ⟂ᵢ[P] X j</text>
+  <text class="s" x="476" y="86">どの 2 つも独立</text>
+  <line class="row" x1="20" y1="98" x2="700" y2="98"/>
+
+  <!-- 行 2：同分布 -->
+  <text x="26" y="122">同じ分布に従う</text>
+  <text x="26" y="142">期待値は <tspan class="math v">m</tspan>，分散は <tspan class="math v">v</tspan></text>
+  <rect class="tag-w" x="214" y="110" width="100" height="28" rx="14"/>
+  <text class="c b t-w" x="264" y="129" style="font-size: 14px">弱くなった</text>
+  <text class="code" x="336" y="122">hm : ∀ i, P[X i] = m</text>
+  <text class="code" x="336" y="142">hv : ∀ i, Var[X i; P] = v</text>
+  <text class="s" x="576" y="122">期待値が共通</text>
+  <text class="s" x="576" y="142">分散が共通</text>
+  <line class="row" x1="20" y1="154" x2="700" y2="154"/>
+
+  <!-- 行 3：有限な分散 -->
+  <text x="26" y="184">有限な分散をもつ</text>
+  <rect class="tag-a" x="214" y="166" width="100" height="28" rx="14"/>
+  <text class="c b t-a" x="264" y="185" style="font-size: 14px">書き直された</text>
+  <text class="code" x="336" y="184">hX : ∀ i, MemLp (X i) 2 P</text>
+  <text class="s" x="576" y="184">2 乗可積分</text>
+  <line class="row" x1="20" y1="200" x2="700" y2="200"/>
+
+  <!-- 行 4：n と ε -->
+  <text x="26" y="230"><tspan class="math v">n</tspan> ≥ 1，<tspan class="math v">ε</tspan> &gt; 0</text>
+  <rect class="tag-s" x="214" y="212" width="100" height="28" rx="14"/>
+  <text class="c b t-s" x="264" y="231" style="font-size: 14px">同じ</text>
+  <text class="code" x="336" y="230">hn : 0 &lt; n　hε : 0 &lt; ε</text>
+  <line class="row" x1="20" y1="246" x2="700" y2="246"/>
+
+  <!-- 行 5：結論 -->
+  <text x="26" y="276">結論</text>
+  <text class="math" x="26" y="304" style="font-size: 16px"><tspan class="v">P</tspan>(|<tspan class="v">X̄</tspan><tspan class="v" style="font-size: 12px" dy="4">n</tspan><tspan dy="-4"> − </tspan><tspan class="v">m</tspan>| ≥ <tspan class="v">ε</tspan>)</text>
+  <text class="math" x="26" y="328" style="font-size: 16px">　≤ <tspan class="v">v</tspan> / (<tspan class="v">n</tspan><tspan class="v">ε</tspan>²)</text>
+  <rect class="tag-s" x="214" y="278" width="100" height="28" rx="14"/>
+  <text class="c b t-s" x="264" y="297" style="font-size: 14px">同じ</text>
+  <text class="code" x="336" y="276">P {ω | ε ≤ |sampleMean X n ω - m|}</text>
+  <text class="code" x="336" y="298" xml:space="preserve">  ≤ ENNReal.ofReal (v / (n * ε ^ 2))</text>
+  <text class="s" x="336" y="324">不等号の向きと右辺を照合する</text>
+
+  <!-- 注 -->
+  <text class="s" x="14" y="368">仮定の違いは，主張を読んで初めて分かる．この照合は，人間が行う</text>
+</svg>

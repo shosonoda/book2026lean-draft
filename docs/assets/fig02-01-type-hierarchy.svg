@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-labelledby="title desc">
+  <title id="title">式と型の階層</title>
+  <desc id="desc">式とその型の関係を矢印で示した図．3 の型は Nat，fun n => n + 1 の型は Nat → Nat で，Nat と Nat → Nat の型は Type，Type の型は Type 1 である．証明 two_add_two の型は命題 2 + 2 = 4 で，その命題の型は Prop，Prop の型は Type である．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; font-size: 14px; }
+    .band-d { fill: #fffaf0; stroke: #dcb968; stroke-width: 1.5; }
+    .band-p { fill: #f3f8ff; stroke: #7fa8e6; stroke-width: 1.5; }
+    .box { fill: #ffffff; stroke: #4a4f57; stroke-width: 1.6; }
+    .box-t { fill: #ffffff; stroke: #a15c00; stroke-width: 2.2; }
+    .box-p { fill: #ffffff; stroke: #1f5fbf; stroke-width: 2.2; }
+    .box-ok { fill: #e6f4ea; stroke: #17803d; stroke-width: 2.2; }
+    .t-type { fill: #a15c00; }
+    .t-prop { fill: #1f5fbf; }
+    .t-ok { fill: #17803d; }
+    .ar { fill: none; stroke: #4a4f57; stroke-width: 1.8; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a4f57"/>
+    </marker>
+  </defs>
+
+  <!-- 列の見出し -->
+  <text class="c b" x="195" y="22">式</text>
+  <text class="c b" x="372" y="22">その式の型</text>
+  <text class="c b" x="582" y="22">型が属する階層</text>
+
+  <!-- データの帯 -->
+  <rect class="band-d" x="8" y="34" width="704" height="132" rx="12"/>
+  <text class="b t-type" x="22" y="62">データ</text>
+  <text class="s" x="22" y="84">値とその型</text>
+
+  <rect class="box" x="122" y="48" width="146" height="40" rx="8"/>
+  <text class="c code" x="195" y="73">3</text>
+  <rect class="box" x="122" y="112" width="146" height="40" rx="8"/>
+  <text class="c code" x="195" y="137">fun n => n + 1</text>
+
+  <rect class="box" x="306" y="48" width="132" height="40" rx="8"/>
+  <text class="c code" x="372" y="73">Nat</text>
+  <rect class="box" x="306" y="112" width="132" height="40" rx="8"/>
+  <text class="c code" x="372" y="137">Nat → Nat</text>
+
+  <rect class="box-t" x="482" y="80" width="88" height="40" rx="8"/>
+  <text class="c code b t-type" x="526" y="105">Type</text>
+  <rect class="box-t" x="606" y="80" width="88" height="40" rx="8"/>
+  <text class="c code b t-type" x="650" y="105">Type 1</text>
+  <text class="c s" x="650" y="142">この上にも</text>
+  <text class="c s" x="650" y="160">階層が続く</text>
+
+  <line class="ar" x1="270" y1="68" x2="304" y2="68" marker-end="url(#a)"/>
+  <line class="ar" x1="270" y1="132" x2="304" y2="132" marker-end="url(#a)"/>
+  <line class="ar" x1="440" y1="68" x2="480" y2="90" marker-end="url(#a)"/>
+  <line class="ar" x1="440" y1="132" x2="480" y2="110" marker-end="url(#a)"/>
+  <line class="ar" x1="572" y1="100" x2="604" y2="100" marker-end="url(#a)"/>
+
+  <!-- 命題の帯 -->
+  <rect class="band-p" x="8" y="184" width="704" height="92" rx="12"/>
+  <text class="b t-prop" x="22" y="212">命題</text>
+  <text class="s" x="22" y="234">証明とその型</text>
+
+  <rect class="box-ok" x="122" y="210" width="146" height="40" rx="8"/>
+  <text class="c code t-ok" x="195" y="235">two_add_two</text>
+  <rect class="box" x="306" y="210" width="132" height="40" rx="8"/>
+  <text class="c code" x="372" y="235">2 + 2 = 4</text>
+  <rect class="box-p" x="482" y="210" width="88" height="40" rx="8"/>
+  <text class="c code b t-prop" x="526" y="235">Prop</text>
+
+  <line class="ar" x1="270" y1="230" x2="304" y2="230" marker-end="url(#a)"/>
+  <line class="ar" x1="440" y1="230" x2="480" y2="230" marker-end="url(#a)"/>
+  <!-- Prop : Type -->
+  <line class="ar" x1="526" y1="208" x2="526" y2="124" marker-end="url(#a)"/>
+
+  <!-- 凡例 -->
+  <line class="ar" x1="120" y1="302" x2="156" y2="302" marker-end="url(#a)"/>
+  <text x="166" y="307">矢印 <tspan class="code">a</tspan> → <tspan class="code">A</tspan> は「<tspan class="code">a</tspan> の型は <tspan class="code">A</tspan> である」（<tspan class="code">a : A</tspan>）を表す</text>
+</svg>

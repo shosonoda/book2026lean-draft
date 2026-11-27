@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 262" role="img" aria-labelledby="title desc">
+  <title id="title">Lean が証明を検査する流れ</title>
+  <desc id="desc">ソースコードは，大きく拡張できるエラボレータで証明項に変換され，証明項 t と主張 P が小さなカーネルに渡される．カーネルは，検査済みの定義と定理（環境）と公理のもとで，t が P を型としてもつかを検査する．検査を通った定理は環境に加わり，以後の検査で使われる．誤った証明項はカーネルで拒否される．信頼しなければならないのはカーネルだけである．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .h { font-size: 17px; font-weight: 700; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; }
+    .c { text-anchor: middle; }
+    .node { fill: #ffffff; stroke: #9aa1ab; stroke-width: 1.5; }
+    .trust { fill: #e8f0fc; stroke: #1f5fbf; stroke-width: 3.5; }
+    .untrust { fill: #fbf1dc; stroke: #b98400; stroke-width: 2; stroke-dasharray: 7 5; }
+    .ok { fill: #e6f4ea; stroke: #17803d; stroke-width: 2; }
+    .t-trust { fill: #1f5fbf; font-weight: 700; }
+    .t-untrust { fill: #8a5a00; font-weight: 700; }
+    .t-ok { fill: #17803d; font-weight: 700; }
+    .t-ng { fill: #c62828; font-weight: 700; }
+    .flow { fill: none; stroke: #4a4f57; stroke-width: 2; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a4f57"/>
+    </marker>
+    <marker id="a-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#17803d"/>
+    </marker>
+    <marker id="a-ng" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c62828"/>
+    </marker>
+  </defs>
+
+  <!-- 信頼の区別（上段のラベル） -->
+  <text class="c t-untrust" x="236" y="22">信頼しなくてよい：大きく，拡張できる</text>
+  <text class="c t-trust" x="521" y="22">信頼する：小さい</text>
+
+  <!-- ソースコード -->
+  <rect class="node" x="8" y="92" width="100" height="56" rx="8"/>
+  <text class="c" x="58" y="116" font-weight="700">ソースコード</text>
+  <text class="c s" x="58" y="137">.lean ファイル</text>
+  <text class="c s" x="58" y="172">人間や AI が書く</text>
+
+  <line class="flow" x1="110" y1="120" x2="138" y2="120" marker-end="url(#a)"/>
+
+  <!-- エラボレータ -->
+  <rect class="untrust" x="141" y="38" width="190" height="164" rx="12"/>
+  <text class="c h" x="236" y="68">エラボレータ</text>
+  <text class="c" x="236" y="104">タクティクの実行</text>
+  <text class="c" x="236" y="132">型の推論</text>
+  <text class="c" x="236" y="160">省略された情報の補完</text>
+
+  <line class="flow" x1="333" y1="120" x2="361" y2="120" marker-end="url(#a)"/>
+
+  <!-- 証明項 -->
+  <rect class="node" x="364" y="88" width="76" height="64" rx="8"/>
+  <text class="c" x="402" y="114" font-weight="700">証明項 <tspan class="code">t</tspan></text>
+  <text class="c" x="402" y="138" font-weight="700">主張 <tspan class="code">P</tspan></text>
+
+  <line class="flow" x1="442" y1="120" x2="468" y2="120" marker-end="url(#a)"/>
+
+  <!-- カーネル -->
+  <rect class="trust" x="473" y="80" width="96" height="80" rx="10"/>
+  <text class="c h" x="521" y="114">カーネル</text>
+  <text class="c s" x="521" y="138"><tspan class="code">t : P</tspan> を検査</text>
+
+  <line x1="572" y1="120" x2="599" y2="120" stroke="#17803d" stroke-width="2" marker-end="url(#a-ok)"/>
+
+  <!-- 検査済み -->
+  <rect class="ok" x="602" y="88" width="110" height="64" rx="8"/>
+  <text class="c t-ok" x="657" y="116">検査済みの</text>
+  <text class="c t-ok" x="657" y="138">定義と定理</text>
+
+  <!-- 環境 -->
+  <path d="M657,86 V58 H521 V76" fill="none" stroke="#17803d" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a-ok)"/>
+  <text class="c s" x="589" y="50">環境として，以後の検査で使う</text>
+
+  <!-- 拒否 -->
+  <line x1="521" y1="163" x2="521" y2="212" stroke="#c62828" stroke-width="2" marker-end="url(#a-ng)"/>
+  <text class="c t-ng" x="521" y="236">誤った証明項は拒否される</text>
+</svg>

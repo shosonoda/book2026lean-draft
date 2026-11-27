@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 316" role="img" aria-labelledby="title desc">
+  <title id="title">定理の主張の解剖</title>
+  <desc id="desc">Mathlib の定理 Continuous.add の主張を，括弧の種類ごとに色分けした図．最後のコロンの右が結論，丸括弧が明示的な仮定，角括弧が型クラスの仮定，波括弧が暗黙の引数である．読むときには，結論，丸括弧，角括弧，波括弧の順に読む．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; font-size: 14px; }
+    .name { font-weight: 700; }
+    .concl { fill: #17803d; font-weight: 700; }
+    .expl { fill: #0b6bcb; font-weight: 700; }
+    .inst { fill: #7b3fc4; font-weight: 700; }
+    .impl { fill: #b45309; font-weight: 700; }
+    .panel { fill: #f6f7f9; stroke: #9aa1ab; stroke-width: 1.5; }
+  </style>
+
+  <!-- 主張 -->
+  <rect class="panel" x="10" y="10" width="700" height="142" rx="10"/>
+  <text class="code name" x="28" y="38">Continuous.add</text>
+  <text class="code" x="28" y="62" xml:space="preserve">  <tspan class="impl">{M : Type u_1}</tspan> <tspan class="inst">[TopologicalSpace M]</tspan> <tspan class="inst">[Add M]</tspan> <tspan class="inst">[ContinuousAdd M]</tspan></text>
+  <text class="code" x="28" y="86" xml:space="preserve">  <tspan class="impl">{X : Type u_2}</tspan> <tspan class="inst">[TopologicalSpace X]</tspan> <tspan class="impl">{f g : X → M}</tspan></text>
+  <text class="code" x="28" y="110" xml:space="preserve">  <tspan class="expl">(hf : Continuous f)</tspan> <tspan class="expl">(hg : Continuous g)</tspan> :</text>
+  <text class="code" x="28" y="134" xml:space="preserve">  <tspan class="concl">Continuous (f + g)</tspan></text>
+  <text class="s" x="190" y="38">← 定理の名前</text>
+
+  <!-- 読む順序 -->
+  <text class="b" x="14" y="184">読む順序</text>
+
+  <text class="b concl" x="14" y="214">① 結論</text>
+  <text class="code concl" x="150" y="214">: …</text>
+  <text x="214" y="214">最後のコロンの右側．何が示されるか</text>
+
+  <text class="b expl" x="14" y="242">② 明示的な仮定</text>
+  <text class="code expl" x="150" y="242">( )</text>
+  <text x="214" y="242">定理を使う側が渡す．何を与えれば結論が得られるか</text>
+
+  <text class="b inst" x="14" y="270">③ 型クラスの仮定</text>
+  <text class="code inst" x="150" y="270">[ ]</text>
+  <text x="214" y="270">Lean がインスタンスを探して補う．どんな対象の定理か</text>
+
+  <text class="b impl" x="14" y="298">④ 暗黙の引数</text>
+  <text class="code impl" x="150" y="298">{ }</text>
+  <text x="214" y="298">ほかの引数の型から決まる．必要になったときに読む</text>
+</svg>

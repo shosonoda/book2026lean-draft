@@ -1,0 +1,3047 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="コードで数学を検証する　実践Lean言語入門　Mathlibと生成AIで進める定理証明（出版前のドラフト）">
+      
+      
+      
+        <link rel="canonical" href="https://shosonoda.github.io/book2026lean-draft/basic/chapter01/">
+      
+      
+        <link rel="prev" href="../chapter00/">
+      
+      
+        <link rel="next" href="../chapter02/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>1. 基本構文 - 実践Lean言語入門（ドラフト）</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/print.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="../.." title="実践Lean言語入門（ドラフト）" class="md-header__button md-logo" aria-label="実践Lean言語入門（ドラフト）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            実践Lean言語入門（ドラフト）
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1. 基本構文
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="検索" placeholder="検索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="検索">
+        
+        <button type="reset" class="md-search__icon md-icon" title="クリア" aria-label="クリア" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            検索を初期化
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="実践Lean言語入門（ドラフト）" class="md-nav__button md-logo" aria-label="実践Lean言語入門（ドラフト）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    実践Lean言語入門（ドラフト）
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    トップ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../preface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    まえがき
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基礎編
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    基礎編
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter00/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0. 導入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 基本構文
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 基本構文
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 規則の読み方
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.1 規則の読み方">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        判断と推論規則
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        規則に式を添える
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lean-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lean の example の読み方
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 含意
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.2 含意">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        仮定規則
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        含意の導入
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        含意の除去
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ラムダ式を計算する
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 連言
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3 連言">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        連言の導入
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        連言の除去
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 選言
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.4 選言">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        選言の導入
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        選言の除去
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 真・偽・否定
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.5 真・偽・否定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        真の導入
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        偽の除去
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        否定
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 同値
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 全称
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.7 全称">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        全称の導入
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        全称の除去
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.8 存在
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.8 存在">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        存在の導入
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        存在の除去
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.9 等号
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.9 等号">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        等号の導入
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        等号の除去
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#110" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.10 古典論理
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#111" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.11 規則を組み合わせる
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.11 規則を組み合わせる">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        全称と連言
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        否定と選言
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        存在と選言
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#112" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.12 対応の総覧
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        演習問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. プログラミング言語としての Lean
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. タクティクを用いた証明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Mathlib の使い方
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Lean プロジェクトの作り方
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Lean の仕組み
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 生成 AI と進める形式化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    実践編
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    実践編
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 高校数学を証明する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. 数を定義する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. 集合と位相
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. 微分積分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. 線形代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. 代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. 確率
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. AI と進める形式化の実際
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    付録
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    付録
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendix/appendixA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A. Mathlib の概観
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendix/appendixB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    B. Mathlib に何があるかを調べる
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    参考文献
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../print_page/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    印刷用ページ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 規則の読み方
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.1 規則の読み方">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        判断と推論規則
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        規則に式を添える
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lean-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lean の example の読み方
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 含意
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.2 含意">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        仮定規則
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        含意の導入
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        含意の除去
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ラムダ式を計算する
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 連言
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3 連言">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        連言の導入
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        連言の除去
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 選言
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.4 選言">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        選言の導入
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        選言の除去
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 真・偽・否定
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.5 真・偽・否定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        真の導入
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        偽の除去
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        否定
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 同値
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 全称
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.7 全称">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        全称の導入
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        全称の除去
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.8 存在
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.8 存在">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        存在の導入
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        存在の除去
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.9 等号
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.9 等号">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        等号の導入
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        等号の除去
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#110" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.10 古典論理
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#111" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.11 規則を組み合わせる
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.11 規則を組み合わせる">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        全称と連言
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        否定と選言
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        存在と選言
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#112" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.12 対応の総覧
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        演習問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="1">第 1 章　基本構文<a class="headerlink" href="#1" title="Permanent link">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">この章で学ぶ内容</p>
+<p>この章では命題論理と述語論理の推論規則を 1 つずつ取り上げ，それぞれを Lean でどう書くかを示します．
+扱う論理記号は，含意，連言，選言，真，偽，否定，同値，全称，存在，等号です．
+各規則について，証明図，ラムダ計算の式，Lean の証明項，Lean のタクティクの 4 つを並べます．
+この 4 つは同じ推論の異なる書き方です．
+章の最後に，すべての規則の対応を 1 つの表にまとめます．
+この表が読めるようになれば，Lean で書かれた論理的な証明の骨組みを，紙の上の証明に読み戻せます．</p>
+</div>
+<h2 id="11">1.1　規則の読み方<a class="headerlink" href="#11" title="Permanent link">&para;</a></h2>
+<h3 id="_1">判断と推論規則<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<p>第 0 章で見たように，形式証明は推論規則の積み重ねです．
+推論規則は，横線の上に前提を，下に結論を書いて表します．</p>
+<div class="arithmatex">\[
+\frac{\Gamma \vdash P \to Q \quad \Gamma \vdash P}{\Gamma \vdash Q}\;(\to E)
+\]</div>
+<p><span class="arithmatex">\(\Gamma \vdash P\)</span> という形の主張を<strong>判断</strong>（judgment）と呼びます．
+<span class="arithmatex">\(\Gamma \vdash P\)</span> は，「仮定の集まり <span class="arithmatex">\(\Gamma\)</span> のもとで <span class="arithmatex">\(P\)</span> が示される」と読みます．
+上の規則は，「<span class="arithmatex">\(\Gamma\)</span> のもとで <span class="arithmatex">\(P \to Q\)</span> と <span class="arithmatex">\(P\)</span> が示されるならば，<span class="arithmatex">\(\Gamma\)</span> のもとで <span class="arithmatex">\(Q\)</span> が示される」と読みます．</p>
+<p>この章の規則は<strong>自然演繹</strong>（natural deduction）と呼ばれる証明体系の規則です．
+自然演繹では，論理記号ごとに 2 種類の規則があります．</p>
+<ul>
+<li><strong>導入規則</strong>（introduction rule）は，その記号を含む命題を示すための規則です．規則の名前に <span class="arithmatex">\(I\)</span> を付けます．</li>
+<li><strong>除去規則</strong>（elimination rule）は，その記号を含む命題を使うための規則です．規則の名前に <span class="arithmatex">\(E\)</span> を付けます．</li>
+</ul>
+<p>上の <span class="arithmatex">\((\to E)\)</span> は含意 <span class="arithmatex">\(\to\)</span> の除去規則です．</p>
+<h3 id="_2">規則に式を添える<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>第 0 章で，証明は型を付けたラムダ計算の式として書けることを見ました．
+この章では各規則に「その規則で作られる式」を書き添えます．
+たとえば <span class="arithmatex">\((\to E)\)</span> は次のようになります．</p>
+<div class="arithmatex">\[
+\frac{\Gamma \vdash t : P \to Q \quad \Gamma \vdash u : P}{\Gamma \vdash t\,u : Q}\;(\to E)
+\]</div>
+<p><span class="arithmatex">\(t : P \to Q\)</span> は「式 <span class="arithmatex">\(t\)</span> は <span class="arithmatex">\(P \to Q\)</span> の証明である」と読みます．
+この規則は，「<span class="arithmatex">\(t\)</span> が <span class="arithmatex">\(P \to Q\)</span> の証明で，<span class="arithmatex">\(u\)</span> が <span class="arithmatex">\(P\)</span> の証明ならば，<span class="arithmatex">\(t\)</span> を <span class="arithmatex">\(u\)</span> に適用した式 <span class="arithmatex">\(t\,u\)</span> は <span class="arithmatex">\(Q\)</span> の証明である」と読みます．
+仮定の集まり <span class="arithmatex">\(\Gamma\)</span> の中の仮定にも，<span class="arithmatex">\(x : P\)</span> のように名前を付けます．</p>
+<p>式を添えた規則は Lean の書き方とそのまま対応します．
+Lean では <span class="arithmatex">\(t : P \to Q\)</span> を <code>t : P → Q</code> と書き，<span class="arithmatex">\(t\,u\)</span> を <code>t u</code> と書きます．</p>
+<h3 id="lean-example">Lean の <code>example</code> の読み方<a class="headerlink" href="#lean-example" title="Permanent link">&para;</a></h3>
+<p>この章の Lean のコードは，すべて次の形をしています．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hPQ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="n">hPQ</span><span class="w"> </span><span class="n">hP</span>
+</code></pre></div>
+<p>このコードは次のように読みます．</p>
+<ul>
+<li><code>example</code> は名前のない定理を述べるための命令です．</li>
+<li><code>(P Q : Prop)</code> は「<code>P</code> と <code>Q</code> を命題とする」という宣言です．<code>Prop</code> は命題の型です．</li>
+<li><code>(hPQ : P → Q)</code> と <code>(hP : P)</code> は仮定です．<code>hPQ</code> は <code>P → Q</code> の証明の名前で，<code>hP</code> は <code>P</code> の証明の名前です．</li>
+<li>最後の <code>: Q</code> は結論です．</li>
+<li><code>:=</code> の右側が証明です．ここでは <code>hPQ</code> を <code>hP</code> に適用した式 <code>hPQ hP</code> を与えています．</li>
+</ul>
+<p>括弧で囲まれた部分は判断 <span class="arithmatex">\(\Gamma \vdash Q\)</span> の <span class="arithmatex">\(\Gamma\)</span> にあたります．
+読み慣れないうちは，まず括弧の外にある最後の <code>: Q</code> を見て，「示したいものは <code>Q</code>」と読んでください．
+その後で，括弧の中を「使ってよい仮定」として読み戻すと分かりやすくなります．</p>
+<p>同じ証明を，タクティクを使って書くこともできます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hPQ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="n">apply</span><span class="w"> </span><span class="n">hPQ</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">hP</span>
+</code></pre></div>
+<p><code>by</code> の後ろに，タクティクを 1 行に 1 つずつ並べます．
+<code>apply hPQ</code> は，「<code>Q</code> を示すには，<code>hPQ : P → Q</code> により <code>P</code> を示せば十分である」という後ろ向きの推論です．
+<code>exact hP</code> は「示したい <code>P</code> は，仮定 <code>hP</code> そのものである」という指定です．
+タクティクは第 3 章で詳しく扱います．
+この章では各規則に対応するタクティクを，予告として 1 つずつ紹介します．</p>
+<p>以下では，1 つの規則について，証明図と式を添えた証明図，数学での具体例，Lean の証明項による書き方，Lean のタクティクによる書き方を，この順に説明します．
+図 1.1 は，上の <span class="arithmatex">\((\to E)\)</span> を，証明図，式を添えた証明図，証明項，タクティクの 4 通りに書いたものです．
+4 つの書き方は，どれも同じ 1 回の推論を表しています．
+式 <span class="arithmatex">\(t\)</span> は Lean の <code>hPQ</code> に，式 <span class="arithmatex">\(u\)</span> は <code>hP</code> にあたります．
+図では，<code>(P Q : Prop)</code> という宣言を省いています．</p>
+<p><img alt="含意の除去を，証明図，式を添えた証明図，Lean の証明項，Lean のタクティクで書いた図" src="../../assets/fig01-01-four-notations.svg" /></p>
+<p><strong>図 1.1</strong>　同じ推論の 4 つの書き方（含意の除去の場合）</p>
+<h2 id="12">1.2　含意<a class="headerlink" href="#12" title="Permanent link">&para;</a></h2>
+<p>含意 <span class="arithmatex">\(P \to Q\)</span> は「<span class="arithmatex">\(P\)</span> ならば <span class="arithmatex">\(Q\)</span>」を表します．
+Curry–Howard 対応のもとでは，<span class="arithmatex">\(P \to Q\)</span> の証明は「<span class="arithmatex">\(P\)</span> の証明を受け取って <span class="arithmatex">\(Q\)</span> の証明を返す関数」です．
+ラムダ計算は，変数，関数を作る操作，関数を適用する操作の 3 つからなります．
+この 3 つが，仮定規則，含意の導入，含意の除去にそれぞれ対応します．</p>
+<h3 id="_3">仮定規則<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>仮定の中に <span class="arithmatex">\(P\)</span> があれば，<span class="arithmatex">\(P\)</span> を結論できます．</p>
+<div class="arithmatex">\[
+\frac{}{\Gamma, P \vdash P}\;(\text{仮定})
+\qquad\qquad
+\frac{}{\Gamma, x : P \vdash x : P}\;(\text{仮定})
+\]</div>
+<p><strong>例．</strong> 「<span class="arithmatex">\(n\)</span> は偶数である」と仮定しているならば，証明の途中で「<span class="arithmatex">\(n\)</span> は偶数である」と述べて構いません．</p>
+<p>式としては，仮定の名前 <span class="arithmatex">\(x\)</span> そのものが証明です．
+Lean でも，仮定の名前をそのまま書きます．
+タクティクでは <code>exact</code> を使います．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="n">h</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">h</span>
+</code></pre></div>
+<h3 id="_4">含意の導入<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex">\(P \to Q\)</span> を示すには，<span class="arithmatex">\(P\)</span> を仮定して <span class="arithmatex">\(Q\)</span> を示します．</p>
+<div class="arithmatex">\[
+\frac{\Gamma, P \vdash Q}{\Gamma \vdash P \to Q}\;(\to I)
+\qquad\qquad
+\frac{\Gamma, x : P \vdash t : Q}{\Gamma \vdash \lambda x.\, t : P \to Q}\;(\to I)
+\]</div>
+<p><strong>例．</strong> 「<span class="arithmatex">\(n\)</span> が偶数ならば <span class="arithmatex">\(n^2\)</span> も偶数である」を示すには，まず「<span class="arithmatex">\(n\)</span> は偶数である」と仮定し，その仮定のもとで「<span class="arithmatex">\(n^2\)</span> は偶数である」を示します．</p>
+<p>式としては，「<span class="arithmatex">\(x\)</span> を受け取って <span class="arithmatex">\(t\)</span> を返す関数」<span class="arithmatex">\(\lambda x.\, t\)</span> が証明です．
+この操作を<strong>ラムダ抽象</strong>と呼び，<span class="arithmatex">\(\lambda x.\, t\)</span> の形の式を<strong>ラムダ式</strong>と呼びます．</p>
+<p>ラムダ式の読み方を補います．
+記号 <span class="arithmatex">\(\lambda\)</span> の直後の <span class="arithmatex">\(x\)</span> は，関数が受け取る引数に付けた名前です．
+ピリオドの後ろの <span class="arithmatex">\(t\)</span> は，関数が返す式です．
+<span class="arithmatex">\(t\)</span> の中では <span class="arithmatex">\(x\)</span> を使えます．
+ピリオドの後ろは，式の終わりまで続きます．
+数学で <span class="arithmatex">\(x \mapsto x + 1\)</span> と書く関数は，この記法では <span class="arithmatex">\(\lambda x.\, x + 1\)</span> です．
+通常の数学では，<span class="arithmatex">\(f(x) = x + 1\)</span> のように，関数に名前を付けて定義します．
+ラムダ式は，名前を付けずに，関数そのものを 1 つの式として書く記法です．
+引数の名前は，その関数の中だけで意味をもちます．
+<span class="arithmatex">\(\lambda x.\, x + 1\)</span> と <span class="arithmatex">\(\lambda y.\, y + 1\)</span> は，同じ関数です．
+引数の型を明示して，<span class="arithmatex">\(\lambda x : P.\, t\)</span> と書くこともあります．</p>
+<p>規則 <span class="arithmatex">\((\to I)\)</span> では，<span class="arithmatex">\(x\)</span> は仮定 <span class="arithmatex">\(P\)</span> に付けた名前で，<span class="arithmatex">\(t\)</span> はその仮定を使って書いた <span class="arithmatex">\(Q\)</span> の証明です．
+横線の上では，<span class="arithmatex">\(x\)</span> は仮定の 1 つです．
+横線の下では，<span class="arithmatex">\(x\)</span> は関数の引数になり，仮定の集まりからは消えています．</p>
+<p>Lean では <span class="arithmatex">\(\lambda x.\, t\)</span> を <code>fun x =&gt; t</code> と書きます．
+<code>=&gt;</code> の代わりに <code>↦</code> と書くこともできます．
+引数の型を明示するときには，<code>fun (x : P) =&gt; t</code> と書きます．
+タクティクでは <code>intro</code> を使います．
+<code>intro h</code> は仮定に <code>h : P</code> を加えて，ゴールを <code>Q</code> に変えます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="k">fun</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">h</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span><span class="n">intro</span><span class="w"> </span><span class="n">h</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">h</span>
+</code></pre></div>
+<p><code>intro h</code> の前後で，ゴールは次のように変わります．</p>
+<div class="language-text highlight"><span class="filename">intro h の前</span><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>P : Prop
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>⊢ P → P
+</code></pre></div>
+<div class="language-text highlight"><span class="filename">intro h の後</span><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>P : Prop
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>h : P
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>⊢ P
+</code></pre></div>
+<p>証明図の横線の下 <span class="arithmatex">\(\Gamma \vdash P \to P\)</span> が <code>intro h</code> の前に，横線の上 <span class="arithmatex">\(\Gamma, P \vdash P\)</span> が <code>intro h</code> の後に対応しています．
+タクティクによる証明は，証明図を下から上へたどります．</p>
+<p>含意が 2 つ重なった <span class="arithmatex">\(P \to (Q \to P)\)</span> の証明は，関数を返す関数です．
+ラムダ式では <span class="arithmatex">\(\lambda x.\, \lambda y.\, x\)</span> と書きます．
+ピリオドの後ろは式の終わりまで続くので，これは <span class="arithmatex">\(\lambda x.\, (\lambda y.\, x)\)</span> のことです．
+「<span class="arithmatex">\(x\)</span> を受け取り，『<span class="arithmatex">\(y\)</span> を受け取って <span class="arithmatex">\(x\)</span> を返す関数』を返す関数」と読みます．
+Lean では <code>P → Q → P</code> と書くと <code>P → (Q → P)</code> の意味になります．
+使わない仮定の名前は <code>_</code> で省略できます．
+<code>fun hP =&gt; fun _ =&gt; hP</code> は，<code>fun hP _ =&gt; hP</code> とまとめて書くこともできます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="k">fun</span><span class="w"> </span><span class="n">hP</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">hP</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span><span class="n">intro</span><span class="w"> </span><span class="n">hP</span><span class="w"> </span><span class="n">_</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">hP</span>
+</code></pre></div>
+<h3 id="_5">含意の除去<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex">\(P \to Q\)</span> と <span class="arithmatex">\(P\)</span> が示されていれば，<span class="arithmatex">\(Q\)</span> を結論できます．
+この規則は<strong>モーダス・ポネンス</strong>（modus ponens）とも呼ばれます．</p>
+<div class="arithmatex">\[
+\frac{\Gamma \vdash P \to Q \quad \Gamma \vdash P}{\Gamma \vdash Q}\;(\to E)
+\qquad\qquad
+\frac{\Gamma \vdash t : P \to Q \quad \Gamma \vdash u : P}{\Gamma \vdash t\,u : Q}\;(\to E)
+\]</div>
+<p><strong>例．</strong> 「収束する数列は有界である」と「数列 <span class="arithmatex">\((a_n)\)</span> は収束する」が示されていれば，「<span class="arithmatex">\((a_n)\)</span> は有界である」と結論できます．</p>
+<p>式としては，関数 <span class="arithmatex">\(t\)</span> を <span class="arithmatex">\(u\)</span> に適用した <span class="arithmatex">\(t\,u\)</span> が証明です．
+通常の数学では，関数の適用を <span class="arithmatex">\(f(x)\)</span> と書きます．
+ラムダ計算と Lean では，括弧を付けずに，関数と引数を並べて書きます．
+括弧は，式のまとまりを示すためだけに使います．
+適用が続くときには，左から順にまとめます．
+<span class="arithmatex">\(t\,u\,v\)</span> は <span class="arithmatex">\((t\,u)\,v\)</span> のことで，「<span class="arithmatex">\(t\)</span> を <span class="arithmatex">\(u\)</span> に適用して得られた関数を，さらに <span class="arithmatex">\(v\)</span> に適用する」と読みます．
+<span class="arithmatex">\(u\)</span> を <span class="arithmatex">\(v\)</span> に適用した結果に <span class="arithmatex">\(t\)</span> を適用するときには，<span class="arithmatex">\(t\,(u\,v)\)</span> と括弧を付けます．
+Lean でも <code>t u</code> と書きます．
+タクティクでは <code>apply</code> を使います．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hPQ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="n">hPQ</span><span class="w"> </span><span class="n">hP</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hPQ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">  </span><span class="n">apply</span><span class="w"> </span><span class="n">hPQ</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">hP</span>
+</code></pre></div>
+<h3 id="_6">ラムダ式を計算する<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>ラムダ式は計算できます．
+第 0 章で見たように，ラムダ抽象で作った関数を引数に適用した式は，簡約されます．
+簡約を記号 <span class="arithmatex">\(\rightsquigarrow\)</span> で表します．</p>
+<div class="arithmatex">\[
+(\lambda x.\, t)\,u \;\rightsquigarrow\; t[u/x]
+\]</div>
+<p><span class="arithmatex">\(t[u/x]\)</span> は，<span class="arithmatex">\(t\)</span> の中で引数 <span class="arithmatex">\(x\)</span> が現れる箇所を，<span class="arithmatex">\(u\)</span> で置き換えた式です．
+たとえば <span class="arithmatex">\((\lambda x.\, x + 1)\,2\)</span> は，<span class="arithmatex">\(2 + 1\)</span> に簡約されます．
+Lean も同じ計算をします．
+次の <code>rfl</code> は，両辺を計算すると同じ式になることによる証明です（1.9 節）．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="n">rfl</span>
+</code></pre></div>
+<p>この計算を，証明として読みます．
+<span class="arithmatex">\((\lambda x.\, t)\,u\)</span> は，<span class="arithmatex">\((\to I)\)</span> で <span class="arithmatex">\(P \to Q\)</span> を示し，その直後に <span class="arithmatex">\((\to E)\)</span> で <span class="arithmatex">\(P\)</span> の証明 <span class="arithmatex">\(u\)</span> に使う証明です．
+<span class="arithmatex">\(Q\)</span> を示すために，いったん <span class="arithmatex">\(P \to Q\)</span> を経由しています．
+簡約した後の <span class="arithmatex">\(t[u/x]\)</span> は，<span class="arithmatex">\(t\)</span> の中で仮定 <span class="arithmatex">\(x\)</span> を使っていた箇所に，<span class="arithmatex">\(u\)</span> を直接はめ込んだ証明です．
+どちらも <span class="arithmatex">\(Q\)</span> の証明です．
+式を計算することは，証明から回り道を取り除くことにあたります．</p>
+<p>以下の節でも，同じ見方ができます．
+導入規則の式は，その命題の証明を作ります．
+除去規則の式は，その命題の証明を使います．
+作った証明をその場で使う式は，簡約されます．
+簡約の規則は，各節で 1 つずつ示します．</p>
+<h2 id="13">1.3　連言<a class="headerlink" href="#13" title="Permanent link">&para;</a></h2>
+<p>連言 <span class="arithmatex">\(P \land Q\)</span> は「<span class="arithmatex">\(P\)</span> かつ <span class="arithmatex">\(Q\)</span>」を表します．
+<span class="arithmatex">\(P \land Q\)</span> の証明は <span class="arithmatex">\(P\)</span> の証明と <span class="arithmatex">\(Q\)</span> の証明の組です．</p>
+<h3 id="_7">連言の導入<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex">\(P \land Q\)</span> を示すには，<span class="arithmatex">\(P\)</span> と <span class="arithmatex">\(Q\)</span> の両方を示します．</p>
+<div class="arithmatex">\[
+\frac{\Gamma \vdash P \quad \Gamma \vdash Q}{\Gamma \vdash P \land Q}\;(\land I)
+\qquad\qquad
+\frac{\Gamma \vdash t : P \quad \Gamma \vdash u : Q}{\Gamma \vdash \langle t, u \rangle : P \land Q}\;(\land I)
+\]</div>
+<p><strong>例．</strong> 「<span class="arithmatex">\(x &gt; 0\)</span>」と「<span class="arithmatex">\(y &gt; 0\)</span>」をそれぞれ示せば，「<span class="arithmatex">\(x &gt; 0\)</span> かつ <span class="arithmatex">\(y &gt; 0\)</span>」が示されます．</p>
+<p>Lean では組 <span class="arithmatex">\(\langle t, u \rangle\)</span> を <code>⟨t, u⟩</code> と書きます．
+この括弧は <code>\&lt;</code> と <code>\&gt;</code> で入力します．
+タクティクでは <code>constructor</code> を使います．
+<code>constructor</code> はゴール <code>P ∧ Q</code> を 2 つのゴール <code>P</code> と <code>Q</code> に分けます．
+分かれたゴールは行頭に <code>·</code> を置いて 1 つずつ示します．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hQ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">  </span><span class="o">⟨</span><span class="n">hP</span><span class="o">,</span><span class="w"> </span><span class="n">hQ</span><span class="o">⟩</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hQ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">  </span><span class="n">constructor</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">exact</span><span class="w"> </span><span class="n">hP</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">exact</span><span class="w"> </span><span class="n">hQ</span>
+</code></pre></div>
+<h3 id="_8">連言の除去<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex">\(P \land Q\)</span> が示されていれば，<span class="arithmatex">\(P\)</span> も <span class="arithmatex">\(Q\)</span> も結論できます．</p>
+<div class="arithmatex">\[
+\frac{\Gamma \vdash P \land Q}{\Gamma \vdash P}\;(\land E_1)
+\qquad
+\frac{\Gamma \vdash P \land Q}{\Gamma \vdash Q}\;(\land E_2)
+\qquad\qquad
+\frac{\Gamma \vdash t : P \land Q}{\Gamma \vdash \pi_1 t : P}
+\qquad
+\frac{\Gamma \vdash t : P \land Q}{\Gamma \vdash \pi_2 t : Q}
+\]</div>
+<p><strong>例．</strong> 「<span class="arithmatex">\(x &gt; 0\)</span> かつ <span class="arithmatex">\(y &gt; 0\)</span>」が示されていれば，「<span class="arithmatex">\(x &gt; 0\)</span>」を取り出せます．</p>
+<p>式としては，組から成分を取り出す<strong>射影</strong> <span class="arithmatex">\(\pi_1\)</span>，<span class="arithmatex">\(\pi_2\)</span> が証明です．
+作った組からその場で成分を取り出す式は，その成分に簡約されます．</p>
+<div class="arithmatex">\[
+\pi_1 \langle t, u \rangle \;\rightsquigarrow\; t
+\qquad\qquad
+\pi_2 \langle t, u \rangle \;\rightsquigarrow\; u
+\]</div>
+<p>Lean では <code>h : P ∧ Q</code> に対して <code>h.left</code> と <code>h.right</code> と書きます．
+<code>h.1</code> と <code>h.2</code> と書くこともできます．
+タクティクでは <code>obtain</code> を使います．
+<code>obtain ⟨hP, hQ⟩ := h</code> は <code>h</code> を 2 つの仮定 <code>hP : P</code> と <code>hQ : Q</code> に分解します．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="n">h.left</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">  </span><span class="n">h.right</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">  </span><span class="n">obtain</span><span class="w"> </span><span class="o">⟨</span><span class="n">_</span><span class="o">,</span><span class="w"> </span><span class="n">hQ</span><span class="o">⟩</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">h</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">hQ</span>
+</code></pre></div>
+<h2 id="14">1.4　選言<a class="headerlink" href="#14" title="Permanent link">&para;</a></h2>
+<p>選言 <span class="arithmatex">\(P \lor Q\)</span> は「<span class="arithmatex">\(P\)</span> または <span class="arithmatex">\(Q\)</span>」を表します．
+<span class="arithmatex">\(P \lor Q\)</span> の証明は <span class="arithmatex">\(P\)</span> の証明か <span class="arithmatex">\(Q\)</span> の証明のどちらか一方に，「どちら側か」の印を付けたものです．</p>
+<h3 id="_9">選言の導入<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex">\(P \lor Q\)</span> を示すには，<span class="arithmatex">\(P\)</span> か <span class="arithmatex">\(Q\)</span> のどちらかを示します．</p>
+<div class="arithmatex">\[
+\frac{\Gamma \vdash P}{\Gamma \vdash P \lor Q}\;(\lor I_1)
+\qquad
+\frac{\Gamma \vdash Q}{\Gamma \vdash P \lor Q}\;(\lor I_2)
+\qquad\qquad
+\frac{\Gamma \vdash t : P}{\Gamma \vdash \iota_1 t : P \lor Q}
+\qquad
+\frac{\Gamma \vdash u : Q}{\Gamma \vdash \iota_2 u : P \lor Q}
+\]</div>
+<p><strong>例．</strong> 「<span class="arithmatex">\(n = 0\)</span>」が示されていれば，「<span class="arithmatex">\(n = 0\)</span> または <span class="arithmatex">\(n &gt; 0\)</span>」と結論できます．</p>
+<p>式の <span class="arithmatex">\(\iota_1\)</span> と <span class="arithmatex">\(\iota_2\)</span> は，左側か右側かの印です．
+Lean では <span class="arithmatex">\(\iota_1 t\)</span> を <code>Or.inl t</code>，<span class="arithmatex">\(\iota_2 u\)</span> を <code>Or.inr u</code> と書きます．
+<code>inl</code> と <code>inr</code> は left と right への入射（injection）を表します．
+タクティクでは <code>left</code> と <code>right</code> を使います．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="n">Or.inl</span><span class="w"> </span><span class="n">hP</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hQ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">  </span><span class="n">Or.inr</span><span class="w"> </span><span class="n">hQ</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">  </span><span class="n">left</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">hP</span>
+</code></pre></div>
+<h3 id="_10">選言の除去<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex">\(P \lor Q\)</span> から <span class="arithmatex">\(R\)</span> を示すには，<span class="arithmatex">\(P\)</span> の場合と <span class="arithmatex">\(Q\)</span> の場合に分けて，どちらの場合にも <span class="arithmatex">\(R\)</span> を示します．</p>
+<div class="arithmatex">\[
+\frac{\Gamma \vdash P \lor Q \quad \Gamma, P \vdash R \quad \Gamma, Q \vdash R}{\Gamma \vdash R}\;(\lor E)
+\]</div>
+<div class="arithmatex">\[
+\frac{\Gamma \vdash t : P \lor Q \quad \Gamma, x : P \vdash u : R \quad \Gamma, y : Q \vdash v : R}
+{\Gamma \vdash (\mathrm{case}\ t\ \mathrm{of}\ \iota_1 x \Rightarrow u \mid \iota_2 y \Rightarrow v) : R}\;(\lor E)
+\]</div>
+<p><strong>例．</strong> 実数 <span class="arithmatex">\(x\)</span> について「<span class="arithmatex">\(x \ge 0\)</span> または <span class="arithmatex">\(x &lt; 0\)</span>」が示されていて，どちらの場合にも「<span class="arithmatex">\(|x| \ge 0\)</span>」が示せるならば，「<span class="arithmatex">\(|x| \ge 0\)</span>」と結論できます．</p>
+<p>式としては，場合分けの式が証明です．
+<span class="arithmatex">\(\mathrm{case}\ t\ \mathrm{of}\ \iota_1 x \Rightarrow u \mid \iota_2 y \Rightarrow v\)</span> は，「<span class="arithmatex">\(t\)</span> が <span class="arithmatex">\(\iota_1 x\)</span> の形ならば <span class="arithmatex">\(u\)</span>，<span class="arithmatex">\(\iota_2 y\)</span> の形ならば <span class="arithmatex">\(v\)</span>」と読みます．
+<span class="arithmatex">\(x\)</span> と <span class="arithmatex">\(y\)</span> は，印を外した中身に付けた名前で，それぞれ <span class="arithmatex">\(u\)</span> と <span class="arithmatex">\(v\)</span> の中で使えます．
+<span class="arithmatex">\(t\)</span> の印が決まっていれば，場合分けの式は，対応する側の式に簡約されます．</p>
+<div class="arithmatex">\[
+(\mathrm{case}\ \iota_1 a\ \mathrm{of}\ \iota_1 x \Rightarrow u \mid \iota_2 y \Rightarrow v) \;\rightsquigarrow\; u[a/x]
+\]</div>
+<p><span class="arithmatex">\(t\)</span> が <span class="arithmatex">\(\iota_2 b\)</span> のときには，同じように <span class="arithmatex">\(v[b/y]\)</span> に簡約されます．
+プログラムとして読めば，場合分けの式は条件分岐です．
+Lean では場合分けを <code>match</code> で書きます．
+タクティクでは <code>rcases</code> を使います．
+<code>rcases h with hP | hQ</code> は，ゴールを「<code>hP : P</code> がある場合」と「<code>hQ : Q</code> がある場合」の 2 つに分けます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hPR</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">R</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hQR</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">R</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="k">match</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="k">with</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">Or.inl</span><span class="w"> </span><span class="n">hP</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">hPR</span><span class="w"> </span><span class="n">hP</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">Or.inr</span><span class="w"> </span><span class="n">hQ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">hQR</span><span class="w"> </span><span class="n">hQ</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hPR</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">R</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hQR</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">R</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">  </span><span class="n">rcases</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="n">hP</span><span class="w"> </span><span class="bp">|</span><span class="w"> </span><span class="n">hQ</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">exact</span><span class="w"> </span><span class="n">hPR</span><span class="w"> </span><span class="n">hP</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">exact</span><span class="w"> </span><span class="n">hQR</span><span class="w"> </span><span class="n">hQ</span>
+</code></pre></div>
+<h2 id="15">1.5　真・偽・否定<a class="headerlink" href="#15" title="Permanent link">&para;</a></h2>
+<h3 id="_11">真の導入<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex">\(\top\)</span> は常に成り立つ命題です．
+<span class="arithmatex">\(\top\)</span> は何の前提もなく示せます．</p>
+<div class="arithmatex">\[
+\frac{}{\Gamma \vdash \top}\;(\top I)
+\qquad\qquad
+\frac{}{\Gamma \vdash \langle\rangle : \top}\;(\top I)
+\]</div>
+<p>式の <span class="arithmatex">\(\langle\rangle\)</span> は，成分が 1 つもない組です．
+連言 <span class="arithmatex">\(P \land Q\)</span> の証明は，2 つの成分をもつ組 <span class="arithmatex">\(\langle t, u \rangle\)</span> でした．
+<span class="arithmatex">\(\top\)</span> は，0 個の命題の連言にあたります．
+そこで，<span class="arithmatex">\(\top\)</span> の証明は，0 個の成分をもつ組になります．
+<span class="arithmatex">\(\langle\rangle\)</span> は，何かを計算する操作ではなく，それ以上簡約されない 1 つの値です．
+中身がないので，受け取っても何の情報も得られません．
+プログラムでは，返す結果のない処理が形だけ返す値として，同じものが使われます．</p>
+<p>Lean では <span class="arithmatex">\(\top\)</span> を <code>True</code> と書き，その証明を <code>True.intro</code> と書きます．
+組と同じ括弧で，<code>⟨⟩</code> と書くこともできます．
+<code>True</code> には除去規則がありません．
+組には成分を取り出す射影がありましたが，<span class="arithmatex">\(\langle\rangle\)</span> には取り出す成分がないからです．
+除去規則がないので，簡約の規則もありません．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">True</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span><span class="n">True.intro</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">True</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">  </span><span class="o">⟨⟩</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">True</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="w">  </span><span class="n">trivial</span>
+</code></pre></div>
+<h3 id="_12">偽の除去<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex">\(\bot\)</span> は矛盾を表す命題です．
+<span class="arithmatex">\(\bot\)</span> には導入規則がありません．
+<span class="arithmatex">\(\bot\)</span> が示されてしまったならば，どんな命題でも結論できます．
+この規則は<strong>爆発律</strong>（ex falso quodlibet）とも呼ばれます．</p>
+<div class="arithmatex">\[
+\frac{\Gamma \vdash \bot}{\Gamma \vdash P}\;(\bot E)
+\qquad\qquad
+\frac{\Gamma \vdash t : \bot}{\Gamma \vdash \mathrm{abort}\ t : P}\;(\bot E)
+\]</div>
+<p><strong>例．</strong> 仮定から「<span class="arithmatex">\(0 = 1\)</span>」が導かれてしまったならば，その仮定のもとでは任意の命題が成り立ちます．</p>
+<p>式の <span class="arithmatex">\(\mathrm{abort}\ t\)</span> は，場合が 1 つもない場合分けです．
+選言 <span class="arithmatex">\(P \lor Q\)</span> の証明は，2 通りの印のどちらかを付けた値でした．
+それを使う式は，2 つの場合をもつ場合分けでした．
+<span class="arithmatex">\(\bot\)</span> は，0 個の命題の選言にあたります．
+<span class="arithmatex">\(\bot\)</span> には導入規則がないので，<span class="arithmatex">\(\bot\)</span> の証明を作る方法は 0 通りです．
+そこで，<span class="arithmatex">\(t : \bot\)</span> についての場合分けには，場合が 1 つもありません．
+場合が 1 つもなければ，結果の式を 1 つも用意しなくてよいので，この場合分けはどんな命題 <span class="arithmatex">\(P\)</span> の証明としても通用します．
+これが <span class="arithmatex">\(\mathrm{abort}\ t : P\)</span> です．</p>
+<p><span class="arithmatex">\(\mathrm{abort}\ t\)</span> には，簡約の規則がありません．
+簡約は，導入規則で作った証明を除去規則で使うときに起こります．
+<span class="arithmatex">\(\bot\)</span> には導入規則がないので，その機会がありません．
+<span class="arithmatex">\(t : \bot\)</span> という式が書けるのは，仮定が矛盾している場合だけです．
+論理が無矛盾であれば，仮定を 1 つも置かずに <span class="arithmatex">\(t : \bot\)</span> を作ることはできません（6.5 節）．
+したがって，仮定のない式を計算している途中で，<span class="arithmatex">\(\mathrm{abort}\ t\)</span> の計算が必要になることはありません．
+プログラムとして読めば，<span class="arithmatex">\(\mathrm{abort}\ t\)</span> は「実行がここに到達することはない」という印です．
+abort は「中断する」という意味の語です．</p>
+<p>Lean では <span class="arithmatex">\(\bot\)</span> を <code>False</code> と書き，<span class="arithmatex">\(\mathrm{abort}\ t\)</span> を <code>False.elim t</code> と書きます．
+場合が 1 つもない <code>match</code> として，<code>nomatch t</code> と書くこともできます．
+タクティクでは <code>exfalso</code> を使います．
+<code>exfalso</code> はゴールを <code>False</code> に変えます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">False</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">  </span><span class="n">False.elim</span><span class="w"> </span><span class="n">h</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">False</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">  </span><span class="n">nomatch</span><span class="w"> </span><span class="n">h</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">False</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">  </span><span class="n">exfalso</span>
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">h</span>
+</code></pre></div>
+<h3 id="_13">否定<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<p>否定 <span class="arithmatex">\(\lnot P\)</span> には，独自の規則がありません．
+<span class="arithmatex">\(\lnot P\)</span> は <span class="arithmatex">\(P \to \bot\)</span> の略記として定義されます．
+Lean でも，<code>¬ P</code> は <code>P → False</code> の略記です．
+したがって，否定の導入と除去は，含意の導入と除去の特別な場合です．</p>
+<div class="arithmatex">\[
+\frac{\Gamma, P \vdash \bot}{\Gamma \vdash \lnot P}\;(\lnot I)
+\qquad
+\frac{\Gamma \vdash \lnot P \quad \Gamma \vdash P}{\Gamma \vdash \bot}\;(\lnot E)
+\]</div>
+<p><strong>例．</strong> 「<span class="arithmatex">\(\sqrt{2}\)</span> は有理数である」と仮定して矛盾を導けば，「<span class="arithmatex">\(\sqrt{2}\)</span> は有理数でない」が示されます．</p>
+<p><span class="arithmatex">\(\lnot P\)</span> を示すには，<span class="arithmatex">\(P\)</span> を仮定して矛盾を導きます．
+この証明は <span class="arithmatex">\(\lnot P\)</span> の定義に従った証明であり，後で述べる背理法とは異なります．
+次の例は対偶の一方向です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hPQ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hNQ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">  </span><span class="k">fun</span><span class="w"> </span><span class="n">hP</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">hNQ</span><span class="w"> </span><span class="o">(</span><span class="n">hPQ</span><span class="w"> </span><span class="n">hP</span><span class="o">)</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hPQ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hNQ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">  </span><span class="n">intro</span><span class="w"> </span><span class="n">hP</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="w">  </span><span class="n">apply</span><span class="w"> </span><span class="n">hNQ</span>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="w">  </span><span class="n">apply</span><span class="w"> </span><span class="n">hPQ</span>
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">hP</span>
+</code></pre></div>
+<p><span class="arithmatex">\(P\)</span> と <span class="arithmatex">\(\lnot P\)</span> の両方が示されていれば，矛盾が得られます．
+<code>hNP : ¬ P</code> は関数 <code>P → False</code> なので，<code>hNP hP</code> が <code>False</code> の証明です．
+矛盾から任意の命題を結論するところまでを一度に行う <code>absurd</code> も用意されています．
+タクティクでは <code>contradiction</code> を使います．
+<code>contradiction</code> は仮定の中から矛盾する組を探してゴールを閉じます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hNP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">False</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">  </span><span class="n">hNP</span><span class="w"> </span><span class="n">hP</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hNP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="w">  </span><span class="n">absurd</span><span class="w"> </span><span class="n">hP</span><span class="w"> </span><span class="n">hNP</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hNP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="w">  </span><span class="n">contradiction</span>
+</code></pre></div>
+<h2 id="16">1.6　同値<a class="headerlink" href="#16" title="Permanent link">&para;</a></h2>
+<p>同値 <span class="arithmatex">\(P \leftrightarrow Q\)</span> は「<span class="arithmatex">\(P\)</span> ならば <span class="arithmatex">\(Q\)</span>，かつ，<span class="arithmatex">\(Q\)</span> ならば <span class="arithmatex">\(P\)</span>」を表します．
+<span class="arithmatex">\(P \leftrightarrow Q\)</span> の証明は <span class="arithmatex">\(P \to Q\)</span> の証明と <span class="arithmatex">\(Q \to P\)</span> の証明の組です．</p>
+<div class="arithmatex">\[
+\frac{\Gamma \vdash P \to Q \quad \Gamma \vdash Q \to P}{\Gamma \vdash P \leftrightarrow Q}\;(\leftrightarrow I)
+\qquad
+\frac{\Gamma \vdash P \leftrightarrow Q}{\Gamma \vdash P \to Q}\;(\leftrightarrow E_1)
+\qquad
+\frac{\Gamma \vdash P \leftrightarrow Q}{\Gamma \vdash Q \to P}\;(\leftrightarrow E_2)
+\]</div>
+<p><strong>例．</strong> 実数 <span class="arithmatex">\(x\)</span> について「<span class="arithmatex">\(x = 0\)</span> と <span class="arithmatex">\(x^2 = 0\)</span> は同値である」が示されていれば，<span class="arithmatex">\(x^2 = 0\)</span> から <span class="arithmatex">\(x = 0\)</span> を得られます．</p>
+<p>式としては，連言と同じく組と射影です．
+Lean では導入に <code>⟨ , ⟩</code> を使います．
+除去には <code>h.mp</code> と <code>h.mpr</code> を使います．
+<code>mp</code> はモーダス・ポネンスの略で，<code>mpr</code> はその逆向き（reverse）を表します．
+タクティクでは連言と同じく <code>constructor</code> を使います．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hPQ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hQP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">↔</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">  </span><span class="o">⟨</span><span class="n">hPQ</span><span class="o">,</span><span class="w"> </span><span class="n">hQP</span><span class="o">⟩</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">↔</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="w">  </span><span class="n">h.mp</span><span class="w"> </span><span class="n">hP</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">↔</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hQ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="w">  </span><span class="n">h.mpr</span><span class="w"> </span><span class="n">hQ</span>
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a>
+<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="bp">↔</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="w">  </span><span class="n">constructor</span>
+<a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">intro</span><span class="w"> </span><span class="n">h</span>
+<a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a><span class="w">    </span><span class="n">exact</span><span class="w"> </span><span class="o">⟨</span><span class="n">h.right</span><span class="o">,</span><span class="w"> </span><span class="n">h.left</span><span class="o">⟩</span>
+<a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">intro</span><span class="w"> </span><span class="n">h</span>
+<a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a><span class="w">    </span><span class="n">exact</span><span class="w"> </span><span class="o">⟨</span><span class="n">h.right</span><span class="o">,</span><span class="w"> </span><span class="n">h.left</span><span class="o">⟩</span>
+</code></pre></div>
+<h2 id="17">1.7　全称<a class="headerlink" href="#17" title="Permanent link">&para;</a></h2>
+<p>ここから述語論理に入ります．
+述語論理では，命題のほかに，対象とその性質を扱います．
+Lean では対象の集まりを型 <code>α</code> で表し，対象の性質を <code>P : α → Prop</code> で表します．
+<code>P : α → Prop</code> は「<code>α</code> の対象を受け取って命題を返す関数」です．
+このような関数を<strong>述語</strong>（predicate）と呼びます．
+<code>P a</code> は，「対象 <code>a</code> が性質 <code>P</code> をもつ」という命題です．</p>
+<p>全称命題 <span class="arithmatex">\(\forall x, P(x)\)</span> は「すべての <span class="arithmatex">\(x\)</span> について <span class="arithmatex">\(P(x)\)</span>」を表します．
+<span class="arithmatex">\(\forall x, P(x)\)</span> の証明は「対象 <span class="arithmatex">\(x\)</span> を受け取って <span class="arithmatex">\(P(x)\)</span> の証明を返す関数」です．
+この関数は，返す証明の型 <span class="arithmatex">\(P(x)\)</span> が，受け取った <span class="arithmatex">\(x\)</span> に依存します．
+このような関数を<strong>依存関数</strong>（dependent function）と呼びます．</p>
+<h3 id="_14">全称の導入<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex">\(\forall x, P(x)\)</span> を示すには，任意の <span class="arithmatex">\(x\)</span> を 1 つ取って <span class="arithmatex">\(P(x)\)</span> を示します．</p>
+<div class="arithmatex">\[
+\frac{\Gamma, x : \alpha \vdash P(x)}{\Gamma \vdash \forall x : \alpha,\ P(x)}\;(\forall I)
+\qquad\qquad
+\frac{\Gamma, x : \alpha \vdash t : P(x)}{\Gamma \vdash \lambda x.\, t : \forall x : \alpha,\ P(x)}\;(\forall I)
+\]</div>
+<p>ただし，<span class="arithmatex">\(x\)</span> は <span class="arithmatex">\(\Gamma\)</span> の中に現れない変数でなければなりません．
+この条件を<strong>固有変数条件</strong>と呼びます．
+固有変数条件は「<span class="arithmatex">\(x\)</span> について何も仮定していない」ことを保証します．</p>
+<p><strong>例．</strong> 「任意の実数 <span class="arithmatex">\(x\)</span> について <span class="arithmatex">\(x^2 \ge 0\)</span>」を示すには，特別な性質を仮定しない実数 <span class="arithmatex">\(x\)</span> を 1 つ取り，その <span class="arithmatex">\(x\)</span> について <span class="arithmatex">\(x^2 \ge 0\)</span> を示します．</p>
+<p>式は含意の導入と同じラムダ抽象です．
+Lean でも，含意と同じく <code>fun x =&gt; t</code> と書きます．
+タクティクも含意と同じ <code>intro</code> です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span><span class="o">(</span><span class="n">hPQ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">  </span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">hPQ</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">(</span><span class="n">hP</span><span class="w"> </span><span class="n">x</span><span class="o">)</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span>
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="w">    </span><span class="o">(</span><span class="n">hPQ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="w">  </span><span class="n">intro</span><span class="w"> </span><span class="n">x</span>
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="w">  </span><span class="n">apply</span><span class="w"> </span><span class="n">hPQ</span><span class="w"> </span><span class="n">x</span>
+<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">hP</span><span class="w"> </span><span class="n">x</span>
+</code></pre></div>
+<h3 id="_15">全称の除去<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex">\(\forall x, P(x)\)</span> が示されていれば，具体的な対象 <span class="arithmatex">\(a\)</span> について <span class="arithmatex">\(P(a)\)</span> を結論できます．</p>
+<div class="arithmatex">\[
+\frac{\Gamma \vdash \forall x : \alpha,\ P(x) \quad \Gamma \vdash a : \alpha}{\Gamma \vdash P(a)}\;(\forall E)
+\qquad\qquad
+\frac{\Gamma \vdash t : \forall x : \alpha,\ P(x) \quad \Gamma \vdash a : \alpha}{\Gamma \vdash t\,a : P(a)}\;(\forall E)
+\]</div>
+<p><strong>例．</strong> 「任意の実数 <span class="arithmatex">\(x\)</span> について <span class="arithmatex">\(x^2 \ge 0\)</span>」が示されていれば，<span class="arithmatex">\(x\)</span> に <span class="arithmatex">\(\pi\)</span> を代入して「<span class="arithmatex">\(\pi^2 \ge 0\)</span>」を得られます．</p>
+<p>式は含意の除去と同じ関数適用です．
+Lean でも <code>h a</code> と書きます．
+タクティクでは <code>specialize</code> を使います．
+<code>specialize h a</code> は仮定 <code>h : ∀ x, P x</code> を <code>h : P a</code> に置き換えます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">  </span><span class="n">h</span><span class="w"> </span><span class="n">a</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="w">  </span><span class="n">specialize</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="n">a</span>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">h</span>
+</code></pre></div>
+<p>含意と全称は，Lean の中では同じ仕組みで扱われます．
+含意 <code>P → Q</code> は，返す型が入力に依存しない特別な場合です．
+そのため，含意と全称の規則は，式もタクティクも共通になります．</p>
+<h2 id="18">1.8　存在<a class="headerlink" href="#18" title="Permanent link">&para;</a></h2>
+<p>存在命題 <span class="arithmatex">\(\exists x, P(x)\)</span> は「ある <span class="arithmatex">\(x\)</span> について <span class="arithmatex">\(P(x)\)</span>」を表します．
+<span class="arithmatex">\(\exists x, P(x)\)</span> の証明は具体的な対象 <span class="arithmatex">\(a\)</span> と，<span class="arithmatex">\(P(a)\)</span> の証明との組です．
+この対象 <span class="arithmatex">\(a\)</span> を<strong>証拠</strong>（witness）と呼びます．</p>
+<h3 id="_16">存在の導入<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex">\(\exists x, P(x)\)</span> を示すには，証拠 <span class="arithmatex">\(a\)</span> を与えて <span class="arithmatex">\(P(a)\)</span> を示します．</p>
+<div class="arithmatex">\[
+\frac{\Gamma \vdash a : \alpha \quad \Gamma \vdash P(a)}{\Gamma \vdash \exists x : \alpha,\ P(x)}\;(\exists I)
+\qquad\qquad
+\frac{\Gamma \vdash a : \alpha \quad \Gamma \vdash t : P(a)}{\Gamma \vdash \langle a, t \rangle : \exists x : \alpha,\ P(x)}\;(\exists I)
+\]</div>
+<p><strong>例．</strong> 「<span class="arithmatex">\(6 = 2 \cdot 3\)</span>」が示されていれば，証拠として <span class="arithmatex">\(3\)</span> を与えて「<span class="arithmatex">\(6 = 2k\)</span> を満たす自然数 <span class="arithmatex">\(k\)</span> が存在する」と結論できます．</p>
+<p>Lean では連言と同じく <code>⟨a, t⟩</code> と書きます．
+第 0 章の <code>⟨3, six_eq⟩</code> は，この規則の適用でした．
+タクティクでは <code>exact ⟨a, t⟩</code> と書くか，<code>exists</code> を使います．
+Mathlib を読み込んだ環境では，<code>use</code> というタクティクもよく使われます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">ha</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">a</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">  </span><span class="o">⟨</span><span class="n">a</span><span class="o">,</span><span class="w"> </span><span class="n">ha</span><span class="o">⟩</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">,</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="w">  </span><span class="o">⟨</span><span class="mi">3</span><span class="o">,</span><span class="w"> </span><span class="n">rfl</span><span class="o">⟩</span>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">,</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a><span class="w">  </span><span class="n">exists</span><span class="w"> </span><span class="mi">3</span>
+</code></pre></div>
+<h3 id="_17">存在の除去<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex">\(\exists x, P(x)\)</span> から <span class="arithmatex">\(R\)</span> を示すには，<span class="arithmatex">\(P(y)\)</span> を満たす <span class="arithmatex">\(y\)</span> を 1 つ取り，そのもとで <span class="arithmatex">\(R\)</span> を示します．</p>
+<div class="arithmatex">\[
+\frac{\Gamma \vdash \exists x : \alpha,\ P(x) \quad \Gamma, y : \alpha, P(y) \vdash R}{\Gamma \vdash R}\;(\exists E)
+\]</div>
+<div class="arithmatex">\[
+\frac{\Gamma \vdash t : \exists x : \alpha,\ P(x) \quad \Gamma, y : \alpha, h : P(y) \vdash u : R}
+{\Gamma \vdash (\mathrm{let}\ \langle y, h \rangle = t\ \mathrm{in}\ u) : R}\;(\exists E)
+\]</div>
+<p>ただし，<span class="arithmatex">\(y\)</span> は <span class="arithmatex">\(\Gamma\)</span> にも <span class="arithmatex">\(R\)</span> にも現れない変数でなければなりません．
+これも固有変数条件です．
+取り出した <span class="arithmatex">\(y\)</span> について分かっているのは <span class="arithmatex">\(P(y)\)</span> だけであり，結論 <span class="arithmatex">\(R\)</span> は <span class="arithmatex">\(y\)</span> に依存してはいけません．</p>
+<p><strong>例．</strong> 「<span class="arithmatex">\(n = 2k\)</span> を満たす自然数 <span class="arithmatex">\(k\)</span> が存在する」が示されているとき，そのような <span class="arithmatex">\(k\)</span> を 1 つ取ります．すると <span class="arithmatex">\(n^2 = 2(2k^2)\)</span> なので，「<span class="arithmatex">\(n^2 = 2m\)</span> を満たす自然数 <span class="arithmatex">\(m\)</span> が存在する」と結論できます．</p>
+<p>式としては，組を分解して使う式が証明です．
+<span class="arithmatex">\(\mathrm{let}\ \langle y, h \rangle = t\ \mathrm{in}\ u\)</span> は，「組 <span class="arithmatex">\(t\)</span> の 2 つの成分に <span class="arithmatex">\(y\)</span> と <span class="arithmatex">\(h\)</span> という名前を付けて，<span class="arithmatex">\(u\)</span> の中で使う」と読みます．
+<span class="arithmatex">\(t\)</span> が組 <span class="arithmatex">\(\langle a, s \rangle\)</span> であれば，この式は，<span class="arithmatex">\(u\)</span> の中の <span class="arithmatex">\(y\)</span> と <span class="arithmatex">\(h\)</span> を <span class="arithmatex">\(a\)</span> と <span class="arithmatex">\(s\)</span> で置き換えた式に簡約されます．
+Lean では <code>match</code> か <code>let</code> で組を分解します．
+タクティクでは連言と同じ <code>obtain</code> を使います．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hPQ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="w">  </span><span class="k">let</span><span class="w"> </span><span class="o">⟨</span><span class="n">y</span><span class="o">,</span><span class="w"> </span><span class="n">hy</span><span class="o">⟩</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">h</span>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="w">  </span><span class="o">⟨</span><span class="n">y</span><span class="o">,</span><span class="w"> </span><span class="n">hPQ</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="n">hy</span><span class="o">⟩</span>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span>
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="w">    </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hPQ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="w">  </span><span class="n">obtain</span><span class="w"> </span><span class="o">⟨</span><span class="n">y</span><span class="o">,</span><span class="w"> </span><span class="n">hy</span><span class="o">⟩</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">h</span>
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="o">⟨</span><span class="n">y</span><span class="o">,</span><span class="w"> </span><span class="n">hPQ</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="n">hy</span><span class="o">⟩</span>
+</code></pre></div>
+<p>上の例では取り出した <code>y</code> を，結論の存在命題の証拠として使っています．
+結論 <code>∃ x, Q x</code> そのものには <code>y</code> が現れていないので，固有変数条件は満たされています．</p>
+<p>Lean の存在命題には，データの組と異なる点が 1 つあります．
+存在の除去で示せる結論 <span class="arithmatex">\(R\)</span> は，命題に限られます．
+<code>h : ∃ x, P x</code> から証拠 <code>x</code> そのものを値として取り出す関数は，この規則では書けません．
+証拠をデータとして持ち運びたいときには，条件を満たす要素を集めた型である部分型（4.5 節）を使います．
+存在命題の証明から証拠を選び出す <code>Classical.choose</code> は，公理を使って定義されています（6.5 節）．</p>
+<h2 id="19">1.9　等号<a class="headerlink" href="#19" title="Permanent link">&para;</a></h2>
+<p>等号 <span class="arithmatex">\(a = b\)</span> も導入規則と除去規則で扱います．</p>
+<h3 id="_18">等号の導入<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<p>どんな対象 <span class="arithmatex">\(a\)</span> についても，<span class="arithmatex">\(a = a\)</span> が成り立ちます．
+この規則を<strong>反射律</strong>（reflexivity）と呼びます．</p>
+<div class="arithmatex">\[
+\frac{}{\Gamma \vdash a = a}\;(= I)
+\qquad\qquad
+\frac{}{\Gamma \vdash \mathrm{refl} : a = a}\;(= I)
+\]</div>
+<p>Lean では反射律の証明を <code>rfl</code> と書きます．
+Lean の <code>rfl</code> は，両辺が文字どおり同じ式である場合だけでなく，両辺を計算すると同じ式になる場合にも使えます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">  </span><span class="n">rfl</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="w">  </span><span class="n">rfl</span>
+<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>
+<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="w">  </span><span class="n">rfl</span>
+</code></pre></div>
+<h3 id="_19">等号の除去<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex">\(a = b\)</span> と <span class="arithmatex">\(P(a)\)</span> が示されていれば，<span class="arithmatex">\(P(b)\)</span> を結論できます．
+この規則は「等しいものは同じ性質をもつ」という原理で，<strong>置換</strong>（substitution）と呼ばれます．</p>
+<div class="arithmatex">\[
+\frac{\Gamma \vdash a = b \quad \Gamma \vdash P(a)}{\Gamma \vdash P(b)}\;(= E)
+\qquad\qquad
+\frac{\Gamma \vdash e : a = b \quad \Gamma \vdash t : P(a)}{\Gamma \vdash \mathrm{subst}\ e\ t : P(b)}\;(= E)
+\]</div>
+<p><strong>例．</strong> 「<span class="arithmatex">\(a = b\)</span>」と「<span class="arithmatex">\(a &gt; 0\)</span>」が示されていれば，「<span class="arithmatex">\(b &gt; 0\)</span>」と結論できます．</p>
+<p>Lean では置換を <code>e ▸ t</code> と書きます．
+記号 <code>▸</code> は <code>\t</code> で入力します．
+タクティクでは <code>subst</code> や <code>rw</code> を使います．
+<code>subst e</code> は仮定とゴールの全体で，等式 <code>e</code> に従って変数を置き換えます．
+<code>rw</code> は第 3 章で扱います．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">e</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">ha</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">a</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">  </span><span class="n">e</span><span class="w"> </span><span class="bp">▸</span><span class="w"> </span><span class="n">ha</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">e</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">ha</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">a</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="w">  </span><span class="n">subst</span><span class="w"> </span><span class="n">e</span>
+<a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">ha</span>
+</code></pre></div>
+<p>等号のよく知られた性質は，反射律と置換から導けます．
+たとえば，対称律「<span class="arithmatex">\(a = b\)</span> ならば <span class="arithmatex">\(b = a\)</span>」は，次のように証明できます．
+<span class="arithmatex">\(P(x)\)</span> として「<span class="arithmatex">\(x = a\)</span>」という性質を取ると，<span class="arithmatex">\(P(a)\)</span> は反射律で成り立ちます．
+そこで <span class="arithmatex">\(a = b\)</span> による置換を行うと，<span class="arithmatex">\(P(b)\)</span>，すなわち <span class="arithmatex">\(b = a\)</span> が得られます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">e</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">  </span><span class="n">e</span><span class="w"> </span><span class="bp">▸</span><span class="w"> </span><span class="n">rfl</span>
+</code></pre></div>
+<p>同じ方法で，推移律と，関数の両辺への適用も証明できます．
+Lean には，これらが <code>Eq.symm</code>，<code>Eq.trans</code>，<code>congrArg</code> という名前で用意されています．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">e₁</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">e₂</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">c</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">  </span><span class="n">Eq.trans</span><span class="w"> </span><span class="n">e₁</span><span class="w"> </span><span class="n">e₂</span>
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="n">β</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">β</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">e</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="w">  </span><span class="n">congrArg</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">e</span>
+</code></pre></div>
+<h2 id="110">1.10　古典論理<a class="headerlink" href="#110" title="Permanent link">&para;</a></h2>
+<p>ここまでの規則だけからなる論理を，<strong>直観主義論理</strong>と呼びます．
+直観主義論理の証明はすべてラムダ計算の式として書けました．
+通常の数学ではこれに加えて次の原理を使います．</p>
+<p><strong>排中律</strong>（law of excluded middle）は，任意の命題 <span class="arithmatex">\(P\)</span> について <span class="arithmatex">\(P \lor \lnot P\)</span> が成り立つという原理です．</p>
+<div class="arithmatex">\[
+\frac{}{\Gamma \vdash P \lor \lnot P}\;(\text{排中律})
+\]</div>
+<p><strong>背理法</strong>（proof by contradiction）は，<span class="arithmatex">\(\lnot P\)</span> を仮定して矛盾を導くことで <span class="arithmatex">\(P\)</span> を結論する原理です．</p>
+<div class="arithmatex">\[
+\frac{\Gamma, \lnot P \vdash \bot}{\Gamma \vdash P}\;(\text{背理法})
+\]</div>
+<p>背理法は，否定の導入 <span class="arithmatex">\((\lnot I)\)</span> と形が似ていますが，別の規則です．
+<span class="arithmatex">\((\lnot I)\)</span> は <span class="arithmatex">\(P\)</span> を仮定して矛盾を導き，<span class="arithmatex">\(\lnot P\)</span> を結論します．
+これは <span class="arithmatex">\(\lnot P\)</span> の定義そのものです．
+背理法は <span class="arithmatex">\(\lnot P\)</span> を仮定して矛盾を導き，否定の付かない <span class="arithmatex">\(P\)</span> を結論します．
+<span class="arithmatex">\((\lnot I)\)</span> だけを使うと，<span class="arithmatex">\(\lnot P\)</span> を仮定して矛盾を導いたときに得られるのは <span class="arithmatex">\(\lnot\lnot P\)</span> です．
+<span class="arithmatex">\(\lnot\lnot P\)</span> から <span class="arithmatex">\(P\)</span> を得る<strong>二重否定の除去</strong>は，直観主義論理では証明できません．</p>
+<p>排中律，背理法，二重否定の除去は，直観主義論理の上で互いに同値です．
+どれか 1 つを加えれば，残りの 2 つが証明できます．
+こうして得られる論理が<strong>古典論理</strong>です．</p>
+<p>Lean では，古典論理の原理は <code>Classical</code> という名前空間に置かれています．
+排中律は <code>Classical.em</code>，背理法は <code>Classical.byContradiction</code> です．
+ここまでの規則だけでは，一般の命題 <code>P</code> に対する排中律の証明項は作れません．
+Lean では，公理を使って排中律を定理として証明しています．
+<code>Classical.em P</code> が，その定理による <code>P ∨ ¬ P</code> の証明項です．
+Lean の公理については第 6 章で扱います．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">  </span><span class="n">Classical.em</span><span class="w"> </span><span class="n">P</span>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">False</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="w">  </span><span class="n">Classical.byContradiction</span><span class="w"> </span><span class="n">h</span>
+</code></pre></div>
+<p>排中律から背理法を導いてみます．
+<span class="arithmatex">\(P \lor \lnot P\)</span> で場合分けします．
+<span class="arithmatex">\(P\)</span> の場合は，<span class="arithmatex">\(P\)</span> がそのまま結論です．
+<span class="arithmatex">\(\lnot P\)</span> の場合は，仮定から矛盾が得られるので，偽の除去により <span class="arithmatex">\(P\)</span> を結論します．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">False</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="w">  </span><span class="k">match</span><span class="w"> </span><span class="n">Classical.em</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="k">with</span>
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">Or.inl</span><span class="w"> </span><span class="n">hP</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">hP</span>
+<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">Or.inr</span><span class="w"> </span><span class="n">hNP</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">False.elim</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="n">hNP</span><span class="o">)</span>
+</code></pre></div>
+<p>タクティクでは排中律による場合分けに <code>by_cases</code> を使います．
+<code>by_cases h : P</code> は，ゴールを「<code>h : P</code> がある場合」と「<code>h : ¬ P</code> がある場合」の 2 つに分けます．
+背理法には，Mathlib を読み込んだ環境では <code>by_contra</code> を使います．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">  </span><span class="n">by_cases</span><span class="w"> </span><span class="n">hP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span>
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">exact</span><span class="w"> </span><span class="n">hP</span>
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">exfalso</span>
+<a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="w">    </span><span class="n">exact</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="n">hP</span>
+</code></pre></div>
+<p>Mathlib の定理の多くは古典論理を使っています．
+本書でも，実践編では古典論理を自由に使います．
+それでも基本的な規則と古典論理の原理を区別して説明したのは，Lean がこの 2 つを区別しているからです．
+この区別を知っていると，<code>¬ P</code> を示す場面と，背理法で <code>P</code> を示す場面とで，使うタクティクが違う理由が分かります．</p>
+<h2 id="111">1.11　規則を組み合わせる<a class="headerlink" href="#111" title="Permanent link">&para;</a></h2>
+<p>実際の証明では規則をいくつも組み合わせます．
+規則を組み合わせた証明図は 1 本の木になり，対応する式は 1 つの入れ子の式になります．</p>
+<h3 id="_20">全称と連言<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
+<p>「すべての <span class="arithmatex">\(x\)</span> について <span class="arithmatex">\(P(x) \land Q(x)\)</span>」が成り立つならば，「すべての <span class="arithmatex">\(x\)</span> について <span class="arithmatex">\(P(x)\)</span>」と「すべての <span class="arithmatex">\(x\)</span> について <span class="arithmatex">\(Q(x)\)</span>」がともに成り立ちます．
+仮定 <span class="arithmatex">\(\forall z, P(z) \land Q(z)\)</span> を <span class="arithmatex">\(A\)</span> と略記すると，証明図は次のようになります．</p>
+<div class="arithmatex">\[\begin{prooftree}
+\AxiomC{$A, x : \alpha \vdash \forall z,\ P(z) \land Q(z)$}
+\RightLabel{$(\forall E)$}
+\UnaryInfC{$A, x : \alpha \vdash P(x) \land Q(x)$}
+\RightLabel{$(\land E_1)$}
+\UnaryInfC{$A, x : \alpha \vdash P(x)$}
+\RightLabel{$(\forall I)$}
+\UnaryInfC{$A \vdash \forall x,\ P(x)$}
+\AxiomC{$A, y : \alpha \vdash \forall z,\ P(z) \land Q(z)$}
+\RightLabel{$(\forall E)$}
+\UnaryInfC{$A, y : \alpha \vdash P(y) \land Q(y)$}
+\RightLabel{$(\land E_2)$}
+\UnaryInfC{$A, y : \alpha \vdash Q(y)$}
+\RightLabel{$(\forall I)$}
+\UnaryInfC{$A \vdash \forall y,\ Q(y)$}
+\RightLabel{$(\land I)$}
+\BinaryInfC{$A \vdash (\forall x,\ P(x)) \land (\forall y,\ Q(y))$}
+\end{prooftree}\]</div>
+<p>証明図を下から読むと，最後に使った規則は <span class="arithmatex">\((\land I)\)</span> です．
+したがって，式の一番外側は組 <code>⟨ , ⟩</code> です．
+組の各成分は <span class="arithmatex">\((\forall I)\)</span> で作られているので，<code>fun x =&gt; ...</code> の形です．
+その中身は仮定 <code>h</code> に <span class="arithmatex">\((\forall E)\)</span> と <span class="arithmatex">\((\land E)\)</span> を順に適用した <code>(h x).left</code> です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">z</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">    </span><span class="o">(</span><span class="bp">∀</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="o">(</span><span class="bp">∀</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">y</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="w">  </span><span class="o">⟨</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="bp">.</span><span class="n">left</span><span class="o">,</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="n">y</span><span class="o">)</span><span class="bp">.</span><span class="n">right</span><span class="o">⟩</span>
+<a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>
+<a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">z</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a><span class="w">    </span><span class="o">(</span><span class="bp">∀</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="o">(</span><span class="bp">∀</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">y</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a><span class="w">  </span><span class="n">constructor</span>
+<a id="__codelineno-29-8" name="__codelineno-29-8" href="#__codelineno-29-8"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">intro</span><span class="w"> </span><span class="n">x</span>
+<a id="__codelineno-29-9" name="__codelineno-29-9" href="#__codelineno-29-9"></a><span class="w">    </span><span class="n">exact</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="bp">.</span><span class="n">left</span>
+<a id="__codelineno-29-10" name="__codelineno-29-10" href="#__codelineno-29-10"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">intro</span><span class="w"> </span><span class="n">y</span>
+<a id="__codelineno-29-11" name="__codelineno-29-11" href="#__codelineno-29-11"></a><span class="w">    </span><span class="n">exact</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="n">y</span><span class="o">)</span><span class="bp">.</span><span class="n">right</span>
+</code></pre></div>
+<p>タクティクによる証明の各行は，証明図を下から上へたどる順に並んでいます．
+<code>constructor</code> が <span class="arithmatex">\((\land I)\)</span>，<code>intro x</code> が <span class="arithmatex">\((\forall I)\)</span>，<code>(h x).left</code> が <span class="arithmatex">\((\forall E)\)</span> と <span class="arithmatex">\((\land E_1)\)</span> です．</p>
+<h3 id="_21">否定と選言<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h3>
+<p>「<span class="arithmatex">\(P\)</span> または <span class="arithmatex">\(Q\)</span>」が成り立たないならば，「<span class="arithmatex">\(P\)</span> でない」と「<span class="arithmatex">\(Q\)</span> でない」がともに成り立ちます．
+この命題はド・モルガンの法則の一方向です．
+証明には，<span class="arithmatex">\((\land I)\)</span>，<span class="arithmatex">\((\lnot I)\)</span>，<span class="arithmatex">\((\lor I)\)</span>，<span class="arithmatex">\((\lnot E)\)</span> を使います．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="n">Q</span><span class="o">))</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">  </span><span class="o">⟨</span><span class="k">fun</span><span class="w"> </span><span class="n">hP</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">(</span><span class="n">Or.inl</span><span class="w"> </span><span class="n">hP</span><span class="o">),</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">hQ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">(</span><span class="n">Or.inr</span><span class="w"> </span><span class="n">hQ</span><span class="o">)⟩</span>
+<a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>
+<a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="n">Q</span><span class="o">))</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a><span class="w">  </span><span class="n">constructor</span>
+<a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">intro</span><span class="w"> </span><span class="n">hP</span>
+<a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a><span class="w">    </span><span class="n">apply</span><span class="w"> </span><span class="n">h</span>
+<a id="__codelineno-30-8" name="__codelineno-30-8" href="#__codelineno-30-8"></a><span class="w">    </span><span class="n">left</span>
+<a id="__codelineno-30-9" name="__codelineno-30-9" href="#__codelineno-30-9"></a><span class="w">    </span><span class="n">exact</span><span class="w"> </span><span class="n">hP</span>
+<a id="__codelineno-30-10" name="__codelineno-30-10" href="#__codelineno-30-10"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">intro</span><span class="w"> </span><span class="n">hQ</span>
+<a id="__codelineno-30-11" name="__codelineno-30-11" href="#__codelineno-30-11"></a><span class="w">    </span><span class="n">apply</span><span class="w"> </span><span class="n">h</span>
+<a id="__codelineno-30-12" name="__codelineno-30-12" href="#__codelineno-30-12"></a><span class="w">    </span><span class="n">right</span>
+<a id="__codelineno-30-13" name="__codelineno-30-13" href="#__codelineno-30-13"></a><span class="w">    </span><span class="n">exact</span><span class="w"> </span><span class="n">hQ</span>
+</code></pre></div>
+<p>この証明は古典論理を使っていません．
+一方，「<span class="arithmatex">\(P\)</span> かつ <span class="arithmatex">\(Q\)</span>」が成り立たないことから「<span class="arithmatex">\(P\)</span> でない，または，<span class="arithmatex">\(Q\)</span> でない」を導くには，古典論理が必要です．</p>
+<h3 id="_22">存在と選言<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h3>
+<p>存在命題を使う証明では，まず証拠を取り出し，それから他の規則を適用します．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span>
+<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="w">    </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hPQR</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="w">    </span><span class="o">(</span><span class="bp">∃</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="o">(</span><span class="bp">∃</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a><span class="w">  </span><span class="k">let</span><span class="w"> </span><span class="o">⟨</span><span class="n">y</span><span class="o">,</span><span class="w"> </span><span class="n">hy</span><span class="o">⟩</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">h</span>
+<a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a><span class="w">  </span><span class="k">match</span><span class="w"> </span><span class="n">hPQR</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="n">hy</span><span class="w"> </span><span class="k">with</span>
+<a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">Or.inl</span><span class="w"> </span><span class="n">hQ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">Or.inl</span><span class="w"> </span><span class="o">⟨</span><span class="n">y</span><span class="o">,</span><span class="w"> </span><span class="n">hQ</span><span class="o">⟩</span>
+<a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">Or.inr</span><span class="w"> </span><span class="n">hR</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">Or.inr</span><span class="w"> </span><span class="o">⟨</span><span class="n">y</span><span class="o">,</span><span class="w"> </span><span class="n">hR</span><span class="o">⟩</span>
+<a id="__codelineno-31-8" name="__codelineno-31-8" href="#__codelineno-31-8"></a>
+<a id="__codelineno-31-9" name="__codelineno-31-9" href="#__codelineno-31-9"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span>
+<a id="__codelineno-31-10" name="__codelineno-31-10" href="#__codelineno-31-10"></a><span class="w">    </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hPQR</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-31-11" name="__codelineno-31-11" href="#__codelineno-31-11"></a><span class="w">    </span><span class="o">(</span><span class="bp">∃</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="o">(</span><span class="bp">∃</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-31-12" name="__codelineno-31-12" href="#__codelineno-31-12"></a><span class="w">  </span><span class="n">obtain</span><span class="w"> </span><span class="o">⟨</span><span class="n">y</span><span class="o">,</span><span class="w"> </span><span class="n">hy</span><span class="o">⟩</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">h</span>
+<a id="__codelineno-31-13" name="__codelineno-31-13" href="#__codelineno-31-13"></a><span class="w">  </span><span class="n">rcases</span><span class="w"> </span><span class="n">hPQR</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="n">hy</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="n">hQ</span><span class="w"> </span><span class="bp">|</span><span class="w"> </span><span class="n">hR</span>
+<a id="__codelineno-31-14" name="__codelineno-31-14" href="#__codelineno-31-14"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">left</span>
+<a id="__codelineno-31-15" name="__codelineno-31-15" href="#__codelineno-31-15"></a><span class="w">    </span><span class="n">exact</span><span class="w"> </span><span class="o">⟨</span><span class="n">y</span><span class="o">,</span><span class="w"> </span><span class="n">hQ</span><span class="o">⟩</span>
+<a id="__codelineno-31-16" name="__codelineno-31-16" href="#__codelineno-31-16"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">right</span>
+<a id="__codelineno-31-17" name="__codelineno-31-17" href="#__codelineno-31-17"></a><span class="w">    </span><span class="n">exact</span><span class="w"> </span><span class="o">⟨</span><span class="n">y</span><span class="o">,</span><span class="w"> </span><span class="n">hR</span><span class="o">⟩</span>
+</code></pre></div>
+<h2 id="112">1.12　対応の総覧<a class="headerlink" href="#112" title="Permanent link">&para;</a></h2>
+<p>この章で扱った規則と，その書き方を表 1.1 にまとめます．</p>
+<p><strong>表 1.1</strong>　推論規則とラムダ計算の式，Lean の対応</p>
+<table>
+<thead>
+<tr>
+<th>規則</th>
+<th>ラムダ計算の式</th>
+<th>Lean の証明項</th>
+<th>Lean のタクティク</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仮定</td>
+<td><span class="arithmatex">\(x\)</span></td>
+<td><code>h</code></td>
+<td><code>exact h</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\to I\)</span></td>
+<td><span class="arithmatex">\(\lambda x.\, t\)</span></td>
+<td><code>fun h =&gt; t</code></td>
+<td><code>intro h</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\to E\)</span></td>
+<td><span class="arithmatex">\(t\,u\)</span></td>
+<td><code>t u</code></td>
+<td><code>apply t</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\land I\)</span></td>
+<td><span class="arithmatex">\(\langle t, u \rangle\)</span></td>
+<td><code>⟨t, u⟩</code></td>
+<td><code>constructor</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\land E\)</span></td>
+<td><span class="arithmatex">\(\pi_1 t\)</span>，<span class="arithmatex">\(\pi_2 t\)</span></td>
+<td><code>h.left</code>，<code>h.right</code></td>
+<td><code>obtain ⟨h₁, h₂⟩ := h</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\lor I\)</span></td>
+<td><span class="arithmatex">\(\iota_1 t\)</span>，<span class="arithmatex">\(\iota_2 u\)</span></td>
+<td><code>Or.inl t</code>，<code>Or.inr u</code></td>
+<td><code>left</code>，<code>right</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\lor E\)</span></td>
+<td><span class="arithmatex">\(\mathrm{case}\ t\ \mathrm{of}\ \cdots\)</span></td>
+<td><code>match h with ...</code></td>
+<td><code>rcases h with h₁ &#124; h₂</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\top I\)</span></td>
+<td><span class="arithmatex">\(\langle\rangle\)</span></td>
+<td><code>True.intro</code></td>
+<td><code>trivial</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\bot E\)</span></td>
+<td><span class="arithmatex">\(\mathrm{abort}\ t\)</span></td>
+<td><code>False.elim h</code></td>
+<td><code>exfalso</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\lnot I\)</span></td>
+<td><span class="arithmatex">\(\lambda x.\, t\)</span></td>
+<td><code>fun h =&gt; t</code></td>
+<td><code>intro h</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\lnot E\)</span></td>
+<td><span class="arithmatex">\(t\,u\)</span></td>
+<td><code>hn h</code>，<code>absurd h hn</code></td>
+<td><code>contradiction</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\leftrightarrow I\)</span></td>
+<td><span class="arithmatex">\(\langle t, u \rangle\)</span></td>
+<td><code>⟨t, u⟩</code></td>
+<td><code>constructor</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\leftrightarrow E\)</span></td>
+<td><span class="arithmatex">\(\pi_1 t\)</span>，<span class="arithmatex">\(\pi_2 t\)</span></td>
+<td><code>h.mp</code>，<code>h.mpr</code></td>
+<td><code>apply h.mp</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\forall I\)</span></td>
+<td><span class="arithmatex">\(\lambda x.\, t\)</span></td>
+<td><code>fun x =&gt; t</code></td>
+<td><code>intro x</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\forall E\)</span></td>
+<td><span class="arithmatex">\(t\,a\)</span></td>
+<td><code>h a</code></td>
+<td><code>specialize h a</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\exists I\)</span></td>
+<td><span class="arithmatex">\(\langle a, t \rangle\)</span></td>
+<td><code>⟨a, t⟩</code></td>
+<td><code>exists a</code>，<code>use a</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\exists E\)</span></td>
+<td><span class="arithmatex">\(\mathrm{let}\ \langle y, h \rangle = t\ \mathrm{in}\ u\)</span></td>
+<td><code>let ⟨y, hy⟩ := h; u</code></td>
+<td><code>obtain ⟨y, hy⟩ := h</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(= I\)</span></td>
+<td><span class="arithmatex">\(\mathrm{refl}\)</span></td>
+<td><code>rfl</code></td>
+<td><code>rfl</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(= E\)</span></td>
+<td><span class="arithmatex">\(\mathrm{subst}\ e\ t\)</span></td>
+<td><code>e ▸ t</code></td>
+<td><code>subst e</code>，<code>rw [e]</code></td>
+</tr>
+<tr>
+<td>排中律</td>
+<td>（公理から）</td>
+<td><code>Classical.em P</code></td>
+<td><code>by_cases h : P</code></td>
+</tr>
+<tr>
+<td>背理法</td>
+<td>（公理から）</td>
+<td><code>Classical.byContradiction</code></td>
+<td><code>by_contra h</code></td>
+</tr>
+</tbody>
+</table>
+<p>表から，次のことが読み取れます．</p>
+<ul>
+<li>導入規則はその型の式を「作る」操作です．除去規則は，その型の式を「使う」操作です．</li>
+<li>導入規則で作った式を，除去規則でその場で使うと，簡約が起こります．<span class="arithmatex">\(\top\)</span> には除去規則がなく，<span class="arithmatex">\(\bot\)</span> には導入規則がないので，<span class="arithmatex">\(\langle\rangle\)</span> と <span class="arithmatex">\(\mathrm{abort}\ t\)</span> には簡約の規則がありません．</li>
+<li>含意，否定，全称の規則は，すべて関数を作る操作と関数を適用する操作です．</li>
+<li>連言，同値，存在の規則は，すべて組を作る操作と組を分解する操作です．</li>
+<li>古典論理の原理だけは，ここまでの規則の組み合わせでは作れません．Lean では，公理から導いた定理 <code>Classical.em</code> と <code>Classical.byContradiction</code> が証明項になります．</li>
+</ul>
+<p>Lean がこれらの論理記号を実際にどう定義しているかは，第 2 章で見ます．</p>
+<h2 id="_23">演習問題<a class="headerlink" href="#_23" title="Permanent link">&para;</a></h2>
+<p>この章の演習ではまず紙の上で証明図を書いてください．
+次に，証明図を Lean の証明項に書き直してください．
+最後に，同じ証明をタクティクで書いてください．
+コード中の <code>sorry</code> は，読者が埋める箇所の印です．</p>
+<p><strong>演習 1.1</strong>　連言の交換法則を証明してください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 1.2</strong>　選言の交換法則を証明してください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 1.3</strong>　含意の推移性を証明してください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h₁</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h₂</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">R</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 1.4</strong>　<span class="arithmatex">\(P\)</span> が成り立つならば，<span class="arithmatex">\(\lnot\lnot P\)</span> が成り立つことを証明してください．この証明に古典論理は必要ありません．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 1.5</strong>　全称命題を具体的な対象に適用して，結論を得てください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span>
+<a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a><span class="w">    </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">ha</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">a</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 1.6</strong>　「<span class="arithmatex">\(P(x)\)</span> を満たす <span class="arithmatex">\(x\)</span> が存在しない」ならば，「すべての <span class="arithmatex">\(x\)</span> について <span class="arithmatex">\(P(x)\)</span> でない」ことを証明してください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 1.7</strong>　等号の推移律を，<code>Eq.trans</code> を使わずに，置換 <code>▸</code> だけで証明してください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">e₁</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">e₂</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">c</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 1.8</strong>　背理法から排中律を導いてください．
+ヒント：<span class="arithmatex">\(\lnot (P \lor \lnot P)\)</span> を仮定します．この仮定のもとで <span class="arithmatex">\(\lnot P\)</span> が示せます．すると <span class="arithmatex">\(P \lor \lnot P\)</span> が示せるので，仮定と矛盾します．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a><span class="w">  </span><span class="n">Classical.byContradiction</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="gr">sorry</span><span class="o">)</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../chapter00/" class="md-footer__link md-footer__link--prev" aria-label="前: 0. 導入">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                0. 導入
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../chapter02/" class="md-footer__link md-footer__link--next" aria-label="次: 2. プログラミング言語としての Lean">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                2. プログラミング言語としての Lean
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.sections", "navigation.top", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

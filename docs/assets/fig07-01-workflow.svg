@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 292" role="img" aria-labelledby="title desc">
+  <title id="title">AI に形式化を依頼してから確認するまでの流れ</title>
+  <desc id="desc">左の枠で人間が形式化の対象，プロジェクト，規約，指示を渡す．中央の枠で AI がコードを書き，lake build を実行し，エラーを読み，コードを直す操作を検査に通るまで繰り返す．右の枠で，人間が主張と定義と変更の記録を読み，機械が証明を検証する．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .h { font-size: 17px; font-weight: 700; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; font-size: 14px; }
+    .plain { fill: #ffffff; stroke: #9aa1ab; stroke-width: 1.5; }
+    .trust { fill: #e8f0fc; stroke: #1f5fbf; stroke-width: 3; }
+    .trust-soft { fill: #e8f0fc; stroke: #1f5fbf; stroke-width: 2; }
+    .untrust { fill: #fbf1dc; stroke: #b98400; stroke-width: 2; stroke-dasharray: 7 5; }
+    .human { fill: #f3ecfc; stroke: #7b3fc4; stroke-width: 2; }
+    .step { fill: #ffffff; stroke: #dcb968; stroke-width: 1.2; }
+    .t-trust { fill: #1f5fbf; }
+    .t-untrust { fill: #8a5a00; }
+    .t-human { fill: #6a2fb0; }
+    .flow { stroke: #4a4f57; stroke-width: 2; }
+    .loop { stroke: #8a5a00; stroke-width: 1.8; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a4f57"/>
+    </marker>
+    <marker id="a-loop" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a5a00"/>
+    </marker>
+  </defs>
+
+  <!-- 依頼する -->
+  <rect class="human" x="8" y="10" width="194" height="236" rx="14"/>
+  <text class="h t-human" x="22" y="40">人間が依頼する</text>
+  <text class="s" x="22" y="62">7.2 節</text>
+  <g fill="#7b3fc4"><circle cx="30" cy="91" r="3.5"/><circle cx="30" cy="119" r="3.5"/><circle cx="30" cy="147" r="3.5"/><circle cx="30" cy="175" r="3.5"/></g>
+  <text x="42" y="96">形式化の対象</text>
+  <text x="42" y="124">プロジェクト</text>
+  <text x="42" y="152">規約</text>
+  <text x="42" y="180">指示</text>
+  <text class="s" x="22" y="214">主張を変えたら記録する</text>
+  <text class="s" x="22" y="234">よう，指示に書く</text>
+
+  <line class="flow" x1="205" y1="128" x2="231" y2="128" marker-end="url(#a)"/>
+
+  <!-- AI が書く -->
+  <rect class="untrust" x="236" y="10" width="248" height="236" rx="14"/>
+  <text class="h t-untrust" x="250" y="40">AI が証明を書く</text>
+  <text class="s" x="250" y="62">検査に通るまで繰り返す</text>
+
+  <rect class="step" x="250" y="82" width="100" height="36" rx="8"/>
+  <text class="c" x="300" y="105">コードを書く</text>
+  <rect class="trust" x="370" y="82" width="100" height="36" rx="8"/>
+  <text class="c code b" x="420" y="105">lake build</text>
+  <rect class="step" x="370" y="172" width="100" height="36" rx="8"/>
+  <text class="c" x="420" y="195">エラーを読む</text>
+  <rect class="step" x="250" y="172" width="100" height="36" rx="8"/>
+  <text class="c" x="300" y="195">コードを直す</text>
+
+  <line class="loop" x1="352" y1="100" x2="367" y2="100" marker-end="url(#a-loop)"/>
+  <line class="loop" x1="420" y1="121" x2="420" y2="169" marker-end="url(#a-loop)"/>
+  <line class="loop" x1="368" y1="190" x2="353" y2="190" marker-end="url(#a-loop)"/>
+  <line class="loop" x1="300" y1="170" x2="300" y2="121" marker-end="url(#a-loop)"/>
+  <text class="c s" x="360" y="150">Lean が検査</text>
+  <text class="c s" x="360" y="232">数分から数日</text>
+
+  <line class="flow" x1="487" y1="128" x2="513" y2="128" marker-end="url(#a)"/>
+
+  <!-- 確認する -->
+  <rect class="plain" x="518" y="10" width="194" height="236" rx="14"/>
+  <text class="h" x="532" y="40">確認する</text>
+
+  <rect class="human" x="528" y="54" width="174" height="88" rx="10"/>
+  <text class="b t-human" x="540" y="78">人間が読む</text>
+  <text class="e s" x="692" y="78">7.3 節</text>
+  <text x="540" y="104">主張と定義</text>
+  <text x="540" y="128">変更の記録</text>
+
+  <rect class="trust-soft" x="528" y="150" width="174" height="88" rx="10"/>
+  <text class="b t-trust" x="540" y="174">機械で確かめる</text>
+  <text class="e s" x="692" y="174">7.4 節</text>
+  <text x="540" y="200">ビルド，公理の確認</text>
+  <text x="540" y="224">再検査，主張の照合</text>
+
+  <text class="c b" x="360" y="278">証明は AI が書き，Lean が検査する．主張は人間が読む</text>
+</svg>

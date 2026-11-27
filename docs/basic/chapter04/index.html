@@ -1,0 +1,3283 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="コードで数学を検証する　実践Lean言語入門　Mathlibと生成AIで進める定理証明（出版前のドラフト）">
+      
+      
+      
+        <link rel="canonical" href="https://shosonoda.github.io/book2026lean-draft/basic/chapter04/">
+      
+      
+        <link rel="prev" href="../chapter03/">
+      
+      
+        <link rel="next" href="../chapter05/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>4. Mathlib の使い方 - 実践Lean言語入門（ドラフト）</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/print.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#4-mathlib" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="../.." title="実践Lean言語入門（ドラフト）" class="md-header__button md-logo" aria-label="実践Lean言語入門（ドラフト）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            実践Lean言語入門（ドラフト）
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              4. Mathlib の使い方
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="検索" placeholder="検索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="検索">
+        
+        <button type="reset" class="md-search__icon md-icon" title="クリア" aria-label="クリア" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            検索を初期化
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="実践Lean言語入門（ドラフト）" class="md-nav__button md-logo" aria-label="実践Lean言語入門（ドラフト）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    実践Lean言語入門（ドラフト）
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    トップ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../preface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    まえがき
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基礎編
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    基礎編
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter00/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0. 導入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 基本構文
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. プログラミング言語としての Lean
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. タクティクを用いた証明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Mathlib の使い方
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Mathlib の使い方
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#41-mathlib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Mathlib とは
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.1 Mathlib とは">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        読み込み方
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定義と定理の調べ方
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 定理の主張を解剖する
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.2 定理の主張を解剖する">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例：連続関数の和は連続である
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定理を使う
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        読むときの手順
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#43" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 型クラスの階層
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3 型クラスの階層">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        代数的構造を型クラスで表す
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        具体的な型のインスタンス
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一般的な定理を具体的な型に使う
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#44" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 束ねられた写像と部分対象
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.4 束ねられた写像と部分対象">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        準同型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        部分対象
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#45" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 型の変換
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.5 型の変換">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        数の型の間の埋め込み
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        部分型
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#46" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 集合と関数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.6 集合と関数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        集合
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        集合の等式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        像と逆像
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        単射と全射
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        型・集合・部分型の使い分け
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#47" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 有限集合と有限和
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.7 有限集合と有限和">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        有限集合
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        有限型
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#48" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.8 数の体系と「便宜上の値」
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.8 数の体系と「便宜上の値」">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        数の型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        全域関数と便宜上の値
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        便宜上の値とのつきあい方
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#49" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.9 順序と不等式
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.9 順序と不等式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        不等式も型クラスで決まる
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        不等式の証明の方針
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#410" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.10 極限の書き方
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.10 極限の書き方">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        フィルターによる極限
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#varepsilon-n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        \(\varepsilon\)-\(N\) 論法との関係
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        極限の定理を使う
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#411" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.11 補題を探す
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.11 補題を探す">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        命名規則から推測する
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lean に探させる
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        検索サービスを使う
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        検索の手順
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#412" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.12 自動化タクティクの守備範囲
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        演習問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Lean プロジェクトの作り方
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Lean の仕組み
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 生成 AI と進める形式化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    実践編
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    実践編
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 高校数学を証明する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. 数を定義する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. 集合と位相
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. 微分積分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. 線形代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. 代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. 確率
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../practice/chapter15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. AI と進める形式化の実際
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    付録
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    付録
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendix/appendixA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A. Mathlib の概観
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendix/appendixB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    B. Mathlib に何があるかを調べる
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    参考文献
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../print_page/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    印刷用ページ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#41-mathlib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Mathlib とは
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.1 Mathlib とは">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        読み込み方
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定義と定理の調べ方
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 定理の主張を解剖する
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.2 定理の主張を解剖する">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例：連続関数の和は連続である
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定理を使う
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        読むときの手順
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#43" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 型クラスの階層
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.3 型クラスの階層">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        代数的構造を型クラスで表す
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        具体的な型のインスタンス
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一般的な定理を具体的な型に使う
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#44" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 束ねられた写像と部分対象
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.4 束ねられた写像と部分対象">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        準同型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        部分対象
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#45" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 型の変換
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.5 型の変換">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        数の型の間の埋め込み
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        部分型
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#46" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 集合と関数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.6 集合と関数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        集合
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        集合の等式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        像と逆像
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        単射と全射
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        型・集合・部分型の使い分け
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#47" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 有限集合と有限和
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.7 有限集合と有限和">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        有限集合
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        有限型
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#48" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.8 数の体系と「便宜上の値」
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.8 数の体系と「便宜上の値」">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        数の型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        全域関数と便宜上の値
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        便宜上の値とのつきあい方
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#49" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.9 順序と不等式
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.9 順序と不等式">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        不等式も型クラスで決まる
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        不等式の証明の方針
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#410" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.10 極限の書き方
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.10 極限の書き方">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        フィルターによる極限
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#varepsilon-n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        \(\varepsilon\)-\(N\) 論法との関係
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        極限の定理を使う
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#411" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.11 補題を探す
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.11 補題を探す">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        命名規則から推測する
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lean に探させる
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        検索サービスを使う
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        検索の手順
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#412" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.12 自動化タクティクの守備範囲
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        演習問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="4-mathlib">第 4 章　Mathlib の使い方<a class="headerlink" href="#4-mathlib" title="Permanent link">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">この章で学ぶ内容</p>
+<p>この章では Mathlib の定理を読み，探し，使う方法を説明します．
+Mathlib を使う証明の大部分は，既存の定理を組み合わせる作業です．
+そのためには，定理の主張を正確に読めなければなりません．
+はじめに，1 つの定理の主張を部品に分けて読みます．
+次に，主張を読むために必要な概念として，型クラス，束ねられた写像，型の変換を説明します．
+続いて，集合，有限和，数の体系，不等式，極限といった，数学で頻繁に使う対象の書き方を見ます．
+数の体系の節では 0 での割り算のような「便宜上の値」に注意を促します．
+最後に，必要な定理を探す方法と，自動化タクティクの守備範囲をまとめます．</p>
+</div>
+<h2 id="41-mathlib">4.1　Mathlib とは<a class="headerlink" href="#41-mathlib" title="Permanent link">&para;</a></h2>
+<p><strong>Mathlib</strong> は Lean で数学を形式化するためのライブラリです．
+Mathlib には，次のものが含まれています．</p>
+<ul>
+<li>群，環，体，位相空間，測度空間などの<strong>定義</strong></li>
+<li>それらについての<strong>定理</strong></li>
+<li><code>ℝ</code>，<code>∑</code>，<code>∈</code> などの<strong>記法</strong></li>
+<li><code>ring</code>，<code>linarith</code> などの<strong>タクティク</strong>と，<code>simp</code> が使う多数の補題</li>
+</ul>
+<p>Mathlib は，770 人あまりの貢献者が共同で書いてきたライブラリです．
+図 4.1 に，ソースコードの行数の推移を示します．</p>
+<p><img alt="Mathlib のソースコードの行数の推移を示す折れ線グラフ" src="../../assets/fig04-01-mathlib-growth.svg" /></p>
+<p><strong>図 4.1</strong>　Mathlib のソースコードの行数の推移（<a href="https://mathlib.org/mathlib_stats.html">https://mathlib.org/mathlib_stats.html</a> のデータから作成）</p>
+<p>Mathlib は，はじめ Lean 3 の上で開発されました．
+2023 年に，その全体が Lean 4 へ移植されました．
+公開されている統計によれば，本書の執筆時点（2026 年 11 月）で，Mathlib は約 9,500 個のファイルと約 250 万行からなり，約 14 万件の定義と約 30 万件の定理を収めています．
+移植の後も，行数は年に 25 万行から 45 万行ほど増えています．
+Mathlib に加える変更は，メンテナによる査読を経ています．</p>
+<p>Mathlib の定理は，すべて Lean のカーネルで検査されています．
+この検査は，Mathlib をビルドするときに行われます．
+<code>import Mathlib</code> と書くと，Lean は検査済みの定義と定理を読み込みます．
+自分の定理を検査するときに Lean が調べるのは，読み込んだ定理を自分の証明の中で正しく使っているかどうかです．
+読み込んだ定理の証明を，そのたびに検査し直すわけではありません．
+読み込んだファイルの中身まで確かめたいときには，保存された証明をカーネルで検査し直せます．
+その方法は 6.6 節と第 7 章で説明します．</p>
+<h3 id="_1">読み込み方<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<p>Mathlib 全体を読み込むには，ファイルの先頭に <code>import Mathlib</code> と書きます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib</span>
+</code></pre></div>
+<p>必要な部分だけを読み込むこともできます．
+たとえば <code>import Mathlib.Topology.Basic</code> は位相空間の基本的な定義と定理だけを読み込みます．
+本書では簡単のために常に <code>import Mathlib</code> を使います．</p>
+<p>Mathlib の一部の記法は，名前空間を開くと使えるようになります．
+<code>open</code> は名前空間の中の名前を短く書けるようにします．
+<code>open scoped</code> は名前空間に属する記法だけを有効にします．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">open</span><span class="w"> </span><span class="n">Filter</span><span class="w"> </span><span class="n">Topology</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">open</span><span class="w"> </span><span class="n">scoped</span><span class="w"> </span><span class="n">NNReal</span><span class="w"> </span><span class="n">ENNReal</span>
+</code></pre></div>
+<p>この章では極限の記法のために <code>Filter</code> と <code>Topology</code> を，非負実数の記法のために <code>NNReal</code> と <code>ENNReal</code> を開いています．</p>
+<h3 id="_2">定義と定理の調べ方<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>Mathlib の定義や定理を調べる方法は 3 つあります．</p>
+<ul>
+<li>エディタ上でジャンプする．VS Code で名前を右クリックして「定義へ移動」を選ぶと，Mathlib のソースコードの該当箇所が開きます．</li>
+<li>ドキュメントを見る．Mathlib のすべての定義と定理は，<a href="https://leanprover-community.github.io/mathlib4_docs/">https://leanprover-community.github.io/mathlib4_docs/</a> で検索できます．</li>
+<li>ソースコードを読む．プロジェクトの <code>.lake/packages/mathlib/</code> に，Mathlib のソースコード一式があります．本書で <code>Mathlib/Order/Monotone/Defs.lean</code> のように書くときには，このディレクトリからの相対パスを表します．</li>
+</ul>
+<p>オンラインのドキュメントは，Mathlib の最新版に対応しています．
+自分のプロジェクトが使っているバージョンと異なる場合があるので，食い違いに気づいたら手元のソースコードを確かめてください．</p>
+<h2 id="42">4.2　定理の主張を解剖する<a class="headerlink" href="#42" title="Permanent link">&para;</a></h2>
+<h3 id="_3">例：連続関数の和は連続である<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>Mathlib の定理を 1 つ選び，その主張を詳しく読みます．
+題材は「連続関数の和は連続である」という定理です．
+Mathlib での名前は <code>Continuous.add</code> です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c">/-</span><span class="cm"> info: Continuous.add.{u_1, u_2} {M : Type u_1} [TopologicalSpace M] [Add M] [ContinuousAdd M] {X : Type u_2}</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="cm">  [TopologicalSpace X] {f g : X → M} (hf : Continuous f) (hg : Continuous g) : Continuous (f + g) -/</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">#check</span><span class="w"> </span><span class="n">Continuous.add</span>
+</code></pre></div>
+<p>出力は長く見えますが，次の 5 つの部品に分けて読めます．</p>
+<p><strong>(1) 名前．</strong>
+<code>Continuous.add</code> が定理の名前です．
+<code>.{u_1, u_2}</code> は宇宙レベルの変数で，読み飛ばして構いません．</p>
+<p><strong>(2) 結論．</strong>
+最後のコロンの右側 <code>Continuous (f + g)</code> が結論です．
+<code>f + g</code> は関数の和 <code>fun x =&gt; f x + g x</code> です．
+長い主張を読むときには，まず結論を見ます．</p>
+<p><strong>(3) 明示的な仮定．</strong>
+丸括弧の <code>(hf : Continuous f)</code> と <code>(hg : Continuous g)</code> が，この定理を使うときに与える仮定です．
+ここまでで，「<code>f</code> と <code>g</code> が連続ならば，<code>f + g</code> は連続である」と読めます．</p>
+<p><strong>(4) 暗黙の引数．</strong>
+波括弧の <code>{M : Type u_1}</code>，<code>{X : Type u_2}</code>，<code>{f g : X → M}</code> は，定理に現れる対象の宣言です．
+<code>f</code> と <code>g</code> は <code>X</code> から <code>M</code> への関数です．
+これらは <code>hf</code> と <code>hg</code> の型から決まるので，使う側は書きません．</p>
+<p><strong>(5) 型クラスの仮定．</strong>
+角括弧の部分は型 <code>X</code> と <code>M</code> に課される条件です．</p>
+<ul>
+<li><code>[TopologicalSpace X]</code> と <code>[TopologicalSpace M]</code>：<code>X</code> と <code>M</code> は位相空間である．</li>
+<li><code>[Add M]</code>：<code>M</code> には足し算がある．</li>
+<li><code>[ContinuousAdd M]</code>：<code>M</code> の足し算は連続である．</li>
+</ul>
+<p>この定理は実数値関数に限らず，足し算が連続であるような任意の位相空間に値を取る関数に対して成り立ちます．
+実数 <code>ℝ</code> はこれらの条件をすべて満たします．
+<code>ℝ</code> が条件を満たすことは，Mathlib の中でインスタンスとして登録されているので，使う側は何も書かなくて済みます．</p>
+<h3 id="_4">定理を使う<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>この定理を実数値関数に対して使います．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hf</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Continuous</span><span class="w"> </span><span class="n">f</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hg</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Continuous</span><span class="w"> </span><span class="n">g</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">Continuous</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="n">Continuous.add</span><span class="w"> </span><span class="n">hf</span><span class="w"> </span><span class="n">hg</span>
+</code></pre></div>
+<p><code>Continuous.add hf hg</code> は定理に 2 つの明示的な仮定を与えた式です．
+第 2 章で説明したように，<code>hf</code> の型が <code>Continuous f</code> であることから，同じ式を <code>hf.add hg</code> とも書けます．
+Mathlib の証明では，後者の書き方が好まれます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hf</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Continuous</span><span class="w"> </span><span class="n">f</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hg</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Continuous</span><span class="w"> </span><span class="n">g</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">Continuous</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="n">hf.add</span><span class="w"> </span><span class="n">hg</span>
+</code></pre></div>
+<h3 id="_5">読むときの手順<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>Mathlib の定理の主張を読む手順を，図 4.2 にまとめます．
+図は，<code>Continuous.add</code> の主張を，括弧の種類ごとに色分けしたものです．
+① から ④ の順に，結論，丸括弧の仮定，角括弧の型クラス，波括弧の引数を読みます．</p>
+<p><img alt="Continuous.add の主張を，結論，丸括弧，角括弧，波括弧に色分けした図" src="../../assets/fig04-02-statement-anatomy.svg" /></p>
+<p><strong>図 4.2</strong>　定理の主張の解剖</p>
+<p>ソースコードで定理を読むときには，もう 1 つ注意があります．
+Mathlib のソースコードでは，型クラスの仮定や暗黙の引数の多くが，定理の主張ではなくその上の <code>variable</code> に書かれています．
+ソースコード上の定理の主張が短く見えても，実際の仮定はそれより多いことがあります．
+<code>#check</code> は <code>variable</code> で宣言された引数も含めた完全な主張を表示します．
+定理の仮定を確かめるときには，<code>#check</code> の出力を見てください．</p>
+<h2 id="43">4.3　型クラスの階層<a class="headerlink" href="#43" title="Permanent link">&para;</a></h2>
+<h3 id="_6">代数的構造を型クラスで表す<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>数学の文章の「<span class="arithmatex">\(G\)</span> を群とする」は，Mathlib では次のように書きます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">{</span><span class="n">G</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="bp">*</span><span class="o">}</span><span class="w"> </span><span class="o">[</span><span class="n">Group</span><span class="w"> </span><span class="n">G</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">G</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="bp">⁻¹</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">b</span><span class="bp">⁻¹</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">a</span><span class="bp">⁻¹</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="n">mul_inv_rev</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span>
+</code></pre></div>
+<p><code>{G : Type*}</code> は「<code>G</code> を型とする」という宣言です．
+<code>Type*</code> は宇宙レベルを Lean に任せる書き方です．
+<code>[Group G]</code> は，「<code>G</code> に群の構造が与えられている」という仮定です．
+この 2 つを合わせて，「<span class="arithmatex">\(G\)</span> を群とする」と読みます．</p>
+<p>数学では「群 <span class="arithmatex">\(G\)</span>」と言うとき，集合 <span class="arithmatex">\(G\)</span> と演算を区別せずに同じ文字で呼びます．
+Lean では集合にあたる型 <code>G</code> と，その上の構造 <code>Group G</code> とを分けて書きます．</p>
+<p>ベクトル空間は 3 つの型クラスを使って表します．
+「<span class="arithmatex">\(K\)</span> を体，<span class="arithmatex">\(V\)</span> を <span class="arithmatex">\(K\)</span> 上のベクトル空間とする」は，次のようになります．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">{</span><span class="n">K</span><span class="w"> </span><span class="n">V</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="bp">*</span><span class="o">}</span><span class="w"> </span><span class="o">[</span><span class="n">Field</span><span class="w"> </span><span class="n">K</span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="n">AddCommGroup</span><span class="w"> </span><span class="n">V</span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="n">Module</span><span class="w"> </span><span class="n">K</span><span class="w"> </span><span class="n">V</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">c</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">K</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">v</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">V</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="n">c</span><span class="w"> </span><span class="bp">•</span><span class="w"> </span><span class="o">(</span><span class="n">v</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">w</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="bp">•</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="bp">•</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="n">smul_add</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="n">w</span>
+</code></pre></div>
+<p><code>[Field K]</code> は「<code>K</code> は体である」，<code>[AddCommGroup V]</code> は「<code>V</code> は加法について可換群である」，<code>[Module K V]</code> は「<code>V</code> は <code>K</code> 上の加群である」と読みます．
+体の上の加群がベクトル空間です．
+<code>c • v</code> はスカラー倍を表します．</p>
+<p>よく使う型クラスを表 4.1 に挙げます．</p>
+<p><strong>表 4.1</strong>　よく使う型クラス</p>
+<table>
+<thead>
+<tr>
+<th>数学の文章</th>
+<th>Mathlib での書き方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(G\)</span> を群とする</td>
+<td><code>{G : Type*} [Group G]</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(G\)</span> を可換群とする</td>
+<td><code>{G : Type*} [CommGroup G]</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(R\)</span> を可換環とする</td>
+<td><code>{R : Type*} [CommRing R]</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(K\)</span> を体とする</td>
+<td><code>{K : Type*} [Field K]</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(V\)</span> を <span class="arithmatex">\(K\)</span> 上のベクトル空間とする</td>
+<td><code>[Field K] [AddCommGroup V] [Module K V]</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(X\)</span> を位相空間とする</td>
+<td><code>{X : Type*} [TopologicalSpace X]</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(X\)</span> を距離空間とする</td>
+<td><code>{X : Type*} [MetricSpace X]</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(E\)</span> を実ノルム空間とする</td>
+<td><code>[NormedAddCommGroup E] [NormedSpace ℝ E]</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\Omega\)</span> を可測空間とする</td>
+<td><code>{Ω : Type*} [MeasurableSpace Ω]</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="_7">具体的な型のインスタンス<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>実数 <code>ℝ</code> が体であることは，Mathlib の中でインスタンスとして登録されています．
+登録されているかどうかは，<code>#synth</code> で確かめられます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c">/-</span><span class="cm"> info: Real.instField -/</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="bp">#</span><span class="n">synth</span><span class="w"> </span><span class="n">Field</span><span class="w"> </span><span class="n">ℝ</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c">/-</span><span class="cm"> info: PseudoMetricSpace.toUniformSpace.toTopologicalSpace -/</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="bp">#</span><span class="n">synth</span><span class="w"> </span><span class="n">TopologicalSpace</span><span class="w"> </span><span class="n">ℝ</span>
+</code></pre></div>
+<p>出力は見つかったインスタンスの名前です．
+インスタンスが登録されていない場合には，エラーになります．
+たとえば <code>#synth Group ℝ</code> は失敗します．
+<code>Group</code> は乗法についての群を表しますが，実数は 0 に逆元がないので，乗法について群になりません．
+加法についての群は <code>AddGroup</code> で表し，<code>#synth AddGroup ℝ</code> は成功します．</p>
+<h3 id="_8">一般的な定理を具体的な型に使う<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>型クラスで述べられた定理は，その型クラスのインスタンスをもつすべての型に使えます．
+足し算の交換法則 <code>add_comm</code> は，実数にも整数にも使えます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c">/-</span><span class="cm"> info: add_comm.{u_1} {G : Type u_1} [AddCommMagma G] (a b : G) : a + b = b + a -/</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">#check</span><span class="w"> </span><span class="n">add_comm</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">  </span><span class="n">add_comm</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℤ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">  </span><span class="n">add_comm</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span>
+</code></pre></div>
+<p><code>add_comm</code> の主張にある <code>[AddCommMagma G]</code> は，「足し算が可換である」ことだけを要求する型クラスです．
+Mathlib の定理は，できるだけ弱い仮定のもとで述べられています．
+そのため，<code>#check</code> の出力には，<code>AddCommMagma</code>，<code>MulZeroClass</code>，<code>PosMulMono</code> のような，数学の教科書では見かけない名前の型クラスが現れます．
+これらの名前の意味をすべて覚える必要はありません．
+実数，有理数，整数のような標準的な型は，必要な型クラスをすべて満たしています．
+定理が使えるかどうかは，実際に使ってみれば Lean が判定します．</p>
+<h2 id="44">4.4　束ねられた写像と部分対象<a class="headerlink" href="#44" title="Permanent link">&para;</a></h2>
+<h3 id="_9">準同型<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p>群の準同型は，「関数」と「その関数が積を保つことの証明」を束ねた構造体として定義されています．
+このような定義の仕方を，<strong>束ねられた</strong>（bundled）定義と呼びます．
+群 <code>G</code> から群 <code>H</code> への準同型の型は，<code>G →* H</code> と書きます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">{</span><span class="n">G</span><span class="w"> </span><span class="n">H</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="bp">*</span><span class="o">}</span><span class="w"> </span><span class="o">[</span><span class="n">Group</span><span class="w"> </span><span class="n">G</span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="n">Group</span><span class="w"> </span><span class="n">H</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">G</span><span class="w"> </span><span class="bp">→*</span><span class="w"> </span><span class="n">H</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">G</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="n">f</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">  </span><span class="n">map_mul</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="kd">example</span><span class="w"> </span><span class="o">{</span><span class="n">G</span><span class="w"> </span><span class="n">H</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="bp">*</span><span class="o">}</span><span class="w"> </span><span class="o">[</span><span class="n">Group</span><span class="w"> </span><span class="n">G</span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="n">Group</span><span class="w"> </span><span class="n">H</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">G</span><span class="w"> </span><span class="bp">→*</span><span class="w"> </span><span class="n">H</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">  </span><span class="n">map_one</span><span class="w"> </span><span class="n">f</span>
+</code></pre></div>
+<p><code>f : G →* H</code> は構造体ですが，<code>f a</code> のように関数として使えます．
+「<code>f</code> が積を保つ」という性質は，仮定として別に与える必要がありません．
+この性質は <code>f</code> の型に含まれているからです．
+積を保つことは <code>map_mul</code>，単位元を保つことは <code>map_one</code> で取り出します．</p>
+<p>写像の種類ごとに，矢印の記法が用意されています．</p>
+<p><strong>表 4.2</strong>　束ねられた写像の記法</p>
+<table>
+<thead>
+<tr>
+<th>記法</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>G →* H</code></td>
+<td>乗法についての準同型（<code>MonoidHom</code>）</td>
+</tr>
+<tr>
+<td><code>G →+ H</code></td>
+<td>加法についての準同型（<code>AddMonoidHom</code>）</td>
+</tr>
+<tr>
+<td><code>R →+* S</code></td>
+<td>環準同型（<code>RingHom</code>）</td>
+</tr>
+<tr>
+<td><code>V →ₗ[K] W</code></td>
+<td><code>K</code> 線形写像（<code>LinearMap</code>）</td>
+</tr>
+<tr>
+<td><code>V →L[K] W</code></td>
+<td>連続な <code>K</code> 線形写像（<code>ContinuousLinearMap</code>）</td>
+</tr>
+<tr>
+<td><code>G ≃* H</code></td>
+<td>乗法についての同型（<code>MulEquiv</code>）</td>
+</tr>
+<tr>
+<td><code>X ≃ₜ Y</code></td>
+<td>同相写像（<code>Homeomorph</code>）</td>
+</tr>
+</tbody>
+</table>
+<p>線形写像がスカラー倍を保つことは，<code>map_smul</code> で取り出します．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">{</span><span class="n">K</span><span class="w"> </span><span class="n">V</span><span class="w"> </span><span class="n">W</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="bp">*</span><span class="o">}</span><span class="w"> </span><span class="o">[</span><span class="n">Field</span><span class="w"> </span><span class="n">K</span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="n">AddCommGroup</span><span class="w"> </span><span class="n">V</span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="n">Module</span><span class="w"> </span><span class="n">K</span><span class="w"> </span><span class="n">V</span><span class="o">]</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="o">[</span><span class="n">AddCommGroup</span><span class="w"> </span><span class="n">W</span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="n">Module</span><span class="w"> </span><span class="n">K</span><span class="w"> </span><span class="n">W</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">V</span><span class="w"> </span><span class="bp">→ₗ</span><span class="o">[</span><span class="n">K</span><span class="o">]</span><span class="w"> </span><span class="n">W</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">c</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">K</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">v</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">V</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="n">f</span><span class="w"> </span><span class="o">(</span><span class="n">c</span><span class="w"> </span><span class="bp">•</span><span class="w"> </span><span class="n">v</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="bp">•</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">  </span><span class="n">map_smul</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="n">v</span>
+</code></pre></div>
+<h3 id="_10">部分対象<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p>部分群や部分空間も束ねられた構造体です．
+<code>Subgroup G</code> は群 <code>G</code> の部分群の型です．
+<code>H : Subgroup G</code> は，「<code>G</code> の部分集合」と「それが積と逆元について閉じていることの証明」を束ねたものです．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">{</span><span class="n">G</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="bp">*</span><span class="o">}</span><span class="w"> </span><span class="o">[</span><span class="n">Group</span><span class="w"> </span><span class="n">G</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">H</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Subgroup</span><span class="w"> </span><span class="n">G</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">G</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">ha</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">H</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hb</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">H</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">H</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span><span class="n">H.mul_mem</span><span class="w"> </span><span class="n">ha</span><span class="w"> </span><span class="n">hb</span>
+</code></pre></div>
+<p><code>a ∈ H</code> は「<code>a</code> は部分群 <code>H</code> に属する」という命題です．
+<code>H.mul_mem</code> は，部分群が積について閉じていることを表す定理です．
+同じように，<code>Submodule K V</code> は，ベクトル空間 <code>V</code> の部分空間の型です．</p>
+<h2 id="45">4.5　型の変換<a class="headerlink" href="#45" title="Permanent link">&para;</a></h2>
+<h3 id="_11">数の型の間の埋め込み<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<p>数学では，自然数は整数の一部であり，整数は有理数の一部であり，有理数は実数の一部です．
+Lean では，<code>ℕ</code>，<code>ℤ</code>，<code>ℚ</code>，<code>ℝ</code> は別々の型です．
+自然数 <code>n : ℕ</code> を実数として使うには，<code>(n : ℝ)</code> と型注釈を付けます．
+このとき，Lean は自然数から実数への埋め込みを自動的に挿入します．
+この自動的な変換を<strong>型強制</strong>（coercion）と呼びます．</p>
+<p>Infoview では，型強制は上向きの矢印 <code>↑</code> で表示されます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">≥</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="n">Nat.cast_nonneg</span><span class="w"> </span><span class="n">n</span>
+</code></pre></div>
+<p>この例のゴールは，Infoview では <code>↑n ≥ 0</code> と表示されます．
+<code>↑n</code> は自然数 <code>n</code> を実数とみなしたものです．</p>
+<p>型強制には，初学者がつまずきやすい点があります．
+次の 2 つの式は別の式です．</p>
+<ul>
+<li><code>((n + 1 : ℕ) : ℝ)</code>：自然数として <code>n + 1</code> を計算してから，実数とみなす．</li>
+<li><code>(n : ℝ) + 1</code>：<code>n</code> を実数とみなしてから，実数として <code>1</code> を足す．</li>
+</ul>
+<p>2 つの式は等しいのですが，等しいことは定理です．
+この種の等式は <code>push_cast</code> と <code>norm_cast</code> で扱います．
+<code>push_cast</code> は型強制を式の内側へ移します．
+<code>norm_cast</code> は型強制を整理してゴールを単純にします．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">((</span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span><span class="n">push_cast</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">  </span><span class="n">rfl</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">((</span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">  </span><span class="n">norm_cast</span>
+</code></pre></div>
+<p><code>exact_mod_cast h</code> は，型強制の違いを除いて <code>h</code> がゴールと一致するときに，ゴールを閉じます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">m</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="n">m</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">  </span><span class="n">exact_mod_cast</span><span class="w"> </span><span class="n">h</span>
+</code></pre></div>
+<p>証明が通らず，Infoview に <code>↑</code> が多く表示されているときには，型強制が原因であることがよくあります．
+その場合には，<code>push_cast</code> か <code>norm_cast</code> を試してください．</p>
+<h3 id="_12">部分型<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<p>条件を満たす要素だけを集めた型を，<strong>部分型</strong>（subtype）と呼びます．
+<code>{x : ℝ // 0 &lt; x}</code> は正の実数の型です．
+この型の要素は，実数 <code>x</code> と，<code>0 &lt; x</code> の証明との組です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">{</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">//</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">x</span><span class="o">})</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">  </span><span class="n">x.property</span>
+</code></pre></div>
+<p><code>x.val</code> または <code>(x : ℝ)</code> で実数の部分を，<code>x.property</code> で証明の部分を取り出します．</p>
+<h2 id="46">4.6　集合と関数<a class="headerlink" href="#46" title="Permanent link">&para;</a></h2>
+<h3 id="_13">集合<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<p>Lean の基礎は型理論なので，「集合」は型の上の概念として定義されます．
+<code>Set α</code> は型 <code>α</code> の部分集合の型です．
+Mathlib は，部分集合を「要素が属するかどうかを表す述語」として定義しています．</p>
+<div class="language-lean highlight"><span class="filename">Mathlib/Data/Set/Defs.lean</span><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kd">def</span><span class="w"> </span><span class="n">Set</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="w"> </span><span class="n">u</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span>
+</code></pre></div>
+<p>数学の概念との対応は次のとおりです．</p>
+<p><strong>表 4.3</strong>　集合に関する書き方</p>
+<table>
+<thead>
+<tr>
+<th>数学</th>
+<th>Lean</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全体集合 <span class="arithmatex">\(X\)</span></td>
+<td><code>X : Type*</code></td>
+<td>型</td>
+</tr>
+<tr>
+<td>部分集合 <span class="arithmatex">\(s \subseteq X\)</span></td>
+<td><code>s : Set X</code></td>
+<td><code>Set X</code> 型の式</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x \in s\)</span></td>
+<td><code>x ∈ s</code></td>
+<td>命題</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\{x \mid P(x)\}\)</span></td>
+<td><code>{x &#124; P x}</code></td>
+<td>述語から作った集合</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(s \subseteq t\)</span></td>
+<td><code>s ⊆ t</code></td>
+<td><code>∀ x, x ∈ s → x ∈ t</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(s \cap t\)</span>，<span class="arithmatex">\(s \cup t\)</span></td>
+<td><code>s ∩ t</code>，<code>s ∪ t</code></td>
+<td>共通部分，合併</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(s^c\)</span></td>
+<td><code>sᶜ</code></td>
+<td>補集合</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\emptyset\)</span>，全体</td>
+<td><code>∅</code>，<code>Set.univ</code></td>
+<td>空集合，全体集合</td>
+</tr>
+</tbody>
+</table>
+<p><code>x ∈ {x | P x}</code> は定義を展開すると <code>P x</code> になります．
+<code>s ⊆ t</code> は全称命題なので，関数として使えます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">s</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Set</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="bp">⊆</span><span class="w"> </span><span class="n">t</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hx</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">s</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">  </span><span class="n">h</span><span class="w"> </span><span class="n">hx</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="mi">3</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="o">{</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">|</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">x</span><span class="o">}</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="w">  </span><span class="n">change</span><span class="w"> </span><span class="o">(</span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="mi">3</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="w">  </span><span class="n">norm_num</span>
+</code></pre></div>
+<p>2 つ目の例の <code>change</code> は，ゴールを，定義を展開すれば一致する別の形に置き換えるタクティクです．</p>
+<h3 id="_14">集合の等式<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
+<p>2 つの集合が等しいことを示すには，「一方に属することと，他方に属することが同値である」ことを示します．
+この原理を<strong>外延性</strong>（extensionality）と呼びます．
+タクティクでは <code>ext</code> を使います．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">s</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Set</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="bp">∩</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">∩</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">  </span><span class="n">ext</span><span class="w"> </span><span class="n">x</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">  </span><span class="n">constructor</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">rintro</span><span class="w"> </span><span class="o">⟨</span><span class="n">hs</span><span class="o">,</span><span class="w"> </span><span class="n">ht</span><span class="o">⟩</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="w">    </span><span class="n">exact</span><span class="w"> </span><span class="o">⟨</span><span class="n">ht</span><span class="o">,</span><span class="w"> </span><span class="n">hs</span><span class="o">⟩</span>
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">rintro</span><span class="w"> </span><span class="o">⟨</span><span class="n">ht</span><span class="o">,</span><span class="w"> </span><span class="n">hs</span><span class="o">⟩</span>
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="w">    </span><span class="n">exact</span><span class="w"> </span><span class="o">⟨</span><span class="n">hs</span><span class="o">,</span><span class="w"> </span><span class="n">ht</span><span class="o">⟩</span>
+</code></pre></div>
+<p><code>ext x</code> の後，ゴールは次のようになります．</p>
+<div class="language-text highlight"><span class="filename">ゴール</span><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>s t : Set ℝ
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>x : ℝ
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>⊢ x ∈ s ∩ t ↔ x ∈ t ∩ s
+</code></pre></div>
+<p><code>x ∈ s ∩ t</code> は定義を展開すると <code>x ∈ s ∧ x ∈ t</code> です．
+そのため，<code>rintro ⟨hs, ht⟩</code> で連言として分解できます．
+この証明は数学で集合の等式を示すときの「<span class="arithmatex">\(x \in s \cap t\)</span> を任意に取る．このとき…」という議論と同じ形をしています．</p>
+<h3 id="_15">像と逆像<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
+<p>関数 <code>f : α → β</code> による集合の像と逆像は，次のように書きます．</p>
+<ul>
+<li><code>f '' s</code>：<code>s : Set α</code> の像．<code>y ∈ f '' s</code> は，<code>∃ x, x ∈ s ∧ f x = y</code> を意味する．</li>
+<li><code>f ⁻¹' t</code>：<code>t : Set β</code> の逆像．<code>x ∈ f ⁻¹' t</code> は，<code>f x ∈ t</code> を意味する．</li>
+</ul>
+<p>逆像は共通部分と交換します．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">{</span><span class="n">α</span><span class="w"> </span><span class="n">β</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="bp">*</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">β</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">u</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Set</span><span class="w"> </span><span class="n">β</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="n">f</span><span class="w"> </span><span class="bp">⁻¹&#39;</span><span class="w"> </span><span class="o">(</span><span class="n">u</span><span class="w"> </span><span class="bp">∩</span><span class="w"> </span><span class="n">v</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="bp">⁻¹&#39;</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="bp">∩</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="bp">⁻¹&#39;</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="w">  </span><span class="n">ext</span><span class="w"> </span><span class="n">x</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="w">  </span><span class="n">rfl</span>
+</code></pre></div>
+<p><code>ext x</code> の後のゴールは <code>x ∈ f ⁻¹' (u ∩ v) ↔ x ∈ f ⁻¹' u ∩ f ⁻¹' v</code> です．
+両辺とも，定義を展開すると <code>f x ∈ u ∧ f x ∈ v</code> になるので，<code>rfl</code> で証明できます．</p>
+<p>像は合併と交換します．
+こちらの証明には，存在命題の分解が必要です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">{</span><span class="n">α</span><span class="w"> </span><span class="n">β</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="bp">*</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">β</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">s</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Set</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="n">f</span><span class="w"> </span><span class="bp">&#39;&#39;</span><span class="w"> </span><span class="o">(</span><span class="n">s</span><span class="w"> </span><span class="bp">∪</span><span class="w"> </span><span class="n">t</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="bp">&#39;&#39;</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="bp">∪</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="bp">&#39;&#39;</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="w">  </span><span class="n">ext</span><span class="w"> </span><span class="n">y</span>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="w">  </span><span class="n">constructor</span>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">rintro</span><span class="w"> </span><span class="o">⟨</span><span class="n">x</span><span class="o">,</span><span class="w"> </span><span class="n">hx</span><span class="w"> </span><span class="bp">|</span><span class="w"> </span><span class="n">hx</span><span class="o">,</span><span class="w"> </span><span class="n">rfl</span><span class="o">⟩</span>
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="w">    </span><span class="bp">·</span><span class="w"> </span><span class="n">left</span>
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="w">      </span><span class="n">exact</span><span class="w"> </span><span class="o">⟨</span><span class="n">x</span><span class="o">,</span><span class="w"> </span><span class="n">hx</span><span class="o">,</span><span class="w"> </span><span class="n">rfl</span><span class="o">⟩</span>
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="w">    </span><span class="bp">·</span><span class="w"> </span><span class="n">right</span>
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="w">      </span><span class="n">exact</span><span class="w"> </span><span class="o">⟨</span><span class="n">x</span><span class="o">,</span><span class="w"> </span><span class="n">hx</span><span class="o">,</span><span class="w"> </span><span class="n">rfl</span><span class="o">⟩</span>
+<a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">rintro</span><span class="w"> </span><span class="o">(⟨</span><span class="n">x</span><span class="o">,</span><span class="w"> </span><span class="n">hx</span><span class="o">,</span><span class="w"> </span><span class="n">rfl</span><span class="o">⟩</span><span class="w"> </span><span class="bp">|</span><span class="w"> </span><span class="o">⟨</span><span class="n">x</span><span class="o">,</span><span class="w"> </span><span class="n">hx</span><span class="o">,</span><span class="w"> </span><span class="n">rfl</span><span class="o">⟩)</span>
+<a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a><span class="w">    </span><span class="bp">·</span><span class="w"> </span><span class="n">exact</span><span class="w"> </span><span class="o">⟨</span><span class="n">x</span><span class="o">,</span><span class="w"> </span><span class="n">Or.inl</span><span class="w"> </span><span class="n">hx</span><span class="o">,</span><span class="w"> </span><span class="n">rfl</span><span class="o">⟩</span>
+<a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a><span class="w">    </span><span class="bp">·</span><span class="w"> </span><span class="n">exact</span><span class="w"> </span><span class="o">⟨</span><span class="n">x</span><span class="o">,</span><span class="w"> </span><span class="n">Or.inr</span><span class="w"> </span><span class="n">hx</span><span class="o">,</span><span class="w"> </span><span class="n">rfl</span><span class="o">⟩</span>
+</code></pre></div>
+<p><code>rintro</code> のパターンに現れる <code>rfl</code> は，等式 <code>f x = y</code> を使って，<code>y</code> をただちに <code>f x</code> に置き換える指定です．</p>
+<h3 id="_16">単射と全射<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
+<p>関数の単射性と全射性は，<code>Function.Injective</code> と <code>Function.Surjective</code> で表します．
+<code>Function.Injective f</code> は <code>∀ a b, f a = f b → a = b</code> と定義されています．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Function.Injective</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">  </span><span class="n">intro</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="n">h</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="w">  </span><span class="n">dsimp</span><span class="w"> </span><span class="n">only</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="n">h</span>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="w">  </span><span class="n">linarith</span>
+</code></pre></div>
+<p><code>intro a b h</code> の後，仮定 <code>h</code> は <code>(fun x =&gt; 2 * x + 1) a = (fun x =&gt; 2 * x + 1) b</code> という形をしています．
+<code>dsimp only at h</code> は関数の適用を計算して，<code>h</code> を <code>2 * a + 1 = 2 * b + 1</code> に整理します．</p>
+<h3 id="_17">型・集合・部分型の使い分け<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
+<p>Lean には，「ものの集まり」を表す方法が 3 つあります．</p>
+<ul>
+<li><strong>型</strong> <code>α : Type*</code>．全体集合にあたります．定理の主張の中で「<span class="arithmatex">\(X\)</span> を集合とする」と言うときには，型を使います．</li>
+<li><strong>集合</strong> <code>s : Set α</code>．型 <code>α</code> の部分集合です．<code>α</code> の要素についての条件を表します．</li>
+<li><strong>部分型</strong> <code>{x : α // x ∈ s}</code>．集合 <code>s</code> を，独立した型とみなしたものです．</li>
+</ul>
+<p><code>s : Set α</code> を型が期待される場所に書くと，Lean は自動的に部分型に変換します．
+たとえば，<code>f : s → ℝ</code> と書けば，<code>f</code> は <code>s</code> の要素を引数に取る関数になります．</p>
+<h2 id="47">4.7　有限集合と有限和<a class="headerlink" href="#47" title="Permanent link">&para;</a></h2>
+<h3 id="_18">有限集合<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<p><code>Finset α</code> は型 <code>α</code> の要素からなる有限集合の型です．
+<code>Set α</code> が述語であるのに対し，<code>Finset α</code> は要素の一覧をデータとしてもちます．
+そのため，<code>Finset</code> の上では，和，積，要素数が計算できます．</p>
+<p><code>Finset.range n</code> は <span class="arithmatex">\(0\)</span> から <span class="arithmatex">\(n - 1\)</span> までの自然数の有限集合です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="c">/-</span><span class="cm"> info: {0, 1, 2, 3, 4} -/</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="k">#eval</span><span class="w"> </span><span class="n">Finset.range</span><span class="w"> </span><span class="mi">5</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="c">/-</span><span class="cm"> info: 5 -/</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="k">#eval</span><span class="w"> </span><span class="o">(</span><span class="n">Finset.range</span><span class="w"> </span><span class="mi">5</span><span class="o">)</span><span class="bp">.</span><span class="n">card</span>
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="c">/-</span><span class="cm"> info: 10 -/</span>
+<a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="k">#eval</span><span class="w"> </span><span class="bp">∑</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">Finset.range</span><span class="w"> </span><span class="mi">5</span><span class="o">,</span><span class="w"> </span><span class="n">i</span>
+</code></pre></div>
+<p><code>∑ i ∈ s, f i</code> は有限集合 <code>s</code> の上の和 <span class="arithmatex">\(\sum_{i \in s} f(i)\)</span> です．
+<code>∏ i ∈ s, f i</code> は積 <span class="arithmatex">\(\prod_{i \in s} f(i)\)</span> です．</p>
+<p>数学の <span class="arithmatex">\(\sum_{i=0}^{n-1} f(i)\)</span> は <code>∑ i ∈ Finset.range n, f i</code> と書きます．
+<span class="arithmatex">\(\sum_{i=1}^{n}\)</span> のように 1 から始まる和は，Mathlib では <code>Finset.Icc 1 n</code> の上の和として書くか，添字をずらして <code>Finset.range n</code> の上の和として書きます．
+添字の範囲は形式化で間違えやすい箇所です．
+和の定義を読むときには，範囲の両端を必ず確かめてください．</p>
+<p>和についての基本的な定理は，<code>Finset.sum_</code> で始まる名前をもちます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">    </span><span class="bp">∑</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">Finset.range</span><span class="w"> </span><span class="n">n</span><span class="o">,</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="n">i</span><span class="o">)</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">      </span><span class="bp">=</span><span class="w"> </span><span class="bp">∑</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">Finset.range</span><span class="w"> </span><span class="n">n</span><span class="o">,</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="bp">∑</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">Finset.range</span><span class="w"> </span><span class="n">n</span><span class="o">,</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="w">  </span><span class="n">Finset.sum_add_distrib</span>
+</code></pre></div>
+<h3 id="_19">有限型<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
+<p>型 <code>α</code> そのものが有限であることは，型クラス <code>Fintype α</code> で表します．
+<code>Fin n</code> は <span class="arithmatex">\(0\)</span> から <span class="arithmatex">\(n - 1\)</span> までの自然数からなる，<span class="arithmatex">\(n\)</span> 個の要素をもつ型です．
+<code>Fintype</code> のインスタンスをもつ型の上では，<code>∑ i, f i</code> と書いて，すべての要素にわたる和を表せます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∑</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Fin</span><span class="w"> </span><span class="mi">4</span><span class="o">,</span><span class="w"> </span><span class="o">(</span><span class="n">i</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">  </span><span class="n">decide</span>
+</code></pre></div>
+<p><span class="arithmatex">\(n\)</span> 次元の実ベクトルは，Mathlib では <code>Fin n → ℝ</code> という関数の型として表されることが多くあります．
+行列 <code>Matrix m n ℝ</code> も <code>m → n → ℝ</code> という関数の型です．</p>
+<h2 id="48">4.8　数の体系と「便宜上の値」<a class="headerlink" href="#48" title="Permanent link">&para;</a></h2>
+<h3 id="_20">数の型<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
+<p>Mathlib の主な数の型を，表 4.4 にまとめます．</p>
+<p><strong>表 4.4</strong>　数の型</p>
+<table>
+<thead>
+<tr>
+<th>型</th>
+<th>記法</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Nat</code></td>
+<td><code>ℕ</code></td>
+<td>自然数（0 を含む）</td>
+</tr>
+<tr>
+<td><code>Int</code></td>
+<td><code>ℤ</code></td>
+<td>整数</td>
+</tr>
+<tr>
+<td><code>Rat</code></td>
+<td><code>ℚ</code></td>
+<td>有理数</td>
+</tr>
+<tr>
+<td><code>Real</code></td>
+<td><code>ℝ</code></td>
+<td>実数</td>
+</tr>
+<tr>
+<td><code>Complex</code></td>
+<td><code>ℂ</code></td>
+<td>複素数</td>
+</tr>
+<tr>
+<td><code>NNReal</code></td>
+<td><code>ℝ≥0</code></td>
+<td>非負の実数 <span class="arithmatex">\([0, \infty)\)</span></td>
+</tr>
+<tr>
+<td><code>ENNReal</code></td>
+<td><code>ℝ≥0∞</code></td>
+<td>無限大を含む非負の実数 <span class="arithmatex">\([0, \infty]\)</span></td>
+</tr>
+<tr>
+<td><code>EReal</code></td>
+<td>—</td>
+<td>正負の無限大を含む実数 <span class="arithmatex">\([-\infty, \infty]\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><code>ℝ</code> は，計算機の浮動小数点数ではなく数学的な実数です．
+Mathlib は実数を有理数のコーシー列の同値類として構成しています．
+定義は <code>Mathlib/Basic/Real/Basic.lean</code> にあります．
+ただし，通常の証明でこの構成を直接使うことはありません．
+実数は完備な順序体としての性質を通じて使います．</p>
+<p><code>ℝ≥0</code> と <code>ℝ≥0∞</code> は測度論と確率論で使われます．
+測度の値は無限大になりうるので，Mathlib の測度は <code>ℝ≥0∞</code> に値を取ります．</p>
+<h3 id="_21">全域関数と便宜上の値<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h3>
+<p>Lean の関数は引数の型のすべての要素に対して値を返します．
+このような関数を<strong>全域関数</strong>（total function）と呼びます．
+数学では，<span class="arithmatex">\(1/0\)</span> や <span class="arithmatex">\(\sqrt{-1}\)</span>（実数の範囲で）は「定義されない」とします．
+これを全域関数で表す方法は，いくつか考えられます．
+定義域を部分型に制限する方法や，「分母が 0 でない」ことの証明を引数に加える方法です．
+しかし，これらの方法では，式を書くたびに証明を添えなければなりません．
+そこで Mathlib は，実数の割り算や平方根を，すべての実数に対して値を返す関数として定義しています．
+本来は定義されない入力に対しては，便宜上の値を返します．
+この便宜上の値は <strong>junk value</strong> と呼ばれます．</p>
+<p>自然数の引き算と割り算は，その例です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="mi">5</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">  </span><span class="n">norm_num</span>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="mi">7</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="w">  </span><span class="n">norm_num</span>
+</code></pre></div>
+<p>自然数の引き算は，結果が負になるときには <code>0</code> を返します．
+自然数の割り算は余りを切り捨てます．
+整数や実数として計算したい場合には，先に型を変換しなければなりません．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="mi">5</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℤ</span><span class="o">)</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="bp">-</span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="w">  </span><span class="n">norm_num</span>
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>
+<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="mi">7</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">3</span><span class="bp">.</span><span class="mi">5</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="w">  </span><span class="n">norm_num</span>
+</code></pre></div>
+<p>実数の関数にも，便宜上の値があります．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">  </span><span class="n">simp</span>
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Real.sqrt</span><span class="w"> </span><span class="o">(</span><span class="bp">-</span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="w">  </span><span class="n">apply</span><span class="w"> </span><span class="n">Real.sqrt_eq_zero_of_nonpos</span>
+<a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a><span class="w">  </span><span class="n">norm_num</span>
+<a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a>
+<a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Real.log</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a><span class="w">  </span><span class="n">Real.log_zero</span>
+</code></pre></div>
+<p>0 での割り算は <code>0</code> を返します．
+負の数の平方根は <code>0</code> を返します．
+0 の対数は <code>0</code> を返します．</p>
+<p>解析学の演算にも，同じ約束があります．
+微分可能でない点での微分係数，収束しない級数の和，可積分でない関数の積分は，いずれも <code>0</code> と定義されています．
+次の 2 つは Mathlib のもとで証明できる定理です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">deriv</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="bp">|</span><span class="n">x</span><span class="bp">|</span><span class="o">)</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">  </span><span class="n">apply</span><span class="w"> </span><span class="n">deriv_zero_of_not_differentiableAt</span>
+<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">not_differentiableAt_abs_zero</span>
+<a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>
+<a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∑&#39;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">,</span><span class="w"> </span><span class="o">(</span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a><span class="w">  </span><span class="n">apply</span><span class="w"> </span><span class="n">tsum_eq_zero_of_not_summable</span>
+<a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a><span class="w">  </span><span class="n">simpa</span><span class="w"> </span><span class="n">using</span><span class="w"> </span><span class="n">Real.not_summable_natCast_inv</span>
+</code></pre></div>
+<p>1 つ目は「絶対値関数の原点での微分係数は 0 である」と読めてしまいます．
+2 つ目は「調和級数の和は 0 である」と読めてしまいます．
+<code>∑'</code> は無限級数の和を表す記法です．
+どちらも数学的には誤った主張に見えますが，Lean の定理としては正しく証明されています．
+<code>deriv</code> と <code>∑'</code> が微分可能でない場合と収束しない場合に <code>0</code> を返すと定義されているからです．</p>
+<h3 id="_22">便宜上の値とのつきあい方<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h3>
+<p>便宜上の値は Mathlib の設計上の選択です．
+この設計には利点があります．
+式を書くたびに「分母が 0 でないこと」の証明を添える必要がなく，式の操作が簡単になります．
+その代わりに，必要な条件は，定理の仮定として書かれます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="c">/-</span><span class="cm"> info: @div_self : ∀ {G₀ : Type u_1} [inst : GroupWithZero G₀] {a : G₀}, a ≠ 0 → a / a = 1 -/</span>
+<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">div_self</span>
+<a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="c">/-</span><span class="cm"> info: @Real.sq_sqrt : ∀ {x : ℝ}, 0 ≤ x → √x ^ 2 = x -/</span>
+<a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">Real.sq_sqrt</span>
+</code></pre></div>
+<p><code>div_self</code> は「<code>a ≠ 0</code> ならば <code>a / a = 1</code>」という定理です．
+<code>Real.sq_sqrt</code> は「<code>0 ≤ x</code> ならば <code>√x ^ 2 = x</code>」という定理です．
+どちらも，数学で暗黙に仮定している条件を，明示的な仮定としてもっています．</p>
+<p>便宜上の値について，読者が注意すべきことは次の 2 点です．</p>
+<ol>
+<li>Mathlib の定理を使うとき：定理の仮定を満たしていることを，自分で証明しなければなりません．「分母が 0 でない」「関数が可積分である」といった条件の証明を求められたら，それは便宜上の値を避けるために必要な条件です．</li>
+<li>定理の主張を書くとき，読むとき：主張の中に割り算，平方根，対数，微分，積分，無限和，上限が現れたら，それらが意味をもつための仮定が付いているかを確かめます．仮定が欠けている主張は，便宜上の値についての主張になっている可能性があります．</li>
+</ol>
+<p>2 つ目の点は，AI が書いた定理の主張を確認するときに特に重要です．
+この話題には第 7 章で戻ります．</p>
+<h2 id="49">4.9　順序と不等式<a class="headerlink" href="#49" title="Permanent link">&para;</a></h2>
+<h3 id="_23">不等式も型クラスで決まる<a class="headerlink" href="#_23" title="Permanent link">&para;</a></h3>
+<p>第 2 章で見たように，<code>a ≤ b</code> は <code>LE.le a b</code> の略記で，その意味は型ごとに決まります．
+順序についての定理は順序の型クラスを仮定して述べられています．</p>
+<p><strong>表 4.5</strong>　順序の型クラス</p>
+<table>
+<thead>
+<tr>
+<th>型クラス</th>
+<th>意味</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Preorder α</code></td>
+<td>前順序（反射律と推移律）</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>PartialOrder α</code></td>
+<td>半順序（反対称律を加える）</td>
+<td>集合の包含</td>
+</tr>
+<tr>
+<td><code>LinearOrder α</code></td>
+<td>全順序（任意の 2 元が比較できる）</td>
+<td><code>ℕ</code>，<code>ℤ</code>，<code>ℝ</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>≤</code> は，数の大小だけを表す記号ではありません．
+集合の型 <code>Set α</code> の上では，<code>s ≤ t</code> は包含 <code>s ⊆ t</code> を意味します．
+部分群の型 <code>Subgroup G</code> の上でも，<code>≤</code> は包含を意味します．
+証明の中に見慣れない <code>≤</code> が現れたら，両辺の型を確かめてください．</p>
+<h3 id="_24">不等式の証明の方針<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<p>不等式の証明ではまず不等式の種類を見分けます．</p>
+<p>具体的な数値の不等式は，<code>norm_num</code> で示します．
+一次式の不等式は <code>linarith</code> で示します．
+式の符号は <code>positivity</code> で示します．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="w">  </span><span class="n">positivity</span>
+</code></pre></div>
+<p>両辺が同じ形をしている不等式は，<code>gcongr</code> で示します．
+<code>gcongr</code> は両辺の対応する部分を比べて，「<code>x ≤ y</code> を示せば十分である」という形にゴールを帰着します．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hxy</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">y</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hc</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">c</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="w">  </span><span class="n">gcongr</span>
+<a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a>
+<a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h₁</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h₂</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">d</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">Real.exp</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">Real.exp</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a><span class="w">  </span><span class="n">gcongr</span>
+</code></pre></div>
+<p>1 つ目の例では，<code>gcongr</code> は「<code>c</code> が非負で <code>x ≤ y</code> ならば <code>c * x ≤ c * y</code>」という単調性を使っています．
+必要な仮定 <code>0 ≤ c</code> と <code>x ≤ y</code> は，ローカルコンテキストから自動的に見つけられます．
+2 つ目の例では足し算と指数関数の単調性を組み合わせています．</p>
+<p>積や 2 乗を含む不等式は，<code>nlinarith</code> で示せることがあります．
+<code>nlinarith</code> には鍵になる非負の式をヒントとして与えます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="w">  </span><span class="n">nlinarith</span><span class="w"> </span><span class="o">[</span><span class="n">sq_nonneg</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">y</span><span class="o">)]</span>
+</code></pre></div>
+<p>どの自動化タクティクでも示せない不等式は，<code>calc</code> で段階に分けます．
+各段階を Mathlib の定理か，上のタクティクで示します．</p>
+<h2 id="410">4.10　極限の書き方<a class="headerlink" href="#410" title="Permanent link">&para;</a></h2>
+<h3 id="_25">フィルターによる極限<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
+<p>第 3 章では数列の収束を <span class="arithmatex">\(\varepsilon\)</span>-<span class="arithmatex">\(N\)</span> 論法で定義しました．
+Mathlib は極限を<strong>フィルター</strong>（filter）という概念を使って定義しています．
+フィルターを使うと，数列の極限，関数の極限，片側極限，無限大での極限などを，1 つの定義で統一的に扱えます．
+フィルターの定義は第 10 章で読みます．
+ここでは極限についての主張を読めるようになることを目標にします．</p>
+<p>「数列 <span class="arithmatex">\(s_n\)</span> が <span class="arithmatex">\(n \to \infty\)</span> で <span class="arithmatex">\(a\)</span> に収束する」は，次のように書きます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="n">Tendsto</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="n">atTop</span><span class="w"> </span><span class="o">(</span><span class="n">𝓝</span><span class="w"> </span><span class="n">a</span><span class="o">)</span>
+</code></pre></div>
+<p>この式は 3 つの部品からなります．</p>
+<ul>
+<li><code>s</code>：関数（ここでは数列 <code>s : ℕ → ℝ</code>）</li>
+<li><code>atTop</code>：「どこへ近づくときの極限か」を表すフィルター．<code>atTop</code> は <span class="arithmatex">\(n \to \infty\)</span> を表す．</li>
+<li><code>𝓝 a</code>：「どこへ収束するか」を表すフィルター．<code>𝓝 a</code> は点 <span class="arithmatex">\(a\)</span> の近傍を表す．<code>𝓝</code> は <code>\nhds</code> で入力する．</li>
+</ul>
+<p>2 つ目と 3 つ目の部品を取り替えると，さまざまな極限を表せます．</p>
+<p><strong>表 4.6</strong>　極限の書き方</p>
+<table>
+<thead>
+<tr>
+<th>数学</th>
+<th>Mathlib</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\lim_{n \to \infty} s_n = a\)</span></td>
+<td><code>Tendsto s atTop (𝓝 a)</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\lim_{x \to x_0} f(x) = b\)</span></td>
+<td><code>Tendsto f (𝓝[≠] x₀) (𝓝 b)</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\lim_{x \to \infty} f(x) = \infty\)</span></td>
+<td><code>Tendsto f atTop atTop</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\lim_{x \to x_0 + 0} f(x) = b\)</span></td>
+<td><code>Tendsto f (𝓝[&gt;] x₀) (𝓝 b)</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>𝓝[≠] x₀</code> は，<span class="arithmatex">\(x_0\)</span> 自身を除いた近傍を表します．
+微分積分の教科書の <span class="arithmatex">\(\lim_{x \to x_0} f(x)\)</span> は，<span class="arithmatex">\(x = x_0\)</span> での <span class="arithmatex">\(f\)</span> の値を見ません．
+そのため，2 行目では <code>𝓝 x₀</code> ではなく <code>𝓝[≠] x₀</code> を使います．
+<code>Tendsto f (𝓝 x₀) (𝓝 b)</code> と書くと，<span class="arithmatex">\(x = x_0\)</span> での値も含めた条件になります．
+この条件は，<span class="arithmatex">\(f\)</span> が <span class="arithmatex">\(x_0\)</span> で連続で，<span class="arithmatex">\(b = f(x_0)\)</span> であることと同値です．
+同様に，<code>𝓝[&gt;] x₀</code> は <span class="arithmatex">\(x_0\)</span> より大きい側だけの近傍を表します．</p>
+<h3 id="varepsilon-n"><span class="arithmatex">\(\varepsilon\)</span>-<span class="arithmatex">\(N\)</span> 論法との関係<a class="headerlink" href="#varepsilon-n" title="Permanent link">&para;</a></h3>
+<p>フィルターによる定義は，実数列の場合には <span class="arithmatex">\(\varepsilon\)</span>-<span class="arithmatex">\(N\)</span> 論法による定義と同値です．
+この同値性は Mathlib の定理 <code>Metric.tendsto_atTop</code> から得られます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">s</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="w">    </span><span class="n">Tendsto</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="n">atTop</span><span class="w"> </span><span class="o">(</span><span class="n">𝓝</span><span class="w"> </span><span class="n">a</span><span class="o">)</span><span class="w"> </span><span class="bp">↔</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">ε</span><span class="w"> </span><span class="bp">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="o">,</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">N</span><span class="o">,</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">≥</span><span class="w"> </span><span class="n">N</span><span class="o">,</span><span class="w"> </span><span class="bp">|</span><span class="n">s</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">a</span><span class="bp">|</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">ε</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">Metric.tendsto_atTop</span><span class="o">]</span>
+<a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a><span class="w">  </span><span class="n">simp</span><span class="w"> </span><span class="n">only</span><span class="w"> </span><span class="o">[</span><span class="n">Real.dist_eq</span><span class="o">]</span>
+</code></pre></div>
+<p><code>Metric.tendsto_atTop</code> は距離空間の点列について，収束を距離 <code>dist</code> を使った <span class="arithmatex">\(\varepsilon\)</span>-<span class="arithmatex">\(N\)</span> 論法に言い換えます．
+<code>Real.dist_eq</code> は，実数の距離が <code>dist x y = |x - y|</code> であることを述べます．
+右辺は第 3 章の <code>ConvergesTo s a</code> の定義と同じです．</p>
+<h3 id="_26">極限の定理を使う<a class="headerlink" href="#_26" title="Permanent link">&para;</a></h3>
+<p>第 3 章では，収束する数列の和が収束することを，<span class="arithmatex">\(\varepsilon\)</span>-<span class="arithmatex">\(N\)</span> 論法で証明しました．
+Mathlib には，この定理が <code>Tendsto.add</code> として用意されています．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">s</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span>
+<a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a><span class="w">    </span><span class="o">(</span><span class="n">hs</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Tendsto</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="n">atTop</span><span class="w"> </span><span class="o">(</span><span class="n">𝓝</span><span class="w"> </span><span class="n">a</span><span class="o">))</span><span class="w"> </span><span class="o">(</span><span class="n">ht</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Tendsto</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="n">atTop</span><span class="w"> </span><span class="o">(</span><span class="n">𝓝</span><span class="w"> </span><span class="n">b</span><span class="o">))</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a><span class="w">    </span><span class="n">Tendsto</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="n">atTop</span><span class="w"> </span><span class="o">(</span><span class="n">𝓝</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="o">))</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-36-4" name="__codelineno-36-4" href="#__codelineno-36-4"></a><span class="w">  </span><span class="n">hs.add</span><span class="w"> </span><span class="n">ht</span>
+</code></pre></div>
+<p><code>Tendsto.add</code> は，数列に限らず，任意のフィルターについての極限に使えます．
+積，定数倍，合成についても，<code>Tendsto.mul</code>，<code>Tendsto.const_mul</code>，<code>Tendsto.comp</code> が用意されています．
+Mathlib を使う証明では，<span class="arithmatex">\(\varepsilon\)</span> と <span class="arithmatex">\(N\)</span> を直接扱う代わりに，これらの定理を組み合わせます．</p>
+<h2 id="411">4.11　補題を探す<a class="headerlink" href="#411" title="Permanent link">&para;</a></h2>
+<p>Mathlib には数十万の定理があります．
+必要な定理の名前を最初から知っていることは，ほとんどありません．
+定理を探す方法をいくつか紹介します．</p>
+<h3 id="_27">命名規則から推測する<a class="headerlink" href="#_27" title="Permanent link">&para;</a></h3>
+<p>Mathlib の定理の名前は，定理の主張を英語の略語で順に読んだものです．
+規則を知っていると，名前を推測できます．</p>
+<p><strong>表 4.7</strong>　名前に使われる略語</p>
+<table>
+<thead>
+<tr>
+<th>記号</th>
+<th>略語</th>
+<th>記号</th>
+<th>略語</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code></td>
+<td><code>add</code></td>
+<td><code>≤</code></td>
+<td><code>le</code></td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td><code>sub</code>（引き算），<code>neg</code>（符号反転）</td>
+<td><code>&lt;</code></td>
+<td><code>lt</code></td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td><code>mul</code></td>
+<td><code>=</code></td>
+<td><code>eq</code></td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td><code>div</code></td>
+<td><code>≠</code></td>
+<td><code>ne</code></td>
+</tr>
+<tr>
+<td><code>^</code></td>
+<td><code>pow</code></td>
+<td><code>∈</code></td>
+<td><code>mem</code></td>
+</tr>
+<tr>
+<td><code>0</code>，<code>1</code></td>
+<td><code>zero</code>，<code>one</code></td>
+<td><code>∩</code>，<code>∪</code></td>
+<td><code>inter</code>，<code>union</code></td>
+</tr>
+<tr>
+<td><code>&#124;a&#124;</code></td>
+<td><code>abs</code></td>
+<td><code>⊆</code></td>
+<td><code>subset</code></td>
+</tr>
+<tr>
+<td><code>0 ≤ a</code></td>
+<td><code>nonneg</code></td>
+<td><code>↔</code></td>
+<td><code>iff</code></td>
+</tr>
+<tr>
+<td><code>0 &lt; a</code></td>
+<td><code>pos</code></td>
+<td><code>¬</code></td>
+<td><code>not</code></td>
+</tr>
+</tbody>
+</table>
+<p>名前の構造にも規則があります．</p>
+<ul>
+<li>結論を先に，仮定を <code>of</code> の後ろに書きます．<code>lt_of_lt_of_le</code> は，「<code>a &lt; b</code> と <code>b ≤ c</code> から <code>a &lt; c</code>」です．</li>
+<li>対象の型を名前空間にします．<code>Real.sqrt_nonneg</code>，<code>Set.mem_union</code>，<code>Finset.sum_range_succ</code> などです．</li>
+<li>写像が演算を保つことは，<code>map_add</code>，<code>map_mul</code> のように <code>map_</code> で始めます．</li>
+</ul>
+<p>例として，「<code>0 ≤ a</code> かつ <code>0 ≤ b</code> ならば <code>0 ≤ a * b</code>」という定理の名前を推測します．
+結論は「積が非負」なので，<code>mul_nonneg</code> と推測できます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="c">/-</span><span class="cm"> info: @mul_nonneg : ∀ {α : Type u_1} [inst : MulZeroClass α] {a b : α} [inst_1 : Preorder α] [PosMulMono α],</span>
+<a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="cm">  0 ≤ a → 0 ≤ b → 0 ≤ a * b -/</span>
+<a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">mul_nonneg</span>
+</code></pre></div>
+<p>推測が当たりました．
+エディタ上で名前の途中まで入力すると，補完の候補が表示されます．
+<code>Real.sqrt_</code> まで入力して候補を眺めるのも，定理を探す有効な方法です．</p>
+<h3 id="lean">Lean に探させる<a class="headerlink" href="#lean" title="Permanent link">&para;</a></h3>
+<p>現在のゴールを閉じる定理を，Lean に探させることができます．</p>
+<ul>
+<li><code>exact?</code> はゴールをそのまま閉じる定理を探します．</li>
+<li><code>apply?</code> はゴールに適用できる定理を探します．</li>
+<li><code>rw?</code> はゴールの書き換えに使える定理を探します．</li>
+</ul>
+<p>これらのタクティクは見つけた定理を「Try this:」という形で提案します．
+提案をクリックすると，タクティクが提案の内容に置き換わります．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">ha</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">a</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hb</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="w">  </span><span class="n">exact</span><span class="bp">?</span>
+</code></pre></div>
+<p><code>exact?</code> などは，探索に時間がかかります．
+定理が見つかったら，提案された証明に置き換えてください．
+証明の中に <code>exact?</code> を残してはいけません．</p>
+<h3 id="_28">検索サービスを使う<a class="headerlink" href="#_28" title="Permanent link">&para;</a></h3>
+<p>Mathlib の定理を検索する Web サービスがあります．</p>
+<ul>
+<li><strong>Loogle</strong>（<a href="https://loogle.lean-lang.org/">https://loogle.lean-lang.org/</a>）は，式の形から定理を検索します．たとえば <code>_ * _ ≤ _ * _</code> と入力すると，この形の結論をもつ定理が一覧されます．</li>
+<li><strong>LeanSearch</strong>（<a href="https://leansearch.net/">https://leansearch.net/</a>）は，自然言語の文から定理を検索します．「連続関数の和は連続」のような文で検索できます．</li>
+</ul>
+<p>Loogle は Lean の中から <code>#loogle</code> というコマンドでも使えます．</p>
+<h3 id="_29">検索の手順<a class="headerlink" href="#_29" title="Permanent link">&para;</a></h3>
+<p>定理を探すときには，次の順に試すとよいでしょう．</p>
+<ol>
+<li>自動化タクティク（<code>simp</code>，<code>linarith</code>，<code>positivity</code> など）で直接示せないか試す．</li>
+<li><code>exact?</code> を試す．</li>
+<li>命名規則から名前を推測し，エディタの補完で確かめる．</li>
+<li>Loogle や LeanSearch で検索する．</li>
+<li>対象の定義があるソースファイルを開き，周辺の定理を眺める．</li>
+</ol>
+<p>どの方法でも見つからない場合には，その定理は Mathlib にないかもしれません．
+その場合には，自分で証明します．</p>
+<h2 id="412">4.12　自動化タクティクの守備範囲<a class="headerlink" href="#412" title="Permanent link">&para;</a></h2>
+<p>第 3 章の表 3.3 に，自動化タクティクの守備範囲をまとめました．
+この章で新しく加わったタクティクを，表 4.8 に示します．</p>
+<p><strong>表 4.8</strong>　この章で加わった自動化タクティク</p>
+<table>
+<thead>
+<tr>
+<th>タクティク</th>
+<th>示せるもの</th>
+<th>例</th>
+<th>節</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>norm_cast</code>，<code>push_cast</code></td>
+<td>型強制の整理</td>
+<td><code>((n + 1 : ℕ) : ℝ) = n + 1</code></td>
+<td>4.5</td>
+</tr>
+<tr>
+<td><code>gcongr</code></td>
+<td>単調性による不等式</td>
+<td><code>x ≤ y → c * x ≤ c * y</code></td>
+<td>4.9</td>
+</tr>
+<tr>
+<td><code>field_simp</code></td>
+<td>分数を含む等式の分母を払う</td>
+<td><code>a / b + c = (a + c * b) / b</code></td>
+<td>この節</td>
+</tr>
+<tr>
+<td><code>fun_prop</code></td>
+<td>連続性，可微分性，可測性</td>
+<td><code>Continuous fun x =&gt; Real.sin (x ^ 2)</code></td>
+<td>この節</td>
+</tr>
+</tbody>
+</table>
+<p><code>field_simp</code> と <code>fun_prop</code> の例を挙げます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hx</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">≠</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a><span class="w">  </span><span class="n">field_simp</span>
+<a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a>
+<a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Continuous</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">Real.sin</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">Real.exp</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-39-5" name="__codelineno-39-5" href="#__codelineno-39-5"></a><span class="w">  </span><span class="n">fun_prop</span>
+</code></pre></div>
+<p><code>field_simp</code> は，分母が 0 でないという仮定をローカルコンテキストから探します．
+この証明が通るには，仮定 <code>hx : x ≠ 0</code> が必要です．
+<code>fun_prop</code> は，関数が連続関数の和，積，合成で作られていることを確かめます．</p>
+<p>証明の方針を立てるときには，ゴールがどのタクティクの守備範囲に入るかを考えます．
+ゴールがどの守備範囲にも入らないときには，守備範囲に入る形までゴールを変形します．
+その変形に，Mathlib の定理を使います．</p>
+<h2 id="_30">演習問題<a class="headerlink" href="#_30" title="Permanent link">&para;</a></h2>
+<p><strong>演習 4.1</strong>　次の定理の主張を，本文の手順に従って日本語で読んでください．結論，明示的な仮定，型クラスの仮定をそれぞれ答えてください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="c">/-</span><span class="cm"> info: Continuous.mul.{u_1, u_2} {M : Type u_1} [TopologicalSpace M] [Mul M] [ContinuousMul M] {X : Type u_2}</span>
+<a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="cm">  [TopologicalSpace X] {f g : X → M} (hf : Continuous f) (hg : Continuous g) : Continuous (f * g) -/</span>
+<a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a><span class="k">#check</span><span class="w"> </span><span class="n">Continuous.mul</span>
+</code></pre></div>
+<p><strong>演習 4.2</strong>　連続関数の積と和を組み合わせた関数が連続であることを，<code>Continuous.add</code> と <code>Continuous.mul</code> を使って証明してください．次に，同じ命題を <code>fun_prop</code> で証明してください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hf</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Continuous</span><span class="w"> </span><span class="n">f</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hg</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Continuous</span><span class="w"> </span><span class="n">g</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a><span class="w">    </span><span class="n">Continuous</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 4.3</strong>　群の準同型が逆元を保つことを，Mathlib の定理を探して証明してください．
+ヒント：命名規則から名前を推測してください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">{</span><span class="n">G</span><span class="w"> </span><span class="n">H</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="bp">*</span><span class="o">}</span><span class="w"> </span><span class="o">[</span><span class="n">Group</span><span class="w"> </span><span class="n">G</span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="n">Group</span><span class="w"> </span><span class="n">H</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">G</span><span class="w"> </span><span class="bp">→*</span><span class="w"> </span><span class="n">H</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">G</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">a</span><span class="bp">⁻¹</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="n">a</span><span class="o">)</span><span class="bp">⁻¹</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 4.4</strong>　集合の等式を，<code>ext</code> を使って証明してください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">{</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="bp">*</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">s</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Set</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="bp">∩</span><span class="w"> </span><span class="o">(</span><span class="n">t</span><span class="w"> </span><span class="bp">∪</span><span class="w"> </span><span class="n">u</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">s</span><span class="w"> </span><span class="bp">∩</span><span class="w"> </span><span class="n">t</span><span class="o">)</span><span class="w"> </span><span class="bp">∪</span><span class="w"> </span><span class="o">(</span><span class="n">s</span><span class="w"> </span><span class="bp">∩</span><span class="w"> </span><span class="n">u</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 4.5</strong>　逆像が合併と交換することを証明してください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">{</span><span class="n">α</span><span class="w"> </span><span class="n">β</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="bp">*</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">β</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">u</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Set</span><span class="w"> </span><span class="n">β</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a><span class="w">    </span><span class="n">f</span><span class="w"> </span><span class="bp">⁻¹&#39;</span><span class="w"> </span><span class="o">(</span><span class="n">u</span><span class="w"> </span><span class="bp">∪</span><span class="w"> </span><span class="n">v</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="bp">⁻¹&#39;</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="bp">∪</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="bp">⁻¹&#39;</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-44-3" name="__codelineno-44-3" href="#__codelineno-44-3"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 4.6</strong>　次の 2 つの主張のうち，一方は証明でき，他方は証明できません．証明できるほうを証明してください．証明できないほうについては，どのような仮定を加えれば証明できるかを答えてください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-45-2" name="__codelineno-45-2" href="#__codelineno-45-2"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 4.7</strong>　次の不等式を証明してください．どの自動化タクティクが使えるかを考えてください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">ha</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">a</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hab</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-47-2" name="__codelineno-47-2" href="#__codelineno-47-2"></a><span class="w">  </span><span class="gr">sorry</span>
+<a id="__codelineno-47-3" name="__codelineno-47-3" href="#__codelineno-47-3"></a>
+<a id="__codelineno-47-4" name="__codelineno-47-4" href="#__codelineno-47-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-47-5" name="__codelineno-47-5" href="#__codelineno-47-5"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 4.8</strong>　収束する数列の定数倍が収束することを，Mathlib の定理を使って証明してください．第 3 章の演習 3.7 の証明と比べてください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">s</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hs</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Tendsto</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="n">atTop</span><span class="w"> </span><span class="o">(</span><span class="n">𝓝</span><span class="w"> </span><span class="n">a</span><span class="o">))</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-48-2" name="__codelineno-48-2" href="#__codelineno-48-2"></a><span class="w">    </span><span class="n">Tendsto</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="n">atTop</span><span class="w"> </span><span class="o">(</span><span class="n">𝓝</span><span class="w"> </span><span class="o">(</span><span class="n">c</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">a</span><span class="o">))</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-48-3" name="__codelineno-48-3" href="#__codelineno-48-3"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../chapter03/" class="md-footer__link md-footer__link--prev" aria-label="前: 3. タクティクを用いた証明">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                3. タクティクを用いた証明
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../chapter05/" class="md-footer__link md-footer__link--next" aria-label="次: 5. Lean プロジェクトの作り方">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                5. Lean プロジェクトの作り方
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.sections", "navigation.top", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

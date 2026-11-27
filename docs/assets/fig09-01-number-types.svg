@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 384" role="img" aria-labelledby="title desc">
+  <title id="title">数の型の構成</title>
+  <desc id="desc">自然数，整数，有理数，実数の型が，Lean と Mathlib でどう定義されているかを並べた図．自然数は zero と succ をもつ帰納型，整数は ofNat と negSucc をもつ帰納型，有理数は分子と分母と 2 つの証明をもつ構造体，実数は有理数のコーシー列の同値類を 1 つもつ構造体である．自然数，整数，有理数は Lean 本体で，実数は Mathlib で定義されている．隣り合う型は型強制で結ばれる．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; font-size: 14px; }
+    .sym { font-family: "STIX Two Math", "STIX Two Text", "STIXGeneral", "Cambria Math", "Times New Roman", serif; font-size: 30px; }
+    .core { fill: #f3f8ff; stroke: #5b8bd6; stroke-width: 1.8; }
+    .mlib { fill: #e6f4ea; stroke: #17803d; stroke-width: 1.8; }
+    .t-core { fill: #1f5fbf; }
+    .t-mlib { fill: #17803d; }
+    .kind { font-weight: 700; }
+    .ar { fill: none; stroke: #4a4f57; stroke-width: 2; }
+    .br { fill: none; stroke-width: 1.8; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a4f57"/>
+    </marker>
+  </defs>
+
+  <!-- 所在 -->
+  <path class="br" d="M12,30 L12,22 L526,22 L526,30" stroke="#5b8bd6"/>
+  <text class="c b t-core" x="269" y="16">Lean 本体で定義</text>
+  <path class="br" d="M556,30 L556,22 L708,22 L708,30" stroke="#17803d"/>
+  <text class="c b t-mlib" x="632" y="16">Mathlib で定義</text>
+
+  <!-- ℕ -->
+  <rect class="core" x="10" y="40" width="152" height="208" rx="10"/>
+  <text class="c sym" x="50" y="78">ℕ</text>
+  <text class="code b" x="76" y="74">Nat</text>
+  <text class="c kind" x="86" y="110">帰納型</text>
+  <text class="code" x="26" y="140">zero</text>
+  <text class="code" x="26" y="164">succ n</text>
+  <text class="s" x="26" y="204">0 と，「次の数」</text>
+  <text class="s" x="26" y="224">だけから作る</text>
+
+  <!-- ℤ -->
+  <rect class="core" x="192" y="40" width="152" height="208" rx="10"/>
+  <text class="c sym" x="232" y="78">ℤ</text>
+  <text class="code b" x="258" y="74">Int</text>
+  <text class="c kind" x="268" y="110">帰納型</text>
+  <text class="code" x="208" y="140">ofNat n</text>
+  <text class="code" x="208" y="164">negSucc n</text>
+  <text class="s" x="208" y="204">0 以上の数と，</text>
+  <text class="s" x="208" y="224">負の数 −(n + 1)</text>
+
+  <!-- ℚ -->
+  <rect class="core" x="374" y="40" width="152" height="208" rx="10"/>
+  <text class="c sym" x="414" y="78">ℚ</text>
+  <text class="code b" x="440" y="74">Rat</text>
+  <text class="c kind" x="450" y="110">構造体</text>
+  <text class="code" x="390" y="140">num : Int</text>
+  <text class="code" x="390" y="164">den : Nat</text>
+  <text class="s" x="390" y="204">分母 ≠ 0 の証明</text>
+  <text class="s" x="390" y="224">既約性の証明</text>
+
+  <!-- ℝ -->
+  <rect class="mlib" x="556" y="40" width="152" height="208" rx="10"/>
+  <text class="c sym" x="596" y="78">ℝ</text>
+  <text class="code b" x="622" y="74">Real</text>
+  <text class="c kind" x="632" y="110">構造体</text>
+  <text class="code" x="572" y="140">CauSeq ℚ abs</text>
+  <text class="s" x="572" y="164">の同値類を 1 つもつ</text>
+  <text class="s" x="572" y="204">有理数のコーシー列</text>
+  <text class="s" x="572" y="224">を同一視する</text>
+
+  <!-- 型強制 -->
+  <line class="ar" x1="164" y1="144" x2="188" y2="144" marker-end="url(#a)"/>
+  <line class="ar" x1="346" y1="144" x2="370" y2="144" marker-end="url(#a)"/>
+  <line class="ar" x1="528" y1="144" x2="552" y2="144" marker-end="url(#a)"/>
+
+  <!-- 表し方 -->
+  <path class="br" d="M12,258 L12,266 L526,266 L526,258" stroke="#5b8bd6"/>
+  <text class="c s" x="269" y="286">どの数も，ただ 1 通りに表される（同値類を使わない）</text>
+  <path class="br" d="M556,258 L556,266 L708,266 L708,258" stroke="#17803d"/>
+  <text class="c s" x="632" y="286">代表を自然に選ぶ</text>
+  <text class="c s" x="632" y="304">方法がないので，</text>
+  <text class="c s" x="632" y="322">同値類を使う</text>
+
+  <!-- 凡例 -->
+  <line class="ar" x1="14" y1="348" x2="46" y2="348" marker-end="url(#a)"/>
+  <text class="s" x="56" y="353">型強制．足し算，掛け算とは交換する</text>
+  <text class="s" x="56" y="374"><tspan class="code">ℕ</tspan> から <tspan class="code">ℤ</tspan> では引き算，<tspan class="code">ℤ</tspan> から <tspan class="code">ℚ</tspan> では割り算の結果が変わることがある（9.7 節）</text>
+</svg>

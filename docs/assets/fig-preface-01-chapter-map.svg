@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" role="img" aria-labelledby="title desc">
+  <title id="title">各章のつながりと読む順序</title>
+  <desc id="desc">基礎編は第 0 章から第 4 章まで順に読む．第 5 章と第 6 章は必要になったときに読めばよく，第 4 章から第 7 章や実践編へ進める．第 7 章は生成 AI を扱う．実践編は第 8 章から読み，第 9 章から第 14 章は関心のある分野から読める．第 11 章は第 10 章を，第 14 章は第 11 章を参照する．第 15 章は第 14 章の定理を題材に，第 7 章の手順を実演する．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 14px; fill: #1b1d21; }
+    .part { font-size: 17px; font-weight: 700; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .n { font-size: 13px; fill: #4a4f57; text-anchor: middle; }
+    .t { font-size: 13px; font-weight: 700; text-anchor: middle; }
+    .basic { fill: #f3f8ff; stroke: #5b8bd6; stroke-width: 1.8; }
+    .basic-opt { fill: #f3f8ff; stroke: #5b8bd6; stroke-width: 1.8; stroke-dasharray: 6 4; }
+    .prac { fill: #fff7e6; stroke: #cf9a2e; stroke-width: 1.8; }
+    .group { fill: none; stroke: #cf9a2e; stroke-width: 1.5; stroke-dasharray: 3 4; }
+    .flow { fill: none; stroke: #4a4f57; stroke-width: 2; }
+    .ref { fill: none; stroke: #4a4f57; stroke-width: 1.8; stroke-dasharray: 6 4; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a4f57"/>
+    </marker>
+  </defs>
+
+  <!-- 基礎編 -->
+  <text class="part" x="10" y="24">基礎編</text>
+
+  <rect class="basic" x="6" y="36" width="128" height="60" rx="8"/>
+  <text class="n" x="70" y="58">第 0 章</text><text class="t" x="70" y="80">導入</text>
+  <rect class="basic" x="151" y="36" width="128" height="60" rx="8"/>
+  <text class="n" x="215" y="58">第 1 章</text><text class="t" x="215" y="80">基本構文</text>
+  <rect class="basic" x="296" y="36" width="128" height="60" rx="8"/>
+  <text class="n" x="360" y="54">第 2 章</text><text class="t" x="360" y="72">プログラミング</text><text class="t" x="360" y="89">言語としての Lean</text>
+  <rect class="basic" x="441" y="36" width="128" height="60" rx="8"/>
+  <text class="n" x="505" y="54">第 3 章</text><text class="t" x="505" y="72">タクティクを</text><text class="t" x="505" y="89">用いた証明</text>
+  <rect class="basic" x="586" y="36" width="128" height="60" rx="8"/>
+  <text class="n" x="650" y="58">第 4 章</text><text class="t" x="650" y="80">Mathlib の使い方</text>
+
+  <line class="flow" x1="136" y1="66" x2="149" y2="66" marker-end="url(#a)"/>
+  <line class="flow" x1="281" y1="66" x2="294" y2="66" marker-end="url(#a)"/>
+  <line class="flow" x1="426" y1="66" x2="439" y2="66" marker-end="url(#a)"/>
+  <line class="flow" x1="571" y1="66" x2="584" y2="66" marker-end="url(#a)"/>
+
+  <rect class="basic-opt" x="296" y="122" width="128" height="60" rx="8"/>
+  <text class="n" x="360" y="140">第 5 章</text><text class="t" x="360" y="158">Lean プロジェクト</text><text class="t" x="360" y="175">の作り方</text>
+  <rect class="basic-opt" x="441" y="122" width="128" height="60" rx="8"/>
+  <text class="n" x="505" y="144">第 6 章</text><text class="t" x="505" y="166">Lean の仕組み</text>
+  <rect class="basic" x="586" y="122" width="128" height="60" rx="8"/>
+  <text class="n" x="650" y="140">第 7 章</text><text class="t" x="650" y="158">生成 AI と</text><text class="t" x="650" y="175">進める形式化</text>
+
+  <line class="flow" x1="650" y1="98" x2="650" y2="120" marker-end="url(#a)"/>
+
+  <text class="s" x="10" y="146">破線の第 5 章と第 6 章は，</text>
+  <text class="s" x="10" y="166">必要になったときに読めばよい</text>
+
+  <!-- 第 7 章 → 第 15 章 -->
+  <line class="ref" x1="650" y1="184" x2="650" y2="236" marker-end="url(#a)"/>
+  <text class="s" x="638" y="214" text-anchor="end">第 7 章の手順を実演する</text>
+
+  <!-- 実践編 -->
+  <text class="part" x="10" y="222">実践編</text>
+  <text class="s" x="72" y="222">第 4 章まで読めば始められる</text>
+
+  <rect class="prac" x="10" y="238" width="124" height="60" rx="8"/>
+  <text class="n" x="72" y="256">第 8 章</text><text class="t" x="72" y="274">高校数学を</text><text class="t" x="72" y="291">証明する</text>
+  <line class="flow" x1="136" y1="268" x2="146" y2="268" marker-end="url(#a)"/>
+
+  <rect class="group" x="148" y="230" width="424" height="146" rx="12"/>
+
+  <rect class="prac" x="156" y="238" width="124" height="60" rx="8"/>
+  <text class="n" x="218" y="260">第 10 章</text><text class="t" x="218" y="282">集合と位相</text>
+  <rect class="prac" x="298" y="238" width="124" height="60" rx="8"/>
+  <text class="n" x="360" y="260">第 11 章</text><text class="t" x="360" y="282">微分積分</text>
+  <rect class="prac" x="440" y="238" width="124" height="60" rx="8"/>
+  <text class="n" x="502" y="260">第 14 章</text><text class="t" x="502" y="282">確率</text>
+  <line class="flow" x1="282" y1="268" x2="296" y2="268" marker-end="url(#a)"/>
+  <line class="flow" x1="424" y1="268" x2="438" y2="268" marker-end="url(#a)"/>
+
+  <rect class="prac" x="156" y="308" width="124" height="60" rx="8"/>
+  <text class="n" x="218" y="330">第 9 章</text><text class="t" x="218" y="352">数を定義する</text>
+  <rect class="prac" x="298" y="308" width="124" height="60" rx="8"/>
+  <text class="n" x="360" y="330">第 12 章</text><text class="t" x="360" y="352">線形代数</text>
+  <rect class="prac" x="440" y="308" width="124" height="60" rx="8"/>
+  <text class="n" x="502" y="330">第 13 章</text><text class="t" x="502" y="352">代数</text>
+
+  <rect class="prac" x="590" y="238" width="122" height="60" rx="8"/>
+  <text class="n" x="651" y="256">第 15 章</text><text class="t" x="651" y="274">AI と進める</text><text class="t" x="651" y="291">形式化の実際</text>
+  <line class="flow" x1="566" y1="268" x2="588" y2="268" marker-end="url(#a)"/>
+
+  <text class="s" x="148" y="398">点線の枠の第 9〜14 章は，関心のある分野から読める</text>
+  <text class="s" x="148" y="420">枠の中の矢印は，前の章を参照することを表す</text>
+</svg>

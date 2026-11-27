@@ -1,0 +1,2373 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="コードで数学を検証する　実践Lean言語入門　Mathlibと生成AIで進める定理証明（出版前のドラフト）">
+      
+      
+      
+        <link rel="canonical" href="https://shosonoda.github.io/book2026lean-draft/practice/chapter11/">
+      
+      
+        <link rel="prev" href="../chapter10/">
+      
+      
+        <link rel="next" href="../chapter12/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>11. 微分積分 - 実践Lean言語入門（ドラフト）</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/print.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#11" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="../.." title="実践Lean言語入門（ドラフト）" class="md-header__button md-logo" aria-label="実践Lean言語入門（ドラフト）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            実践Lean言語入門（ドラフト）
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              11. 微分積分
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="検索" placeholder="検索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="検索">
+        
+        <button type="reset" class="md-search__icon md-icon" title="クリア" aria-label="クリア" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            検索を初期化
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="実践Lean言語入門（ドラフト）" class="md-nav__button md-logo" aria-label="実践Lean言語入門（ドラフト）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    実践Lean言語入門（ドラフト）
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    トップ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../preface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    まえがき
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基礎編
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    基礎編
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic/chapter00/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0. 導入
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic/chapter01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. 基本構文
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic/chapter02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. プログラミング言語としての Lean
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic/chapter03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. タクティクを用いた証明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic/chapter04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Mathlib の使い方
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic/chapter05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Lean プロジェクトの作り方
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic/chapter06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Lean の仕組み
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../basic/chapter07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. 生成 AI と進める形式化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    実践編
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    実践編
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. 高校数学を証明する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. 数を定義する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. 集合と位相
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. 微分積分
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. 微分積分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#111" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1 対応表
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#112" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2 数列と級数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.2 数列と級数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        はさみうちの原理
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        級数の和
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#113" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3 連続関数の定理
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.3 連続関数の定理">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        集合の上での連続性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        中間値の定理
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        最大値の定理
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#114" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.4 微分
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.4 微分">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定義
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        計算規則
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deriv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        便宜上の値としての deriv
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#115" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.5 平均値の定理
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#116" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.6 積分
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.6 積分">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定義
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        可積分性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        微分積分学の基本定理
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#117" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.7 例題
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.7 例題">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例題 1：方程式の解の存在
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例題 2：導関数が有界な関数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        この例題の要点
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#118" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.8 この章で使った定理
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        演習問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. 線形代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. 代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. 確率
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. AI と進める形式化の実際
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    付録
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    付録
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendix/appendixA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A. Mathlib の概観
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../appendix/appendixB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    B. Mathlib に何があるかを調べる
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    参考文献
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../print_page/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    印刷用ページ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#111" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.1 対応表
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#112" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.2 数列と級数
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.2 数列と級数">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        はさみうちの原理
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        級数の和
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#113" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.3 連続関数の定理
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.3 連続関数の定理">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        集合の上での連続性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        中間値の定理
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        最大値の定理
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#114" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.4 微分
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.4 微分">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定義
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        計算規則
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deriv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        便宜上の値としての deriv
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#115" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.5 平均値の定理
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#116" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.6 積分
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.6 積分">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        定義
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        可積分性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        微分積分学の基本定理
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#117" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.7 例題
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11.7 例題">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例題 1：方程式の解の存在
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        例題 2：導関数が有界な関数
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        この例題の要点
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#118" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11.8 この章で使った定理
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        演習問題
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="11">第 11 章　微分積分<a class="headerlink" href="#11" title="Permanent link">&para;</a></h1>
+<div class="admonition abstract">
+<p class="admonition-title">この章で学ぶ内容</p>
+<p>この章では教養課程の微分積分で学ぶ定理を題材にします．
+数列と級数の収束，連続関数についての中間値の定理と最大値の定理，微分の定義と計算規則，平均値の定理，積分と微分積分学の基本定理を，順に扱います．
+第 8 章では導関数と定積分を「計算する」ことだけを行いました．
+この章では計算の根拠になっている定義と定理を読みます．
+Mathlib の微分と積分には，第 4 章で見た便宜上の値があります．
+そのため，定理には，微分可能性や可積分性の仮定が付いています．
+これらの仮定の渡し方を身につけることが，この章の実用上の目標です．
+最後に，中間値の定理と平均値の定理を使う例題を証明します．</p>
+</div>
+<h2 id="111">11.1　対応表<a class="headerlink" href="#111" title="Permanent link">&para;</a></h2>
+<p><strong>表 11.1</strong>　この章の概念の所在</p>
+<table>
+<thead>
+<tr>
+<th>数学の用語</th>
+<th>Mathlib の名前</th>
+<th>ファイル</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>はさみうちの原理</td>
+<td><code>tendsto_of_tendsto_of_tendsto_of_le_of_le</code>，<code>squeeze_zero_norm</code></td>
+<td><code>Mathlib/Topology/Order/Basic.lean</code>，<code>Mathlib/Analysis/Normed/Group/Continuity.lean</code></td>
+</tr>
+<tr>
+<td>単調有界列の収束</td>
+<td><code>tendsto_atTop_ciSup</code></td>
+<td><code>Mathlib/Topology/Order/MonotoneConvergence.lean</code></td>
+</tr>
+<tr>
+<td>級数の和</td>
+<td><code>HasSum</code>，<code>Summable</code>，<code>tsum</code></td>
+<td><code>Mathlib/Topology/Algebra/InfiniteSum/Defs.lean</code></td>
+</tr>
+<tr>
+<td>等比級数</td>
+<td><code>hasSum_geometric_of_lt_one</code></td>
+<td><code>Mathlib/Analysis/SpecificLimits/Basic.lean</code></td>
+</tr>
+<tr>
+<td>集合上の連続性</td>
+<td><code>ContinuousOn</code></td>
+<td><code>Mathlib/Topology/Defs/Filter.lean</code></td>
+</tr>
+<tr>
+<td>中間値の定理</td>
+<td><code>intermediate_value_Icc</code></td>
+<td><code>Mathlib/Topology/Order/IntermediateValue.lean</code></td>
+</tr>
+<tr>
+<td>最大値の定理</td>
+<td><code>IsCompact.exists_isMaxOn</code></td>
+<td><code>Mathlib/Topology/Order/Compact.lean</code></td>
+</tr>
+<tr>
+<td>微分係数</td>
+<td><code>HasDerivAt</code>，<code>deriv</code></td>
+<td><code>Mathlib/Analysis/Calculus/Deriv/Basic.lean</code></td>
+</tr>
+<tr>
+<td>微分可能性</td>
+<td><code>DifferentiableAt</code></td>
+<td><code>Mathlib/Analysis/Calculus/FDeriv/Defs.lean</code></td>
+</tr>
+<tr>
+<td>和，積，合成の微分</td>
+<td><code>HasDerivAt.add</code>，<code>HasDerivAt.mul</code>，<code>HasDerivAt.comp</code></td>
+<td><code>Mathlib/Analysis/Calculus/Deriv/</code> の <code>Add.lean</code>，<code>Mul.lean</code>，<code>Comp.lean</code></td>
+</tr>
+<tr>
+<td>Rolle の定理</td>
+<td><code>exists_deriv_eq_zero</code></td>
+<td><code>Mathlib/Analysis/Calculus/LocalExtr/Rolle.lean</code></td>
+</tr>
+<tr>
+<td>平均値の定理</td>
+<td><code>exists_deriv_eq_slope</code></td>
+<td><code>Mathlib/Analysis/Calculus/Deriv/MeanValue.lean</code></td>
+</tr>
+<tr>
+<td>積分</td>
+<td><code>MeasureTheory.integral</code></td>
+<td><code>Mathlib/MeasureTheory/Integral/Bochner/Basic.lean</code></td>
+</tr>
+<tr>
+<td>区間上の積分</td>
+<td><code>intervalIntegral</code>，<code>IntervalIntegrable</code></td>
+<td><code>Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean</code></td>
+</tr>
+<tr>
+<td>微分積分学の基本定理</td>
+<td><code>intervalIntegral.integral_eq_sub_of_hasDerivAt</code></td>
+<td><code>Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean</code></td>
+</tr>
+</tbody>
+</table>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">open</span><span class="w"> </span><span class="n">Filter</span><span class="w"> </span><span class="n">Topology</span><span class="w"> </span><span class="n">Real</span>
+</code></pre></div>
+<h2 id="112">11.2　数列と級数<a class="headerlink" href="#112" title="Permanent link">&para;</a></h2>
+<h3 id="_1">はさみうちの原理<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<p>はさみうちの原理は「<span class="arithmatex">\(a_n \le b_n \le c_n\)</span> で，<span class="arithmatex">\(a_n\)</span> と <span class="arithmatex">\(c_n\)</span> が同じ値に収束するならば，<span class="arithmatex">\(b_n\)</span> もその値に収束する」という定理です．
+0 に収束することを示す場合には，絶対値を上から押さえる形が便利です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c">/-</span><span class="cm"> info: @squeeze_zero_norm : ∀ {α : Type u_1} {E : Type u_2} [inst : SeminormedAddGroup E] {f : α → E} {a : α → ℝ}</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="cm">  {t₀ : Filter α}, (∀ (n : α), ‖f n‖ ≤ a n) → Tendsto a t₀ (𝓝 0) → Tendsto f t₀ (𝓝 0) -/</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">squeeze_zero_norm</span>
+</code></pre></div>
+<p><code>squeeze_zero_norm</code> は「<span class="arithmatex">\(\|f(n)\| \le a(n)\)</span> で，<span class="arithmatex">\(a(n) \to 0\)</span> ならば，<span class="arithmatex">\(f(n) \to 0\)</span>」という定理です．
+<code>‖x‖</code> はノルムで，実数については絶対値です．</p>
+<p>例として，<span class="arithmatex">\(\dfrac{\sin n}{n} \to 0\)</span> を示します．
+<span class="arithmatex">\(|\sin n| \le 1\)</span> なので，<span class="arithmatex">\(\left|\dfrac{\sin n}{n}\right| \le \dfrac{1}{n}\)</span> です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Tendsto</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="n">atTop</span><span class="w"> </span><span class="o">(</span><span class="n">𝓝</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="n">apply</span><span class="w"> </span><span class="n">squeeze_zero_norm</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">))</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">intro</span><span class="w"> </span><span class="n">n</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">Real.norm_eq_abs</span><span class="o">,</span><span class="w"> </span><span class="n">abs_div</span><span class="o">,</span><span class="w"> </span><span class="n">Nat.abs_cast</span><span class="o">]</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="n">gcongr</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="n">exact</span><span class="w"> </span><span class="n">abs_sin_le_one</span><span class="w"> </span><span class="n">n</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">exact</span><span class="w"> </span><span class="n">tendsto_one_div_atTop_nhds_zero_nat</span>
+</code></pre></div>
+<p><code>apply squeeze_zero_norm (a := …)</code> で，押さえる数列として <span class="arithmatex">\(1 / n\)</span> を指定します．
+ゴールは 2 つに分かれます．</p>
+<p>1 つ目のゴールは <span class="arithmatex">\(\left\|\dfrac{\sin n}{n}\right\| \le \dfrac{1}{n}\)</span> です．
+ノルムを絶対値に直し，<code>abs_div</code> で分数の絶対値を分子と分母に分け，<code>Nat.abs_cast</code> で <span class="arithmatex">\(|n| = n\)</span> とします．
+ゴールは <span class="arithmatex">\(\dfrac{|\sin n|}{n} \le \dfrac{1}{n}\)</span> になります．
+<code>gcongr</code> が，「分母が同じなので，分子を比べればよい」という形にゴールを帰着します．
+残るのは <span class="arithmatex">\(|\sin n| \le 1\)</span> で，これは <code>abs_sin_le_one</code> です．</p>
+<p>2 つ目のゴールは <span class="arithmatex">\(\dfrac{1}{n} \to 0\)</span> です．
+これは Mathlib に <code>tendsto_one_div_atTop_nhds_zero_nat</code> として用意されています．</p>
+<p>この例で，<span class="arithmatex">\(n = 0\)</span> のときに <span class="arithmatex">\(\dfrac{\sin 0}{0}\)</span> が現れることに注意してください．
+0 での割り算は便宜上 0 なので，この項は 0 です．
+極限は有限個の項の値に依存しないので，証明に影響はありません．</p>
+<h3 id="_2">級数の和<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>級数の和には，3 つの書き方があります．</p>
+<ul>
+<li><code>HasSum f a</code> は「級数 <span class="arithmatex">\(\sum_n f(n)\)</span> は収束し，和は <code>a</code> である」という命題です．</li>
+<li><code>Summable f</code> は「級数 <span class="arithmatex">\(\sum_n f(n)\)</span> は収束する」という命題です．</li>
+<li><code>∑' n, f n</code> は級数の和です．収束しない場合には，便宜上 <code>0</code> です．</li>
+</ul>
+<p>第 4 章で，調和級数の和が <code>0</code> になる例を見ました．
+<code>∑'</code> は収束しない級数に対しても値を返します．
+級数の和についての主張は，<code>HasSum</code> で述べるのが安全です．
+<code>HasSum f a</code> は，収束することと，和の値の両方を述べるからです．</p>
+<p>等比級数の和の公式は次のとおりです．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c">/-</span><span class="cm"> info: @hasSum_geometric_of_lt_one : ∀ {r : ℝ}, 0 ≤ r → r &lt; 1 → HasSum (fun n ↦ r ^ n) (1 - r)⁻¹ -/</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">hasSum_geometric_of_lt_one</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">HasSum</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="o">(</span><span class="mi">1</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">hasSum_geometric_of_lt_one</span><span class="w"> </span><span class="o">(</span><span class="n">r</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="kd">by</span><span class="w"> </span><span class="n">norm_num</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="kd">by</span><span class="w"> </span><span class="n">norm_num</span><span class="o">)</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">  </span><span class="n">convert</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="n">using</span><span class="w"> </span><span class="mi">1</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">  </span><span class="n">norm_num</span>
+</code></pre></div>
+<p><code>hasSum_geometric_of_lt_one</code> は <span class="arithmatex">\(0 \le r &lt; 1\)</span> のとき，<span class="arithmatex">\(\sum_n r^n = (1 - r)^{-1}\)</span> であることを述べます．
+<span class="arithmatex">\(r = 1/2\)</span> に適用すると，和は <span class="arithmatex">\((1 - 1/2)^{-1}\)</span> です．
+<code>convert h using 1</code> はゴールと <code>h</code> を見比べて，食い違う部分だけを新しいゴールにします．
+ここでは，<span class="arithmatex">\(2 = (1 - 1/2)^{-1}\)</span> が新しいゴールになり，<code>norm_num</code> で示せます．</p>
+<h2 id="113">11.3　連続関数の定理<a class="headerlink" href="#113" title="Permanent link">&para;</a></h2>
+<h3 id="_3">集合の上での連続性<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>微分積分の定理の多くは，「閉区間 <span class="arithmatex">\([a, b]\)</span> で連続な関数」についての定理です．
+関数が集合 <code>s</code> の上で連続であることを，<code>ContinuousOn f s</code> と書きます．
+全体で連続な関数はどの集合の上でも連続です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hf</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Continuous</span><span class="w"> </span><span class="n">f</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ContinuousOn</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">(</span><span class="n">Set.Icc</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="n">hf.continuousOn</span>
+</code></pre></div>
+<h3 id="_4">中間値の定理<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>中間値の定理は次のように述べられています．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c">/-</span><span class="cm"> info: @intermediate_value_Icc : ∀ {α : Type u_1} [inst : TopologicalSpace α] [inst_1 : ConditionallyCompleteLinearOrder α]</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="cm">  [OrderTopology α] [DenselyOrdered α] {δ : Type u_2} [inst_4 : LinearOrder δ] [inst_5 : TopologicalSpace δ]</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="cm">  [OrderClosedTopology δ] {a b : α},</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="cm">  a ≤ b → ∀ {f : α → δ}, ContinuousOn f (Set.Icc a b) → Set.Icc (f a) (f b) ⊆ f &#39;&#39; Set.Icc a b -/</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">intermediate_value_Icc</span>
+</code></pre></div>
+<p>型クラスの仮定を除くと，主張は次のとおりです．</p>
+<blockquote>
+<p><code>a ≤ b</code> で，<code>f</code> が <code>Set.Icc a b</code> の上で連続ならば，<code>Set.Icc (f a) (f b) ⊆ f '' Set.Icc a b</code> である．</p>
+</blockquote>
+<p>結論は「<span class="arithmatex">\(f(a)\)</span> と <span class="arithmatex">\(f(b)\)</span> の間の値は，すべて <span class="arithmatex">\([a, b]\)</span> の像に含まれる」という包含関係です．
+「<span class="arithmatex">\(f(a) \le y \le f(b)\)</span> ならば，<span class="arithmatex">\(f(c) = y\)</span> となる <span class="arithmatex">\(c \in [a, b]\)</span> が存在する」という教科書の述べ方と同じ内容です．
+包含関係 <code>s ⊆ t</code> は全称命題 <code>∀ x, x ∈ s → x ∈ t</code> でした．
+したがって，この結論は，「間の値」を受け取って「像に属することの証明」を返す関数として使えます．</p>
+<p>型クラスの仮定は，定義域が実数のような順序をもつ空間で，値をとる空間が順序をもつ位相空間であることを要求しています．
+実数から実数への関数は，これらの仮定を満たします．</p>
+<p>中間値の定理を使って，<span class="arithmatex">\(x^2 = 2\)</span> の解が <span class="arithmatex">\([1, 2]\)</span> に存在することを示します．
+第 9 章では上限の存在まででとどめた問題です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">Set.Icc</span><span class="w"> </span><span class="o">(</span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="mi">2</span><span class="o">,</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">hf</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ContinuousOn</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">Set.Icc</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">fun_prop</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">intermediate_value_Icc</span><span class="w"> </span><span class="o">(</span><span class="kd">by</span><span class="w"> </span><span class="n">norm_num</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="n">hf</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">h2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="mi">2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">Set.Icc</span><span class="w"> </span><span class="o">((</span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="mi">2</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="n">constructor</span><span class="w"> </span><span class="bp">&lt;;&gt;</span><span class="w"> </span><span class="n">norm_num</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">  </span><span class="n">obtain</span><span class="w"> </span><span class="o">⟨</span><span class="n">x</span><span class="o">,</span><span class="w"> </span><span class="n">hx</span><span class="o">,</span><span class="w"> </span><span class="n">hx2</span><span class="o">⟩</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="n">h2</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="o">⟨</span><span class="n">x</span><span class="o">,</span><span class="w"> </span><span class="n">hx</span><span class="o">,</span><span class="w"> </span><span class="n">hx2</span><span class="o">⟩</span>
+</code></pre></div>
+<p>証明は定理の仮定を 1 つずつ用意する形で進みます．</p>
+<ol>
+<li><code>hf</code>：関数 <span class="arithmatex">\(x^2\)</span> は <span class="arithmatex">\([1, 2]\)</span> で連続である．<code>fun_prop</code> で示す．</li>
+<li><code>h</code>：中間値の定理を適用する．<code>h</code> は，<span class="arithmatex">\([1^2, 2^2]\)</span> が像に含まれるという包含関係である．</li>
+<li><code>h2</code>：<span class="arithmatex">\(2\)</span> は <span class="arithmatex">\([1^2, 2^2]\)</span> に属する．すなわち <span class="arithmatex">\(1 \le 2 \le 4\)</span> である．</li>
+<li><code>h h2</code>：包含関係を <code>h2</code> に適用すると，<span class="arithmatex">\(2\)</span> が像に属することが得られる．</li>
+<li><code>obtain ⟨x, hx, hx2⟩</code>：像に属することは，「<span class="arithmatex">\(x \in [1, 2]\)</span> で <span class="arithmatex">\(x^2 = 2\)</span> となるものが存在する」ことなので，分解する．</li>
+</ol>
+<h3 id="_5">最大値の定理<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>最大値の定理は「空でないコンパクト集合の上で連続な実数値関数は，最大値をとる」という定理です．
+Mathlib では，関数の値の型を，実数から，順序と位相をもつ一般の型に広げた形で述べられています．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c">/-</span><span class="cm"> info: @IsCompact.exists_isMaxOn : ∀ {α : Type u_1} {β : Type u_2} [inst : LinearOrder α] [inst_1 : TopologicalSpace α]</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="cm">  [inst_2 : TopologicalSpace β] [ClosedIciTopology α] {s : Set β},</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="cm">  IsCompact s → s.Nonempty → ∀ {f : β → α}, ContinuousOn f s → ∃ x ∈ s, IsMaxOn f s x -/</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">IsCompact.exists_isMaxOn</span>
+</code></pre></div>
+<p><code>IsMaxOn f s x</code> は「<code>f</code> は <code>s</code> の上で，点 <code>x</code> において最大値をとる」という命題です．
+<code>∀ y ∈ s, f y ≤ f x</code> を意味します．
+教科書の「閉区間の上で連続な関数は最大値をとる」は，閉区間がコンパクトであること（<code>isCompact_Icc</code>）と組み合わせて得られます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hf</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Continuous</span><span class="w"> </span><span class="n">f</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="bp">∃</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">Set.Icc</span><span class="w"> </span><span class="o">(</span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="mi">1</span><span class="o">,</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">Set.Icc</span><span class="w"> </span><span class="o">(</span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="mi">1</span><span class="o">,</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span><span class="n">obtain</span><span class="w"> </span><span class="o">⟨</span><span class="n">x</span><span class="o">,</span><span class="w"> </span><span class="n">hx</span><span class="o">,</span><span class="w"> </span><span class="n">hmax</span><span class="o">⟩</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span><span class="n">isCompact_Icc.exists_isMaxOn</span><span class="w"> </span><span class="o">(</span><span class="n">Set.nonempty_Icc.mpr</span><span class="w"> </span><span class="n">zero_le_one</span><span class="o">)</span><span class="w"> </span><span class="n">hf.continuousOn</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="o">⟨</span><span class="n">x</span><span class="o">,</span><span class="w"> </span><span class="n">hx</span><span class="o">,</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="n">hy</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">hmax</span><span class="w"> </span><span class="n">hy</span><span class="o">⟩</span>
+</code></pre></div>
+<p><code>IsCompact.exists_isMaxOn</code> には 3 つの仮定を渡します．
+集合がコンパクトであること，集合が空でないこと，関数が集合の上で連続であることです．
+「空でない」という仮定は，教科書では明示されないことが多い仮定です．
+空集合の上では，最大値をとる点が存在しないので，この仮定は必要です．
+<code>Set.nonempty_Icc</code> は，「<code>Set.Icc a b</code> が空でないことは，<code>a ≤ b</code> と同値である」という定理です．</p>
+<p>最大値の定理は実数の閉区間に限らず，任意のコンパクト集合について成り立つ形で述べられています．
+第 10 章で見たコンパクト性の一般論が，ここで使われています．</p>
+<h2 id="114">11.4　微分<a class="headerlink" href="#114" title="Permanent link">&para;</a></h2>
+<h3 id="_6">定義<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>Mathlib には，微分に関する 3 つの書き方があります．</p>
+<ul>
+<li><code>HasDerivAt f f' x</code> は「<code>f</code> は <code>x</code> で微分可能で，微分係数は <code>f'</code> である」という命題です．</li>
+<li><code>DifferentiableAt ℝ f x</code> は「<code>f</code> は <code>x</code> で微分可能である」という命題です．</li>
+<li><code>deriv f x</code> は微分係数です．微分可能でない場合には，便宜上 <code>0</code> です．</li>
+</ul>
+<p>この 3 つの関係は，級数の <code>HasSum</code>，<code>Summable</code>，<code>tsum</code> の関係と同じです．
+微分についての主張は，<code>HasDerivAt</code> で述べるのが安全です．</p>
+<p><code>HasDerivAt</code> は高校で学ぶ定義と同値です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c">/-</span><span class="cm"> info: @hasDerivAt_iff_tendsto_slope : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {F : Type u_2}</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="cm">  [inst_1 : NormedAddCommGroup F] [inst_2 : NormedSpace 𝕜 F] {f : 𝕜 → F} {f&#39; : F} {x : 𝕜},</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="cm">  HasDerivAt f f&#39; x ↔ Tendsto (slope f x) (𝓝[≠] x) (𝓝 f&#39;) -/</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">hasDerivAt_iff_tendsto_slope</span>
+</code></pre></div>
+<p><code>slope f x y</code> は平均変化率 <span class="arithmatex">\(\dfrac{f(y) - f(x)}{y - x}\)</span> です．
+<code>𝓝[≠] x</code> は，「<code>x</code> に近づくが，<code>x</code> 自身は除く」というフィルターです．
+したがって，右辺は「<span class="arithmatex">\(y \to x\)</span>（<span class="arithmatex">\(y \ne x\)</span>）のとき，平均変化率が <span class="arithmatex">\(f'\)</span> に収束する」と読めます．</p>
+<p>Mathlib の <code>HasDerivAt</code> の実際の定義は，多変数の微分（Fréchet 微分）の特別な場合として与えられています．
+1 変数の関数については，上の定理により，高校の定義と同じものだと考えて構いません．</p>
+<h3 id="_7">計算規則<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>微分の計算規則は <code>HasDerivAt</code> についての定理として用意されています．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c">/-</span><span class="cm"> info: @HasDerivAt.add : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {F : Type u_2} [inst_1 : NormedAddCommGroup F]</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="cm">  [inst_2 : NormedSpace 𝕜 F] {f g : 𝕜 → F} {f&#39; g&#39; : F} {x : 𝕜},</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="cm">  HasDerivAt f f&#39; x → HasDerivAt g g&#39; x → HasDerivAt (f + g) (f&#39; + g&#39;) x -/</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">HasDerivAt.add</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="c">/-</span><span class="cm"> info: @HasDerivAt.mul : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {x : 𝕜} {𝔸 : Type u_2} [inst_1 : NormedRing 𝔸]</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="cm">  [inst_2 : NormedAlgebra 𝕜 𝔸] {c d : 𝕜 → 𝔸} {c&#39; d&#39; : 𝔸},</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="cm">  HasDerivAt c c&#39; x → HasDerivAt d d&#39; x → HasDerivAt (c * d) (c&#39; * d x + c x * d&#39;) x -/</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">HasDerivAt.mul</span>
+</code></pre></div>
+<p><code>HasDerivAt.add</code> は，「<code>f</code> の微分係数が <code>f'</code>，<code>g</code> の微分係数が <code>g'</code> ならば，<code>f + g</code> の微分係数は <code>f' + g'</code> である」という定理です．
+<code>HasDerivAt.mul</code> は積の微分の公式です．</p>
+<p>これらを使って，<span class="arithmatex">\(x^2 \sin x\)</span> の導関数を求めます．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="n">HasDerivAt</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">cos</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">h₁</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">HasDerivAt</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">    </span><span class="n">simpa</span><span class="w"> </span><span class="n">using</span><span class="w"> </span><span class="n">hasDerivAt_pow</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="n">x</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">h₂</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">HasDerivAt</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="o">(</span><span class="n">cos</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Real.hasDerivAt_sin</span><span class="w"> </span><span class="n">x</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">h₁.mul</span><span class="w"> </span><span class="n">h₂</span>
+</code></pre></div>
+<p><code>h₁</code> は，<span class="arithmatex">\(x^2\)</span> の微分係数が <span class="arithmatex">\(2x\)</span> であることです．
+<code>hasDerivAt_pow 2 x</code> は一般の <span class="arithmatex">\(x^n\)</span> の公式を <span class="arithmatex">\(n = 2\)</span> に適用したものです．
+この定理の主張には，<code>x ^ (2 - 1)</code> のような整理されていない式が現れるので，<code>simpa</code> で整えています．
+<code>h₂</code> は，<span class="arithmatex">\(\sin x\)</span> の微分係数が <span class="arithmatex">\(\cos x\)</span> であることです．
+<code>h₁.mul h₂</code> で，積の微分の公式を適用します．</p>
+<p><code>HasDerivAt</code> で主張を述べると，微分可能性の証明と，微分係数の計算が，同時に進みます．
+<code>HasDerivAt</code> から <code>deriv</code> の値を得るには，<code>HasDerivAt.deriv</code> を使います．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">deriv</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">HasDerivAt</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="n">simpa</span><span class="w"> </span><span class="n">using</span><span class="w"> </span><span class="n">hasDerivAt_pow</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="n">x</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">h.deriv</span>
+</code></pre></div>
+<h3 id="deriv">便宜上の値としての <code>deriv</code><a class="headerlink" href="#deriv" title="Permanent link">&para;</a></h3>
+<p><code>deriv f x</code> は，<code>f</code> が <code>x</code> で微分可能でないときには <code>0</code> です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">deriv</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="bp">|</span><span class="n">x</span><span class="bp">|</span><span class="o">)</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span><span class="n">apply</span><span class="w"> </span><span class="n">deriv_zero_of_not_differentiableAt</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">not_differentiableAt_abs_zero</span>
+</code></pre></div>
+<p>この等式は，「絶対値関数の原点での微分係数は 0 である」という意味ではなく，「絶対値関数は原点で微分可能でないので，<code>deriv</code> は便宜上の値 0 を返す」という意味です．</p>
+<p><code>deriv</code> を含む主張を読むときには，微分可能性の仮定を確かめてください．
+たとえば，「<code>deriv f x = 0</code> ならば…」という形の仮定は，<code>f</code> が <code>x</code> で微分可能でない場合にも満たされます．</p>
+<h2 id="115">11.5　平均値の定理<a class="headerlink" href="#115" title="Permanent link">&para;</a></h2>
+<p>Rolle の定理と平均値の定理は，次のように述べられています．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c">/-</span><span class="cm"> info: @exists_deriv_eq_zero : ∀ {f : ℝ → ℝ} {a b : ℝ},</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="cm">  a &lt; b → ContinuousOn f (Set.Icc a b) → f a = f b → ∃ c ∈ Set.Ioo a b, deriv f c = 0 -/</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">exists_deriv_eq_zero</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="c">/-</span><span class="cm"> info: exists_deriv_eq_slope : ∀ (f : ℝ → ℝ) {a b : ℝ},</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="cm">  a &lt; b →</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="cm">    ContinuousOn f (Set.Icc a b) →</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="cm">      DifferentiableOn ℝ f (Set.Ioo a b) → ∃ c ∈ Set.Ioo a b, deriv f c = (f b - f a) / (b - a) -/</span>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">exists_deriv_eq_slope</span>
+</code></pre></div>
+<p><code>exists_deriv_eq_zero</code> が Rolle の定理です．</p>
+<blockquote>
+<p><code>a &lt; b</code> で，<code>f</code> が <code>Set.Icc a b</code> の上で連続で，<code>f a = f b</code> ならば，<code>deriv f c = 0</code> となる <code>c ∈ Set.Ioo a b</code> が存在する．</p>
+</blockquote>
+<p>教科書の Rolle の定理には，「開区間 <span class="arithmatex">\((a, b)\)</span> で微分可能」という仮定があります．
+Mathlib の定理には，この仮定がありません．
+<code>deriv</code> が便宜上の値をもつので，微分可能でない点では <code>deriv f c = 0</code> が自動的に成り立つからです．
+Mathlib の定理は，教科書の定理より弱い仮定で述べられていますが，その分，結論の意味に注意が必要です．</p>
+<p><code>exists_deriv_eq_slope</code> が平均値の定理です．</p>
+<blockquote>
+<p><code>a &lt; b</code> で，<code>f</code> が <code>Set.Icc a b</code> の上で連続で，<code>Set.Ioo a b</code> の上で微分可能ならば，<code>deriv f c = (f b - f a) / (b - a)</code> となる <code>c ∈ Set.Ioo a b</code> が存在する．</p>
+</blockquote>
+<p>こちらには，微分可能性の仮定があります．
+<code>DifferentiableOn ℝ f s</code> は「<code>f</code> は <code>s</code> の各点で微分可能である」という命題です．
+図 11.1 に，この定理の内容と，仮定と結論の書き方を示します．</p>
+<p><img alt="関数のグラフと，2 点を結ぶ直線，それに平行な接線を描いた図" src="../../assets/fig11-01-mean-value.svg" /></p>
+<p><strong>図 11.1</strong>　平均値の定理</p>
+<p>閉区間は <code>Set.Icc a b</code>，開区間は <code>Set.Ioo a b</code> と書きます．
+結論の右辺 <code>(f b - f a) / (b - a)</code> が，2 点を結ぶ直線の傾きです．</p>
+<p>平均値の定理からは，多くの系が導かれます．
+「導関数が恒等的に 0 ならば，定数関数である」という定理は，その 1 つです．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hf</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Differentiable</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="n">f</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">x</span><span class="o">,</span><span class="w"> </span><span class="n">deriv</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="n">f</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">  </span><span class="n">is_const_of_deriv_eq_zero</span><span class="w"> </span><span class="n">hf</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">y</span>
+</code></pre></div>
+<p><code>Differentiable ℝ f</code> は「<code>f</code> はすべての点で微分可能である」という命題です．
+この仮定は必要です．
+微分可能でない関数についても <code>deriv f x = 0</code> は成り立ちうるからです．</p>
+<h2 id="116">11.6　積分<a class="headerlink" href="#116" title="Permanent link">&para;</a></h2>
+<h3 id="_8">定義<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>Mathlib の積分は，測度論にもとづく Bochner 積分です．
+実数値関数については，Lebesgue 積分と同じものです．
+測度空間の上の積分を <code>∫ x, f x ∂μ</code> と書きます．</p>
+<p>微分積分で使う <span class="arithmatex">\(\int_a^b f(x)\,dx\)</span> は，区間上の積分 <code>∫ x in a..b, f x</code> として定義されています．
+この積分は，<span class="arithmatex">\(a \le b\)</span> のときには区間 <span class="arithmatex">\((a, b]\)</span> の上の積分で，<span class="arithmatex">\(a &gt; b\)</span> のときにはその符号を反転したものです．
+そのため，<span class="arithmatex">\(\int_a^b = -\int_b^a\)</span> という関係が，<span class="arithmatex">\(a\)</span> と <span class="arithmatex">\(b\)</span> の大小によらずに成り立ちます．</p>
+<p>高校で学ぶ Riemann 積分とは定義が異なりますが，連続関数については同じ値になります．</p>
+<h3 id="_9">可積分性<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p><code>∫ x in a..b, f x</code> は，<code>f</code> が可積分でないときには，便宜上 <code>0</code> です．
+積分についての定理には，可積分性の仮定が付きます．
+区間の上で可積分であることを，<code>IntervalIntegrable f volume a b</code> と書きます．
+<code>volume</code> は実数の上の Lebesgue 測度です．</p>
+<p>積分の線形性を例にします．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c">/-</span><span class="cm"> info: @intervalIntegral.integral_add : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {a b : ℝ}</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="cm">  {f g : ℝ → E} {μ : MeasureTheory.Measure ℝ},</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="cm">  IntervalIntegrable f μ a b →</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="cm">    IntervalIntegrable g μ a b → ∫ (x : ℝ) in a..b, f x + g x ∂μ = ∫ (x : ℝ) in a..b, f x ∂μ + ∫ (x : ℝ) in a..b, g x ∂μ -/</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">intervalIntegral.integral_add</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hf</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Continuous</span><span class="w"> </span><span class="n">f</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hg</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Continuous</span><span class="w"> </span><span class="n">g</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="w">    </span><span class="bp">∫</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">a</span><span class="bp">..</span><span class="n">b</span><span class="o">,</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="bp">∫</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">a</span><span class="bp">..</span><span class="n">b</span><span class="o">,</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="bp">∫</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">a</span><span class="bp">..</span><span class="n">b</span><span class="o">,</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="w">  </span><span class="n">intervalIntegral.integral_add</span><span class="w"> </span><span class="o">(</span><span class="n">hf.intervalIntegrable</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hg.intervalIntegrable</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="o">)</span>
+</code></pre></div>
+<p><code>intervalIntegral.integral_add</code> は，2 つの関数がそれぞれ可積分であることを仮定しています．
+連続関数は可積分です．
+<code>hf.intervalIntegrable a b</code> は，連続関数 <code>f</code> が区間の上で可積分であることの証明です．</p>
+<p>「和の積分は積分の和である」という公式は，高校では無条件に使います．
+Lean でこの公式を使うには，可積分性の証明を渡す必要があります．
+この公式は，可積分性の仮定のもとで成り立つ公式だからです．
+2 つの可積分でない関数の和が可積分になる例を考えると，左辺は意味のある値で，右辺は便宜上の値 <code>0 + 0</code> になります．</p>
+<h3 id="_10">微分積分学の基本定理<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p>微分積分学の基本定理には，2 つの部分があります．</p>
+<p>1 つ目は「連続関数の積分を上端の関数とみると，その導関数は被積分関数である」という部分です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hf</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Continuous</span><span class="w"> </span><span class="n">f</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="n">deriv</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="bp">∫</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">a</span><span class="bp">..</span><span class="n">u</span><span class="o">,</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">  </span><span class="n">Continuous.deriv_integral</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">hf</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span>
+</code></pre></div>
+<p>2 つ目は，「導関数の積分は，もとの関数の両端での値の差である」という部分です．
+定積分の計算に使うのは，こちらです．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c">/-</span><span class="cm"> info: @intervalIntegral.integral_eq_sub_of_hasDerivAt : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="cm">  [inst_1 : NormedSpace ℝ E] {a b : ℝ} [CompleteSpace E] {f f&#39; : ℝ → E},</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="cm">  (∀ x ∈ Set.uIcc a b, HasDerivAt f (f&#39; x) x) →</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="cm">    IntervalIntegrable f&#39; MeasureTheory.volume a b → ∫ (y : ℝ) in a..b, f&#39; y = f b - f a -/</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">intervalIntegral.integral_eq_sub_of_hasDerivAt</span>
+</code></pre></div>
+<p>主張は次のとおりです．</p>
+<blockquote>
+<p>区間の各点 <code>x</code> で，<code>f</code> の微分係数が <code>f' x</code> であり，<code>f'</code> が区間の上で可積分ならば，<code>∫ y in a..b, f' y = f b - f a</code> である．</p>
+</blockquote>
+<p><code>Set.uIcc a b</code> は <code>a</code> と <code>b</code> の大小によらず，両者の間の閉区間を表します．</p>
+<p>この定理を使って，<span class="arithmatex">\(\int_0^1 2x\,dx = 1\)</span> を計算します．
+原始関数は <span class="arithmatex">\(x^2\)</span> です．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∫</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">(</span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="bp">..</span><span class="mi">1</span><span class="o">,</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">Set.uIcc</span><span class="w"> </span><span class="o">(</span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="mi">1</span><span class="o">,</span><span class="w"> </span><span class="n">HasDerivAt</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="w">    </span><span class="n">intro</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">_</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="w">    </span><span class="n">simpa</span><span class="w"> </span><span class="n">using</span><span class="w"> </span><span class="n">hasDerivAt_pow</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="n">x</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">hint</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">IntervalIntegrable</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="n">MeasureTheory.volume</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="w">    </span><span class="n">Continuous.intervalIntegrable</span><span class="w"> </span><span class="o">(</span><span class="kd">by</span><span class="w"> </span><span class="n">fun_prop</span><span class="o">)</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span>
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">intervalIntegral.integral_eq_sub_of_hasDerivAt</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="n">hint</span><span class="o">]</span>
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="w">  </span><span class="n">norm_num</span>
+</code></pre></div>
+<p>証明は定理の 2 つの仮定を用意してから，定理で書き換える形をとります．</p>
+<ol>
+<li><code>h</code>：<span class="arithmatex">\(x^2\)</span> の微分係数は <span class="arithmatex">\(2x\)</span> である．</li>
+<li><code>hint</code>：<span class="arithmatex">\(2x\)</span> は可積分である．連続関数なので，<code>Continuous.intervalIntegrable</code> で示す．</li>
+<li><code>rw</code>：定理で書き換える．ゴールは <code>1 ^ 2 - 0 ^ 2 = 1</code> になる．</li>
+</ol>
+<p>高校の計算「<span class="arithmatex">\(\left[x^2\right]_0^1 = 1\)</span>」が Lean では 3 つの段階に分かれています．
+高校の計算で暗黙に済ませている「原始関数であることの確認」と「可積分性の確認」が，明示的な証明として現れています．</p>
+<p>第 8 章で使った <code>integral_pow</code> や <code>integral_sin</code> は，この定理を使って，あらかじめ証明された公式です．
+よく使う関数の積分は公式として用意されているので，通常はそれらを使います．
+公式が用意されていない関数の積分は，上のように，原始関数を自分で与えて計算します．</p>
+<h2 id="117">11.7　例題<a class="headerlink" href="#117" title="Permanent link">&para;</a></h2>
+<h3 id="1">例題 1：方程式の解の存在<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>方程式 <span class="arithmatex">\(x^3 + x - 1 = 0\)</span> は，区間 <span class="arithmatex">\([0, 1]\)</span> に解をもつ．</p>
+</blockquote>
+<p>紙の上の証明は次のとおりです．</p>
+<blockquote>
+<p><span class="arithmatex">\(f(x) = x^3 + x - 1\)</span> は連続である．
+<span class="arithmatex">\(f(0) = -1 &lt; 0\)</span> かつ <span class="arithmatex">\(f(1) = 1 &gt; 0\)</span> なので，中間値の定理により，<span class="arithmatex">\(f(c) = 0\)</span> となる <span class="arithmatex">\(c \in [0, 1]\)</span> が存在する．</p>
+</blockquote>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">exists_root</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">Set.Icc</span><span class="w"> </span><span class="o">(</span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="mi">1</span><span class="o">,</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">hf</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ContinuousOn</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">Set.Icc</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">fun_prop</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">intermediate_value_Icc</span><span class="w"> </span><span class="o">(</span><span class="kd">by</span><span class="w"> </span><span class="n">norm_num</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="n">hf</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">h0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">Set.Icc</span><span class="w"> </span><span class="o">((</span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="mi">1</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="w">    </span><span class="n">constructor</span><span class="w"> </span><span class="bp">&lt;;&gt;</span><span class="w"> </span><span class="n">norm_num</span>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="w">  </span><span class="n">obtain</span><span class="w"> </span><span class="o">⟨</span><span class="n">x</span><span class="o">,</span><span class="w"> </span><span class="n">hx</span><span class="o">,</span><span class="w"> </span><span class="n">hx0</span><span class="o">⟩</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="n">h0</span>
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="o">⟨</span><span class="n">x</span><span class="o">,</span><span class="w"> </span><span class="n">hx</span><span class="o">,</span><span class="w"> </span><span class="n">hx0</span><span class="o">⟩</span>
+</code></pre></div>
+<p>この証明は 11.3 節の <span class="arithmatex">\(x^2 = 2\)</span> の証明と，同じ形をしています．
+関数と区間と目標の値を取り替えただけです．
+中間値の定理で解の存在を示す証明は，次の 4 つの部品からなります．</p>
+<ol>
+<li>関数が区間の上で連続であること．</li>
+<li>区間の端点の大小．</li>
+<li>目標の値が両端での関数の値の間にあること．</li>
+<li>包含関係から，解を取り出すこと．</li>
+</ol>
+<p>一度この型を書いておけば，同じ種類の問題には，型を当てはめるだけで済みます．</p>
+<p>この証明は，解が存在することを示していますが，解の値は与えていません．
+証明の中の <code>x</code> は，存在が保証されているだけの数です．
+解を数値として求めることと，解の存在を証明することは，別の作業です．</p>
+<h3 id="2">例題 2：導関数が有界な関数<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><span class="arithmatex">\(f\)</span> が微分可能で，すべての <span class="arithmatex">\(x\)</span> について <span class="arithmatex">\(|f'(x)| \le M\)</span> ならば，<span class="arithmatex">\(a &lt; b\)</span> のとき <span class="arithmatex">\(|f(b) - f(a)| \le M (b - a)\)</span> である．</p>
+</blockquote>
+<p>紙の上の証明は次のとおりです．</p>
+<blockquote>
+<p>平均値の定理により，<span class="arithmatex">\(f(b) - f(a) = f'(c)(b - a)\)</span> となる <span class="arithmatex">\(c \in (a, b)\)</span> が存在する．
+したがって，<span class="arithmatex">\(|f(b) - f(a)| = |f'(c)|(b - a) \le M(b - a)\)</span> である．</p>
+</blockquote>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">abs_sub_le_of_deriv_le</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hf</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Differentiable</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="n">f</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">M</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="o">(</span><span class="n">hM</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">x</span><span class="o">,</span><span class="w"> </span><span class="bp">|</span><span class="n">deriv</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">x</span><span class="bp">|</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">M</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hab</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="w">    </span><span class="bp">|</span><span class="n">f</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">a</span><span class="bp">|</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">M</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="n">b</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">a</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="w">  </span><span class="n">obtain</span><span class="w"> </span><span class="o">⟨</span><span class="n">c</span><span class="o">,</span><span class="w"> </span><span class="n">_</span><span class="o">,</span><span class="w"> </span><span class="n">hc</span><span class="o">⟩</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="w">    </span><span class="n">exists_deriv_eq_slope</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">hab</span><span class="w"> </span><span class="n">hf.continuous.continuousOn</span><span class="w"> </span><span class="n">hf.differentiableOn</span>
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">hba</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">linarith</span>
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">deriv</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="n">b</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">a</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="w">    </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">hc</span><span class="o">]</span>
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="w">    </span><span class="n">field_simp</span>
+<a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">h</span><span class="o">,</span><span class="w"> </span><span class="n">abs_mul</span><span class="o">,</span><span class="w"> </span><span class="n">abs_of_pos</span><span class="w"> </span><span class="n">hba</span><span class="o">]</span>
+<a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">mul_le_mul_of_nonneg_right</span><span class="w"> </span><span class="o">(</span><span class="n">hM</span><span class="w"> </span><span class="n">c</span><span class="o">)</span><span class="w"> </span><span class="n">hba.le</span>
+</code></pre></div>
+<p>証明の各段階を確認します．</p>
+<ul>
+<li><code>obtain ⟨c, _, hc⟩</code>：平均値の定理を適用して，<code>c</code> と，<code>hc : deriv f c = (f b - f a) / (b - a)</code> を取り出す．定理の 2 つの仮定は，<code>hf</code> から作る．微分可能な関数は連続であり（<code>hf.continuous</code>），全体で連続な関数は区間の上でも連続である（<code>.continuousOn</code>）．全体で微分可能な関数は，開区間の上でも微分可能である（<code>hf.differentiableOn</code>）．</li>
+<li><code>have hba</code>：<span class="arithmatex">\(b - a &gt; 0\)</span> である．</li>
+<li><code>have h</code>：平均値の定理の等式を，割り算のない形に直す．<code>field_simp</code> が，分母 <span class="arithmatex">\(b - a\)</span> を払う．<span class="arithmatex">\(b - a \ne 0\)</span> であることは，ローカルコンテキストの <code>hba</code> から自動的に見つけられる．</li>
+<li><code>rw [h, abs_mul, abs_of_pos hba]</code>：<span class="arithmatex">\(|f'(c)(b - a)| = |f'(c)|(b - a)\)</span> と変形する．</li>
+<li>最後の行：<span class="arithmatex">\(|f'(c)| \le M\)</span> の両辺に，非負の数 <span class="arithmatex">\(b - a\)</span> を掛ける．</li>
+</ul>
+<p><code>hf.continuous.continuousOn</code> のように，定理をピリオドでつなげて仮定を作る書き方は，Mathlib の証明でよく使われます．
+「微分可能 → 連続 → 集合の上で連続」という推論の連鎖を，左から右へ読めます．</p>
+<h3 id="_11">この例題の要点<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<ul>
+<li>定理を使うときには，定理の仮定を 1 つずつ用意する．</li>
+<li>連続性と微分可能性の仮定は，<code>fun_prop</code> か，<code>.continuousOn</code> のような変換で作る．</li>
+<li>存在を主張する定理（中間値の定理，平均値の定理）の結論は，<code>obtain</code> で分解して使う．</li>
+<li>割り算を含む等式は <code>field_simp</code> で分母を払ってから扱う．</li>
+</ul>
+<h2 id="118">11.8　この章で使った定理<a class="headerlink" href="#118" title="Permanent link">&para;</a></h2>
+<p><strong>表 11.2</strong>　この章で使った主な定理</p>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>主張</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>squeeze_zero_norm</code></td>
+<td>ノルムが 0 に収束する数列で押さえられれば，0 に収束する</td>
+</tr>
+<tr>
+<td><code>tendsto_one_div_atTop_nhds_zero_nat</code></td>
+<td><span class="arithmatex">\(1 / n \to 0\)</span></td>
+</tr>
+<tr>
+<td><code>hasSum_geometric_of_lt_one</code></td>
+<td><span class="arithmatex">\(0 \le r &lt; 1\)</span> ならば <span class="arithmatex">\(\sum_n r^n = (1 - r)^{-1}\)</span></td>
+</tr>
+<tr>
+<td><code>intermediate_value_Icc</code></td>
+<td>中間値の定理</td>
+</tr>
+<tr>
+<td><code>IsCompact.exists_isMaxOn</code></td>
+<td>コンパクト集合の上で連続な関数は最大値をとる</td>
+</tr>
+<tr>
+<td><code>hasDerivAt_iff_tendsto_slope</code></td>
+<td>微分係数は平均変化率の極限である</td>
+</tr>
+<tr>
+<td><code>HasDerivAt.add</code>，<code>HasDerivAt.mul</code>，<code>HasDerivAt.comp</code></td>
+<td>和，積，合成の微分</td>
+</tr>
+<tr>
+<td><code>hasDerivAt_pow</code>，<code>Real.hasDerivAt_sin</code></td>
+<td><span class="arithmatex">\(x^n\)</span> と <span class="arithmatex">\(\sin x\)</span> の微分</td>
+</tr>
+<tr>
+<td><code>HasDerivAt.deriv</code></td>
+<td><code>HasDerivAt f f' x</code> ならば <code>deriv f x = f'</code></td>
+</tr>
+<tr>
+<td><code>exists_deriv_eq_zero</code></td>
+<td>Rolle の定理</td>
+</tr>
+<tr>
+<td><code>exists_deriv_eq_slope</code></td>
+<td>平均値の定理</td>
+</tr>
+<tr>
+<td><code>is_const_of_deriv_eq_zero</code></td>
+<td>導関数が 0 の微分可能な関数は定数である</td>
+</tr>
+<tr>
+<td><code>intervalIntegral.integral_add</code></td>
+<td>積分の加法性（可積分性の仮定つき）</td>
+</tr>
+<tr>
+<td><code>Continuous.intervalIntegrable</code></td>
+<td>連続関数は区間の上で可積分である</td>
+</tr>
+<tr>
+<td><code>Continuous.deriv_integral</code></td>
+<td>微分積分学の基本定理（積分の微分）</td>
+</tr>
+<tr>
+<td><code>intervalIntegral.integral_eq_sub_of_hasDerivAt</code></td>
+<td>微分積分学の基本定理（導関数の積分）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>表 11.3</strong>　値をもつ書き方と，命題としての書き方</p>
+<table>
+<thead>
+<tr>
+<th>対象</th>
+<th>値（便宜上の値をもつ）</th>
+<th>存在を表す命題</th>
+<th>値まで述べる命題</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>極限</td>
+<td><code>limUnder</code></td>
+<td>—</td>
+<td><code>Tendsto f l (𝓝 a)</code></td>
+</tr>
+<tr>
+<td>級数の和</td>
+<td><code>∑' n, f n</code></td>
+<td><code>Summable f</code></td>
+<td><code>HasSum f a</code></td>
+</tr>
+<tr>
+<td>微分係数</td>
+<td><code>deriv f x</code></td>
+<td><code>DifferentiableAt ℝ f x</code></td>
+<td><code>HasDerivAt f f' x</code></td>
+</tr>
+<tr>
+<td>積分</td>
+<td><code>∫ x in a..b, f x</code></td>
+<td><code>IntervalIntegrable f volume a b</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>主張を書くときには，できるだけ右端の列の書き方を使ってください．
+右端の列の書き方は存在することと値の両方を述べるので，便宜上の値による誤りが入り込みません．</p>
+<h2 id="_12">演習問題<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
+<p><strong>演習 11.1</strong>　はさみうちの原理を使って証明してください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Tendsto</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">cos</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="n">atTop</span><span class="w"> </span><span class="o">(</span><span class="n">𝓝</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 11.2</strong>　等比級数の和を求めてください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">HasSum</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="o">(</span><span class="mi">1</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="mi">3</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 11.3</strong>　方程式 <span class="arithmatex">\(x^5 + x = 1\)</span> が，区間 <span class="arithmatex">\([0, 1]\)</span> に解をもつことを証明してください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">Set.Icc</span><span class="w"> </span><span class="o">(</span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="mi">1</span><span class="o">,</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 11.4</strong>　<code>HasDerivAt</code> についての定理を使って，導関数を求めてください．
+ヒント：<code>Real.hasDerivAt_exp</code> と <code>HasDerivAt.mul</code> を使います．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">HasDerivAt</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">exp</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">exp</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">exp</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 11.5</strong>　微分積分学の基本定理を使って，定積分を計算してください．原始関数は自分で見つけてください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∫</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">(</span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="bp">..</span><span class="mi">2</span><span class="o">,</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 11.6</strong>　Rolle の定理を使って証明してください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hf</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Continuous</span><span class="w"> </span><span class="n">f</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="w">    </span><span class="bp">∃</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">Set.Ioo</span><span class="w"> </span><span class="o">(</span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="mi">1</span><span class="o">,</span><span class="w"> </span><span class="n">deriv</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 11.7</strong>　演習 11.6 の主張では，<code>f</code> の微分可能性を仮定していません．<code>f</code> が微分可能でない場合，この主張の結論は何を意味しますか．教科書の Rolle の定理と同じ内容にするには，主張をどう書き直せばよいかを答えてください．</p>
+<p><strong>演習 11.8</strong>　例題 2 の定理 <code>abs_sub_le_of_deriv_le</code> を使って，次の主張を証明してください．
+ヒント：<span class="arithmatex">\(\sin\)</span> の導関数は <span class="arithmatex">\(\cos\)</span> で，<span class="arithmatex">\(|\cos x| \le 1\)</span> です．<code>Real.deriv_sin</code>，<code>abs_cos_le_one</code>，<code>Real.differentiable_sin</code> を使います．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hab</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">|</span><span class="n">sin</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="n">a</span><span class="bp">|</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../chapter10/" class="md-footer__link md-footer__link--prev" aria-label="前: 10. 集合と位相">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                10. 集合と位相
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../chapter12/" class="md-footer__link md-footer__link--next" aria-label="次: 12. 線形代数">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                12. 線形代数
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.sections", "navigation.top", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

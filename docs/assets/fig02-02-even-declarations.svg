@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 258" role="img" aria-labelledby="title desc">
+  <title id="title">偶数の定義と「6 は偶数である」という定理の宣言</title>
+  <desc id="desc">定義 IsEven は自然数 n に対して存在命題を返す．定理 isEven_six の型は IsEven 6 で，定義を展開すると 6 = 2 * k を満たす自然数 k が存在するという主張になる．証明項の 3 がその k で，rfl が等式の証明である．</desc>
+  <style>
+    text { font: 16px "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; fill: #20262d; }
+    .code { font: 16px "Menlo", "Consolas", "DejaVu Sans Mono", monospace; }
+    .label { font-size: 14px; fill: #49535c; }
+    .heading { font-weight: 700; }
+    .type { fill: #6631a0; }
+    .term { fill: #175a75; }
+    .rule { stroke: #bfc7cc; fill: none; }
+  </style>
+  <text class="label" x="14" y="25">宣言</text>
+  <text class="label" x="99" y="25">名前と引数</text>
+  <text class="heading type" x="300" y="25">型</text>
+  <text class="heading term" x="436" y="25">右辺</text>
+  <rect x="292" y="38" width="131" height="89" rx="6" fill="#f3ecfc"/>
+  <rect x="428" y="38" width="282" height="89" rx="6" fill="#edf5f7"/>
+  <path class="rule" d="M10 82H710"/>
+  <g class="code">
+    <text class="code" x="14" y="67">def</text>
+    <text class="code" x="99" y="67">IsEven (n : Nat)</text>
+    <text class="code type" x="300" y="67">: Prop</text>
+    <text class="code term" x="436" y="67">:= ∃ k : Nat, n = 2 * k</text>
+    <text class="code" x="14" y="112">theorem</text>
+    <text class="code" x="99" y="112">isEven_six</text>
+    <text class="code type" x="300" y="112">: IsEven 6</text>
+    <text class="code term" x="436" y="112">:= ⟨3, rfl⟩</text>
+  </g>
+  <path d="M360 128v16H178v12 M502 128v28" fill="none" stroke="#74818a" stroke-width="1.5"/>
+  <rect x="10" y="156" width="338" height="90" rx="7" fill="white" stroke="#a98bc8"/>
+  <rect x="361" y="156" width="349" height="90" rx="7" fill="white" stroke="#75a1b2"/>
+  <text class="heading type" x="26" y="181">定義に 6 を代入した主張</text>
+  <text class="code" x="26" y="207">∃ k : Nat, 6 = 2 * k</text>
+  <text class="label" x="26" y="233">条件を満たす自然数 k が存在する．</text>
+  <text class="heading term" x="377" y="181">その主張の証明</text>
+  <text class="code" x="377" y="207">3</text><text x="438" y="207">条件を満たす自然数</text>
+  <text class="code" x="377" y="233">rfl</text><text x="438" y="233">等式 6 = 2 * 3 の証明</text>
+</svg>

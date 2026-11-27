@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" role="img" aria-labelledby="title desc">
+  <title id="title">「偶数と偶数の和は偶数である」の証明図</title>
+  <desc id="desc">命題「任意の m と n について，m が偶数で n が偶数ならば，m + n は偶数である」の，自然演繹による証明図．横線 1 本が推論規則 1 回の適用を表す．仮定規則と分配法則を除くと，規則の適用は 16 回ある．存在量化子の除去が 2 回，等号の導入が 2 回，等号の除去が 4 回，全称量化子の除去が 3 回，存在量化子の導入が 1 回，含意の導入が 2 回，全称量化子の導入が 2 回である．幅に収めるため，m + n = 2a + 2b を導く部分を，右下の枠に分けて描いている．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 14px; fill: #1b1d21; }
+    .m { font-family: "STIX Two Text", "STIX Two Math", "STIXGeneral", "Cambria Math", "Times New Roman", serif; font-size: 14px; }
+    .v { font-style: italic; }
+    .c { text-anchor: middle; }
+    .b { font-weight: 700; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .l { font-family: "STIX Two Text", "STIX Two Math", "STIXGeneral", "Cambria Math", "Times New Roman", serif; font-size: 14px; font-weight: 700; }
+    .j { font-size: 14px; fill: #4a4f57; }
+    .la { fill: #b45f06; }
+    .lb { fill: #1f5fbf; }
+    .lc { fill: #17803d; }
+    .lh { fill: #4a4f57; font-weight: 400; }
+    .r { stroke: #1b1d21; stroke-width: 1.1; }
+    .panel { fill: #f6f7f9; stroke: #9aa1ab; stroke-width: 1.3; }
+  </style>
+
+  <!-- 証明図の本体 -->
+  <text class="m c" x="207.0" y="316.0"><tspan>⊢</tspan><tspan dx="3.6">∀</tspan><tspan class="v">m</tspan><tspan dx="1.7">∀</tspan><tspan class="v">n</tspan><tspan>,</tspan><tspan dx="3.6">Even</tspan><tspan>(</tspan><tspan class="v">m</tspan><tspan>)</tspan><tspan dx="3.6">→</tspan><tspan dx="3.6">Even</tspan><tspan>(</tspan><tspan class="v">n</tspan><tspan>)</tspan><tspan dx="3.6">→</tspan><tspan dx="3.6">Even</tspan><tspan>(</tspan><tspan class="v">m</tspan><tspan>+</tspan><tspan class="v">n</tspan><tspan>)</tspan></text>
+  <line class="r" x1="73.0" y1="300.0" x2="341.0" y2="300.0"/>
+  <text class="l lc" x="345.0" y="305.0">(∀I)×2</text>
+  <text class="m c" x="207.0" y="286.0"><tspan>⊢</tspan><tspan dx="3.6">Even</tspan><tspan>(</tspan><tspan class="v">m</tspan><tspan>)</tspan><tspan dx="3.6">→</tspan><tspan dx="3.6">Even</tspan><tspan>(</tspan><tspan class="v">n</tspan><tspan>)</tspan><tspan dx="3.6">→</tspan><tspan dx="3.6">Even</tspan><tspan>(</tspan><tspan class="v">m</tspan><tspan>+</tspan><tspan class="v">n</tspan><tspan>)</tspan></text>
+  <line class="r" x1="95.1" y1="270.0" x2="318.8" y2="270.0"/>
+  <text class="l lc" x="322.8" y="275.0">(→I)</text>
+  <text class="m c" x="207.0" y="256.0"><tspan>Even</tspan><tspan>(</tspan><tspan class="v">m</tspan><tspan>)</tspan><tspan dx="3.6">⊢</tspan><tspan dx="3.6">Even</tspan><tspan>(</tspan><tspan class="v">n</tspan><tspan>)</tspan><tspan dx="3.6">→</tspan><tspan dx="3.6">Even</tspan><tspan>(</tspan><tspan class="v">m</tspan><tspan>+</tspan><tspan class="v">n</tspan><tspan>)</tspan></text>
+  <line class="r" x1="103.5" y1="240.0" x2="310.4" y2="240.0"/>
+  <text class="l lc" x="314.4" y="245.0">(→I)</text>
+  <text class="m c" x="207.0" y="226.0"><tspan>Γ</tspan><tspan dx="3.6">⊢</tspan><tspan dx="3.6">∃</tspan><tspan class="v">c</tspan><tspan>,</tspan><tspan class="v" dx="3.6">m</tspan><tspan>+</tspan><tspan class="v">n</tspan><tspan dx="3.6">=</tspan><tspan dx="3.6">2</tspan><tspan class="v">c</tspan></text>
+  <line class="r" x1="13.2" y1="210.0" x2="400.7" y2="210.0"/>
+  <text class="l la" x="404.7" y="215.0">(∃E)</text>
+  <text class="m c" x="59.3" y="196.0"><tspan>Γ</tspan><tspan dx="3.6">⊢</tspan><tspan dx="3.6">∃</tspan><tspan class="v">a</tspan><tspan>,</tspan><tspan class="v" dx="3.6">m</tspan><tspan dx="3.6">=</tspan><tspan dx="3.6">2</tspan><tspan class="v">a</tspan></text>
+  <line class="r" x1="13.2" y1="180.0" x2="105.4" y2="180.0"/>
+  <text class="l lh" x="109.4" y="185.0">(Hyp)</text>
+  <text class="m c" x="345.3" y="196.0"><tspan>Γ′</tspan><tspan dx="3.6">⊢</tspan><tspan dx="3.6">∃</tspan><tspan class="v">c</tspan><tspan>,</tspan><tspan class="v" dx="3.6">m</tspan><tspan>+</tspan><tspan class="v">n</tspan><tspan dx="3.6">=</tspan><tspan dx="3.6">2</tspan><tspan class="v">c</tspan></text>
+  <line class="r" x1="153.2" y1="180.0" x2="537.5" y2="180.0"/>
+  <text class="l la" x="541.5" y="185.0">(∃E)</text>
+  <text class="m c" x="199.0" y="166.0"><tspan>Γ′</tspan><tspan dx="3.6">⊢</tspan><tspan dx="3.6">∃</tspan><tspan class="v">b</tspan><tspan>,</tspan><tspan class="v" dx="3.6">n</tspan><tspan dx="3.6">=</tspan><tspan dx="3.6">2</tspan><tspan class="v">b</tspan></text>
+  <line class="r" x1="153.2" y1="150.0" x2="244.8" y2="150.0"/>
+  <text class="l lh" x="248.8" y="155.0">(Hyp)</text>
+  <text class="m c" x="483.4" y="166.0"><tspan>Δ</tspan><tspan dx="3.6">⊢</tspan><tspan dx="3.6">∃</tspan><tspan class="v">c</tspan><tspan>,</tspan><tspan class="v" dx="3.6">m</tspan><tspan>+</tspan><tspan class="v">n</tspan><tspan dx="3.6">=</tspan><tspan dx="3.6">2</tspan><tspan class="v">c</tspan></text>
+  <line class="r" x1="425.6" y1="150.0" x2="541.3" y2="150.0"/>
+  <text class="l lc" x="545.3" y="155.0">(∃I)</text>
+  <text class="m c" x="483.4" y="136.0"><tspan>Δ</tspan><tspan dx="3.6">⊢</tspan><tspan class="v" dx="3.6">m</tspan><tspan>+</tspan><tspan class="v">n</tspan><tspan dx="3.6">=</tspan><tspan dx="3.6">2(</tspan><tspan class="v">a</tspan><tspan>+</tspan><tspan class="v">b</tspan><tspan>)</tspan></text>
+  <line class="r" x1="292.5" y1="120.0" x2="674.4" y2="120.0"/>
+  <text class="l lb" x="678.4" y="125.0">(=E)</text>
+  <text class="m c" x="354.8" y="106.0"><tspan>Δ</tspan><tspan dx="3.6">⊢</tspan><tspan dx="3.6">2</tspan><tspan class="v">a</tspan><tspan>+2</tspan><tspan class="v">b</tspan><tspan dx="3.6">=</tspan><tspan dx="3.6">2(</tspan><tspan class="v">a</tspan><tspan>+</tspan><tspan class="v">b</tspan><tspan>)</tspan></text>
+  <line class="r" x1="189.5" y1="90.0" x2="520.0" y2="90.0"/>
+  <text class="l lb" x="524.0" y="95.0">(=E)</text>
+  <text class="m c" x="251.8" y="76.0"><tspan>Δ</tspan><tspan dx="3.6">⊢</tspan><tspan dx="3.6">2(</tspan><tspan class="v">a</tspan><tspan>+</tspan><tspan class="v">b</tspan><tspan>)</tspan><tspan dx="3.6">=</tspan><tspan dx="3.6">2</tspan><tspan class="v">a</tspan><tspan>+2</tspan><tspan class="v">b</tspan></text>
+  <line class="r" x1="166.1" y1="60.0" x2="337.4" y2="60.0"/>
+  <text class="l lb" x="341.4" y="65.0">(∀E)×3</text>
+  <text class="m c" x="251.8" y="46.0"><tspan>Δ</tspan><tspan dx="3.6">⊢</tspan><tspan dx="3.6">∀</tspan><tspan class="v">x</tspan><tspan dx="1.7">∀</tspan><tspan class="v">y</tspan><tspan dx="1.7">∀</tspan><tspan class="v">z</tspan><tspan>,</tspan><tspan class="v" dx="3.6">x</tspan><tspan>(</tspan><tspan class="v">y</tspan><tspan>+</tspan><tspan class="v">z</tspan><tspan>)</tspan><tspan dx="3.6">=</tspan><tspan class="v" dx="3.6">x</tspan><tspan class="v">y</tspan><tspan>+</tspan><tspan class="v">x</tspan><tspan class="v">z</tspan></text>
+  <line class="r" x1="166.1" y1="30.0" x2="337.4" y2="30.0"/>
+  <text class="j" x="341.4" y="35.0">分配法則</text>
+  <text class="m c" x="456.4" y="76.0"><tspan>Δ</tspan><tspan dx="3.6">⊢</tspan><tspan dx="3.6">2(</tspan><tspan class="v">a</tspan><tspan>+</tspan><tspan class="v">b</tspan><tspan>)</tspan><tspan dx="3.6">=</tspan><tspan dx="3.6">2(</tspan><tspan class="v">a</tspan><tspan>+</tspan><tspan class="v">b</tspan><tspan>)</tspan></text>
+  <line class="r" x1="392.9" y1="60.0" x2="520.0" y2="60.0"/>
+  <text class="l lb" x="524.0" y="65.0">(=I)</text>
+  <text class="m c" x="617.9" y="106.0"><tspan>Δ</tspan><tspan dx="3.6">⊢</tspan><tspan class="v" dx="3.6">m</tspan><tspan>+</tspan><tspan class="v">n</tspan><tspan dx="3.6">=</tspan><tspan dx="3.6">2</tspan><tspan class="v">a</tspan><tspan>+2</tspan><tspan class="v">b</tspan></text>
+  <text class="m c" x="617.9" y="91.0">⋮</text>
+  <text class="s" x="625.9" y="89.0">(＊)</text>
+
+  <!-- (＊) の部分 -->
+  <rect class="panel" x="328" y="340" width="384" height="104" rx="8"/>
+  <text class="s" x="340" y="362">(＊) の部分</text>
+  <text class="m c" x="475.8" y="432.0"><tspan>Δ</tspan><tspan dx="3.6">⊢</tspan><tspan class="v" dx="3.6">m</tspan><tspan>+</tspan><tspan class="v">n</tspan><tspan dx="3.6">=</tspan><tspan dx="3.6">2</tspan><tspan class="v">a</tspan><tspan>+2</tspan><tspan class="v">b</tspan></text>
+  <line class="r" x1="336.0" y1="416.0" x2="615.5" y2="416.0"/>
+  <text class="l lb" x="619.5" y="421.0">(=E)</text>
+  <text class="m c" x="369.4" y="402.0"><tspan>Δ</tspan><tspan dx="3.6">⊢</tspan><tspan class="v" dx="3.6">n</tspan><tspan dx="3.6">=</tspan><tspan dx="3.6">2</tspan><tspan class="v">b</tspan></text>
+  <line class="r" x1="336.0" y1="386.0" x2="402.8" y2="386.0"/>
+  <text class="l lh" x="406.8" y="391.0">(Hyp)</text>
+  <text class="m c" x="562.0" y="402.0"><tspan>Δ</tspan><tspan dx="3.6">⊢</tspan><tspan class="v" dx="3.6">m</tspan><tspan>+</tspan><tspan class="v">n</tspan><tspan dx="3.6">=</tspan><tspan dx="3.6">2</tspan><tspan class="v">a</tspan><tspan>+</tspan><tspan class="v">n</tspan></text>
+  <line class="r" x1="450.6" y1="386.0" x2="673.5" y2="386.0"/>
+  <text class="l lb" x="677.5" y="391.0">(=E)</text>
+  <text class="m c" x="486.1" y="372.0"><tspan>Δ</tspan><tspan dx="3.6">⊢</tspan><tspan class="v" dx="3.6">m</tspan><tspan dx="3.6">=</tspan><tspan dx="3.6">2</tspan><tspan class="v">a</tspan></text>
+  <line class="r" x1="450.6" y1="356.0" x2="521.6" y2="356.0"/>
+  <text class="l lh" x="525.6" y="361.0">(Hyp)</text>
+  <text class="m c" x="621.4" y="372.0"><tspan>Δ</tspan><tspan dx="3.6">⊢</tspan><tspan class="v" dx="3.6">m</tspan><tspan>+</tspan><tspan class="v">n</tspan><tspan dx="3.6">=</tspan><tspan class="v" dx="3.6">m</tspan><tspan>+</tspan><tspan class="v">n</tspan></text>
+  <line class="r" x1="569.4" y1="356.0" x2="673.5" y2="356.0"/>
+  <text class="l lb" x="677.5" y="361.0">(=I)</text>
+
+  <!-- 略記 -->
+  <text class="s b" x="486" y="222">略記</text>
+  <text class="m" x="486.0" y="244.0"><tspan>Even</tspan><tspan>(</tspan><tspan class="v">n</tspan><tspan>)</tspan></text>
+  <text class="s" x="535.6" y="244">：</text>
+  <text class="m" x="551.6" y="244.0"><tspan>∃</tspan><tspan class="v">k</tspan><tspan>,</tspan><tspan class="v" dx="3.6">n</tspan><tspan dx="3.6">=</tspan><tspan dx="3.6">2</tspan><tspan class="v">k</tspan></text>
+  <text class="m" x="486.0" y="266.0"><tspan>Γ</tspan></text>
+  <text class="s" x="496.0" y="266">：</text>
+  <text class="m" x="512.0" y="266.0"><tspan>Even</tspan><tspan>(</tspan><tspan class="v">m</tspan><tspan>),</tspan><tspan dx="3.6">Even</tspan><tspan>(</tspan><tspan class="v">n</tspan><tspan>)</tspan></text>
+  <text class="m" x="486.0" y="288.0"><tspan>Γ′</tspan></text>
+  <text class="s" x="500.1" y="288">：</text>
+  <text class="m" x="516.1" y="288.0"><tspan>Γ,</tspan><tspan class="v" dx="3.6">m</tspan><tspan dx="3.6">=</tspan><tspan dx="3.6">2</tspan><tspan class="v">a</tspan></text>
+  <text class="m" x="486.0" y="310.0"><tspan>Δ</tspan></text>
+  <text class="s" x="497.3" y="310">：</text>
+  <text class="m" x="513.3" y="310.0"><tspan>Γ′,</tspan><tspan class="v" dx="3.6">n</tspan><tspan dx="3.6">=</tspan><tspan dx="3.6">2</tspan><tspan class="v">b</tspan></text>
+
+  <!-- 色の凡例 -->
+  <text class="l la" x="12" y="366">(∃E)</text>
+  <text class="s" x="128" y="366">「と書ける」にあたる規則</text>
+  <text class="l lb" x="12" y="392">(=I)  (=E)  (∀E)</text>
+  <text class="s" x="128" y="392">「すると」にあたる規則</text>
+  <text class="l lc" x="12" y="418">(∃I)  (→I)  (∀I)</text>
+  <text class="s" x="128" y="418">「よって」にあたる規則</text>
+  <text class="s" x="12" y="442">灰色は，仮定と既知の事実</text>
+
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 289" role="img" aria-labelledby="title desc">
+  <title id="title">警告を受けて確率測度の仮定を宣言ごとに見直す</title>
+  <desc id="desc">初稿では P が確率測度であることを共通の仮定にした．Lean は標本平均の二乗可積分性の補題でこの仮定が未使用だと指摘した．第 14 章の完成稿ではこの補題を任意の測度で使え，主定理には確率測度の仮定が明記されている．</desc>
+  <style>
+    text { font: 16px "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; fill: #20262d; }
+    .head { font-weight: 700; }
+    .code { font: 15px "Menlo", "Consolas", "DejaVu Sans Mono", monospace; }
+    .small { font-size: 14px; }
+    .blue { fill: #20547b; }
+    .gold { fill: #87540a; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0l10 5-10 5z" fill="#56636b"/></marker>
+  </defs>
+  <rect x="13" y="10" width="694" height="51" rx="6" stroke="#a5b0b7" fill="#f5f7f8"/>
+  <text class="head" x="27" y="42">初稿の共通の仮定</text>
+  <text class="code" x="207" y="42">variable [IsProbabilityMeasure P]</text>
+  <path d="M360 61v11 M360 72h237v16" fill="none" stroke="#56636b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M360 72H228v16" fill="none" stroke="#56636b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="13" y="92" width="449" height="183" rx="7" fill="#eef4fa" stroke="#6788a3" stroke-width="1.5"/>
+  <text class="head blue" x="27" y="121">補題　標本平均の 2 乗可積分性</text>
+  <text class="small gold" x="27" y="148">Lean の警告　この補題では共通の仮定が未使用</text>
+  <line x1="27" y1="161" x2="448" y2="161" stroke="#b1c4d3"/>
+  <text class="code" x="27" y="184">theorem memLp_sampleMean</text>
+  <text class="code" x="45" y="207">(hX : ∀ i, MemLp (X i) 2 P) (n : ℕ) :</text>
+  <text class="code" x="45" y="230">MemLp (sampleMean X n) 2 P</text>
+  <text class="small blue" x="27" y="259">この形なら，任意の測度 P で使える．</text>
+  <rect x="475" y="92" width="232" height="183" rx="7" fill="#fff" stroke="#7c888f" stroke-width="1.5"/>
+  <text class="head" x="489" y="121">主定理　大数の弱法則</text>
+  <text class="small" x="489" y="148">第 14 章で採用した仮定</text>
+  <line x1="489" y1="161" x2="693" y2="161" stroke="#c2cacf"/>
+  <text class="code" x="489" y="184">theorem weak_law</text>
+  <text class="code" x="489" y="207" style="font-size:14px">[IsProbabilityMeasure P]</text>
+  <text class="small" x="489" y="259">P が確率測度であると明記．</text>
+</svg>

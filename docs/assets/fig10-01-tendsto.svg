@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" role="img" aria-labelledby="title desc">
+  <title id="title">数列の収束をフィルターで読む</title>
+  <desc id="desc">数列 s が a に収束する様子を，横軸を番号 n，縦軸を値として描いた図．a を含む帯 U は，a の近傍フィルターに属する集合である．図では，U として開区間を描いている．番号 N から先の項はすべて帯 U に入っている．したがって，U の逆像は，ある番号から先をすべて含む集合であり，フィルター atTop に属する．これがすべての U について成り立つことが，Tendsto s atTop (𝓝 a) の意味である．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; font-size: 14px; }
+    .math { font-family: "STIX Two Text", "STIXGeneral", "Cambria Math", "Times New Roman", serif; font-size: 17px; }
+    .v { font-style: italic; }
+    .axis { stroke: #4a4f57; stroke-width: 1.6; fill: none; }
+    .band { fill: #e3f4f1; stroke: none; }
+    .bandline { stroke: #0f766e; stroke-width: 1.4; stroke-dasharray: 5 4; }
+    .lim { stroke: #0f766e; stroke-width: 1.8; }
+    .stem { stroke: #c3c8cf; stroke-width: 1.2; }
+    .in { fill: #17803d; }
+    .out { fill: #c62828; }
+    .tail { stroke: #1f5fbf; stroke-width: 6; stroke-linecap: round; }
+    .t-nhds { fill: #0f766e; }
+    .t-top { fill: #1f5fbf; }
+    .t-in { fill: #17803d; }
+    .t-out { fill: #c62828; }
+    .guide { stroke: #1f5fbf; stroke-width: 1.4; stroke-dasharray: 4 4; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a4f57"/>
+    </marker>
+  </defs>
+
+  <!-- 帯 U -->
+  <rect class="band" x="70" y="120" width="620" height="60"/>
+  <line class="bandline" x1="70" y1="120" x2="690" y2="120"/>
+  <line class="bandline" x1="70" y1="180" x2="690" y2="180"/>
+  <line class="lim" x1="70" y1="150" x2="690" y2="150"/>
+
+  <!-- 軸 -->
+  <line class="axis" x1="70" y1="262" x2="700" y2="262" marker-end="url(#a)"/>
+  <line class="axis" x1="70" y1="270" x2="70" y2="20" marker-end="url(#a)"/>
+  <text class="math v" x="704" y="282">n</text>
+  <text class="e math" x="62" y="125"><tspan class="v">a</tspan> + <tspan class="v">ε</tspan></text>
+  <text class="e math" x="62" y="155"><tspan class="v">a</tspan></text>
+  <text class="e math" x="62" y="185"><tspan class="v">a</tspan> − <tspan class="v">ε</tspan></text>
+
+  <!-- 点 -->
+  <line class="stem" x1="96" y1="46.0" x2="96" y2="262"/>
+  <circle class="out" cx="96" cy="46.0" r="5"/>
+  <line class="stem" x1="136" y1="222.8" x2="136" y2="262"/>
+  <circle class="out" cx="136" cy="222.8" r="5"/>
+  <line class="stem" x1="176" y1="99.0" x2="176" y2="262"/>
+  <circle class="out" cx="176" cy="99.0" r="5"/>
+  <line class="stem" x1="216" y1="185.7" x2="216" y2="262"/>
+  <circle class="out" cx="216" cy="185.7" r="5"/>
+  <line class="stem" x1="256" y1="125.0" x2="256" y2="262"/>
+  <circle class="in" cx="256" cy="125.0" r="5"/>
+  <line class="stem" x1="296" y1="167.5" x2="296" y2="262"/>
+  <circle class="in" cx="296" cy="167.5" r="5"/>
+  <line class="stem" x1="336" y1="137.8" x2="336" y2="262"/>
+  <circle class="in" cx="336" cy="137.8" r="5"/>
+  <line class="stem" x1="376" y1="158.6" x2="376" y2="262"/>
+  <circle class="in" cx="376" cy="158.6" r="5"/>
+  <line class="stem" x1="416" y1="144.0" x2="416" y2="262"/>
+  <circle class="in" cx="416" cy="144.0" r="5"/>
+  <line class="stem" x1="456" y1="154.2" x2="456" y2="262"/>
+  <circle class="in" cx="456" cy="154.2" r="5"/>
+  <line class="stem" x1="496" y1="147.1" x2="496" y2="262"/>
+  <circle class="in" cx="496" cy="147.1" r="5"/>
+  <line class="stem" x1="536" y1="152.1" x2="536" y2="262"/>
+  <circle class="in" cx="536" cy="152.1" r="5"/>
+  <line class="stem" x1="576" y1="148.6" x2="576" y2="262"/>
+  <circle class="in" cx="576" cy="148.6" r="5"/>
+  <line class="stem" x1="616" y1="151.0" x2="616" y2="262"/>
+  <circle class="in" cx="616" cy="151.0" r="5"/>
+  <line class="stem" x1="656" y1="149.3" x2="656" y2="262"/>
+  <circle class="in" cx="656" cy="149.3" r="5"/>
+
+  <!-- N から先 -->
+  <line class="guide" x1="256" y1="34" x2="256" y2="262"/>
+  <line class="tail" x1="256" y1="262" x2="656" y2="262"/>
+  <text class="c math" x="256" y="284"><tspan class="v">N</tspan></text>
+
+  <!-- ラベル -->
+  <text class="b t-nhds" x="268" y="52">帯 <tspan class="math v">U</tspan>：<tspan class="math v">a</tspan> の近くをすべて含む集合（図では開区間）　<tspan class="code">U ∈ 𝓝 a</tspan></text>
+  <text class="s t-in" x="268" y="76">● <tspan class="math v" style="font-size: 15px">U</tspan> に入っている項</text>
+  <text class="s t-out" x="436" y="76">● <tspan class="math v" style="font-size: 15px">U</tspan> の外にある項</text>
+
+  <text class="b t-top" x="268" y="310"><tspan class="math v">N</tspan> から先の番号すべて：<tspan class="code">s ⁻¹' U</tspan> に含まれる</text>
+  <text class="s" x="14" y="340">したがって，<tspan class="code">s ⁻¹' U</tspan> は「ある番号から先をすべて含む集合」であり，<tspan class="code">s ⁻¹' U ∈ atTop</tspan> である</text>
+  <text class="s" x="14" y="364">どの <tspan class="code">U ∈ 𝓝 a</tspan> についてもこうなることが，<tspan class="code b">Tendsto s atTop (𝓝 a)</tspan> の意味である</text>
+</svg>

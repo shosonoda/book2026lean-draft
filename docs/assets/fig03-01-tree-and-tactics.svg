@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img" aria-labelledby="title desc">
+  <title id="title">証明図とタクティクの対応</title>
+  <desc id="desc">命題 P ∧ Q → Q ∧ P の証明図に，タクティクを書き添えた図．証明図は上から下へ読むが，タクティクは下から上へ進む．intro h が含意の導入の横線を，constructor が連言の導入の横線を引き，exact h.right と exact h.left が残った 2 つのゴールを閉じる．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; font-size: 14px; font-weight: 700; }
+    .math { font-family: "STIX Two Text", "STIXGeneral", "Cambria Math", "Times New Roman", serif; font-size: 17px; }
+    .v { font-style: italic; }
+    .r { font-size: 15px; }
+    .imp { fill: #b3261e; }   .l-imp { stroke: #b3261e; }
+    .and { fill: #0b6bcb; }   .l-and { stroke: #0b6bcb; }
+    .e2 { fill: #17803d; }    .l-e2 { stroke: #17803d; }
+    .e1 { fill: #b45309; }    .l-e1 { stroke: #b45309; }
+    .t-trust { fill: #1f5fbf; }
+    .rule { stroke-width: 2; }
+  </style>
+  <defs>
+    <marker id="a-read" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a4f57"/>
+    </marker>
+    <marker id="a-tac" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f5fbf"/>
+    </marker>
+  </defs>
+
+  <!-- 読む向き -->
+  <text class="b" x="10" y="24" style="fill: #4a4f57">証明図は上から下へ読む</text>
+  <line x1="26" y1="40" x2="26" y2="178" stroke="#4a4f57" stroke-width="2.5" marker-end="url(#a-read)"/>
+
+  <!-- タクティクが進む向き -->
+  <line x1="694" y1="180" x2="694" y2="44" stroke="#1f5fbf" stroke-width="2.5" marker-end="url(#a-tac)"/>
+  <text class="e b t-trust" x="706" y="208">タクティクは下から上へ進む</text>
+
+  <!-- 3, 4：残ったゴールを閉じる -->
+  <text class="c code e2" x="205" y="62">③ exact h.right</text>
+  <line class="rule l-e2" x1="138" y1="72" x2="272" y2="72"/>
+  <text class="c math" x="205" y="96"><tspan class="v">h</tspan> : <tspan class="v">P</tspan> ∧ <tspan class="v">Q</tspan> ⊢ <tspan class="v">Q</tspan></text>
+
+  <text class="c code e1" x="395" y="62">④ exact h.left</text>
+  <line class="rule l-e1" x1="328" y1="72" x2="462" y2="72"/>
+  <text class="c math" x="395" y="96"><tspan class="v">h</tspan> : <tspan class="v">P</tspan> ∧ <tspan class="v">Q</tspan> ⊢ <tspan class="v">P</tspan></text>
+
+  <!-- 2：連言の導入 -->
+  <line class="rule l-and" x1="128" y1="108" x2="472" y2="108"/>
+  <text class="math r and" x="480" y="113">(∧I)</text>
+  <text class="code and" x="522" y="113">② constructor</text>
+  <text class="c math" x="300" y="132"><tspan class="v">h</tspan> : <tspan class="v">P</tspan> ∧ <tspan class="v">Q</tspan> ⊢ <tspan class="v">Q</tspan> ∧ <tspan class="v">P</tspan></text>
+
+  <!-- 1：含意の導入 -->
+  <line class="rule l-imp" x1="196" y1="144" x2="404" y2="144"/>
+  <text class="math r imp" x="412" y="149">(→I)</text>
+  <text class="code imp" x="454" y="149">① intro h</text>
+  <text class="c math" x="300" y="168">⊢ <tspan class="v">P</tspan> ∧ <tspan class="v">Q</tspan> → <tspan class="v">Q</tspan> ∧ <tspan class="v">P</tspan></text>
+  <text class="c s" x="300" y="192">by の直後のゴール</text>
+
+  <!-- 要点 -->
+  <rect x="96" y="234" width="528" height="40" rx="10" fill="#e8f0fc" stroke="#1f5fbf" stroke-width="2"/>
+  <text class="c b" x="360" y="260">Infoview のゴール ＝ 証明図の中で，上がまだ埋まっていない段</text>
+</svg>
