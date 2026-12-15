@@ -678,6 +678,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#mathlib_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathlib のファイルの先頭を読む
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1511,6 +1522,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#mathlib_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mathlib のファイルの先頭を読む
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1860,6 +1882,24 @@ Mathlib 全体のビルドには，数時間かかります．
 <p>ファイルを分けると，ビルドの時間も短くなります．
 <code>lake build</code> は変更されたファイルと，そのファイルに依存するファイルだけを再びビルドします．
 1 つの大きなファイルにすべてを書くと，1 行の変更のたびに全体が検査し直されます．</p>
+<h3 id="mathlib_2">Mathlib のファイルの先頭を読む<a class="headerlink" href="#mathlib_2" title="Permanent link">&para;</a></h3>
+<p>Mathlib のファイルは，本書のファイルとは違う書き方で始まります．</p>
+<div class="language-lean highlight"><span class="filename">Mathlib/Topology/Defs/Basic.lean</span><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">module</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">public</span><span class="w"> </span><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib.Data.Nat.Notation</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="n">public</span><span class="w"> </span><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib.Order.SetNotation</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="bp">…</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="kd">@[</span><span class="n">expose</span><span class="kd">]</span><span class="w"> </span><span class="n">public</span><span class="w"> </span><span class="kn">section</span>
+</code></pre></div>
+<p>先頭の <code>module</code> は，このファイルが新しいモジュール形式で書かれていることを示します．
+この形式では，<code>public</code> を付けた宣言だけが，ほかのファイルから見えます．
+<code>public import</code> は，読み込んだモジュールを，このファイルを読み込むファイルにも見せる指定です．
+<code>@[expose] public section</code> は，以降の宣言をすべて <code>public</code> にし，定義の中身もほかのファイルに見せる指定です．</p>
+<p>読者が自分のプロジェクトを作るときには，<code>module</code> を書かなくて構いません．
+本書のコードも，この形式を使わない書き方をしています（5.8 節）．
+Mathlib のファイルを読むときには，これらの行は読み飛ばして，その後の定義と定理から読み始めてください．
+ファイルの先頭に現れるほかの書き方は，付録 C にまとめました．</p>
 <h2 id="56">5.6　バージョンを固定する<a class="headerlink" href="#56" title="Permanent link">&para;</a></h2>
 <h3 id="_6">バージョンを固定する理由<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <p>Lean と Mathlib は，活発に開発が続いています．
@@ -1908,8 +1948,8 @@ Lean の正式版 <code>v4.35.0</code> に対しては，Mathlib にも <code>v4
 <li><code>lake update</code> を実行する．</li>
 <li><code>lake build</code> を実行し，通らなくなった証明を直す．</li>
 </ol>
-<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>lake<span class="w"> </span>update
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>lake<span class="w"> </span>build
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>lake<span class="w"> </span>update
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>lake<span class="w"> </span>build
 </code></pre></div>
 <p><code>lake update</code> は <code>lakefile.toml</code> の指定に従って依存するライブラリを取得し直し，<code>lake-manifest.json</code> を書き換えます．
 Mathlib のビルド済みファイルも，このときに取得されます．</p>
@@ -1963,7 +2003,7 @@ Mathlib のビルド済みファイルも，このときに取得されます．
 </table>
 <p><code>lake build</code> の出力には，警告とエラーが表示されます．
 証明に <code>sorry</code> が残っていると，次の警告が出ます．</p>
-<div class="language-text highlight"><span class="filename">出力</span><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>warning: MyProject/Main.lean:3:8: declaration uses `sorry`
+<div class="language-text highlight"><span class="filename">出力</span><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>warning: MyProject/Main.lean:3:8: declaration uses `sorry`
 </code></pre></div>
 <p><code>lake build</code> が成功しても，この警告が出ている定理は証明されていません．
 形式化が完成したかどうかを判断するときには，ビルドの成功だけでなくこの警告がないことを確かめてください．</p>
@@ -1988,7 +2028,7 @@ Mathlib のバージョンが変わりました．
 どちらの警告も，証明の正しさには影響しません．</p>
 <p><strong>モジュールシステムに関する警告．</strong>
 <code>import Mathlib</code> と書いたファイルをビルドすると，次の警告が出ます．</p>
-<div class="language-text highlight"><span class="filename">出力</span><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>warning: MyProject/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+<div class="language-text highlight"><span class="filename">出力</span><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>warning: MyProject/Defs.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 </code></pre></div>
 <p>Lean にはモジュールごとに公開する範囲を細かく制御する，新しい仕組みが導入されています．
 この警告はその仕組みを使うことを勧めるものです．
@@ -1997,13 +2037,13 @@ Mathlib のバージョンが変わりました．
 <code>lake new 名前 math</code> で作ったプロジェクトでは，Mathlib 自身の開発で使われている書式の検査が有効になっています．
 そのため，ファイルの先頭に著作権表示がない，といった警告が出ます．
 この検査を止めるには，<code>lakefile.toml</code> の <code>[leanOptions]</code> に次の 1 行を加えます．</p>
-<div class="language-toml highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">weak</span><span class="p">.</span><span class="n">linter</span><span class="p">.</span><span class="n">style</span><span class="p">.</span><span class="n">header</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
+<div class="language-toml highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">weak</span><span class="p">.</span><span class="n">linter</span><span class="p">.</span><span class="n">style</span><span class="p">.</span><span class="n">header</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 </code></pre></div>
 <p>困ったときには，次のコマンドで状況を確かめてください．</p>
-<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nb">pwd</span><span class="w">                  </span><span class="c1"># 現在のディレクトリ</span>
-<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>ls<span class="w">                   </span><span class="c1"># lakefile.toml があるか</span>
-<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>cat<span class="w"> </span>lean-toolchain<span class="w">   </span><span class="c1"># Lean の版</span>
-<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>lake<span class="w"> </span>build<span class="w">           </span><span class="c1"># エラーメッセージ</span>
+<div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="nb">pwd</span><span class="w">                  </span><span class="c1"># 現在のディレクトリ</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>ls<span class="w">                   </span><span class="c1"># lakefile.toml があるか</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>cat<span class="w"> </span>lean-toolchain<span class="w">   </span><span class="c1"># Lean の版</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>lake<span class="w"> </span>build<span class="w">           </span><span class="c1"># エラーメッセージ</span>
 </code></pre></div>
 <h2 id="_8">演習問題<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
 <p><strong>演習 5.1</strong>　ディスクの空き容量を確かめたうえで，<code>lake new</code> で Mathlib を使うプロジェクトを作り，<code>lake build</code> が成功することを確かめてください．</p>

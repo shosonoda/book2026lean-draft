@@ -2251,6 +2251,15 @@ Lean の定義は，2 通りに使われます．
 その場合にも，差し替えたコードが証明に入り込む経路は <code>native_decide</code> であり，公理の確認で見つかります．
 <code>unsafe</code> なコードは，ビルドの途中で実行されるプログラムの中でも使えます．
 この点への備えは，次の第 3 段階で述べます．</p>
+<p>この段階で調べる書き方は，広く使われているライブラリの証明には現れません．
+本書が使うバージョンの Mathlib には，<code>axiom</code> による宣言が 1 つもありません．
+<code>native_decide</code> は，Mathlib では使用が禁じられています（<code>Mathlib/Tactic/Linter/DeprecatedSyntaxLinter.lean</code>）．
+AI が実装を担うライブラリでも，同じです．
+Tau Ceti（<a href="https://github.com/TauCetiProject/TauCeti">https://github.com/TauCetiProject/TauCeti</a>）は，Lean FRO と Mathlib Initiative のもとで育てられている数学のライブラリです．
+計画を人間が定め，実装と保守を AI のエージェント（OpenAI の Codex，Anthropic の Claude など．版は示されていません）が行います．
+2026 年 12 月 15 日の時点で，このライブラリの約 7 万個のファイルには，<code>axiom</code> による宣言も，証明の中の <code>sorry</code> も，<code>native_decide</code> も，1 つもありませんでした．
+このライブラリは，変更を取り込む前の自動的な検査に，依存する公理の確認を含めています．
+公理の確認は，大きなライブラリで実際に運用されている手順です．</p>
 <p>この段階で分かるのは，主定理の証明が，その依存先まで含めて，<code>sorry</code> も，独自の公理も，コンパイルされたコードの実行結果も使っていないことです．
 AI が誠実に作業していることを前提にすれば，通常の用途ではこの段階までで十分です．</p>
 <h3 id="3">第 3 段階：カーネルによる再検査<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>

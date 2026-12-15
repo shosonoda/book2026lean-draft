@@ -1239,8 +1239,9 @@
 
 
 <h1 id="c">付録 C　ソースでよく見かける書き方<a class="headerlink" href="#c" title="Permanent link">&para;</a></h1>
-<p>Mathlib のソースコードや，AI が書いた証明を開くと，本文で説明しなかった書き方に出会います．
+<p>Mathlib のソースコードや，AI が書いた証明を開くと，見慣れない書き方に出会います．
 この付録は，そのような書き方の早見表です．
+本文で説明した書き方も，節の番号を引けるように載せてあります．
 Mathlib のソースコード（本書が使うバージョン）に多く現れるものを選び，意味を 1 行で示しました．
 知らない書き方に出会ったら，まずこの付録を見てください．</p>
 <p>表の「関連する節」は，関連する説明がある本書の節です．
@@ -1288,12 +1289,12 @@ Mathlib のソースコード（本書が使うバージョン）に多く現れ
 <tr>
 <td><code>public section</code></td>
 <td>この <code>section</code> の中の宣言を，すべて <code>public</code> にする</td>
-<td>—</td>
+<td>5.5</td>
 </tr>
 <tr>
 <td><code>@[expose] public section</code></td>
 <td>さらに，定義の中身も，ほかのファイルに見せる</td>
-<td>—</td>
+<td>5.5</td>
 </tr>
 <tr>
 <td><code>assert_not_exists X</code></td>
@@ -1328,7 +1329,7 @@ Mathlib のソースコード（本書が使うバージョン）に多く現れ
 <tr>
 <td><code>open scoped X</code></td>
 <td>名前空間 <code>X</code> に属する記法とインスタンスだけを有効にする</td>
-<td>4.1</td>
+<td>2.11，4.1</td>
 </tr>
 <tr>
 <td><code>set_option … in</code></td>
@@ -1337,48 +1338,38 @@ Mathlib のソースコード（本書が使うバージョン）に多く現れ
 </tr>
 </tbody>
 </table>
-<p><code>variable</code> で宣言した変数と仮定（2.11 節）のうち，定理の引数になるのは，定理の主張に現れるものと，それにかかわる型クラスの仮定です．
-証明の中でだけ使う仮定は，<code>include</code> で指定します．</p>
-<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">section</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="kd">variable</span><span class="w"> </span><span class="o">{</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="bp">*</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">b</span><span class="o">)</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="kn">include</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="k">in</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">eq_swap</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">h.symm</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="kd">end</span>
-</code></pre></div>
-<p>仮定 <code>h</code> は，主張 <code>b = a</code> には現れません．
-<code>include h in</code> を外すと，証明の中の <code>h</code> は見つからず，エラーになります．</p>
+<p><code>variable</code> で宣言した変数と仮定のうち，定理の引数になるのは，定理の主張に現れるものと，それにかかわる型クラスの仮定です．
+証明の中でだけ使う仮定は，<code>include</code> で指定します．
+例は 2.11 節にあります．</p>
 <h2 id="c2">C.2　宣言に付く語<a class="headerlink" href="#c2" title="Permanent link">&para;</a></h2>
-<p>宣言の前には，公開範囲などを指定する<strong>修飾子</strong>（modifier）と，<code>@[…]</code> の形の<strong>属性</strong>（attribute）が付きます．
+<p>宣言の前には，公開範囲などを指定する修飾子（2.11 節）と，<code>@[…]</code> の形の属性（4.2 節）が付きます．
 属性は，その宣言を <code>simp</code> などの道具に登録する印です．
 修飾子と属性は，定理の主張を変えません．
 次の例で，よく見かけるものを確かめます．</p>
-<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">namespace</span><span class="w"> </span><span class="n">MyNat</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="sd">/-- 2 倍する関数． -/</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="kd">def</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">n</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="kd">@[</span><span class="n">simp</span><span class="kd">]</span><span class="w"> </span><span class="kd">theorem</span><span class="w"> </span><span class="n">double_zero</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">rfl</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="kn">private</span><span class="w"> </span><span class="kd">theorem</span><span class="w"> </span><span class="n">double_eq_two_mul</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">  </span><span class="n">unfold</span><span class="w"> </span><span class="n">double</span>
-<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">  </span><span class="n">lia</span>
-<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
-<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">double_pos</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
-<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">double_eq_two_mul</span><span class="o">]</span>
-<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">  </span><span class="n">lia</span>
-<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>
-<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="n">alias</span><span class="w"> </span><span class="n">pos_double</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">double_pos</span>
-<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>
-<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="kn">protected</span><span class="w"> </span><span class="kd">theorem</span><span class="w"> </span><span class="n">add_comm</span><span class="w"> </span><span class="o">(</span><span class="n">m</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
-<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">    </span><span class="n">double</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">:=</span>
-<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="w">  </span><span class="n">Nat.add_comm</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="n">_</span>
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>
-<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">add_comm</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span>
-<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>
-<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="kd">end</span><span class="w"> </span><span class="n">MyNat</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">namespace</span><span class="w"> </span><span class="n">MyNat</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="sd">/-- 2 倍する関数． -/</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="kd">def</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">n</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="kd">@[</span><span class="n">simp</span><span class="kd">]</span><span class="w"> </span><span class="kd">theorem</span><span class="w"> </span><span class="n">double_zero</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">rfl</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="kn">private</span><span class="w"> </span><span class="kd">theorem</span><span class="w"> </span><span class="n">double_eq_two_mul</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">  </span><span class="n">unfold</span><span class="w"> </span><span class="n">double</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">  </span><span class="n">lia</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">double_pos</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">double_eq_two_mul</span><span class="o">]</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">  </span><span class="n">lia</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="n">alias</span><span class="w"> </span><span class="n">pos_double</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">double_pos</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="kn">protected</span><span class="w"> </span><span class="kd">theorem</span><span class="w"> </span><span class="n">add_comm</span><span class="w"> </span><span class="o">(</span><span class="n">m</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="w">    </span><span class="n">double</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="w">  </span><span class="n">Nat.add_comm</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="n">_</span>
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">add_comm</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span>
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="kd">end</span><span class="w"> </span><span class="n">MyNat</span>
 </code></pre></div>
 <ul>
 <li><code>@[simp]</code>：<code>simp</code> が <code>double_zero</code> を使って，<code>double 0</code> を <code>0</code> に書き換えるようになる．</li>
@@ -1390,8 +1381,8 @@ Mathlib のソースコード（本書が使うバージョン）に多く現れ
 <code>protected</code> を外すと，名前空間 <code>MyNat</code> の中の <code>add_comm</code> は <code>MyNat.add_comm</code> を指すようになり，この <code>example</code> はエラーになります．
 Lean の <code>Nat.add_comm</code> にも，同じ理由で <code>protected</code> が付いています．</p>
 <p><code>@[simp]</code> の働きは，次の例で確かめられます．</p>
-<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">open</span><span class="w"> </span><span class="n">MyNat</span><span class="w"> </span><span class="k">in</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">simp</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">open</span><span class="w"> </span><span class="n">MyNat</span><span class="w"> </span><span class="k">in</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">simp</span>
 </code></pre></div>
 <p><strong>表 C.2</strong>　修飾子</p>
 <table>
@@ -1406,7 +1397,7 @@ Lean の <code>Nat.add_comm</code> にも，同じ理由で <code>protected</cod
 <tr>
 <td><code>private</code></td>
 <td>そのファイルの中だけで使える</td>
-<td>—</td>
+<td>2.11</td>
 </tr>
 <tr>
 <td><code>protected</code></td>
@@ -1421,12 +1412,12 @@ Lean の <code>Nat.add_comm</code> にも，同じ理由で <code>protected</cod
 <tr>
 <td><code>scoped</code></td>
 <td>名前空間を開いたときだけ有効な記法，インスタンス，属性</td>
-<td>4.1</td>
+<td>2.11，4.1</td>
 </tr>
 <tr>
 <td><code>local</code></td>
 <td>その <code>section</code> の中だけで有効な記法，インスタンス，属性</td>
-<td>—</td>
+<td>2.11</td>
 </tr>
 <tr>
 <td><code>nonrec</code></td>
@@ -1453,7 +1444,7 @@ Lean の <code>Nat.add_comm</code> にも，同じ理由で <code>protected</cod
 <tr>
 <td><code>@[simp]</code></td>
 <td><code>simp</code> が，この定理を書き換えに使う</td>
-<td>3.8</td>
+<td>3.8，4.2</td>
 </tr>
 <tr>
 <td><code>@[ext]</code></td>
@@ -1468,7 +1459,7 @@ Lean の <code>Nat.add_comm</code> にも，同じ理由で <code>protected</cod
 <tr>
 <td><code>@[fun_prop]</code></td>
 <td><code>fun_prop</code> が，この定理を使う</td>
-<td>4.12</td>
+<td>4.2，4.12</td>
 </tr>
 <tr>
 <td><code>@[norm_cast]</code></td>
@@ -1483,7 +1474,12 @@ Lean の <code>Nat.add_comm</code> にも，同じ理由で <code>protected</cod
 <tr>
 <td><code>@[to_additive]</code></td>
 <td>乗法の記号で書いた宣言から，加法版を自動で作る．加法版の宣言は，ソースコードを名前で検索しても見つからない</td>
-<td>4.3</td>
+<td>4.2</td>
+</tr>
+<tr>
+<td><code>@[to_fun]</code></td>
+<td>結論を <code>fun x =&gt; …</code> の形で述べた版を自動で作る．名前は <code>fun_</code> で始まる</td>
+<td>4.2</td>
 </tr>
 <tr>
 <td><code>@[to_dual]</code></td>
@@ -1492,13 +1488,13 @@ Lean の <code>Nat.add_comm</code> にも，同じ理由で <code>protected</cod
 </tr>
 <tr>
 <td><code>@[simps]</code></td>
-<td>構造体の値を定義したときに，各項目についての <code>simp</code> 用の定理を自動で作る</td>
+<td>構造体の値を定義したときに，各フィールドについての <code>simp</code> 用の定理を自動で作る</td>
 <td>—</td>
 </tr>
 <tr>
 <td><code>@[deprecated (since := "…")]</code></td>
 <td>古い名前であることを示す．使うと警告が出る</td>
-<td>—</td>
+<td>4.2</td>
 </tr>
 <tr>
 <td><code>@[reducible]</code>，<code>@[irreducible]</code> など</td>
@@ -1554,7 +1550,7 @@ Lean の <code>Nat.add_comm</code> にも，同じ理由で <code>protected</cod
 </tr>
 <tr>
 <td><code>class … extends …</code></td>
-<td>別の構造体や型クラスの項目を引き継ぐ</td>
+<td>別の構造体や型クラスのフィールドを引き継ぐ</td>
 <td>4.3</td>
 </tr>
 <tr>
@@ -1591,15 +1587,15 @@ Lean の <code>Nat.add_comm</code> にも，同じ理由で <code>protected</cod
 </table>
 <h2 id="c3">C.3　式の書き方<a class="headerlink" href="#c3" title="Permanent link">&para;</a></h2>
 <p>式を短く書くための記法です．</p>
-<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="bp">&lt;|</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">(</span><span class="n">g</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">rfl</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="bp">·</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">rfl</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">xs</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="n">xs.map</span><span class="w"> </span><span class="o">(</span><span class="bp">·</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">|&gt;.</span><span class="n">length</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">xs.length</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">simp</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hQ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="o">⟨‹</span><span class="n">P</span><span class="o">›,</span><span class="w"> </span><span class="o">‹</span><span class="n">Q</span><span class="o">›⟩</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">p</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">×</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">({</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="n">fst</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">}</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">×</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="bp">.</span><span class="n">snd</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">p.snd</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">rfl</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="bp">&lt;|</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">(</span><span class="n">g</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">rfl</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="bp">·</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">rfl</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">xs</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="n">xs.map</span><span class="w"> </span><span class="o">(</span><span class="bp">·</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">|&gt;.</span><span class="n">length</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">xs.length</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">simp</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hQ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="o">⟨‹</span><span class="n">P</span><span class="o">›,</span><span class="w"> </span><span class="o">‹</span><span class="n">Q</span><span class="o">›⟩</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">p</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">×</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">({</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="n">fst</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">}</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">×</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="bp">.</span><span class="n">snd</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">p.snd</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">rfl</span>
 </code></pre></div>
 <p><strong>表 C.5</strong>　式の書き方</p>
 <table>
@@ -1633,8 +1629,8 @@ Lean の <code>Nat.add_comm</code> にも，同じ理由で <code>protected</cod
 </tr>
 <tr>
 <td><code>?_</code></td>
-<td>後で示す穴．<code>refine</code> とともに使う（C.4 節）</td>
-<td>9.8</td>
+<td>後で示す穴．<code>refine</code> とともに使う</td>
+<td>3.3</td>
 </tr>
 <tr>
 <td><code>‹P›</code></td>
@@ -1648,7 +1644,7 @@ Lean の <code>Nat.add_comm</code> にも，同じ理由で <code>protected</cod
 </tr>
 <tr>
 <td><code>{ s with a := 1 }</code></td>
-<td>構造体の値 <code>s</code> の，一部の項目だけを替えた値</td>
+<td>構造体の値 <code>s</code> の，一部のフィールドだけを替えた値</td>
 <td>2.5</td>
 </tr>
 <tr>
@@ -1689,7 +1685,7 @@ Lean の <code>Nat.add_comm</code> にも，同じ理由で <code>protected</cod
 <tr>
 <td><code>Type*</code></td>
 <td>宇宙レベルを Lean に選ばせた <code>Type u</code></td>
-<td>4.3</td>
+<td>2.3，4.3</td>
 </tr>
 <tr>
 <td><code>inferInstance</code></td>
@@ -1709,39 +1705,16 @@ Lean の <code>Nat.add_comm</code> にも，同じ理由で <code>protected</cod
 </tbody>
 </table>
 <h2 id="c4">C.4　タクティク<a class="headerlink" href="#c4" title="Permanent link">&para;</a></h2>
-<p>本文で扱わなかったタクティクのうち，よく見かけるものです．
-はじめに，とくに多い 4 つを例で確かめます．</p>
-<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hQ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="n">refine</span><span class="w"> </span><span class="o">⟨</span><span class="n">hP</span><span class="o">,</span><span class="w"> </span><span class="bp">?</span><span class="n">_</span><span class="o">⟩</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">hQ</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">4</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">  </span><span class="n">set</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="n">hs</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">  </span><span class="n">linarith</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="k">if</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="bp">-</span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="bp">|</span><span class="n">x</span><span class="bp">|</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">  </span><span class="n">split_ifs</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="n">h</span>
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">abs_of_nonneg</span><span class="w"> </span><span class="n">h</span><span class="o">]</span>
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">abs_of_neg</span><span class="w"> </span><span class="o">(</span><span class="n">not_le.mp</span><span class="w"> </span><span class="n">h</span><span class="o">)]</span>
-<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>
-<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
-<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">  </span><span class="n">simp</span><span class="w"> </span><span class="n">only</span><span class="w"> </span><span class="o">[</span><span class="n">add_zero</span><span class="o">]</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="n">h</span>
-<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">h</span>
+<p>よく見かけるタクティクです．
+<code>refine</code>，<code>set</code>，<code>simp only … at h</code> は，本文で例を挙げました（3.3 節，3.5 節，3.8 節）．
+ここでは，本文で扱わなかった <code>split_ifs</code> を，例で確かめます．</p>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="k">if</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="bp">-</span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="bp">|</span><span class="n">x</span><span class="bp">|</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="n">split_ifs</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="n">h</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">abs_of_nonneg</span><span class="w"> </span><span class="n">h</span><span class="o">]</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">abs_of_neg</span><span class="w"> </span><span class="o">(</span><span class="n">not_le.mp</span><span class="w"> </span><span class="n">h</span><span class="o">)]</span>
 </code></pre></div>
-<ul>
-<li><code>refine ⟨hP, ?_⟩</code>：穴 <code>?_</code> を含む証明項を与える．穴が新しいゴールになり，ここではターゲットが <code>Q</code> のゴールが残る．<code>constructor</code> や <code>use</code> と同じ場面で，この書き方がよく使われる．</li>
-<li><code>set s := (a + b) ^ 2 with hs</code>：式に名前 <code>s</code> を付け，ゴールの中の同じ式をすべて <code>s</code> に置き換える．</li>
-<li><code>split_ifs with h</code>：<code>if</code> の条件が成り立つ場合と，成り立たない場合に分ける．</li>
-<li><code>simp only [add_zero] at h</code>：指定した定理だけを使って，仮定 <code>h</code> を単純化する．</li>
-</ul>
-<p><code>set</code> の直後のゴールは，次のとおりです．
-仮定 <code>h</code> の中の式も，<code>s</code> に置き換わっています．</p>
-<div class="language-text highlight"><span class="filename">ゴール</span><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>a b : ℝ
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>s : ℝ := (a + b) ^ 2
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>h : s = 4
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>hs : s = (a + b) ^ 2
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>⊢ s + s = 8
-</code></pre></div>
+<p><code>split_ifs with h</code> は，<code>if</code> の条件が成り立つ場合と，成り立たない場合に，ゴールを分けます．
+1 つ目のゴールには仮定 <code>h : 0 ≤ x</code> が，2 つ目のゴールには仮定 <code>h : ¬0 ≤ x</code> が加わります．</p>
 <p><strong>表 C.6</strong>　タクティク</p>
 <table>
 <thead>
@@ -1919,7 +1892,7 @@ Lean の <code>Nat.add_comm</code> にも，同じ理由で <code>protected</cod
 <tr>
 <td><code>[DecidableEq α]</code></td>
 <td><code>α</code> の 2 つの要素が等しいかどうかを，計算で判定できる</td>
-<td>2.6</td>
+<td>2.6，4.7</td>
 </tr>
 <tr>
 <td><code>[Decidable p]</code>，<code>[DecidablePred p]</code></td>
@@ -1956,9 +1929,9 @@ Lean の <code>Nat.add_comm</code> にも，同じ理由で <code>protected</cod
 <p><code>Decidable</code> の仮定が付くのは，<code>if … then … else …</code> のように，真偽によって値を決める式が主張に現れるときです．
 証明の中でだけ判定可能性が要るときには，仮定を付けずに，<code>classical</code> を使います．
 <code>open Classical in</code> は，次の宣言の中で同じことをする書き方です．</p>
-<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">open</span><span class="w"> </span><span class="n">Classical</span><span class="w"> </span><span class="k">in</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="sd">/-- 命題 `P` が成り立てば 1，成り立たなければ 0． -/</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="kd">noncomputable</span><span class="w"> </span><span class="kd">def</span><span class="w"> </span><span class="n">indicator</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="mi">0</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">open</span><span class="w"> </span><span class="n">Classical</span><span class="w"> </span><span class="k">in</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="sd">/-- 命題 `P` が成り立てば 1，成り立たなければ 0． -/</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kd">noncomputable</span><span class="w"> </span><span class="kd">def</span><span class="w"> </span><span class="n">indicator</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="mi">0</span>
 </code></pre></div>
 <p>命題 <code>P</code> の真偽は，一般には計算で判定できません．
 <code>open Classical in</code> を使うと，判定は選択公理に頼ることになります．
