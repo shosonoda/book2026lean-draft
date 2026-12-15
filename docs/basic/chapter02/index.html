@@ -2245,7 +2245,8 @@ Mathlib を使わないコード（第 0 章の最初の例，第 1 章，この
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c">/-</span><span class="cm"> info: 3 : Int -/</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">#check</span><span class="w"> </span><span class="o">(</span><span class="mi">3</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Int</span><span class="o">)</span>
 </code></pre></div>
-<p>計算できる式の値は <code>#eval</code> で確かめられます．</p>
+<p>計算できる式の値は <code>#eval</code> で確かめられます．
+<code>#eval</code> は，式をプログラムとして実行し，得られた値を表示します．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c">/-</span><span class="cm"> info: 7 -/</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">#eval</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">4</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c">/-</span><span class="cm"> info: -2 -/</span>
@@ -2347,10 +2348,11 @@ Lean 本体と Mathlib では，引数を名前の後ろに並べる 2 つ目の
 <a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="k">#check</span><span class="w"> </span><span class="kt">Type</span>
 </code></pre></div>
 <p><code>Nat</code> の型は <code>Type</code> です．
-<code>Type</code> は，通常のデータ型が属する階層です．
+<code>Type</code> は，通常のデータ型をすべて集めた型です．
 <code>Type</code> の型は <code>Type 1</code> で，<code>Type 1</code> の型は <code>Type 2</code> です．
-この階層は上に無限に続きます．
+この並びは上に無限に続きます．
 <code>Type</code>，<code>Type 1</code>，<code>Type 2</code> のように，型を集めた型を<strong>宇宙</strong>（universe）と呼び，その番号を<strong>宇宙レベル</strong>（universe level）と呼びます．
+宇宙の並びの全体を，宇宙の階層と呼びます．
 普段の証明では，宇宙レベルを意識する必要はほとんどありません．</p>
 <p>命題にも型があります．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c">/-</span><span class="cm"> info: 2 + 2 = 4 : Prop -/</span>
@@ -2372,12 +2374,12 @@ Lean 本体と Mathlib では，引数を名前の後ろに並べる 2 つ目の
 <p><code>two_add_two</code> は命題 <code>2 + 2 = 4</code> の証明に付けた名前です．
 <code>theorem</code> というコマンドは 2.8 節で説明します．</p>
 <p>ここまでに現れた式と型の関係を，図 2.1 に矢印で示します．</p>
-<p><img alt="式からその型へ，型から階層へ向かう矢印で，式と型の階層を示した図" src="../../assets/fig02-01-type-hierarchy.svg" /></p>
+<p><img alt="式からその型へ，型から宇宙へ向かう矢印で，式と型の階層を示した図" src="../../assets/fig02-01-type-hierarchy.svg" /></p>
 <p><strong>図 2.1</strong>　式と型の階層</p>
 <p>図の上段がデータで，下段が命題です．
-上段では，自然数 <code>3</code> が型 <code>Nat</code> の式であり，<code>Nat</code> がデータ型の階層 <code>Type</code> に属します．
-下段では，証明 <code>two_add_two</code> が命題 <code>2 + 2 = 4</code> を型としてもつ式であり，その命題が命題の階層 <code>Prop</code> に属します．
-どちらの段でも，式から型へ，型から階層へと，同じ向きに矢印が並びます．
+上段では，自然数 <code>3</code> が型 <code>Nat</code> の式であり，<code>Nat</code> がデータ型の宇宙 <code>Type</code> に属します．
+下段では，証明 <code>two_add_two</code> が命題 <code>2 + 2 = 4</code> を型としてもつ式であり，その命題が命題の宇宙 <code>Prop</code> に属します．
+どちらの段でも，式から型へ，型から宇宙へと，同じ向きに矢印が並びます．
 証明 <code>two_add_two</code> と命題 <code>2 + 2 = 4</code> の関係は，値 <code>3</code> と型 <code>Nat</code> の関係と同じです．</p>
 <p><code>Type</code> と <code>Prop</code> をまとめて扱うときには，<code>Sort</code> という書き方を使います．
 <code>Prop</code> は <code>Sort 0</code>，<code>Type</code> は <code>Sort 1</code> です．
@@ -2412,6 +2414,8 @@ Lean で書かれた定理を読むときに必要になるので，ここで整
 <li><code>{α : Type}</code> は<strong>暗黙の引数</strong>（implicit argument）です．Lean が他の引数から推論するので，使う側は書きません．</li>
 <li><code>[Add α]</code> は<strong>型クラスの引数</strong>です．Lean が登録済みの情報から自動的に探します．型クラスは 2.6 節で扱います．</li>
 </ul>
+<p>暗黙の引数や，型注釈を省いた式の型を，Lean が補うことを<strong>型推論</strong>（type inference）と呼びます．
+型推論は，第 0 章で触れたエラボレータが行います（6.3 節）．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kd">def</span><span class="w"> </span><span class="n">explicitId</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">  </span><span class="n">x</span>
 <a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>
@@ -2500,7 +2504,7 @@ Lean の内部では，数字は <code>OfNat</code> という型クラス（2.6 
 </code></pre></div>
 <p><code>double (n + 1)</code> の値を，<code>double n</code> の値を使って定めています．
 この定義は数学の「漸化式による定義」にあたります．
-Lean は，再帰が必ず止まることを確認してから，定義を受け入れます．</p>
+Lean は，再帰が必ず止まることを確かめてから，定義を受け入れます．</p>
 <p>リストの長さも，同じ方法で定義できます．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kd">def</span><span class="w"> </span><span class="n">length</span><span class="w"> </span><span class="o">{</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">xs</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">  </span><span class="k">match</span><span class="w"> </span><span class="n">xs</span><span class="w"> </span><span class="k">with</span>
@@ -2888,21 +2892,57 @@ AI が書いた証明を確認するときには，<code>sorry</code> が残っ�
 </code></pre></div>
 <p>3 つ目の例では，<code>n</code> は具体的な数ではありません．
 それでも <code>rfl</code> で証明できるのは，自然数の足し算が 2 つ目の引数についての再帰で定義されており，<code>n + 0</code> が定義によって <code>n</code> になるからです．
-このように，定義を展開して計算するだけで成り立つ等しさを，<strong>定義による等しさ</strong>（definitional equality）と呼びます．</p>
+定義の展開のように，式を計算の規則に従って書き換えることが，第 0 章と第 1 章で見た簡約です．
+2 つの式が，簡約によって同じ式に行き着くとき，この 2 つの式は<strong>定義により等しい</strong>と言います．
+この等しさを，<strong>定義による等しさ</strong>（definitional equality）と呼びます．</p>
 <p>一方，次の等式は <code>rfl</code> では証明できません．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-50-2" name="__codelineno-50-2" href="#__codelineno-50-2"></a><span class="w">  </span><span class="n">rfl</span><span class="w">  </span><span class="c1">-- エラーになる</span>
 </code></pre></div>
-<p><code>0 + n</code> は，<code>n</code> が具体的な数でないかぎり，それ以上計算が進まないからです．
+<p><code>0 + n</code> は，<code>n</code> が具体的な数でないかぎり，それ以上簡約が進まないからです．
 この等式は数学的には正しく，帰納法で証明できます．
 Lean 本体には，この定理が <code>Nat.zero_add</code> という名前で用意されています．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-51-2" name="__codelineno-51-2" href="#__codelineno-51-2"></a><span class="w">  </span><span class="n">Nat.zero_add</span><span class="w"> </span><span class="n">n</span>
 </code></pre></div>
-<p>「数学的に等しい」ことと「計算すると同じになる」こととは，Lean では区別されます．
-前者は等式という命題であり，証明が必要です．
-後者は，Lean が自動的に確かめます．
-この区別は第 3 章で等式を扱うタクティクを選ぶときに重要になります．</p>
+<p>「等式が証明できる」ことと「定義により等しい」こととは，Lean では区別されます．
+前者は等式という命題についての事実で，証明が必要です．
+後者は，Lean が簡約によって自動的に確かめます．
+等しさの段階を，表 2.2 にまとめます．</p>
+<p><strong>表 2.2</strong>　等しさの 3 つの段階</p>
+<table>
+<thead>
+<tr>
+<th>段階</th>
+<th>意味</th>
+<th>例</th>
+<th>使える道具</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>見た目が同じ</td>
+<td>同じ記号の並びである</td>
+<td><code>a + b</code> と <code>a + b</code></td>
+<td><code>rw</code> が書き換える箇所を探すときの照合</td>
+</tr>
+<tr>
+<td>定義により等しい</td>
+<td>簡約すると同じ式になる</td>
+<td><code>2 + 2</code> と <code>4</code>，<code>n + 0</code> と <code>n</code>，<code>double 3</code> と <code>6</code></td>
+<td><code>rfl</code>，<code>exact</code>，<code>show</code></td>
+</tr>
+<tr>
+<td>等式が証明できる</td>
+<td><code>a = b</code> の証明がある</td>
+<td><code>0 + n</code> と <code>n</code>，<code>a + b</code> と <code>b + a</code></td>
+<td><code>rw</code>，<code>simp</code>，<code>ring</code></td>
+</tr>
+</tbody>
+</table>
+<p>下の段階ほど，広い範囲の式を「等しい」とみなします．
+表の右の列のタクティクは，第 3 章で説明します．
+この区別は，第 3 章で等式を扱うタクティクを選ぶときに重要になります．</p>
 <h2 id="211">2.11　ファイルを整理する<a class="headerlink" href="#211" title="Permanent link">&para;</a></h2>
 <p>最後に，定義や定理を整理するためのコマンドを説明します．
 これらのコマンドは数学的な内容を変えません．</p>
@@ -2976,9 +3016,9 @@ Mathlib の <code>ℝ</code> や <code>∑</code> や <code>∈</code> は，こ
 どの種類の注釈も，Lean の検査の対象にはなりません．
 注釈に「定理 2 の証明」と書かれていても，その下の定理が本当に定理 2 を述べているかどうかは，Lean には判定できません．</p>
 <h2 id="212">2.12　対応の総覧<a class="headerlink" href="#212" title="Permanent link">&para;</a></h2>
-<p>第 1 章の論理記号が，Lean でどう実装されているかを表 2.2 にまとめます．
+<p>第 1 章の論理記号が，Lean でどう実装されているかを表 2.3 にまとめます．
 各記号の導入と除去の書き方は，表 1.1 にあります．</p>
-<p><strong>表 2.2</strong>　論理記号の実装</p>
+<p><strong>表 2.3</strong>　論理記号の実装</p>
 <table>
 <thead>
 <tr>

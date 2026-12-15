@@ -2053,6 +2053,7 @@ Lean では <span class="arithmatex">\(t : P \to Q\)</span> を <code>t : P → 
 <li><code>:=</code> の右側が証明です．ここでは <code>hPQ</code> を <code>hP</code> に適用した式 <code>hPQ hP</code> を与えています．</li>
 </ul>
 <p>括弧で囲まれた部分は判断 <span class="arithmatex">\(\Gamma \vdash Q\)</span> の <span class="arithmatex">\(\Gamma\)</span> にあたります．
+タクティクで証明するときには，この <span class="arithmatex">\(\Gamma\)</span> が，Infoview に表示されるローカルコンテキストになります．
 読み慣れないうちは，まず括弧の外にある最後の <code>: Q</code> を見て，「示したいものは <code>Q</code>」と読んでください．
 その後で，括弧の中を「使ってよい仮定」として読み戻すと分かりやすくなります．</p>
 <p>同じ証明を，タクティクを使って書くこともできます．</p>
@@ -2176,7 +2177,8 @@ Lean でも，仮定の名前をそのまま書きます．
 \]</div>
 <p><strong>例．</strong> 「<span class="arithmatex">\(n\)</span> が偶数ならば <span class="arithmatex">\(n^2\)</span> も偶数である」を示すには，まず「<span class="arithmatex">\(n\)</span> は偶数である」と仮定し，その仮定のもとで「<span class="arithmatex">\(n^2\)</span> は偶数である」を示します．</p>
 <p>式としては，「<span class="arithmatex">\(x\)</span> を受け取って <span class="arithmatex">\(t\)</span> を返す関数」<span class="arithmatex">\(\lambda x.\, t\)</span> が証明です．
-この操作を<strong>ラムダ抽象</strong>と呼び，<span class="arithmatex">\(\lambda x.\, t\)</span> の形の式を<strong>ラムダ式</strong>と呼びます．</p>
+<span class="arithmatex">\(\lambda x.\, t\)</span> の形の式を<strong>ラムダ式</strong>と呼びます．
+関数を作るこの操作は，ラムダ抽象とも呼ばれます．</p>
 <p>ラムダ式の読み方を補います．
 記号 <span class="arithmatex">\(\lambda\)</span> の直後の <span class="arithmatex">\(x\)</span> は，関数が受け取る引数に付けた名前です．
 ピリオドの後ろの <span class="arithmatex">\(t\)</span> は，関数が返す式です．
@@ -2254,13 +2256,17 @@ Lean でも <code>t u</code> と書きます．
 </code></pre></div>
 <h3 id="_7">ラムダ式を計算する<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <p>ラムダ式は計算できます．
-第 0 章で見たように，ラムダ抽象で作った関数を引数に適用した式は，簡約されます．
+第 0 章で見たように，ラムダ式で作った関数を引数に適用した式は，簡約されます．
 簡約を記号 <span class="arithmatex">\(\rightsquigarrow\)</span> で表します．</p>
 <div class="arithmatex">\[
 (\lambda x.\, t)\,u \;\rightsquigarrow\; t[u/x]
 \]</div>
 <p><span class="arithmatex">\(t[u/x]\)</span> は，<span class="arithmatex">\(t\)</span> の中で引数 <span class="arithmatex">\(x\)</span> が現れる箇所を，<span class="arithmatex">\(u\)</span> で置き換えた式です．
+この置き換えを，<span class="arithmatex">\(x\)</span> への <span class="arithmatex">\(u\)</span> の<strong>代入</strong>（substitution）と呼びます．
 たとえば <span class="arithmatex">\((\lambda x.\, x + 1)\,2\)</span> は，<span class="arithmatex">\(2 + 1\)</span> に簡約されます．
+<span class="arithmatex">\(\lambda x.\, t\)</span> の <span class="arithmatex">\(x\)</span> のように，式の中で導入され，その式の中だけで意味をもつ変数を，<strong>束縛変数</strong>（bound variable）と呼びます．
+束縛変数の名前を付け替えても，式の意味は変わりません．
+<span class="arithmatex">\(\lambda x.\, x + 1\)</span> と <span class="arithmatex">\(\lambda y.\, y + 1\)</span> は同じ関数です．
 Lean も同じ計算をします．
 次の <code>rfl</code> は，両辺の定義を展開して計算すると同じ式になることによる証明です（1.9 節）．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">:=</span>
@@ -2558,7 +2564,7 @@ Lean では対象の集まりを型 <code>α</code> で表し，対象の性質�
 この条件を<strong>固有変数条件</strong>と呼びます．
 固有変数条件は「<span class="arithmatex">\(x\)</span> について何も仮定していない」ことを保証します．</p>
 <p><strong>例．</strong> 「任意の実数 <span class="arithmatex">\(x\)</span> について <span class="arithmatex">\(x^2 \ge 0\)</span>」を示すには，特別な性質を仮定しない実数 <span class="arithmatex">\(x\)</span> を 1 つ取り，その <span class="arithmatex">\(x\)</span> について <span class="arithmatex">\(x^2 \ge 0\)</span> を示します．</p>
-<p>式は含意の導入と同じラムダ抽象です．
+<p>式は，含意の導入と同じラムダ式です．
 Lean でも，含意と同じく <code>fun x =&gt; t</code> と書きます．
 タクティクも含意と同じ <code>intro</code> です．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span>
@@ -2728,6 +2734,9 @@ Lean には，これらが <code>Eq.symm</code>，<code>Eq.trans</code>，<code>
 <h2 id="110">1.10　古典論理<a class="headerlink" href="#110" title="Permanent link">&para;</a></h2>
 <p>ここまでの規則だけからなる論理を，<strong>直観主義論理</strong>と呼びます．
 直観主義論理の証明はすべてラムダ計算の式として書けました．
+この証明は，表 0.3 の読み方のとおりに，証明にあたるものを実際に組み立てます．
+存在の証明であれば，具体的な対象を与えます．
+このような証明の仕方を，<strong>構成的</strong>（constructive）と言います．
 通常の数学ではこれに加えて次の原理を使います．</p>
 <p><strong>排中律</strong>（law of excluded middle）は，任意の命題 <span class="arithmatex">\(P\)</span> について <span class="arithmatex">\(P \lor \lnot P\)</span> が成り立つという原理です．</p>
 <div class="arithmatex">\[

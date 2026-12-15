@@ -2170,7 +2170,7 @@ Mathlib での実数の使い方は，それと同じです．</p>
 </code></pre></div>
 <p><span class="arithmatex">\(\varepsilon\)</span>-<span class="arithmatex">\(N\)</span> 論法で「<span class="arithmatex">\(1 / n &lt; \varepsilon\)</span> となる <span class="arithmatex">\(n\)</span> を取る」と書く場面では，これらの定理を使います．</p>
 <h2 id="97">9.7　数の型をまたぐ証明<a class="headerlink" href="#97" title="Permanent link">&para;</a></h2>
-<p>数の型が 4 つあるので，証明の中で型の変換が頻繁に現れます．
+<p>数の型が 4 つあるので，証明の中で型強制が頻繁に現れます．
 第 4 章で説明した型強制の扱いを，ここで復習します．</p>
 <p>型強制は足し算や掛け算と交換します．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">m</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">((</span><span class="n">m</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">m</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
@@ -2189,7 +2189,7 @@ Mathlib での実数の使い方は，それと同じです．</p>
 </code></pre></div>
 <p><code>Nat.cast_sub</code> には，<code>n ≤ m</code> という仮定があります．
 型強制と引き算を交換するには，この仮定を渡す必要があります．</p>
-<p>型の変換が絡む証明で詰まったときには，次の順に試してください．</p>
+<p>型強制が絡む証明で詰まったときには，次の順に試してください．</p>
 <ol>
 <li><code>push_cast</code> で，型強制を式の内側へ移す．</li>
 <li><code>norm_cast</code> で，型強制を整理する．</li>

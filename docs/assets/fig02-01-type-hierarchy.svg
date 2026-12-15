@@ -27,7 +27,7 @@
   <!-- 列の見出し -->
   <text class="c b" x="195" y="22">式</text>
   <text class="c b" x="372" y="22">その式の型</text>
-  <text class="c b" x="582" y="22">型が属する階層</text>
+  <text class="c b" x="582" y="22">型が属する宇宙</text>
 
   <!-- データの帯 -->
   <rect class="band-d" x="8" y="34" width="704" height="132" rx="12"/>
@@ -49,7 +49,7 @@
   <rect class="box-t" x="606" y="80" width="88" height="40" rx="8"/>
   <text class="c code b t-type" x="650" y="105">Type 1</text>
   <text class="c s" x="650" y="142">この上にも</text>
-  <text class="c s" x="650" y="160">階層が続く</text>
+  <text class="c s" x="650" y="160">宇宙が続く</text>
 
   <line class="ar" x1="270" y1="68" x2="304" y2="68" marker-end="url(#a)"/>
   <line class="ar" x1="270" y1="132" x2="304" y2="132" marker-end="url(#a)"/>

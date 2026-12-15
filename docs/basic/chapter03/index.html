@@ -2230,7 +2230,9 @@ Infoview に表示されるゴールは，証明図の中で，上がまだ埋�
 <a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>in the target expression
 <a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>  a * b * c = b * (a * c)
 </code></pre></div>
-<p>「ターゲットの中に <code>c * a</code> という形の式が見つからなかった」と読みます．</p>
+<p>「ターゲットの中に <code>c * a</code> という形の式が見つからなかった」と読みます．
+<code>rw</code> は，等式の左辺と見た目が同じ部分を探します．
+交換法則を使えば等しくなる式や，定義を展開すれば同じになる式でも，見た目が違えば見つかりません．</p>
 <p><strong>名前が見つからない．</strong>
 定理の名前を間違えた場合です．</p>
 <div class="language-text highlight"><span class="filename">エラー</span><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Unknown identifier `add_com`
@@ -2363,7 +2365,8 @@ Lean ではこの書き方を <code>calc</code> で再現できます．</p>
 </code></pre></div>
 <h3 id="have">前向きに進む：<code>have</code><a class="headerlink" href="#have" title="Permanent link">&para;</a></h3>
 <p><code>have</code> は途中の結果を示して名前を付けます．
-「仮定から…が分かる」という，仮定から結論へ向かう推論です．</p>
+「仮定から…が分かる」という，仮定から結論へ向かう推論です．
+0.2 節の注記で述べた推移性（カット）が，この <code>have</code> にあたります．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h₁</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h₂</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">c</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h₃</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">d</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">h₄</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">le_trans</span><span class="w"> </span><span class="n">h₁</span><span class="w"> </span><span class="n">h₂</span>
 <a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">le_trans</span><span class="w"> </span><span class="n">h₄</span><span class="w"> </span><span class="n">h₃</span>
@@ -2728,7 +2731,7 @@ Mathlib は，投稿されるコードの書き方を，指針（Library Style G
 </thead>
 <tbody>
 <tr>
-<td>定義を展開して計算すると同じ式になる</td>
+<td>定義により等しい（簡約すると同じ式になる）</td>
 <td><code>2 + 2 = 4</code>（自然数）</td>
 <td><code>rfl</code></td>
 </tr>
@@ -2770,7 +2773,8 @@ Mathlib は，投稿されるコードの書き方を，指針（Library Style G
 <h3 id="simp">単純化：<code>simp</code><a class="headerlink" href="#simp" title="Permanent link">&para;</a></h3>
 <p><code>simp</code> はターゲットを単純な形に書き換えるタクティクです．
 Mathlib には <code>x + 0 = x</code> や <code>x * 1 = x</code> のように，「左辺を右辺に書き換えると式が単純になる」定理が大量に登録されています．
-<code>simp</code> はこれらの定理を繰り返し適用します．</p>
+<code>simp</code> はこれらの定理を繰り返し適用します．
+適用できる定理がなくなったときの式を，<code>simp</code> の<strong>正規形</strong>（normal form）と呼びます．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a><span class="w">  </span><span class="n">simp</span>
 <a id="__codelineno-49-3" name="__codelineno-49-3" href="#__codelineno-49-3"></a>
@@ -2784,6 +2788,9 @@ Mathlib には <code>x + 0 = x</code> や <code>x * 1 = x</code> のように，
 <li><code>simp only [foo, bar]</code> は指定した定理だけを使います．</li>
 <li><code>simpa using h</code> はターゲットと <code>h</code> の両方を単純化して，一致すればゴールを閉じます．</li>
 </ul>
+<p><code>simp</code> は，<code>rw</code> が書き換えられない箇所も書き換えます．
+<code>rw</code> は，<code>fun x =&gt; …</code> や <code>∀ x, …</code> の内側にある，束縛変数を含む式を書き換えられません．
+そのようなときには，<code>simp only [foo]</code> か <code>simp_rw [foo]</code> を使います．</p>
 <h3 id="_10">自動化が何をしたかを確かめる<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
 <p><code>simp</code> は便利ですが，何が起きたのかが見えません．
 <code>simp?</code> と書くと，<code>simp</code> が実際に使った定理の一覧が表示されます．</p>
@@ -2967,70 +2974,105 @@ Mathlib の定義は第 4 章で紹介します．</p>
 紙の上の証明で省略していた細かい事実は，Lean では明示しなければなりません．
 一方，等式の変形のような機械的な部分は，Lean では自動化タクティクに任せられます．</p>
 <h2 id="310">3.10　対応の総覧とさらに学ぶための資料<a class="headerlink" href="#310" title="Permanent link">&para;</a></h2>
-<p>この章で紹介したタクティクを，用途ごとに表 3.4 にまとめます．</p>
+<p>ゴールを進める手段は，何を使うかによって，4 つに分けられます．</p>
+<ul>
+<li><strong>推論</strong>は，命題の形（論理記号）に応じた，導入規則と除去規則を使います．定理の適用も，ここに含めます．</li>
+<li><strong>計算</strong>は，定義を使います．定義を展開して簡約し，定義により等しいことを確かめます．</li>
+<li><strong>書き換え</strong>は，証明済みの等式と同値を使います．式の一部を，等しい式で置き換えます．</li>
+<li><strong>判定と探索</strong>は，分野ごとの手続きを使います．手続きが組み立てた証明項を，カーネルが検査します．</li>
+</ul>
+<p>この章で紹介したタクティクを，この 4 つの手段に分けて，表 3.4 にまとめます．</p>
 <p><strong>表 3.4</strong>　この章のタクティク</p>
 <table>
 <thead>
 <tr>
+<th>手段</th>
 <th>用途</th>
 <th>タクティク</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>推論</td>
 <td>証明項を与える</td>
 <td><code>exact</code></td>
 </tr>
 <tr>
+<td>推論</td>
 <td>定理を後ろ向きに使う</td>
 <td><code>apply</code></td>
 </tr>
 <tr>
+<td>推論</td>
 <td>途中の結果を示す</td>
 <td><code>have</code>，<code>suffices</code></td>
 </tr>
 <tr>
+<td>推論</td>
 <td>仮定や変数を導入する</td>
 <td><code>intro</code>，<code>rintro</code></td>
 </tr>
 <tr>
+<td>推論</td>
 <td>仮定を分解する</td>
 <td><code>obtain</code>，<code>rcases</code>，<code>cases</code></td>
 </tr>
 <tr>
+<td>推論</td>
 <td>ゴールを分ける</td>
 <td><code>constructor</code></td>
 </tr>
 <tr>
+<td>推論</td>
 <td>選言の一方を選ぶ</td>
 <td><code>left</code>，<code>right</code></td>
 </tr>
 <tr>
+<td>推論</td>
 <td>存在の証拠を与える</td>
 <td><code>use</code></td>
 </tr>
 <tr>
-<td>等式で書き換える</td>
-<td><code>rw</code>，<code>calc</code></td>
+<td>推論</td>
+<td>式の変形をつなぐ</td>
+<td><code>calc</code></td>
 </tr>
 <tr>
+<td>推論</td>
 <td>矛盾を扱う</td>
 <td><code>exfalso</code>，<code>contradiction</code>，<code>by_contra</code>，<code>push Not</code></td>
 </tr>
 <tr>
+<td>推論</td>
 <td>帰納法</td>
 <td><code>induction</code></td>
 </tr>
 <tr>
+<td>推論</td>
 <td>外延性</td>
 <td><code>funext</code>，<code>ext</code></td>
 </tr>
 <tr>
-<td>計算と自動化</td>
-<td><code>norm_num</code>，<code>ring</code>，<code>linarith</code>，<code>positivity</code>，<code>lia</code>，<code>simp</code>，<code>aesop</code>，<code>grind</code></td>
+<td>計算</td>
+<td>定義により等しいことを確かめる</td>
+<td><code>rfl</code>，<code>decide</code>，<code>show</code></td>
+</tr>
+<tr>
+<td>書き換え</td>
+<td>等式や同値で置き換える</td>
+<td><code>rw</code>，<code>simp</code>，<code>norm_num</code></td>
+</tr>
+<tr>
+<td>判定と探索</td>
+<td>分野ごとの手続きに任せる</td>
+<td><code>ring</code>，<code>linarith</code>，<code>nlinarith</code>，<code>positivity</code>，<code>lia</code>，<code>aesop</code>，<code>grind</code></td>
 </tr>
 </tbody>
 </table>
+<p>タクティクが思いどおりに働かないときには，そのタクティクが何を使う手段であるかを確かめてください．
+<code>rfl</code> が示せるのは，定義により等しい式だけです．
+<code>rw</code> が書き換えられるのは，等式の左辺と見た目が同じ部分だけです．
+等しさの 3 つの段階は，表 2.2 にまとめてあります．</p>
 <p>タクティクはここで紹介したもの以外にも数多くあります．
 個々のタクティクの詳しい使い方は，次の資料を参照してください．</p>
 <ul>

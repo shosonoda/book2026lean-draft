@@ -2244,8 +2244,8 @@ Lean のタクティクは，プログラムです．
 悪意のあるプロジェクトは，ビルドの途中で，検査の結果を偽装するかもしれません．
 隔離された環境でビルドすれば，このような偽装を防げます．</p>
 <h3 id="4">第 4 段階：主張の照合<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
-<p>最も厳密な確認は，「証明された主張が，依頼者の書いた主張と同じである」ことまで，機械的に確かめることです．
-この確認を行う道具が <strong>Comparator</strong> です．
+<p>最も厳密な検証は，「証明された主張が，依頼者の書いた主張と同じである」ことまで，機械的に確かめることです．
+この照合を行う道具が <strong>Comparator</strong> です．
 Lean 4.35.0 では，<code>lake comparator</code> というコマンドとして付属しています．</p>
 <p>Comparator は，次の状況を想定しています．
 依頼者が定理の主張を書き，信頼できない相手が証明を提出する．
@@ -2291,7 +2291,7 @@ Lean 4.35.0 では，<code>lake comparator</code> というコマンドとして
 <code>theorem_names</code> に入れ忘れた定理は，コマンドが成功しても，照合されていません．
 ソリューションが何万行あっても，正しさを確かめるために読む必要はありません．
 チャレンジが Mathlib だけを読み込んでいれば，Mathlib を既知として，新たに読むものはチャレンジと <code>comparator.json</code> の 2 つになります．</p>
-<p>Comparator にも，確認できないことがあります．
+<p>Comparator にも，確かめられないことがあります．
 チャレンジに書かれた主張が，依頼者の意図した数学的主張であるかどうかです．
 この点はどの段階の検証でも，人間に残されます．</p>
 <h3 id="_11">段階の選び方<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
@@ -2388,7 +2388,7 @@ Lean 4.35.0 では，<code>lake comparator</code> というコマンドとして
 この説明には，モデルの版は書かれていません．
 第 0 章で述べたように，翌日には，Lean FRO と Mathlib Initiative が，主張と証明がどちらも正しいことを確認したとする共同声明を出しています（<a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">https://leanprover-community.github.io/blog/posts/riemann-hypothesis/</a>）．
 声明によれば，このライブラリは，直接には Mathlib だけに依存しています．</p>
-<p>著者は，公開されたライブラリを独立にビルドして検査し，その記録を公開しています（<a href="https://shosonoda.github.io/lean-rh-alpoge/">https://shosonoda.github.io/lean-rh-alpoge/</a>）．
+<p>著者は，公開されたライブラリを独立にビルドして検証し，その記録を公開しています（<a href="https://shosonoda.github.io/lean-rh-alpoge/">https://shosonoda.github.io/lean-rh-alpoge/</a>）．
 以下の数値は，11 月 20 日に公開された初版についてのものです．
 この記録によれば，ライブラリは 175,187 個のモジュールからなり，行数は 17,549,402 行です．
 モジュールの数は，Andrew Sutherland 氏が公開した検証の記録（<a href="https://math.mit.edu/~drew/grh/">https://math.mit.edu/~drew/grh/</a>）とも一致しています．</p>

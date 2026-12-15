@@ -1750,7 +1750,7 @@ Lean の文法がこのように拡張できることは，Mathlib が数学の�
 </thead>
 <tbody>
 <tr>
-<td>型の推論</td>
+<td>型推論</td>
 <td>型注釈が省略された式の型を決める</td>
 <td>第 2 章</td>
 </tr>
@@ -1819,6 +1819,7 @@ Lean の文法がこのように拡張できることは，Mathlib が数学の�
 <h2 id="64">6.4　カーネルと型理論<a class="headerlink" href="#64" title="Permanent link">&para;</a></h2>
 <h3 id="_5">カーネルが検査するもの<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
 <p>カーネルはコア言語の式について，「式 <code>t</code> は型 <code>T</code> をもつ」という関係を検査するプログラムです．
+第 1 章の言葉で言えば，<span class="arithmatex">\(\Gamma \vdash t : T\)</span> という形の判断が導けるかどうかを検査します．
 定理 <code>theorem foo : P := t</code> に対しては，証明項 <code>t</code> が命題 <code>P</code> を型としてもつことを検査します．
 この検査に通った定理だけが，環境に登録されます．</p>
 <p>カーネルの検査には，タクティクも，型クラス解決も，暗黙の引数も現れません．
@@ -1850,13 +1851,13 @@ Lean の文法がこのように拡張できることは，Mathlib が数学の�
 <h3 id="_6">定義による等しさ<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <p>第 2 章で，<code>rfl</code> で証明できる等式と，できない等式があることを見ました．
 この違いはカーネルの検査の仕方から説明できます．</p>
-<p>カーネルは，2 つの式が「計算すれば同じ式になる」かどうかを判定します．
-この関係が<strong>定義による等しさ</strong>（definitional equality）です．
-カーネルが行う計算は主に次の 3 種類です．</p>
+<p>カーネルは，2 つの式が簡約によって同じ式に行き着くかどうかを判定します．
+この関係が，第 2 章で見た<strong>定義による等しさ</strong>（definitional equality）です．
+簡約には，主に次の 3 種類があります．</p>
 <ul>
-<li>関数の適用を計算する．<code>(fun x =&gt; x + 1) 2</code> は，<code>2 + 1</code> になる．</li>
+<li>関数の適用を簡約する．<code>(fun x =&gt; x + 1) 2</code> は，<code>2 + 1</code> になる．</li>
 <li>定義を展開する．<code>double 3</code> は，<code>double</code> の定義に従って <code>3 + 3</code> になる．</li>
-<li>コンストラクタに対する場合分けを計算する．<code>match</code> や再帰的な定義の計算は，これにあたる．</li>
+<li>コンストラクタに対する場合分けを簡約する．<code>match</code> や再帰的な定義の計算は，これにあたる．</li>
 </ul>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="sd">/-- 自然数を 2 倍する． -/</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="kd">def</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="o">:=</span>
@@ -1869,7 +1870,7 @@ Lean の文法がこのように拡張できることは，Mathlib が数学の�
 <a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="w">  </span><span class="n">rfl</span>
 </code></pre></div>
 <p><code>rfl</code> は <code>a = a</code> の証明です．
-カーネルは <code>double 3 = 6</code> の両辺を計算し，どちらも <code>6</code> になることを確かめたうえで，<code>rfl</code> をこの等式の証明として受け入れます．
+カーネルは <code>double 3 = 6</code> の両辺を簡約し，どちらも <code>6</code> になることを確かめたうえで，<code>rfl</code> をこの等式の証明として受け入れます．
 ただし，定義に <code>@[irreducible]</code> という印が付いていると，エラボレータはその定義を自動では展開しません．
 その場合は，展開すれば等しくなる式でも <code>rfl</code> が通らないので，<code>unfold</code> などで定義を明示的に展開します．</p>
 <p>定義による等しさには，もう 1 つ重要な規則があります．
@@ -1880,8 +1881,10 @@ Lean の文法がこのように拡張できることは，Mathlib が数学の�
 </code></pre></div>
 <p>証明の無関係性は，「命題については，証明があるかどうかだけが問題であり，どの証明であるかは問題にしない」という数学の習慣に対応しています．</p>
 <p>定義による等しさは，Lean の中で等式として述べる命題ではなく，カーネルが内部で判定する関係です．
-両辺が定義によって等しければ，<code>rfl</code> が等式の証明になります．
-定理を使えば，定義によっては等しくない式の間の等式も証明できます．
+カーネルが判定するのは，「式 <code>t</code> は型 <code>T</code> をもつ」と，「2 つの式は定義により等しい」の 2 つです．
+型の検査の中で，定義による等しさの判定が使われます．
+両辺が定義により等しければ，<code>rfl</code> が等式の証明になります．
+定理を使えば，定義により等しくはない式の間の等式も証明できます．
 たとえば，変数 <code>a b : ℕ</code> についての <code>a + b = b + a</code> は，<code>rfl</code> では証明できません．
 この等式は，定理 <code>Nat.add_comm a b</code> で証明します．</p>
 <h3 id="_7">帰納型と再帰子<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
@@ -1902,6 +1905,10 @@ Lean の文法がこのように拡張できることは，Mathlib が数学の�
 <h3 id="lean-3">Lean の 3 つの公理<a class="headerlink" href="#lean-3" title="Permanent link">&para;</a></h3>
 <p>コア言語の規則だけでは，通常の数学を展開するには足りません．
 <strong>公理</strong>（axiom）は，証明なしに正しいと認める命題です．
+Lean では，<code>axiom</code> というコマンドで宣言します．
+数学では，群の公理のように，ある構造が満たすべき条件も「公理」と呼びます．
+Lean では，そのような条件は構造体や型クラスの項目として書き，定理の中では <code>[Group G]</code> のような仮定として現れます（0.2 節）．
+この節で扱うのは，<code>axiom</code> で宣言された公理です．
 Lean は次の 3 つの公理を前提にしています．
 本書では，この 3 つを<strong>標準的な公理</strong>と呼びます．</p>
 <p><strong>表 6.2</strong>　Lean の標準的な公理</p>
@@ -1966,6 +1973,7 @@ Lean では型 <code>α</code> と関係 <code>r</code> から，商型 <code>Qu
 </code></pre></div>
 <p><code>Classical.choice</code> で取り出した要素は，具体的に計算できません．
 「存在する」という事実から，要素を作り出しているからです．
+1.10 節の言葉で言えば，この操作は構成的ではありません．
 そのため，<code>Classical.choice</code> を使った定義には，<code>noncomputable</code> という印を付けます．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="sd">/-- 存在が保証された自然数を 1 つ選ぶ． -/</span>
 <a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="kd">noncomputable</span><span class="w"> </span><span class="kd">def</span><span class="w"> </span><span class="n">chosen</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">,</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="o">:=</span>
@@ -2157,7 +2165,7 @@ Mathlib の <code>.olean</code> ファイルがあれば，Mathlib の証明を�
 <code>.olean</code> ファイルを読み込むとき，Lean は，その中の定理を検査済みのものとして扱います．
 取得した <code>.olean</code> ファイルが改ざんされていれば，検査されていない定理が紛れ込む可能性があります．
 通常の利用では Mathlib の公式の配布元を信頼すれば十分です．
-より厳密な確認が必要な場合の方法は，6.8 節と第 7 章で述べます．</p>
+より厳密な検証が必要な場合の方法は，6.8 節と第 7 章で述べます．</p>
 <h2 id="67-lean">6.7　エディタを使わずに Lean と対話する<a class="headerlink" href="#67-lean" title="Permanent link">&para;</a></h2>
 <p>VS Code の Lean 拡張機能は，Lean を使うための画面の 1 つにすぎません．
 Lean はコマンドラインからも使えます．
@@ -2227,7 +2235,7 @@ Lean が検査するのは，書かれた命題が証明されたことだけで
 証明は，カーネルが検査しているからです．</p>
 <p>この役割分担が形式化の最大の利点です．
 紙の上の数学では，読者は証明のすべての行を追って，正しさを確かめなければなりません．
-形式化された数学では，主定理と，そこに現れる定義と，許す公理を決めれば，証明がどれだけ長くなっても，人間が証明の各行を検査し直す必要はありません．
+形式化された数学では，主定理と，そこに現れる定義と，許す公理を決めれば，証明がどれだけ長くなっても，人間が証明の各行を確かめ直す必要はありません．
 ただし，主張に現れる定義が多ければ，読む量は増えます．
 その実例は 7.6 節で見ます．</p>
 <p>この節の内容を，図 6.3 にまとめます．</p>
