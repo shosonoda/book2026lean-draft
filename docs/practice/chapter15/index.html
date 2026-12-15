@@ -52,6 +52,8 @@
     
       <link rel="stylesheet" href="../../stylesheets/print.css">
     
+      <link rel="stylesheet" href="../../stylesheets/code-context.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1809,21 +1811,16 @@ AI とのやり取りは使う AI や時期によって変わります．
 <h3 id="mathlib">Mathlib にあるものを確かめる<a class="headerlink" href="#mathlib" title="Permanent link">&para;</a></h3>
 <p>形式化の最初の作業は，必要な定義と定理が Mathlib にあるかを確かめることです．
 エージェントは使えそうな定理の名前を推測し，<code>#check</code> でまとめて確かめました．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">LeanBook.practice.chapter14</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">open</span><span class="w"> </span><span class="n">MeasureTheory</span><span class="w"> </span><span class="n">ProbabilityTheory</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c">/-</span><span class="cm"> info: @meas_ge_le_variance_div_sq : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsFiniteMeasure μ] {X : Ω → ℝ},</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="cm">  MemLp X 2 μ → ∀ {c : ℝ}, 0 &lt; c → μ {ω | c ≤ |X ω - ∫ (x : Ω), X x ∂μ|} ≤ ENNReal.ofReal (Var[X; μ] / c ^ 2) -/</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">meas_ge_le_variance_div_sq</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c">/-</span><span class="cm"> info: @IndepFun.variance_sum : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {ι : Type u_2} {X : ι → Ω → ℝ}</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="cm">  {s : Finset ι},</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="cm">  (∀ i ∈ s, MemLp (X i) 2 μ) → ((↑s).Pairwise fun i j ↦ X i ⟂ᵢ[μ] X j) → Var[∑ i ∈ s, X i; μ] = ∑ i ∈ s, Var[X i; μ] -/</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">IndepFun.variance_sum</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="c">/-</span><span class="cm"> info: @variance_const_mul : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω} (c : ℝ) (X : Ω → ℝ) (μ : Measure Ω),</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="cm">  Var[fun ω ↦ c * X ω; μ] = c ^ 2 * Var[X; μ] -/</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">variance_const_mul</span>
+<div class="language-lean needs-mathlib requires highlight"><span class="filename">open MeasureTheory ProbabilityTheory</span><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c">/-</span><span class="cm"> info: @meas_ge_le_variance_div_sq : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [IsFiniteMeasure μ] {X : Ω → ℝ},</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="cm">  MemLp X 2 μ → ∀ {c : ℝ}, 0 &lt; c → μ {ω | c ≤ |X ω - ∫ (x : Ω), X x ∂μ|} ≤ ENNReal.ofReal (Var[X; μ] / c ^ 2) -/</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">meas_ge_le_variance_div_sq</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c">/-</span><span class="cm"> info: @IndepFun.variance_sum : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {ι : Type u_2} {X : ι → Ω → ℝ}</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="cm">  {s : Finset ι},</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="cm">  (∀ i ∈ s, MemLp (X i) 2 μ) → ((↑s).Pairwise fun i j ↦ X i ⟂ᵢ[μ] X j) → Var[∑ i ∈ s, X i; μ] = ∑ i ∈ s, Var[X i; μ] -/</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">IndepFun.variance_sum</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c">/-</span><span class="cm"> info: @variance_const_mul : ∀ {Ω : Type u_1} {mΩ : MeasurableSpace Ω} (c : ℝ) (X : Ω → ℝ) (μ : Measure Ω),</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="cm">  Var[fun ω ↦ c * X ω; μ] = c ^ 2 * Var[X; μ] -/</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">variance_const_mul</span>
 </code></pre></div>
 <p>この章のファイルは冒頭の <code>import LeanBook.practice.chapter14</code> で，第 14 章のファイルを読み込んでいます．
 第 14 章のファイルは Mathlib を読み込んでいるので，この章でも Mathlib の定理が使えます．</p>
@@ -1968,7 +1965,7 @@ AI に証明を書かせるときには，警告も解消するように指示�
 証明を理解したい，教材にしたい，Mathlib に提供したい，という場合には，証明を読みます．</p>
 <h3 id="_10">公理を確かめる<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
 <p>最初に，定理が依存する公理を確かめます．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="sd">/-- info: &#39;Chapter14.weak_law&#39; depends on axioms: [propext, Classical.choice, Quot.sound] -/</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="sd">/-- info: &#39;Chapter14.weak_law&#39; depends on axioms: [propext, Classical.choice, Quot.sound] -/</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="bp">#</span><span class="n">guard_msgs</span><span class="w"> </span><span class="k">in</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">#print</span><span class="w"> </span><span class="kd">axioms</span><span class="w"> </span><span class="n">Chapter14.weak_law</span>
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
@@ -2005,7 +2002,7 @@ Chebyshev の不等式を標本平均に適用し，期待値と分散を補題�
 「この証明を，学部生向けに，自然言語で 1 行ずつ説明してください」と求めれば，説明が得られます．</p>
 <p>AI の説明には，誤りが含まれることがあります．
 説明は，Lean の検査の対象ではないからです．
-説明の中の「この行でゴールは…になる」という記述は，Infoview で確かめられます．
+説明の中の「この行でターゲットは…になる」という記述は，Infoview で確かめられます．
 確かめられる記述は確かめてください．</p>
 <h2 id="156">15.6　公開する<a class="headerlink" href="#156" title="Permanent link">&para;</a></h2>
 <p>形式化の成果を，他の人が検証し，利用できる形で公開します．</p>

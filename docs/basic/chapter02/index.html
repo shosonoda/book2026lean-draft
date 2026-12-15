@@ -52,6 +52,8 @@
     
       <link rel="stylesheet" href="../../stylesheets/print.css">
     
+      <link rel="stylesheet" href="../../stylesheets/code-context.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -2237,8 +2239,9 @@
 <p><code>3 : Nat</code> は「式 <code>3</code> の型は <code>Nat</code> である」と読みます．
 <code>Nat</code> は自然数の型です．
 Mathlib を読み込むと，<code>Nat</code> を <code>ℕ</code> と書けます．
-この章と前章では Mathlib を使わないので，<code>Nat</code> と書きます．</p>
-<p>型注釈を付けると，同じ <code>3</code> を別の型の式として書けます．</p>
+第 3 章以降は Mathlib を読み込むので，<code>ℕ</code> と書きます．
+Mathlib を使わないコード（第 0 章の最初の例，第 1 章，この章）では，<code>Nat</code> と書きます．</p>
+<p>型注釈を付けると，同じ <code>3</code> を，別の型をもつ式として書けます．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c">/-</span><span class="cm"> info: 3 : Int -/</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">#check</span><span class="w"> </span><span class="o">(</span><span class="mi">3</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Int</span><span class="o">)</span>
 </code></pre></div>
@@ -2254,7 +2257,7 @@ Mathlib を読み込むと，<code>Nat</code> を <code>ℕ</code> と書けま�
 <code>example</code>，<code>theorem</code>，<code>def</code> もコマンドです．
 一方，<code>3 + 4</code> や <code>fun n =&gt; n + 1</code> は<strong>式</strong>（term）です．
 式はコマンドの中に現れます．</p>
-<p>Lean のファイルを読むときには，「いま見ている行は，新しい名前を導入するコマンドなのか，型をもつ式なのか」を区別すると見通しがよくなります．</p>
+<p>Lean のファイルを読むときには，「いま見ている部分は，コマンドなのか，その中に現れる式なのか」を区別すると見通しがよくなります．</p>
 <h3 id="_3">名前を付ける<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <p><code>def</code> は式に名前を付けるコマンドです．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">def</span><span class="w"> </span><span class="n">three</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="mi">3</span>
@@ -2284,7 +2287,8 @@ Mathlib を読み込むと，<code>Nat</code> を <code>ℕ</code> と書けま�
 </code></pre></div>
 <p>関数に名前を付けるには <code>def</code> を使います．
 次の 2 つの定義は同じ関数を定めます．
-普通は，引数を名前の後ろに並べる 2 つ目の書き方を使います．</p>
+Lean 本体と Mathlib では，引数を名前の後ろに並べる 2 つ目の書き方が広く使われています．
+本書もこの書き方を使います．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kd">def</span><span class="w"> </span><span class="n">addTwo&#39;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Nat</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="k">fun</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">2</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
@@ -2346,7 +2350,7 @@ Mathlib を読み込むと，<code>Nat</code> を <code>ℕ</code> と書けま�
 <code>Type</code> は，通常のデータ型が属する階層です．
 <code>Type</code> の型は <code>Type 1</code> で，<code>Type 1</code> の型は <code>Type 2</code> です．
 この階層は上に無限に続きます．
-階層の番号を<strong>宇宙レベル</strong>（universe level）と呼びます．
+<code>Type</code>，<code>Type 1</code>，<code>Type 2</code> のように，型を集めた型を<strong>宇宙</strong>（universe）と呼び，その番号を<strong>宇宙レベル</strong>（universe level）と呼びます．
 普段の証明では，宇宙レベルを意識する必要はほとんどありません．</p>
 <p>命題にも型があります．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c">/-</span><span class="cm"> info: 2 + 2 = 4 : Prop -/</span>
@@ -2355,7 +2359,8 @@ Mathlib を読み込むと，<code>Nat</code> を <code>ℕ</code> と書けま�
 <a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="k">#check</span><span class="w"> </span><span class="kt">Prop</span>
 </code></pre></div>
 <p><code>2 + 2 = 4</code> という命題の型は <code>Prop</code> です．
-<code>Prop</code> は，命題が属する階層です．
+<code>Prop</code> は，命題をすべて集めた型です．
+<code>Prop</code> も宇宙の 1 つです．
 第 0 章で述べたように，命題はそれ自身が型でもあります．
 命題 <code>2 + 2 = 4</code> を型としてもつ式が，この命題の証明です．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">two_add_two</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">:=</span>
@@ -2401,7 +2406,7 @@ Lean では長さ <code>n</code> の自然数のベクトルの型を <code>Vect
 </code></pre></div>
 <h3 id="_7">引数を囲む括弧<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <p>Lean の定義や定理では，引数を囲む括弧の種類に意味があります．
-Mathlib の定理を読むときに必要になるので，ここで整理します．</p>
+Lean で書かれた定理を読むときに必要になるので，ここで整理します．</p>
 <ul>
 <li><code>(x : α)</code> は<strong>明示的な引数</strong>です．使う側が値を与えます．</li>
 <li><code>{α : Type}</code> は<strong>暗黙の引数</strong>（implicit argument）です．Lean が他の引数から推論するので，使う側は書きません．</li>
@@ -2432,8 +2437,10 @@ Lean は，<code>3</code> の型から <code>α</code> が <code>Nat</code> で�
 これも暗黙の引数の一種で，後ろに続く明示的な引数が与えられたときに初めて推論されます．
 最初のうちは，<code>{ }</code> と同じものとして読めば十分です．</p>
 <h2 id="25">2.5　データを定義する<a class="headerlink" href="#25" title="Permanent link">&para;</a></h2>
-<p>数学の文章の 1 つ目の要素は定義です．
-新しい対象を定義するために，Lean には <code>inductive</code> と <code>structure</code> が用意されています．</p>
+<p>第 0 章の表 0.1 で，形式化した数学を，定義・定理の主張・証明の 3 つの要素に分けました．
+この節では，1 つ目の定義を扱います．
+新しい型を定義するために，Lean には <code>inductive</code> と <code>structure</code> が用意されています．
+<code>def</code> は，すでにある型の式に名前を付けるコマンドでした．</p>
 <h3 id="_8">帰納型<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
 <p><code>inductive</code> は「その型の式の作り方」を列挙して，新しい型を定義するコマンドです．
 こうして定義された型を<strong>帰納型</strong>（inductive type）と呼びます．
@@ -2459,7 +2466,9 @@ Lean は，<code>3</code> の型から <code>α</code> が <code>Nat</code> で�
 <code>Nat.zero</code> は自然数です．
 <code>n</code> が自然数ならば，<code>Nat.succ n</code> も自然数です．
 <code>Nat.succ n</code> は <code>n</code> の次の自然数 <span class="arithmatex">\(n + 1\)</span> を表します．
-数字の <code>3</code> は <code>Nat.succ (Nat.succ (Nat.succ Nat.zero))</code> の略記です．</p>
+数字の <code>3</code> は，<code>Nat.succ (Nat.succ (Nat.succ Nat.zero))</code> と同じ自然数を表します．
+Lean の内部では，数字は <code>OfNat</code> という型クラス（2.6 節）を通して解釈されます．
+コンストラクタの並びに展開されるわけではありません．</p>
 <p>帰納型は型を引数に取ることもできます．
 リストの型 <code>List α</code> は要素の型 <code>α</code> を引数に取ります．</p>
 <div class="language-lean highlight"><span class="filename">lean4/src/lean/Init/Prelude.lean</span><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kd">inductive</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="w"> </span><span class="n">u</span><span class="o">)</span><span class="w"> </span><span class="n">where</span>
@@ -2510,7 +2519,8 @@ Lean は，再帰が必ず止まることを確認してから，定義を受け
 <a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="w">  </span><span class="n">y</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Int</span>
 </code></pre></div>
 <p><code>Point</code> は整数の成分 <code>x</code> と <code>y</code> をもつ平面上の点の型です．
-構造体の値は次のどちらかの書き方で作ります．</p>
+構造体の値は，次のどちらかの書き方で作ります．
+どちらも，コンストラクタを直接使う書き方（<code>Point.mk 0 0</code> や <code>Point.mk 3 4</code>）と同じ値を作ります．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kd">def</span><span class="w"> </span><span class="n">origin</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Point</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">  </span><span class="o">{</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="mi">0</span><span class="o">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">}</span>
 <a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>
@@ -2537,7 +2547,7 @@ Lean は，再帰が必ず止まることを確認してから，定義を受け
 <a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="k">#eval</span><span class="w"> </span><span class="o">(</span><span class="n">p₁.add</span><span class="w"> </span><span class="n">p₁</span><span class="o">)</span><span class="bp">.</span><span class="n">x</span>
 </code></pre></div>
 <p><code>p₁.add p₁</code> は <code>Point.add p₁ p₁</code> の略記です．
-Mathlib の証明では，この書き方が頻繁に現れます．
+Lean の証明では，この書き方が頻繁に現れます．
 <code>h.trans h'</code> や <code>hf.comp hg</code> のような式を見たら，「<code>h</code> の型の名前の付いた定理 <code>型名.trans</code> を，<code>h</code> に適用している」と読んでください．</p>
 <p>Lean 本体の直積型 <code>α × β</code> も構造体です．
 <code>(a, b)</code> は <code>Prod.mk a b</code> の略記で，成分は <code>.1</code> と <code>.2</code>，または <code>.fst</code> と <code>.snd</code> で取り出します．</p>
@@ -2551,8 +2561,9 @@ Mathlib の証明では，この書き方が頻繁に現れます．
 </code></pre></div>
 <h2 id="26">2.6　型クラス<a class="headerlink" href="#26" title="Permanent link">&para;</a></h2>
 <h3 id="_11">記号の意味を型ごとに決める<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
-<p><code>+</code> という記号は自然数にも整数にも使えます．
-型ごとに異なる演算を，同じ記号で書けるようにする仕組みが<strong>型クラス</strong>（type class）です．</p>
+<p><code>+</code> は自然数にも整数にも使えます．
+<code>+</code> は，型クラスに登録された足し算の関数を呼び出す記法で，関数の中身は型ごとに決まっています．
+同じ名前の関数に，型ごとの実装を与える仕組みが<strong>型クラス</strong>（type class）です．</p>
 <p>足し算の型クラスは Lean 本体で次のように定義されています．</p>
 <div class="language-lean highlight"><span class="filename">lean4/src/lean/Init/Prelude.lean</span><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kd">class</span><span class="w"> </span><span class="n">Add</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="w"> </span><span class="n">u</span><span class="o">)</span><span class="w"> </span><span class="n">where</span>
 <a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">  </span><span class="n">add</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">α</span>
@@ -2675,11 +2686,12 @@ Lean は <code>p₁ + p₁</code> を見ると，<code>Add Point</code> のイ�
 </table>
 <p>第 0 章で，形式証明と真理値表による確認とは別のものだと述べました．
 <code>Prop</code> と <code>Bool</code> の区別は，この区別を Lean の型として表したものです．
-数学の定理は，一般には計算で判定できません．
-「すべての実数 <span class="arithmatex">\(x\)</span> について…」という主張の真偽を，有限の計算で確かめることはできないからです．
-そのため，Lean と Mathlib では，数学的な主張を <code>Prop</code> で書きます．</p>
+計算で判定できる条件には，<code>Bool</code> で書く方法と <code>Prop</code> で書く方法の両方があります．
+2.6 節で触れた <code>Decidable</code> は，この 2 つをつなぐ仕組みです．
+一方，「すべての実数 <span class="arithmatex">\(x\)</span> について…」のような主張は，一般には計算で判定できません．
+そのため，数学の定理の主張は <code>Prop</code> で書きます．</p>
 <h2 id="28">2.8　定理の主張を書く<a class="headerlink" href="#28" title="Permanent link">&para;</a></h2>
-<p>数学の文章の 2 つ目の要素は定理です．</p>
+<p>この節では，2 つ目の要素である定理の主張を扱います．</p>
 <h3 id="theorem"><code>theorem</code><a class="headerlink" href="#theorem" title="Permanent link">&para;</a></h3>
 <p>定理は <code>theorem</code> で述べます．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">isEven_six</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">IsEven</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="o">:=</span>
@@ -2693,7 +2705,7 @@ Lean は <code>p₁ + p₁</code> を見ると，<code>Add Point</code> のイ�
 <p><strong>図 2.2</strong>　偶数の定義と「6 は偶数である」の証明</p>
 <p>Curry–Howard 対応のもとでは，定理の主張は型であり，証明はその型の式です．
 したがって，定理を述べることは，型 <code>IsEven 6</code> の式に <code>isEven_six</code> という名前を付けることです．</p>
-<p>Lean には，定理を述べるためのコマンドが 3 つあります．</p>
+<p>本書では，定理を述べるために，次の 3 つのコマンドを使います．</p>
 <ul>
 <li><code>theorem</code> は名前の付いた定理を述べます．</li>
 <li><code>lemma</code> は <code>theorem</code> と同じ働きをします．補助的な定理に使います．<code>lemma</code> は Mathlib が提供するコマンドです．</li>
@@ -2706,7 +2718,7 @@ Lean は <code>p₁ + p₁</code> を見ると，<code>Add Point</code> のイ�
 <a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a>
 <a id="__codelineno-37-4" name="__codelineno-37-4" href="#__codelineno-37-4"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">isEven_add</span><span class="w"> </span><span class="o">{</span><span class="n">m</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">hm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">IsEven</span><span class="w"> </span><span class="n">m</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hn</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">IsEven</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">IsEven</span><span class="w"> </span><span class="o">(</span><span class="n">m</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-37-5" name="__codelineno-37-5" href="#__codelineno-37-5"></a><span class="w">  </span><span class="k">match</span><span class="w"> </span><span class="n">hm</span><span class="o">,</span><span class="w"> </span><span class="n">hn</span><span class="w"> </span><span class="k">with</span>
-<a id="__codelineno-37-6" name="__codelineno-37-6" href="#__codelineno-37-6"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="o">⟨</span><span class="n">a</span><span class="o">,</span><span class="w"> </span><span class="n">ha</span><span class="o">⟩,</span><span class="w"> </span><span class="o">⟨</span><span class="n">b</span><span class="o">,</span><span class="w"> </span><span class="n">hb</span><span class="o">⟩</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="o">⟨</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="o">,</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">omega</span><span class="o">⟩</span>
+<a id="__codelineno-37-6" name="__codelineno-37-6" href="#__codelineno-37-6"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="o">⟨</span><span class="n">a</span><span class="o">,</span><span class="w"> </span><span class="n">ha</span><span class="o">⟩,</span><span class="w"> </span><span class="o">⟨</span><span class="n">b</span><span class="o">,</span><span class="w"> </span><span class="n">hb</span><span class="o">⟩</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="o">⟨</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="o">,</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">lia</span><span class="o">⟩</span>
 </code></pre></div>
 <p><code>isEven_add</code> の主張は次のように読みます．</p>
 <ul>
@@ -2717,7 +2729,7 @@ Lean は <code>p₁ + p₁</code> を見ると，<code>Add Point</code> のイ�
 </ul>
 <p>最後のコロンの左側が仮定で，右側が結論です．
 証明の中身はいまは読めなくて構いません．
-証明の最後の <code>by omega</code> は，自然数の一次式に関する等式や不等式を自動的に示すタクティクです．</p>
+証明の最後の <code>by lia</code> は，自然数と整数の一次式に関する等式や不等式を自動的に示すタクティクです．</p>
 <p><code>m</code> と <code>n</code> が波括弧で囲まれているのは，仮定 <code>hm</code> と <code>hn</code> の型から <code>m</code> と <code>n</code> が決まるからです．</p>
 <h3 id="_16">定理を使う<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
 <p>証明済みの定理は関数として使います．
@@ -2786,7 +2798,9 @@ Lean は <code>p₁ + p₁</code> を見ると，<code>Add Point</code> のイ�
 偽の除去は，場合が 1 つもない場合分けです．
 場合が 1 つもないので，示すべきことが残りません．</p>
 <p>コンストラクタがないことは，<code>False</code> の宣言から読み取れる事実です．
-一方，「仮定を置かなければ，ほかのどんな方法でも <code>False</code> の証明項は作れない」ことは，Lean の論理全体についての性質です．
+一方，証明項は，コンストラクタだけでなく，関数の適用，ほかの帰納型の除去規則，公理などを組み合わせて作ります．
+その組み合わせで <code>False</code> の証明項が作れるかどうかは，<code>False</code> の宣言だけでは決まりません．
+「仮定を置かなければ，どんな方法でも <code>False</code> の証明項は作れない」ことは，Lean の論理全体についての性質です．
 この性質が第 0 章で述べた無矛盾性で，6.5 節で扱います．</p>
 <h3 id="_20">否定・含意・全称<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
 <p>否定 <code>¬ P</code> は <code>Not P</code> の略記です．
@@ -2815,12 +2829,12 @@ Lean は <code>p₁ + p₁</code> を見ると，<code>Add Point</code> のイ�
 <a id="__codelineno-45-10" name="__codelineno-45-10" href="#__codelineno-45-10"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">Eq.refl</span>
 </code></pre></div>
 <h2 id="210">2.10　証明項を書く<a class="headerlink" href="#210" title="Permanent link">&para;</a></h2>
-<p>数学の文章の 3 つ目の要素は証明です．
+<p>この節では，3 つ目の要素である証明を扱います．
 証明は定理の主張を型としてもつ式です．
 この節では証明項の書き方をまとめます．
 タクティクによる証明は第 3 章で扱いますが，タクティクが何を作っているかを理解するために，証明項の読み方を知っておくことが役に立ちます．</p>
 <h3 id="_22">証明項の部品<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h3>
-<p>第 1 章の表 1.1 で見たように，証明項は次の部品からなります．</p>
+<p>第 1 章の表 1.1 で見たように，本書で書く証明項は，主に次の部品からなります．</p>
 <ul>
 <li>仮定の名前と，証明済みの定理の名前</li>
 <li>関数を作る <code>fun x =&gt; t</code> と，関数の適用 <code>t u</code></li>
@@ -2828,6 +2842,7 @@ Lean は <code>p₁ + p₁</code> を見ると，<code>Add Point</code> のイ�
 <li>場合分け <code>match</code></li>
 <li>反射律 <code>rfl</code> と，置換 <code>e ▸ t</code></li>
 </ul>
+<p><code>match</code> や再帰は，Lean の内部では，帰納型ごとに用意された再帰子（<code>Nat.rec</code> など）を使う式に変換されます（6.4 節）．</p>
 <p>これらを組み合わせた例を挙げます．
 「<code>m</code> が偶数ならば，<code>m + 2</code> も偶数である」の証明です．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">isEven_add_two</span><span class="w"> </span><span class="o">{</span><span class="n">m</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">hm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">IsEven</span><span class="w"> </span><span class="n">m</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">IsEven</span><span class="w"> </span><span class="o">(</span><span class="n">m</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
@@ -2847,7 +2862,7 @@ Lean は <code>2 * 1</code> を計算すると <code>2</code> になることを
 <p><code>have</code> は数学の証明の「まず…を示す」にあたります．</p>
 <h3 id="_24">証明項の一部をタクティクで書く<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
 <p>式が書ける場所には <code>by</code> に続けてタクティクを書くこともできます．
-2.8 節の <code>⟨a + b, by omega⟩</code> では，組の 2 つ目の成分だけをタクティクで作っていました．
+2.8 節の <code>⟨a + b, by lia⟩</code> では，組の 2 つ目の成分だけをタクティクで作っていました．
 逆に，タクティクの中に証明項を書くこともできます．
 実際の証明では証明項とタクティクを混ぜて使います．</p>
 <h3 id="_25">証明を後回しにする<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
@@ -2861,7 +2876,7 @@ Lean は <code>2 * 1</code> を計算すると <code>2</code> になることを
 本書の演習問題では，読者が埋めるべき箇所を <code>sorry</code> で示しています．
 AI が書いた証明を確認するときには，<code>sorry</code> が残っていないことを最初に確かめます．</p>
 <h3 id="_26">計算で成り立つ等式<a class="headerlink" href="#_26" title="Permanent link">&para;</a></h3>
-<p><code>rfl</code> は両辺を計算すると同じ式になる等式を証明します．</p>
+<p><code>rfl</code> は，両辺の定義を展開して計算すると同じ式になる等式を証明します．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a><span class="w">  </span><span class="n">rfl</span>
 <a id="__codelineno-49-3" name="__codelineno-49-3" href="#__codelineno-49-3"></a>
@@ -2913,7 +2928,8 @@ Mathlib では <code>Nat.add_comm</code>，<code>Real.sqrt</code>，<code>Set.me
 </code></pre></div>
 <h3 id="_28">変数の宣言<a class="headerlink" href="#_28" title="Permanent link">&para;</a></h3>
 <p>いくつもの定理に共通する引数は，<code>variable</code> でまとめて宣言できます．
-宣言の有効範囲は <code>section</code> と <code>end</code> で区切ります．</p>
+宣言の有効範囲は，<code>section</code> と <code>end</code> で区切ります．
+区切らない場合は，ファイルの末尾まで有効です．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a><span class="kn">section</span>
 <a id="__codelineno-54-2" name="__codelineno-54-2" href="#__codelineno-54-2"></a>
 <a id="__codelineno-54-3" name="__codelineno-54-3" href="#__codelineno-54-3"></a><span class="kd">variable</span><span class="w"> </span><span class="o">{</span><span class="n">m</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">}</span>
@@ -2931,7 +2947,8 @@ Mathlib では <code>Nat.add_comm</code>，<code>Real.sqrt</code>，<code>Set.me
 Mathlib のファイルを読むときには，定理の主張だけでなくその上にある <code>variable</code> の宣言も確かめてください．
 定理の仮定の一部が <code>variable</code> に書かれているからです．</p>
 <h3 id="_29">記法と略称<a class="headerlink" href="#_29" title="Permanent link">&para;</a></h3>
-<p><code>notation</code> と <code>infix</code> は新しい記法を定義するコマンドです．
+<p><code>notation</code> は，新しい記法を定義するコマンドです．
+中置演算子には，<code>notation</code> の簡略な書き方である <code>infix</code> も使えます．
 Mathlib の <code>ℝ</code> や <code>∑</code> や <code>∈</code> は，これらのコマンドで定義されています．
 見慣れない記法に出会ったら，エディタ上でその記法にカーソルを合わせると，元の定義を確かめられます．</p>
 <p><code>abbrev</code> は式に短い別名を付けるコマンドです．
@@ -3046,7 +3063,8 @@ Mathlib の <code>ℝ</code> や <code>∑</code> や <code>∈</code> は，こ
 <ul>
 <li><code>def</code>，<code>inductive</code>，<code>structure</code>，<code>class</code>，<code>instance</code> は，定義です．</li>
 <li><code>theorem</code>，<code>lemma</code>，<code>example</code> は，定理とその証明です．</li>
-<li><code>namespace</code>，<code>open</code>，<code>section</code>，<code>variable</code>，<code>notation</code> は，整理のためのコマンドです．</li>
+<li><code>namespace</code>，<code>open</code>，<code>section</code>，<code>variable</code> は，整理のためのコマンドです．</li>
+<li><code>notation</code> は，記法を定義するコマンドです．</li>
 </ul>
 <h2 id="_31">演習問題<a class="headerlink" href="#_31" title="Permanent link">&para;</a></h2>
 <p><strong>演習 2.1</strong>　自然数を 2 乗する関数を定義し，計算結果を確かめてください．</p>
@@ -3079,21 +3097,27 @@ Mathlib の <code>ℝ</code> や <code>∑</code> や <code>∈</code> は，こ
 <a id="__codelineno-60-4" name="__codelineno-60-4" href="#__codelineno-60-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">IsOdd</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-60-5" name="__codelineno-60-5" href="#__codelineno-60-5"></a><span class="w">  </span><span class="gr">sorry</span>
 </code></pre></div>
-<p><strong>演習 2.5</strong>　次の定理の主張を，日本語の文として読んでください．次に，証明項を書いてください．
-ヒント：<code>isEven_add</code> と <code>isEven_double</code> を使います．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">{</span><span class="n">m</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">hm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">IsEven</span><span class="w"> </span><span class="n">m</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">IsEven</span><span class="w"> </span><span class="o">(</span><span class="n">m</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
+<p>7 が奇数であることは，計算でも確かめられます．
+次の主張は，すべての自然数についての主張なので，計算では確かめられません．
+<code>n</code> が奇数ならば，<code>n + 2</code> も奇数であることを証明してください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">IsOdd</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">IsOdd</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-61-2" name="__codelineno-61-2" href="#__codelineno-61-2"></a><span class="w">  </span><span class="gr">sorry</span>
 </code></pre></div>
-<p><strong>演習 2.6</strong>　略記を使わずに，<code>And.intro</code> と <code>Or.inl</code> だけで証明項を書いてください．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-62-1" name="__codelineno-62-1" href="#__codelineno-62-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hQ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">And</span><span class="w"> </span><span class="o">(</span><span class="n">Or</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">R</span><span class="o">)</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:=</span>
+<p><strong>演習 2.5</strong>　次の定理の主張を，日本語の文として読んでください．次に，証明項を書いてください．
+ヒント：<code>isEven_add</code> と <code>isEven_double</code> を使います．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-62-1" name="__codelineno-62-1" href="#__codelineno-62-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">{</span><span class="n">m</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">hm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">IsEven</span><span class="w"> </span><span class="n">m</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">IsEven</span><span class="w"> </span><span class="o">(</span><span class="n">m</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-62-2" name="__codelineno-62-2" href="#__codelineno-62-2"></a><span class="w">  </span><span class="gr">sorry</span>
 </code></pre></div>
-<p><strong>演習 2.7</strong>　次の 2 つの等式のうち，<code>rfl</code> で証明できるのはどちらですか．理由を説明してください．証明できないほうは，Lean 本体の定理 <code>Nat.zero_mul</code> を使って証明してください．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-63-1" name="__codelineno-63-1" href="#__codelineno-63-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span>
+<p><strong>演習 2.6</strong>　略記を使わずに，<code>And.intro</code> と <code>Or.inl</code> だけで証明項を書いてください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-63-1" name="__codelineno-63-1" href="#__codelineno-63-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hQ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">And</span><span class="w"> </span><span class="o">(</span><span class="n">Or</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">R</span><span class="o">)</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-63-2" name="__codelineno-63-2" href="#__codelineno-63-2"></a><span class="w">  </span><span class="gr">sorry</span>
-<a id="__codelineno-63-3" name="__codelineno-63-3" href="#__codelineno-63-3"></a>
-<a id="__codelineno-63-4" name="__codelineno-63-4" href="#__codelineno-63-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span>
-<a id="__codelineno-63-5" name="__codelineno-63-5" href="#__codelineno-63-5"></a><span class="w">  </span><span class="gr">sorry</span>
+</code></pre></div>
+<p><strong>演習 2.7</strong>　次の 2 つの等式のうち，<code>rfl</code> で証明できるのはどちらですか．理由を説明してください．証明できないほうは，Lean 本体の定理 <code>Nat.zero_mul</code> を使って証明してください．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-64-1" name="__codelineno-64-1" href="#__codelineno-64-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-64-2" name="__codelineno-64-2" href="#__codelineno-64-2"></a><span class="w">  </span><span class="gr">sorry</span>
+<a id="__codelineno-64-3" name="__codelineno-64-3" href="#__codelineno-64-3"></a>
+<a id="__codelineno-64-4" name="__codelineno-64-4" href="#__codelineno-64-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-64-5" name="__codelineno-64-5" href="#__codelineno-64-5"></a><span class="w">  </span><span class="gr">sorry</span>
 </code></pre></div>
 
 

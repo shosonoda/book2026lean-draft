@@ -52,6 +52,8 @@
     
       <link rel="stylesheet" href="../../stylesheets/print.css">
     
+      <link rel="stylesheet" href="../../stylesheets/code-context.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1581,7 +1583,7 @@
 本書を通じた問いは，「他人が書いた Lean の証明は，なぜ信じられるのか」です．
 はじめに，Lean で書いた短い証明を 1 つ読みます．定義・定理・証明がプログラムとしてどのように書かれるかを，ここで確かめます．
 次に，AI を用いた数学の現状を概観し，Lean の証明を「信頼する」とは何を意味するかを述べます．
-続いて，形式証明の考え方を説明します．形式証明は，決められた推論規則を順に適用する作業です．この作業は，原理的には紙とペンだけで実行できます．この考え方は，計算機が作られる前からあります．真理値表で真偽を確かめることと形式証明との違いも，ここで確認します．
+続いて，形式証明の考え方を説明します．形式証明は，決められた推論規則を順に適用する作業です．この作業は，原理的には紙とペンだけで実行できます．この考え方は，ノイマン型の計算機が発明される前からあります．真理値表で真偽を確かめることと形式証明との違いも，ここで確認します．
 最後に，Lean を自分の計算機で動かすための準備を案内します．
 Lean の文法は第 1 章以降で説明します．この章のコードは，細部を気にせずに読み進めてください．</p>
 </div>
@@ -1601,8 +1603,8 @@ Mathlib には，代数，解析，位相，測度論，確率論，数論など
 Rocq（旧称 Coq），Agda，Isabelle/HOL，Mizar などが，それぞれの基礎理論とライブラリを持っています．
 本書が Lean を扱う理由は 2 つあります．
 1 つは，Mathlib という単一の大きなライブラリがあることです．
-もう 1 つは，AI が書いた証明を Lean で検査した事例が，すでに公開されていることです．
-公開された事例は第 7 章で読みます．</p>
+もう 1 つは，AI を用いた数学の成果の検証に，Lean が広く使われていることです．
+その事例を，この節の「AI 数学の現在」で挙げ，第 7 章で詳しく読みます．</p>
 <p>あらかじめ決めた規則だけを使い，1 段ずつ機械的に確かめられるように書いた証明を，<strong>形式証明</strong>（formal proof）と呼びます．
 証明支援系が検査するのは，形式証明です．
 数学の内容を，証明支援系が検査できる形に書き下す作業を，<strong>形式化</strong>（formalization）と呼びます．
@@ -1640,27 +1642,23 @@ Lean では，証明が定理の主張に到達しているかどうかを，計
 <h3 id="6">最初の例：6 は偶数である<a class="headerlink" href="#6" title="Permanent link">&para;</a></h3>
 <p>「6 は偶数である」という主張を Lean で書いて証明します．
 次のコードが定義・定理・証明のすべてです．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="sd">/-- 定義：自然数 `n` が偶数であるとは，`n = 2 * k` を満たす自然数 `k` が存在することをいう． -/</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="kd">def</span><span class="w"> </span><span class="n">IsEven</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="w"> </span><span class="o">:=</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span><span class="bp">∃</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">k</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="sd">/-- 定理：6 は偶数である． -/</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">six_is_even</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">IsEven</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">  </span><span class="c1">-- 6 = 2 * 3 が成り立つ．</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">six_eq</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">norm_num</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">  </span><span class="c1">-- したがって，k = 3 が求める自然数である．</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="o">⟨</span><span class="mi">3</span><span class="o">,</span><span class="w"> </span><span class="n">six_eq</span><span class="o">⟩</span>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="sd">/-- 定義：自然数 `n` が偶数であるとは，`n = 2 * k` を満たす自然数 `k` が存在することをいう． -/</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kd">def</span><span class="w"> </span><span class="n">IsEven</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="bp">∃</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">k</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="sd">/-- 定理：6 は偶数である． -/</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">six_is_even</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">IsEven</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">  </span><span class="c1">-- 6 = 2 * 3 が成り立つ．</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">six_eq</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">rfl</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">  </span><span class="c1">-- したがって，k = 3 が求める自然数である．</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="o">⟨</span><span class="mi">3</span><span class="o">,</span><span class="w"> </span><span class="n">six_eq</span><span class="o">⟩</span>
 </code></pre></div>
 <p>このコードを数学の文章と 1 行ずつ対応させて読みます．</p>
 <ul>
-<li><code>import Mathlib</code> は Mathlib を読み込む指示です．自然数の型 <code>ℕ</code> は Mathlib の記法です．</li>
-<li><code>def IsEven (n : ℕ) : Prop := ∃ k : ℕ, n = 2 * k</code> は定義です．この行は，自然数 <code>n</code> に対して「<code>n = 2 * k</code> を満たす自然数 <code>k</code> が存在する」という命題を <code>IsEven n</code> と名づけています．</li>
+<li><code>def IsEven (n : Nat) : Prop := ∃ k : Nat, n = 2 * k</code> は定義です．この行は，自然数 <code>n</code> に対して「<code>n = 2 * k</code> を満たす自然数 <code>k</code> が存在する」という命題を <code>IsEven n</code> と名づけています．<code>Nat</code> は自然数の型です．</li>
 <li><code>theorem six_is_even : IsEven 6</code> は定理の主張です．<code>six_is_even</code> は定理の名前で，<code>IsEven 6</code> が主張の内容です．</li>
 <li><code>:= by</code> から後ろが証明です．</li>
-<li><code>have six_eq : 6 = 2 * 3 := by norm_num</code> は補助的な事実 <code>6 = 2 * 3</code> を示して，<code>six_eq</code> と名づけています．<code>norm_num</code> は数値の計算を実行する命令です．</li>
+<li><code>have six_eq : 6 = 2 * 3 := by rfl</code> は補助的な事実 <code>6 = 2 * 3</code> を示して，<code>six_eq</code> と名づけています．<code>rfl</code> は，両辺を計算すると同じ式になる等式を示す命令です．</li>
 <li><code>exact ⟨3, six_eq⟩</code> は，存在が主張されている <code>k</code> として <code>3</code> を与え，その <code>3</code> が条件を満たす根拠として <code>six_eq</code> を与えています．</li>
 </ul>
 <p><code>def</code> と <code>theorem</code> の直前に置いた日本語の説明文と，<code>--</code> から行末までの部分は，注釈です．
@@ -1669,12 +1667,12 @@ Lean では，証明が定理の主張に到達しているかどうかを，計
 この点は，後で AI が書いた証明を読むときに重要になります．</p>
 <p>ここで「検査」という言葉の意味を決めておきます．
 Lean は，すでに検査された定義と定理，およびあらかじめ認められた少数の<strong>公理</strong>（axiom）だけを使って，証明が定理の主張に到達しているかどうかを調べます．
-上のコードでは，<code>import Mathlib</code> で読み込んだ Mathlib の定義と定理が，すでに検査されたものにあたります．
+上のコードでは，自然数の型 <code>Nat</code> とその掛け算の定義が，すでに検査されたものにあたります．
 Lean には，証明の未完成の箇所を <code>sorry</code> という印で埋めておく機能もあります．
 <code>sorry</code> を残した証明は，警告つきで受理されます．
 本書で「検査を通った証明」と書くときには，<code>sorry</code> が残っておらず，認められた公理だけを使っている証明を指します．
 この 2 点を確かめる方法は，第 6 章と第 7 章で説明します．</p>
-<p><code>have</code>，<code>exact</code>，<code>norm_num</code> のような，証明を進めるための命令を<strong>タクティク</strong>（tactic）と呼びます．
+<p><code>have</code>，<code>exact</code>，<code>rfl</code> のような，証明を進めるための命令を<strong>タクティク</strong>（tactic）と呼びます．
 タクティクは第 3 章で詳しく扱います．</p>
 <h3 id="_1">対話的に証明する<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
 <p>Lean の証明は，計算機と対話しながら書きます．
@@ -1683,27 +1681,29 @@ Lean には，証明の未完成の箇所を <code>sorry</code> という印で�
 Infoview には，カーソルのある位置で「いま何が分かっていて，何を示せばよいか」が表示されます．</p>
 <p><img alt="ブラウザ上で Lean を実行している画面" src="../../assets/fig00-01-lean4web.png" /></p>
 <p><strong>図 0.1</strong>　対話的な証明の画面（右側が Infoview．Lean 4.36.0 での表示）</p>
-<p>図では，カーソルを 8 行目の <code>:= by</code> の直後に置いています．
+<p>図では，カーソルを 6 行目の <code>:= by</code> の直後に置いています．
 証明を始めたこの時点で，Infoview には次のように表示されます．</p>
 <div class="language-text highlight"><span class="filename">ゴール</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>⊢ IsEven 6
 </code></pre></div>
-<p>記号 <code>⊢</code> の右側がこれから示す命題です．
-この命題を<strong>ゴール</strong>（goal）と呼びます．
-<code>have six_eq : 6 = 2 * 3 := by norm_num</code> の行を過ぎると，表示は次のように変わります．</p>
+<p>記号 <code>⊢</code> の右側が，これから示す命題です．
+この命題を<strong>ターゲット</strong>（target）と呼びます．
+<code>have six_eq : 6 = 2 * 3 := by rfl</code> の行を過ぎると，表示は次のように変わります．</p>
 <div class="language-text highlight"><span class="filename">ゴール</span><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>six_eq : 6 = 2 * 3
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>⊢ IsEven 6
 </code></pre></div>
 <p><code>⊢</code> の上側に，<code>six_eq</code> という名前の事実が加わりました．
 <code>⊢</code> の上側に並ぶ事実の集まりを<strong>ローカルコンテキスト</strong>（local context）と呼びます．
-最後の <code>exact ⟨3, six_eq⟩</code> の行を過ぎると，示すべき命題がなくなり，証明が完了します．</p>
-<p>このように，Lean での証明は，ゴールとローカルコンテキストの変化を見ながら 1 行ずつ進めます．
+ローカルコンテキストとターゲットを合わせたものを<strong>ゴール</strong>（goal）と呼びます．
+Infoview が表示するのは，現在のゴールです．
+最後の <code>exact ⟨3, six_eq⟩</code> の行を過ぎると，ゴールがなくなり，証明が完了します．</p>
+<p>このように，Lean での証明は，ゴールの変化を見ながら 1 行ずつ進めます．
 紙の上の証明で「いま何を仮定していて，何を示したいのか」を頭の中で追う作業を，計算機が代わりに記録すると考えてください．</p>
 <h3 id="_2">形式化の利点<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <p>数学を形式化する利点は，次の 4 つにまとめられます．</p>
 <ol>
-<li>主張が厳密に定まります．形式化された定理では，仮定と結論がすべて明示されます．「十分滑らかな関数」や「適当な条件のもとで」のような表現は書けません．</li>
-<li>証明が機械的に検査されます．検査を通った証明では，すべての推論が規則に従っており，すべての場合が扱われています．「検査を通った」の意味は，先ほど決めたとおりです．</li>
-<li>成果が再利用できる形で蓄積されます．一度形式化された定理は，他の人がそのまま自分の証明に使えます．Mathlib はこの蓄積の実例です．</li>
+<li>主張が厳密に定まります．形式化された定理では，仮定と結論がすべて明示されます．「性質のよい関数」や「適当な条件のもとで」のような表現は書けません．</li>
+<li>証明が機械的に検査されます．検査を通った証明では，すべての推論が規則に従っており，すべての場合が扱われています．「検査を通った」の意味は，この節の「最初の例：6 は偶数である」で決めたとおりです．</li>
+<li>成果が，そのまま使える形で蓄積されます．形式化された定理は，記法や仮定を読み替えずに，他の人が自分の証明の中で使えます．使った先の証明も，同じ検査を受けます．Mathlib はこの蓄積の実例です．</li>
 <li>AI の出力を検証できます．AI が生成した証明が正しいかどうかを，人間が 1 行ずつ読まなくても，Lean が判定します．</li>
 </ol>
 <h3 id="ai">AI 数学の現在<a class="headerlink" href="#ai" title="Permanent link">&para;</a></h3>
@@ -1739,27 +1739,35 @@ Lean への関心が高まっている理由は，ここにあります．
 AI に証明を書かせるときの進め方と注意点は，第 7 章で扱います．</p>
 <h3 id="_3">証明を信頼するということ<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <p>Riemann 予想の証明として公開されたコードは，人間が読み通せる長さを超えています．
-それでも，公開の翌日には，Lean の開発組織である Lean FRO と Mathlib Initiative が，定理の主張と証明がどちらも正しいことを確認したとする共同声明を出しました（<a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">https://leanprover-community.github.io/blog/posts/riemann-hypothesis/</a>）．
+それでも，まえがきで触れたとおり，公開の翌日には，Lean の開発組織である Lean FRO と Mathlib Initiative が，定理の主張と証明がどちらも正しいことを確認したとする共同声明を出しました（<a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">https://leanprover-community.github.io/blog/posts/riemann-hypothesis/</a>）．
 声明が挙げた根拠は，次の 4 点です．</p>
 <ol>
 <li>定理の主張は，Mathlib に収録されている Riemann 予想の定義である．この定義は，Lean と数論の専門家が精査している．</li>
 <li>公開されたコードは，エラーなくビルドできる．多くの人がビルドを再現している．</li>
-<li>証明された定理は，Mathlib の主張と同一である．主張を照合する 2 つの独立な道具が，このことを確かめた．</li>
+<li>証明された定理は，Mathlib の主張と同一である．主張を照合する 2 つの独立な道具（Comparator と con-leche）が，このことを確かめた．</li>
 <li>証明は，Lean の中で証明を検査する部分と，それとは独立に実装された複数の検査プログラムの検査を通った．</li>
 </ol>
+<p>2 だけでは，証明された定理が意図した主張と同じであることは分かりません．
+3 と 4 がこの点を補います．
+その理由と，Comparator の使い方は，7.4 節で説明します．</p>
 <p>Lean の中で証明を検査する部分を，<strong>カーネル</strong>（kernel）と呼びます．
+カーネルもプログラムなので，誤りを含む可能性があります．
+別々に実装された検査プログラムが同じ証明を受理すれば，1 つのプログラムの誤りによって誤った証明が通る可能性は小さくなります（6.8 節）．
 4 点のうち，人間が数学として精査したのは，1 の主張と，そこに現れる定義です．
 この主張は，Mathlib の中に 2 行で書かれています．
 2 から 4 は，計算機が確かめました．
 計算機による確認は，同じ手順を実行すれば，誰でも再現できます．</p>
 <p>ここで鍵になる言葉が，<strong>信頼</strong>（trust）です．
 本書では，あるものが正しいことを前提として受け入れることを，そのものを「信頼する」と言います．
+日常の言葉では，「信頼できる」は褒め言葉です．
+本書で「信頼するもの」と書くときには，それが誤っていれば結論も誤りうる前提を指します．
+したがって，信頼するものは少ないほど望ましいことになります．
 紙の上の証明を受け取った人は，証明をすべて自分で読むか，書き手と査読者を信頼するかを選びます．
 Lean の証明を受け取った人には，別の選び方があります．
 証明にかかわるものを，次の 3 つに分けて考えます．</p>
 <ul>
 <li><strong>信頼しなくてよいもの．</strong> 証明の書き手，証明を書いた AI，証明の中身です．書かれた主張の証明になっていないものは，カーネルが拒否します．</li>
-<li><strong>信頼するもの．</strong> カーネルと，証明が前提とする少数の公理です．カーネルは小さなプログラムで，独立に実装された検査プログラムが複数あります．ふだんの作業では，読み込んだライブラリが検査済みであることも前提にします．</li>
+<li><strong>信頼するもの．</strong> カーネルと，証明が前提とする少数の公理です．カーネルは，推論規則にあたる検査だけを行う小さなプログラムです．タクティクや自動化を追加しても，カーネルは大きくなりません．小さいので，人間が読んで確かめることも，独立に実装し直すこともできます（6.4 節）．ふだんの作業では，読み込んだライブラリが検査済みであることも前提にします．この前提は，必要なときに確かめ直せます．依存する公理は <code>#print axioms</code> と Comparator で調べられ，保存された証明は <code>leanchecker</code> で検査し直せます（6.5 節，6.8 節，7.4 節）．</li>
 <li><strong>人間が読むもの．</strong> 定理の主張と，そこに現れる定義です．証明に比べて，ずっと短く書かれています．</li>
 </ul>
 <p>形式証明は，信頼するものを少数に絞り，その 1 つ 1 つに確かめる手段を用意します．
@@ -1768,9 +1776,9 @@ Lean の証明を受け取った人には，別の選び方があります．
 カーネルの働きは 0.2 節で，信頼するものの内訳は第 6 章で，確かめる手順は第 7 章で説明します．
 Riemann 予想の証明がどのように確かめられたかは，7.6 節で読みます．</p>
 <p>検査を通ったことと，証明が理解されたこととは，別のことです．
-上の声明も，証明に含まれる新しい考え方を説明する作業を，これからの数学者の活動に期待すると結んでいます．</p>
+Lean FRO と Mathlib Initiative の共同声明も，証明に含まれる新しい考え方を説明する作業を，これからの数学者の活動に期待すると結んでいます．</p>
 <h3 id="_4">検査が保証する範囲<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
-<p>信頼には範囲があります．
+<p>まえがきで述べたように，信頼には範囲があります．
 Lean が保証するのは，「書かれた定理の主張が，書かれた定義のもとで証明されたこと」だけです．
 書かれた主張が自分の意図した主張であるかどうかは，Lean には判定できません．
 そのため，AI が証明を書き，Lean が検査するようになっても，人間は Lean を読める必要があります．
@@ -1783,15 +1791,18 @@ Lean が保証するのは，「書かれた定理の主張が，書かれた定
 これは人間が読んで確かめます．
 図 0.2 で人間が主張と定義を読んでいたのは，このためです．</p>
 <p>左側の食い違いの例を 1 つ挙げます．
-次の主張は Mathlib のもとで証明できます．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+次の主張は Mathlib のもとで証明できます．
+コードブロックの右上の「Mathlib」という印は，このコードが Mathlib を読み込んだ状態で動くことを表します．</p>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="n">simp</span>
 </code></pre></div>
 <p>これは Mathlib の定義どおりの結果です．
 Mathlib では，実数の割り算を「すべての実数の組に対して値が決まる演算」として定義しています．
 0 で割った値は便宜上 0 と決められています．
-このため，Mathlib の定理の多くは，「分母が 0 でない」という仮定を明示的に持っています．
-この仮定を書き忘れた定理は，見かけは同じでも，意図とは別の主張になることがあります．</p>
+このため，割り算を含む Lean の主張は，分母が 0 の場合についても何かを述べています．
+紙の上では「分母は 0 でない」と暗黙に読む主張も，Lean では，その仮定が書かれていなければ，分母が 0 の場合を含む主張になります．
+意図どおりの主張かどうかは，<code>x ≠ 0</code> のような仮定が書かれているかを読んで確かめます．
+仮定を書き忘れた主張を見分ける例は，8.10 節で扱います．</p>
 <p>定理の主張と定義を読み，その内容が意図どおりの数学であると判断することは，最後まで人間の仕事です．
 本書の目標の 1 つは，読者がこの判断を自分で下せるようになることです．
 割り算のような「便宜上の値」については，第 4 章で改めて扱います．</p>
@@ -1821,7 +1832,7 @@ Mathlib では，実数の割り算を「すべての実数の組に対して値
 同じ証明を，機械的に確かめられる細かさまで書き下すだけです．</p>
 <h3 id="_6">形式証明は紙とペンでできる<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <p>形式証明と聞くと，計算機を必要とする作業を想像するかもしれません．
-実際には，形式証明の考え方は計算機より古く，紙とペンだけで実行できます．</p>
+実際には，形式証明の考え方は，ノイマン型の計算機が発明される前からあり，紙とペンだけで実行できます．</p>
 <p>形式証明は，推論を信頼できるものにするための方法です．
 使ってよい推論を，あらかじめ規則として書き出しておきます．
 証明がその規則だけでできていれば，読者は書き手の判断を信頼しなくて済みます．
@@ -1830,13 +1841,19 @@ Frege は 1879 年の著書『概念記法』で，数学の推論を記号の�
 Whitehead と Russell は，1910 年から 1913 年にかけて刊行した『Principia Mathematica』で，数学の基礎的な部分を，そのような規則だけで証明してみせました．
 本書が使う推論規則の体系は，1930 年代に Gentzen が導入したものです．
 この体系は自然演繹と呼ばれます．
-どれも，計算機が使われるようになる前の仕事です．</p>
+どれも，ノイマン型の計算機が発明される前の仕事です．</p>
 <p>形式証明の舞台を<strong>形式体系</strong>（formal system）と呼びます．
-形式体系は次の 2 つを定めたものです．</p>
+形式体系は，次の 3 つを定めたものです．</p>
 <ul>
-<li>式の作り方：どのような記号の並びを命題とみなすかの規則です．たとえば，<span class="arithmatex">\(P\)</span> と <span class="arithmatex">\(Q\)</span> が命題ならば <span class="arithmatex">\(P \land Q\)</span> も <span class="arithmatex">\(P \to Q\)</span> も命題です．</li>
-<li>推論規則：すでに得られた主張から，新しい主張を得るための規則です．</li>
+<li><strong>言語</strong>：どのような記号の並びを式とみなすかの規則です．論理の形式体系では，命題を表す式がこれにあたります．たとえば，<span class="arithmatex">\(P\)</span> と <span class="arithmatex">\(Q\)</span> が命題ならば，<span class="arithmatex">\(P \land Q\)</span>（<span class="arithmatex">\(P\)</span> かつ <span class="arithmatex">\(Q\)</span>）も <span class="arithmatex">\(P \to Q\)</span>（<span class="arithmatex">\(P\)</span> ならば <span class="arithmatex">\(Q\)</span>）も命題です．</li>
+<li><strong>公理</strong>：証明なしに認める命題です．公理を置かない形式体系もあります．</li>
+<li><strong>推論規則</strong>：すでに得られた主張から，新しい主張を得るための規則です．</li>
 </ul>
+<p>どれも，「この記号の並びは式か」「この 1 段は規則に合っているか」を，機械的に判定できるように定めます．
+形式体系の規則だけを使って主張を導いた記録が形式証明で，形式証明をもつ命題を，その形式体系の<strong>定理</strong>と呼びます．</p>
+<p>形式体系は，論理に限った言葉ではありません．
+後で見るラムダ計算も，式の作り方と，式を書き換える規則を定めた形式体系です．
+この節では，命題を導くための形式体系を扱います．</p>
 <p>推論規則は，横線の上に前提を，下に結論を書いて表します．
 たとえば，次の規則は「<span class="arithmatex">\(P \land Q\)</span> が示されていれば，<span class="arithmatex">\(P\)</span> を結論してよい」と読みます．</p>
 <div class="arithmatex">\[
@@ -1844,11 +1861,11 @@ Whitehead と Russell は，1910 年から 1913 年にかけて刊行した『Pr
 \]</div>
 <p>ここで <span class="arithmatex">\(\Gamma \vdash P\)</span> は，「仮定の集まり <span class="arithmatex">\(\Gamma\)</span> のもとで <span class="arithmatex">\(P\)</span> が示される」という主張です．
 右側の <span class="arithmatex">\((\land E_1)\)</span> は規則の名前です．</p>
-<p>形式体系の言葉で言えば，形式証明とは，推論規則だけを使って結論に到達する，有限の図のことです．
+<p>形式証明は，推論規則の適用を積み重ねて結論に到達する，有限の図として書けます．
 例として，命題 <span class="arithmatex">\(P \land Q \to Q \land P\)</span> の形式証明を書きます．
 使う規則は次の 5 つです．</p>
 <div class="arithmatex">\[
-\frac{}{\Gamma, P \vdash P}\;(\text{仮定})
+\frac{}{\Gamma, P \vdash P}\;(\mathrm{Hyp})
 \qquad
 \frac{\Gamma \vdash P \land Q}{\Gamma \vdash P}\;(\land E_1)
 \qquad
@@ -1859,7 +1876,10 @@ Whitehead と Russell は，1910 年から 1913 年にかけて刊行した『Pr
 \qquad
 \frac{\Gamma, P \vdash Q}{\Gamma \vdash P \to Q}\;(\to I)
 \]</div>
-<p>これらの規則を組み合わせると，次の図が得られます．</p>
+<p>1 つ目の規則は，「仮定に含まれる命題は，そのまま結論してよい」という規則です．
+この規則を仮定規則と呼び，<span class="arithmatex">\((\mathrm{Hyp})\)</span> と書きます．
+Hyp は仮定（hypothesis）の略です．
+これらの規則を組み合わせると，次の図が得られます．</p>
 <div class="arithmatex">\[\begin{prooftree}
 \AxiomC{}
 \RightLabel{$(\mathrm{Hyp})$}
@@ -1877,15 +1897,16 @@ Whitehead と Russell は，1910 年から 1913 年にかけて刊行した『Pr
 \UnaryInfC{$\vdash P \land Q \to Q \land P$}
 \end{prooftree}\]</div>
 <p>この図を<strong>証明図</strong>と呼びます．
-証明図の中では，規則 <span class="arithmatex">\((\text{仮定})\)</span> を <span class="arithmatex">\((\mathrm{Hyp})\)</span> と書いています．
-Hyp は仮定（hypothesis）の略です．
 証明図は上から下へ読みます．
 まず <span class="arithmatex">\(P \land Q\)</span> を仮定します．
 この仮定から <span class="arithmatex">\(Q\)</span> と <span class="arithmatex">\(P\)</span> をそれぞれ取り出します．
 取り出した <span class="arithmatex">\(Q\)</span> と <span class="arithmatex">\(P\)</span> を組にして <span class="arithmatex">\(Q \land P\)</span> を得ます．
 最後に，「<span class="arithmatex">\(P \land Q\)</span> を仮定すれば <span class="arithmatex">\(Q \land P\)</span> が示せる」ことから，仮定のない主張 <span class="arithmatex">\(P \land Q \to Q \land P\)</span> を得ます．</p>
 <p>数学の定理の証明も，同じ書き方で書けます．
-図 0.5 は，この節の最初に見た「偶数と偶数の和は偶数である」の証明図です．</p>
+ここまでの例は命題論理でした．
+数学の定理には「すべての」「ある」と等号が現れるので，使う規則が増えます．
+図 0.5 は，この節の最初に見た「偶数と偶数の和は偶数である」の証明図です．
+この図では，規則の細部ではなく，証明図の大きさを見てください．</p>
 <p><img alt="「偶数と偶数の和は偶数である」の証明図" src="../../assets/fig00-05-proof-tree.svg" /></p>
 <p><strong>図 0.5</strong>　「偶数と偶数の和は偶数である」の証明図</p>
 <p>図の <span class="arithmatex">\(\mathrm{Even}(n)\)</span> は，<span class="arithmatex">\(\exists k,\ n = 2k\)</span> の略記です．
@@ -1893,27 +1914,27 @@ Hyp は仮定（hypothesis）の略です．
 横線 1 本が，推論規則 1 回の適用を表します．
 「×3」のように回数を添えた横線は，同じ規則を続けて適用した段を，1 本にまとめたものです．
 図を紙面の幅に収めるために，（＊）の部分を右下の枠に分けて描きました．
-この図で新しく使った規則は，量化子 <span class="arithmatex">\(\forall\)</span>，<span class="arithmatex">\(\exists\)</span> と等号 <span class="arithmatex">\(=\)</span> の規則です．
-これらの規則は第 1 章で説明します．
+量化子 <span class="arithmatex">\(\forall\)</span>，<span class="arithmatex">\(\exists\)</span> と等号 <span class="arithmatex">\(=\)</span> の規則は，第 1 章で説明します．
 分配法則は，自然数についての既知の事実として，証明なしに使っています．
 仮定規則 <span class="arithmatex">\((\mathrm{Hyp})\)</span> と分配法則の段を除いて数えると，規則の適用は 16 回あります．
 図 0.4 の下段の矢印は，この 16 回を表していました．
 ラベルの色は，図 0.4 の上段のどの言葉にあたるかを示します．</p>
-<p>ここで注目してほしいのは，証明図が正しいかどうかの確認に，数学的なひらめきが要らないことです．
-確認する人は，図の各段が，決められた規則のどれかの形に一致しているかを，順に照合するだけです．
-この照合は機械的な作業です．
-したがって，照合は計算機に任せられます．</p>
+<p>ここで注目してほしいのは，証明図には，曖昧な記述も，省略された推論もないことです．
+そのため，証明図が正しいかどうかは，各段が決められた規則のどれかの形に一致しているかを，順に照合するだけで確認できます．
+証明を見つけるには工夫が要りますが，確認に数学的な判断は要りません．
+この照合は機械的な作業なので，計算機に任せられます．</p>
 <p>Lean が行っていることの中心は，この照合です．
 Lean で証明を書くとは，証明図を計算機が読める形で書くことです．
 計算機は証明図の検査を引き受けます．
 さらに計算機は Infoview の表示やタクティクを通じて，証明図を書く作業も助けます．
 しかし，形式証明という考え方そのものは，計算機がなくても成り立っています．</p>
-<p>計算機が必要になる理由は，原理ではなく量にあります．
+<p>計算機に任せられる理由は，照合が機械的な作業だからでした．
+計算機に任せる必要がある理由は，量にあります．
 1 行で書けた証明が，図 0.5 の大きさになりました．
-『Principia Mathematica』では，<span class="arithmatex">\(1 + 1 = 2\)</span> にあたる命題にたどり着くまでに，数百ページを要しています．
+0.1 節で見た Riemann 予想の証明は，約 1,750 万行でした．
 長い証明図を人間が誤りなく書き，照合しつづけることは，現実的ではありません．</p>
-<p>証明図の <span class="arithmatex">\(\Gamma\)</span> は 0.1 節で見たローカルコンテキストに対応します．
-証明図の <span class="arithmatex">\(\vdash\)</span> の右側は，ゴールに対応します．
+<p>証明図の <span class="arithmatex">\(\Gamma \vdash P\)</span> は，Lean のゴールに対応します．
+<span class="arithmatex">\(\Gamma\)</span> が 0.1 節で見たローカルコンテキストに，<span class="arithmatex">\(P\)</span> がターゲットにあたります．
 Infoview の表示は，証明図の 1 つの段をそのまま画面に出したものです．</p>
 <h3 id="_7">証明できることと真であること<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <p>命題論理を学んだ読者は，命題の正しさを<strong>真理値表</strong>で確かめる方法を知っているでしょう．
@@ -1940,40 +1961,44 @@ Infoview の表示は，証明図の 1 つの段をそのまま画面に出し�
 <p>2 つの見方は記号でも区別します．
 命題 <span class="arithmatex">\(P\)</span> が形式証明できることを <span class="arithmatex">\(\vdash P\)</span> と書きます．
 命題 <span class="arithmatex">\(P\)</span> が真偽のどの割り当てでも真になることを <span class="arithmatex">\(\models P\)</span> と書きます．</p>
-<p>2 つの見方は次の 2 つの定理で結ばれています．
-<strong>健全性定理</strong>は「形式証明できる命題は，常に真である」ことを述べます．
+<p>2 つの見方は次の 2 つの性質で結ばれています．
+<strong>健全性</strong>（soundness）とは，「形式証明できる命題は，常に真である」という性質です．
 記号で書けば，<span class="arithmatex">\(\vdash P\)</span> ならば <span class="arithmatex">\(\models P\)</span> です．
-<strong>完全性定理</strong>はその逆に「常に真である命題は，形式証明できる」ことを述べます．
+<strong>完全性</strong>（completeness）とは，その逆の「常に真である命題は，形式証明できる」という性質です．
 記号で書けば，<span class="arithmatex">\(\models P\)</span> ならば <span class="arithmatex">\(\vdash P\)</span> です．
 通常の数学で使う命題論理（後で述べる古典論理）では，健全性と完全性の両方が成り立ちます．
 そのため，この範囲では，真理値表で確かめても形式証明を書いても，同じ命題が「正しい」と判定されます．
-述語論理でも，量化子を個々の対象だけに使う範囲では，「常に真である」を「どのモデルでも真である」と読み替えれば，健全性と完全性が成り立ちます．</p>
-<p>構文論の側だけで述べられる性質が，もう 1 つあります．
+述語論理でも，変数が数や点のような対象だけを動く範囲では，「常に真である」を「どのモデルでも真である」と読み替えれば，健全性と完全性が成り立ちます．</p>
+<p>健全性と完全性は，構文論と意味論を結ぶ性質でした．
+これに対して，構文論の側だけで述べられる性質に，無矛盾性があります．
 記号 <span class="arithmatex">\(\bot\)</span> は矛盾を表す命題です．
 <span class="arithmatex">\(\bot\)</span> の形式証明が存在しないことを，<strong>無矛盾性</strong>（consistency）と呼びます．
 <span class="arithmatex">\(\bot\)</span> が証明できると，そこからどんな命題でも証明できてしまいます．
-無矛盾性は，形式証明が意味をもつための最低限の条件です．
+無矛盾性は，形式体系が意味をもつための最低限の条件です．
 健全性が成り立てば，無矛盾性も成り立ちます．
 <span class="arithmatex">\(\bot\)</span> はどの割り当てでも偽なので，健全であれば <span class="arithmatex">\(\bot\)</span> は証明できないからです．</p>
 <p>この区別は，Lean の証明を信頼する根拠に直接かかわります．
-Lean が検査するのは，構文論の側だけです．
-Lean は，証明図が規則に従っているかどうかを確かめます．
-命題の真偽を調べることはありません．
+Lean のカーネルが検査するのは，構文論の側だけです．
+カーネルは，証明が規則に従っているかどうかを確かめます．
+検査の中で，命題に真偽を割り当てることはありません．
+Lean はプログラミング言語でもあるので，具体的な値を計算して反例を探すことはできます．
+これは証明を探すための手がかりで，検査とは別の作業です．
 検査を通った命題を「正しい」と読んでよい根拠は，Lean の規則の健全性にあります．
-<span class="arithmatex">\(\bot\)</span> にあたる Lean の命題 <code>False</code> が証明されない根拠は，無矛盾性にあります．
+<span class="arithmatex">\(\bot\)</span> にあたる Lean の命題 <code>False</code> が証明されないことは，Lean の論理が無矛盾であることと同じです．
+無矛盾性は，Lean の中で証明されているものではなく，集合論の仮定のもとで示されています．
 Lean の論理についてこれらの性質がどこまで分かっているかは，6.5 節で説明します．</p>
 <div class="admonition note">
 <p class="admonition-title">完全性定理と不完全性定理</p>
 <p>Gödel の不完全性定理の「不完全」は，ここで述べた完全性とは別の概念です．
-完全性定理は，論理の推論規則が足りていることを述べます．
-不完全性定理は，特定の公理系についての定理です．
-公理を機械的に列挙でき，自然数の算術を含み，無矛盾である公理系には，証明も反証もできない命題が残ります．</p>
+完全性定理の「完全」は，「常に真である命題は証明できる」という，意味論と構文論を結ぶ性質です．
+不完全性定理の「完全」は，「どの命題 <span class="arithmatex">\(P\)</span> についても，<span class="arithmatex">\(P\)</span> か <span class="arithmatex">\(\lnot P\)</span> のどちらかが証明できる」という，構文論の側だけで述べられる性質です．
+不完全性定理は，公理を機械的に列挙でき，自然数の算術を含み，無矛盾である公理系が，後者の意味で完全にならないことを述べます．</p>
 </div>
 <p>2 つの見方を区別する理由は，Lean が行うのが形式証明のほうだからです．
 具体的には，次の 3 点に注意してください．</p>
 <ol>
-<li>Lean の命題は真偽値ではありません．Lean には真偽値の型 <code>Bool</code> がありますが，命題の型 <code>Prop</code> は <code>Bool</code> とは別のものです．Lean で命題を証明するとは，命題の真偽を計算することではなく，その命題の証明を組み立てることです．</li>
-<li>真理値表で自明な命題が，証明規則からは導けないことがあります．たとえば <span class="arithmatex">\(P \lor \lnot P\)</span> は，真理値表ではどの行でも真です．しかし，第 1 章で最初に扱う基本的な推論規則だけでは，<span class="arithmatex">\(P \lor \lnot P\)</span> は証明できません．この命題は<strong>排中律</strong>と呼ばれ，古典論理に特有の原理として別に追加されます．排中律を加えると，真理値表でどの行でも真になる命題が，すべて証明できるようになります．これが命題論理の完全性です．</li>
+<li>Lean の命題は真偽値ではありません．Lean には真偽値の型 <code>Bool</code> がありますが，命題の型 <code>Prop</code> は <code>Bool</code> とは別のものです．Lean で命題を証明するとは，命題に真偽値を割り当てることではなく，その命題の証明を組み立てることです．証明の中で計算を使うことはあります（<code>rfl</code>，<code>decide</code>）．その計算も，証明の検査の一部として行われます．</li>
+<li>真理値表で自明な命題が，証明規則からは導けないことがあります．たとえば <span class="arithmatex">\(P \lor \lnot P\)</span> は，真理値表ではどの行でも真です．しかし，第 1 章で最初に扱う基本的な推論規則だけでは，<span class="arithmatex">\(P \lor \lnot P\)</span> は証明できません．この命題は<strong>排中律</strong>と呼ばれ，基本的な規則とは別の原理として追加されます．排中律を加えると，真理値表でどの行でも真になる命題が，すべて証明できるようになります．これが命題論理の完全性です．</li>
 <li>述語論理の命題の真偽は，有限の表では判定できません．「任意の実数 <span class="arithmatex">\(x\)</span> について <span class="arithmatex">\(x^2 \ge 0\)</span>」という命題の真偽を，すべての実数について表にすることはできません．一方，この命題の形式証明は有限の長さで書けます．数学の証明が有限の文章で無限個の場合を扱えるのは，証明が構文的な対象だからです．</li>
 </ol>
 <h3 id="lean_1">数学の文章と Lean のプログラム<a class="headerlink" href="#lean_1" title="Permanent link">&para;</a></h3>
@@ -1983,27 +2008,34 @@ Lean では，この 3 種類のそれぞれが，プログラムの要素に対
 命題は型に，証明はその型をもつ式に対応します．
 証明が正しいことは，式の型が合っていることに対応します．</p>
 <p>Lean では，すべての式に<strong>型</strong>（type）があります．
-たとえば <code>3</code> という式の型は自然数の型 <code>ℕ</code> です．
-この関係を <code>3 : ℕ</code> と書きます．
-Lean の特徴は命題も型の一種として扱うことです．
+たとえば <code>3</code> という式の型は，自然数の型 <code>Nat</code> です．
+この関係を <code>3 : Nat</code> と書きます．
+Mathlib を読み込むと，<code>Nat</code> を <code>ℕ</code> と書けます．
+本書の図と，Mathlib を使うコードでは，<code>ℕ</code> と書きます．
+Lean では，命題も型の一種として扱います．
 命題 <code>IsEven 6</code> は型であり，<code>IsEven 6</code> の証明とは，型 <code>IsEven 6</code> をもつ式のことです．
 型の一種である命題はそれ自身も <code>Prop</code> という型をもちます．</p>
 <p>図 0.7 に，この見方を集合の絵として描きます．
 型を集合に，式をその要素に見立てています．
 型を集合として解釈する方法は，6.5 節で改めて扱います．</p>
-<p><img alt="Prop に属する命題と，Type に属するデータの型" src="../../assets/fig00-07-prop-as-type.svg" /></p>
+<p><img alt="Type の枠の中に，データの型 ℕ，Bool と並んで Prop があり，Prop の中に命題が並ぶ" src="../../assets/fig00-07-prop-as-type.svg" /></p>
 <p><strong>図 0.7</strong>　命題は型，証明はその要素（型を集合に見立てた絵）</p>
 <p><code>Prop</code> に属する命題は，それぞれが型です．
 証明がある命題は，その証明を要素にもちます．
 証明がない命題は，要素のない型です．
 未解決の命題は，要素があるかどうかを私たちがまだ知らない型です．
-同じ命題の証明は何通りにも書けますが，Lean は同じ命題の証明どうしを区別しません．
-そこで，図では要素を 1 つだけ描いています．
-この点は 6.4 節で説明します．</p>
+1 つの命題に，何通りもの証明があることがあります．
+Lean は，同じ命題の証明どうしを区別しません．
+この規則は証明の無関係性（proof irrelevance）と呼ばれ，命題を型とみなす見方とは別に，Lean が採用しているものです（6.4 節）．
+そこで，図では要素を 1 つだけ描いています．</p>
 <p>この見方に立てば，証明を書くとは，命題という型の要素を 1 つ作ってみせることです．
 Lean は，差し出された式が本当にその型の要素であるかどうかを検査します．</p>
 <p>図の右側には，自然数の型 <code>ℕ</code> や真偽値の型 <code>Bool</code> のような，データの型を描いています．
 これらの型は <code>Type</code> という型をもちます．
+<code>Prop</code> 自身も 1 つの型で，<code>Type</code> という型をもちます（2.3 節）．
+そこで図では，<code>Type</code> の枠の中に，<code>ℕ</code>，<code>Bool</code> と並べて <code>Prop</code> を描いています．
+<code>IsEven 6</code> は <code>Prop</code> に属しますが，<code>Type</code> には属しません．
+「属する」という関係は，1 段ずつ読みます．
 <code>true</code> と <code>false</code> は <code>Bool</code> の要素であり，命題ではありません．</p>
 <p>この見方に立つと，0.1 節の定理は次のようにも書けます．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">six_is_even&#39;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">IsEven</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="o">:=</span>
@@ -2011,13 +2043,13 @@ Lean は，差し出された式が本当にその型の要素であるかどう
 </code></pre></div>
 <p>今度の証明には <code>by</code> もタクティクもありません．
 右辺の <code>⟨3, rfl⟩</code> は「自然数 <code>3</code>」と「<code>6 = 2 * 3</code> の証明 <code>rfl</code>」を組にした式です．
-<code>rfl</code> は「両辺を計算すると同じになる」ことによる等式の証明です．
+<code>rfl</code> は，「両辺の定義を展開して計算すると同じ式になる」ことによる等式の証明です．
 Lean は，この式が型 <code>IsEven 6</code> をもつことを検査します．
 検査に通れば，<code>IsEven 6</code> は証明されたことになります．</p>
-<p>命題の証明になっている式を<strong>証明項</strong>（proof term）と呼びます．
+<p>命題 <code>P</code> を型としてもつ式 <code>h : P</code> を，<code>P</code> の<strong>証明項</strong>（proof term）と呼びます．
 0.1 節で使ったタクティクは，証明項を人間に代わって組み立てるための命令です．
 タクティクで書いた証明も，最終的には証明項に変換されてから検査されます．</p>
-<p>もう 1 つ，先ほど証明図を書いた <span class="arithmatex">\(P \land Q \to Q \land P\)</span> を Lean で書きます．</p>
+<p>もう 1 つ，「形式証明は紙とペンでできる」で証明図を書いた <span class="arithmatex">\(P \land Q \to Q \land P\)</span> を Lean で書きます．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="k">fun</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="o">⟨</span><span class="n">h</span><span class="bp">.</span><span class="mi">2</span><span class="o">,</span><span class="w"> </span><span class="n">h</span><span class="bp">.</span><span class="mi">1</span><span class="o">⟩</span>
 </code></pre></div>
@@ -2034,8 +2066,10 @@ Lean は，この式が型 <code>IsEven 6</code> をもつことを検査しま�
 <p>命題を型とみなし，証明を式とみなす対応は，Lean だけのものではありません．
 この対応は発見者の名前から <strong>Curry–Howard 対応</strong>（Curry–Howard correspondence）と呼ばれます．
 Curry–Howard 対応は，論理の体系と計算の体系を結びます．
-論理の側にあるのは，証明図で表される証明です．
-計算の側にあるのは，<strong>ラムダ計算</strong>（lambda calculus）と呼ばれる計算の理論です．</p>
+論理の側にあるのは，この節の前半で見た推論規則と証明図です．
+計算の側にあるのは，<strong>ラムダ計算</strong>（lambda calculus）と呼ばれる計算の理論です．
+この対応は，基本的な推論規則の範囲で成り立ちます．
+この範囲の論理の名前は，この節の「論理の用語を整理する」で紹介します．</p>
 <p>ラムダ計算は，関数を作ることと，関数を引数に適用することだけで計算を表す体系です．
 式は，変数から出発して，次の 2 つの操作で組み立てます．</p>
 <ul>
@@ -2085,16 +2119,16 @@ Lean ではこの関数を <code>fun x =&gt; x</code> と書きます．</p>
 <tr>
 <td><span class="arithmatex">\(\bot\)</span>（矛盾）</td>
 <td>要素のない型</td>
-<td>なし</td>
+<td>なし（要素のない型なので，証明にあたる式は作れない）</td>
 </tr>
 <tr>
 <td><span class="arithmatex">\(\forall x,\ P(x)\)</span></td>
-<td>依存関数の型</td>
+<td>関数の型（返す値の型が <span class="arithmatex">\(x\)</span> に依存する）</td>
 <td>各 <span class="arithmatex">\(x\)</span> に対して <span class="arithmatex">\(P(x)\)</span> の証明を返す関数</td>
 </tr>
 <tr>
 <td><span class="arithmatex">\(\exists x,\ P(x)\)</span></td>
-<td>依存する組の型</td>
+<td>組の型（2 つ目の成分の型が <span class="arithmatex">\(x\)</span> に依存する）</td>
 <td>具体的な <span class="arithmatex">\(x\)</span> と <span class="arithmatex">\(P(x)\)</span> の証明の組</td>
 </tr>
 </tbody>
@@ -2129,7 +2163,8 @@ Lean はこの型検査の仕組みを使って証明を検査します．
 この 2 つはどのような式を書けるかを定める「言語」の区別です．
 <strong>命題論理</strong>では，命題を <span class="arithmatex">\(\land\)</span>，<span class="arithmatex">\(\lor\)</span>，<span class="arithmatex">\(\to\)</span>，<span class="arithmatex">\(\lnot\)</span> で組み合わせます．
 <strong>述語論理</strong>では，これに加えて，変数と述語，および量化子 <span class="arithmatex">\(\forall\)</span> と <span class="arithmatex">\(\exists\)</span> を使います．
-量化子を個々の対象だけに使う述語論理を，一階述語論理と呼びます．
+変数が，数や点のような対象だけを動く述語論理を，一階述語論理と呼びます．
+一階述語論理では，「すべての述語 <span class="arithmatex">\(P\)</span> について」のように，述語や関数を動く変数は使えません．
 Lean では，述語や関数にも量化子を使えます．
 このような論理を，高階論理と呼びます．</p>
 <p><strong>自然演繹とシーケント計算．</strong>
@@ -2138,18 +2173,21 @@ Lean では，述語や関数にも量化子を使えます．
 ほかに，公理を多く置いて推論規則を少数に絞る，Hilbert 流の体系もあります．
 本書では，証明の説明に<strong>自然演繹</strong>（natural deduction）を使います．
 自然演繹の規則は，論理記号ごとに，その記号を含む命題を示すための<strong>導入規則</strong>と，その記号を含む命題を使うための<strong>除去規則</strong>からなります．
-先ほどの <span class="arithmatex">\((\land I)\)</span> は連言の導入規則，<span class="arithmatex">\((\land E_1)\)</span> は連言の除去規則です．
+証明図で使った <span class="arithmatex">\((\land I)\)</span> は連言の導入規則，<span class="arithmatex">\((\land E_1)\)</span> は連言の除去規則です．
 規則の全体は第 1 章で扱います．</p>
 <p><strong>直観主義論理と古典論理．</strong>
 自然演繹の基本的な規則だけからなる論理を<strong>直観主義論理</strong>（intuitionistic logic）と呼びます．
-直観主義論理に排中律や背理法を加えた論理が<strong>古典論理</strong>（classical logic）です．
+直観主義論理に排中律を加えた論理が<strong>古典論理</strong>（classical logic）です．
+背理法と二重否定の除去は，排中律と同値です（1.10 節）．
 通常の数学は古典論理を使います．
 論理学では，認める原理の違いに応じて，このほかにも多くの論理が研究されています．
-Lean では，古典論理に特有の原理は公理から導かれ，基本的な規則とは区別されています．
+Lean では，排中律などの原理は公理から導かれ，基本的な規則とは区別されています．
 本書でも，第 1 章でこの 2 つを分けて説明します．</p>
 <p><strong>自動定理証明と対話型定理証明．</strong>
-<strong>自動定理証明</strong>では，計算機が証明や反例を自力で探索します．
-<strong>対話型定理証明</strong>では，人間が証明の方針を与え，計算機がその検査と補助を行います．
+<strong>自動定理証明</strong>では，利用者が主張を与え，計算機が証明や反例を自力で探索します．
+SAT ソルバーや SMT ソルバーが，その例です．
+利用者は，探索の途中には関わりません．
+<strong>対話型定理証明</strong>では，利用者が証明を 1 段ずつ書き，計算機が各段を検査して，残りの示すべきことを表示します．
 Lean は対話型の証明支援系です．
 2 つの間には，さまざまな中間の形があります．
 Lean にも自動化されたタクティクはありますが，自動化の結果も最終的には証明項として検査されます．</p>
@@ -2179,7 +2217,7 @@ Lean の型理論の詳細は第 6 章で扱います．</p>
 しかし，エラボレータが誤った証明項を作ったとしても，その証明項はカーネルの検査で拒否されます．
 カーネルは小さく，推論規則に相当する検査だけを行います．
 Lean のプログラムのうち，証明を信頼するために信頼しなければならない部分は，カーネルだけです．
-図 0.10 では，信頼しなくてよい部分を橙色の破線で，信頼しなければならない部分を青色の太線で囲みました．
+図 0.10 では，信頼しなくてよい部分（誤りがあっても，誤った証明の受理にはつながらない部分）を橙色の破線で，信頼しなければならない部分（誤りがあると，誤った証明が受理されうる部分）を青色の太線で囲みました．
 この描き分けは，第 6 章の図でも使います．</p>
 <p>カーネルの検査が何を前提にしているかは，第 6 章で説明します．
 前提には，公理，読み込んだライブラリ，カーネルの実装が含まれます．</p>

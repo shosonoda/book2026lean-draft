@@ -1,0 +1,45 @@
+/* コードブロックの前提の印（script/add_code_context.py が原稿に書き込む）．
+   .needs-mathlib：ファイルの先頭に `import Mathlib` が要る．右上に小さな印を出す．
+   .requires     ：`open …` が要る．題の位置に「前提　open …」と出す． */
+
+.md-typeset .needs-mathlib {
+  position: relative;
+}
+
+.md-typeset .needs-mathlib::after {
+  content: "Mathlib";
+  position: absolute;
+  top: 0.45em;
+  right: 2.9em; /* コピーのボタンの左 */
+  padding: 0 0.45em;
+  border: 1px solid #7fa8e6;
+  border-radius: 3px;
+  background: #f3f8ff;
+  color: #1f5fbf;
+  font-family: var(--md-code-font-family, monospace);
+  font-size: 0.62rem;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+/* 前提を示す題は，引用元のファイル名を示す題と描き分ける． */
+.md-typeset .requires > .filename {
+  border-bottom: 1px solid #c9dcf7;
+  background: #f3f8ff;
+  color: #1f5fbf;
+  font-family: var(--md-code-font-family, monospace);
+  font-size: 0.72em;
+  font-weight: 400;
+}
+
+.md-typeset .requires > .filename::before {
+  content: "前提　";
+  color: #4a4f57;
+  font-family: var(--md-text-font-family, sans-serif);
+}
+
+@media print {
+  .md-typeset .needs-mathlib::after {
+    right: 0.6em;
+  }
+}

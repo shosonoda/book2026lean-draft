@@ -52,6 +52,8 @@
     
       <link rel="stylesheet" href="../../stylesheets/print.css">
     
+      <link rel="stylesheet" href="../../stylesheets/code-context.css">
+    
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -1657,17 +1659,12 @@ Lean の証明を受け取る人が何を信頼することになるかも，そ
 カーネルは小さく単純なプログラムです．
 利用者の書きやすさはエラボレータが支え，証明の正しさはカーネルが保証します．</p>
 <p>Lean の内部では，構文木，コア言語の式，環境が，それぞれ Lean 自身のデータ型として定義されています．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kn">open</span><span class="w"> </span><span class="n">Lean</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c">/-</span><span class="cm"> info: Lean.Syntax : Type -/</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">#check</span><span class="w"> </span><span class="n">Lean.Syntax</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c">/-</span><span class="cm"> info: Lean.Expr : Type -/</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">#check</span><span class="w"> </span><span class="n">Lean.Expr</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="c">/-</span><span class="cm"> info: Lean.Environment : Type -/</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">#check</span><span class="w"> </span><span class="n">Lean.Environment</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c">/-</span><span class="cm"> info: Lean.Syntax : Type -/</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">#check</span><span class="w"> </span><span class="n">Lean.Syntax</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c">/-</span><span class="cm"> info: Lean.Expr : Type -/</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">#check</span><span class="w"> </span><span class="n">Lean.Expr</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c">/-</span><span class="cm"> info: Lean.Environment : Type -/</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">#check</span><span class="w"> </span><span class="n">Lean.Environment</span>
 </code></pre></div>
 <h2 id="62">6.2　構文解析と記法の拡張<a class="headerlink" href="#62" title="Permanent link">&para;</a></h2>
 <h3 id="_1">構文木<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
@@ -1675,7 +1672,7 @@ Lean の証明を受け取る人が何を信頼することになるかも，そ
 Lean の構文解析器を直接呼び出して，<code>x + y</code> という文字列の構文木を表示してみます．
 次のコードの書き方は理解できなくて構いません．
 出力だけを見てください．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c">/-</span><span class="cm"> info: («term_+_» `x &quot;+&quot; `y) -/</span>
+<div class="language-lean needs-mathlib requires highlight"><span class="filename">open Lean</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c">/-</span><span class="cm"> info: («term_+_» `x &quot;+&quot; `y) -/</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">#eval</span><span class="w"> </span><span class="k">show</span><span class="w"> </span><span class="n">CoreM</span><span class="w"> </span><span class="n">Unit</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="k">do</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="k">let</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Lean.Parser.runParserCategory</span><span class="w"> </span><span class="o">(</span><span class="bp">←</span><span class="w"> </span><span class="n">getEnv</span><span class="o">)</span><span class="w"> </span><span class="ss">`term</span><span class="w"> </span><span class="s2">&quot;x + y&quot;</span>
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="k">match</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="k">with</span>
@@ -1688,7 +1685,7 @@ Lean の構文解析器を直接呼び出して，<code>x + y</code> という�
 <h3 id="_2">記法を追加する<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <p>Lean の構文は，利用者が拡張できます．
 <code>notation</code> と <code>infix</code> は新しい記法を定義するコマンドです．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="sd">/-- 2 つの実数の差の 2 乗． -/</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="sd">/-- 2 つの実数の差の 2 乗． -/</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kd">def</span><span class="w"> </span><span class="n">sqDist</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
@@ -1724,7 +1721,7 @@ Lean の文法がこのように拡張できることは，Mathlib が数学の�
 利用者が省略した情報は，エラボレータが補います．</p>
 <p>エラボレータが補った情報は，<code>set_option pp.all true</code> で表示できます．
 <code>fun n : Nat =&gt; n + 1</code> という短い式を例にします．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c">/-</span><span class="cm"> info: fun n ↦ n + 1 : ℕ → ℕ -/</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c">/-</span><span class="cm"> info: fun n ↦ n + 1 : ℕ → ℕ -/</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">#check</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="kd">set_option</span><span class="w"> </span><span class="n">pp.all</span><span class="w"> </span><span class="n">true</span><span class="w"> </span><span class="k">in</span>
@@ -1790,7 +1787,7 @@ Lean の文法がこのように拡張できることは，Mathlib が数学の�
 </tbody>
 </table>
 <p>型強制の挿入も <code>pp.all</code> を使わずに確かめられます．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c">/-</span><span class="cm"> info: fun n ↦ ↑n + 1 : ℕ → ℝ -/</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c">/-</span><span class="cm"> info: fun n ↦ ↑n + 1 : ℕ → ℝ -/</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">#check</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span>
 </code></pre></div>
 <p>出力の <code>↑n</code> が，エラボレータが挿入した型強制です．</p>
@@ -1861,7 +1858,7 @@ Lean の文法がこのように拡張できることは，Mathlib が数学の�
 <li>定義を展開する．<code>double 3</code> は，<code>double</code> の定義に従って <code>3 + 3</code> になる．</li>
 <li>コンストラクタに対する場合分けを計算する．<code>match</code> や再帰的な定義の計算は，これにあたる．</li>
 </ul>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="sd">/-- 自然数を 2 倍する． -/</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="sd">/-- 自然数を 2 倍する． -/</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="kd">def</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">  </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">n</span>
 <a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
@@ -1872,7 +1869,9 @@ Lean の文法がこのように拡張できることは，Mathlib が数学の�
 <a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="w">  </span><span class="n">rfl</span>
 </code></pre></div>
 <p><code>rfl</code> は <code>a = a</code> の証明です．
-カーネルは <code>double 3 = 6</code> の両辺を計算し，どちらも <code>6</code> になることを確かめたうえで，<code>rfl</code> をこの等式の証明として受け入れます．</p>
+カーネルは <code>double 3 = 6</code> の両辺を計算し，どちらも <code>6</code> になることを確かめたうえで，<code>rfl</code> をこの等式の証明として受け入れます．
+ただし，定義に <code>@[irreducible]</code> という印が付いていると，エラボレータはその定義を自動では展開しません．
+その場合は，展開すれば等しくなる式でも <code>rfl</code> が通らないので，<code>unfold</code> などで定義を明示的に展開します．</p>
 <p>定義による等しさには，もう 1 つ重要な規則があります．
 同じ命題の 2 つの証明は，常に等しいとみなされます．
 この規則を<strong>証明の無関係性</strong>（proof irrelevance）と呼びます．</p>
@@ -1890,7 +1889,7 @@ Lean の文法がこのように拡張できることは，Mathlib が数学の�
 帰納型を定義すると，その型についての場合分けと再帰を表す関数が，1 つだけ自動的に作られます．
 この関数を<strong>再帰子</strong>（recursor）と呼びます．
 自然数の再帰子は <code>Nat.rec</code> です．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c">/-</span><span class="cm"> info: @Nat.rec : {motive : ℕ → Sort u_1} → motive Nat.zero → ((n : ℕ) → motive n → motive n.succ) → (t : ℕ) → motive t -/</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c">/-</span><span class="cm"> info: @Nat.rec : {motive : ℕ → Sort u_1} → motive Nat.zero → ((n : ℕ) → motive n → motive n.succ) → (t : ℕ) → motive t -/</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">Nat.rec</span>
 </code></pre></div>
 <p><code>Nat.rec</code> の型は次のように読めます．
@@ -1948,7 +1947,7 @@ Lean では型 <code>α</code> と関係 <code>r</code> から，商型 <code>Qu
 <code>Quot.sound</code> は，<code>r a b</code> が成り立つならば，<code>a</code> と <code>b</code> の属する類が等しいことを述べます．
 上の <code>#check</code> の出力のとおり，<code>r</code> は任意の 2 項関係でよく，同値関係であることは要求されません．
 同値関係は，その典型的な場合です．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="sd">/-- 2 で割った余りが等しい． -/</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="sd">/-- 2 で割った余りが等しい． -/</span>
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="kd">def</span><span class="w"> </span><span class="n">SameParity</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">  </span><span class="n">a</span><span class="w"> </span><span class="bp">%</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">%</span><span class="w"> </span><span class="mi">2</span>
 <a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>
@@ -1968,7 +1967,7 @@ Lean では型 <code>α</code> と関係 <code>r</code> から，商型 <code>Qu
 <p><code>Classical.choice</code> で取り出した要素は，具体的に計算できません．
 「存在する」という事実から，要素を作り出しているからです．
 そのため，<code>Classical.choice</code> を使った定義には，<code>noncomputable</code> という印を付けます．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="sd">/-- 存在が保証された自然数を 1 つ選ぶ． -/</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="sd">/-- 存在が保証された自然数を 1 つ選ぶ． -/</span>
 <a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="kd">noncomputable</span><span class="w"> </span><span class="kd">def</span><span class="w"> </span><span class="n">chosen</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">,</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">  </span><span class="n">Classical.choose</span><span class="w"> </span><span class="n">h</span>
 <a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>
@@ -1982,7 +1981,7 @@ Mathlib の実数や積分に関する定義の多くは，<code>noncomputable</
 <h3 id="_8">定理が依存する公理を調べる<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
 <p><code>#print axioms</code> は，定理が依存している公理を一覧します．
 このコマンドは，指定した定理の主張と証明に現れる定義と定理を，その依存先まで順にたどって，使われている公理を集めます．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c">/-</span><span class="cm"> info: &#39;Chapter06.and_swap&#39; does not depend on any axioms -/</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c">/-</span><span class="cm"> info: &#39;Chapter06.and_swap&#39; does not depend on any axioms -/</span>
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="k">#print</span><span class="w"> </span><span class="kd">axioms</span><span class="w"> </span><span class="n">and_swap</span>
 <a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
 <a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">sq_nonneg&#39;</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span>
@@ -2016,7 +2015,7 @@ Mathlib の定理のほとんどは，この 3 つの公理に依存していま
 <code>#print axioms</code> は，定理ごとに実行するコマンドです．</p>
 <p>標準的な公理以外の名前が現れる例を，もう 1 つ挙げます．
 <code>native_decide</code> は，命題の真偽を判定するプログラムをコンパイルして実行し，その結果を証明として使うタクティクです．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">proofByNative</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="mi">20</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">proofByNative</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="mi">20</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">  </span><span class="n">native_decide</span>
 <a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
 <a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="c">/-</span><span class="cm"> info: &#39;Chapter06.proofByNative&#39; depends on axioms: [proofByNative._native.native_decide.ax_1_1] -/</span>
@@ -2243,18 +2242,18 @@ Lean では，タクティクを追加しても，証明が何万行になって
 たとえば <code>IsEven 6</code> という主張を受け取った人は，<code>IsEven</code> の定義を開いて，それが偶数を表していることを自分で確かめます．</p>
 <h2 id="_12">演習問題<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
 <p><strong>演習 6.1</strong>　次の式について，<code>set_option pp.all true</code> を使って，エラボレータが補った情報を表示してください．型強制がどこに挿入されているかを答えてください．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="c">/-</span><span class="cm"> info: fun n x ↦ ↑n * x : ℕ → ℝ → ℝ -/</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="c">/-</span><span class="cm"> info: fun n x ↦ ↑n * x : ℕ → ℝ → ℝ -/</span>
 <a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="k">#check</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span>
 </code></pre></div>
 <p><strong>演習 6.2</strong>　次の 2 つの等式のうち，<code>rfl</code> で証明できるのはどちらですか．6.4 節の説明に基づいて理由を答えてください．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="w">  </span><span class="gr">sorry</span>
 <a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>
 <a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="w">  </span><span class="gr">sorry</span>
 </code></pre></div>
 <p><strong>演習 6.3</strong>　次の定理が依存する公理を，<code>#print axioms</code> で調べてください．結果の違いを説明してください．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">ex₁</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hQ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:=</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">ex₁</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hP</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hQ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Q</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">  </span><span class="o">⟨</span><span class="n">hP</span><span class="o">,</span><span class="w"> </span><span class="n">hQ</span><span class="o">⟩</span>
 <a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>
 <a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">ex₂</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
@@ -2268,7 +2267,7 @@ Lean では，タクティクを追加しても，証明が何万行になって
 <p><strong>演習 6.4</strong>　自分で書いた定理に <code>sorry</code> を 1 つ入れて，<code>#print axioms</code> の出力がどう変わるかを確かめてください．次に，その定理を別の定理の証明の中で使い，後者の定理について <code>#print axioms</code> を実行してください．</p>
 <p><strong>演習 6.5</strong>　第 5 章で作ったプロジェクトで，<code>lake lean</code> と <code>lake env lean --json</code> を実行してください．わざと誤りを入れたファイルに対して，出力がどう変わるかを確かめてください．</p>
 <p><strong>演習 6.6</strong>　次の定理は，Lean の検査を通ります．この定理の主張の問題点を説明してください．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">suspicious</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h₁</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h₂</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">42</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">suspicious</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h₁</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h₂</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">42</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">  </span><span class="n">linarith</span>
 </code></pre></div>
 
