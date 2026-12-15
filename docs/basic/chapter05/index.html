@@ -1709,6 +1709,12 @@ Mathlib を使うプロジェクトは，次のような構成をしています
 <h2 id="53">5.3　既存のプロジェクトを開く<a class="headerlink" href="#53" title="Permanent link">&para;</a></h2>
 <p>最初に行うことが多いのは，他の人が作ったプロジェクトを開くことです．</p>
 <h3 id="_1">取得とビルド<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<div class="admonition warning">
+<p class="admonition-title">出所の分かっているプロジェクトで試す</p>
+<p>以下の手順は，出所の分かっているプロジェクトを想定しています．
+<code>lake build</code> は，プロジェクトと，それが依存するパッケージに含まれるプログラムを実行します．
+出所の分からないプロジェクトを扱う前に，7.4 節を読んでください．</p>
+</div>
 <p>GitHub で公開されているプロジェクトは，次の手順で取得してビルドします．</p>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/OWNER/REPOSITORY.git
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">cd</span><span class="w"> </span>REPOSITORY
@@ -1720,7 +1726,7 @@ Mathlib を使うプロジェクトは，次のような構成をしています
 <li><code>git clone</code> はプロジェクトを手元に複製します．</li>
 <li><code>cd</code> はプロジェクトのディレクトリに移動します．以降のコマンドは，<code>lakefile.toml</code> があるディレクトリで実行します．</li>
 <li><code>lake exe cache get</code> は Mathlib のビルド済みファイルを取得します．</li>
-<li><code>lake build</code> はプロジェクトをビルドします．ビルドの過程で，すべての証明が検査されます．</li>
+<li><code>lake build</code> はプロジェクトをビルドします．ビルドの過程で，ビルドの対象になったファイルの証明が検査されます（対象の範囲は 5.5 節）．</li>
 </ol>
 <p>3 のコマンドを初めて実行すると，<code>elan</code> が必要なバージョンの Lean を取得し，<code>lake</code> が Mathlib のソースコードを取得します．
 その後，Mathlib のビルド済みファイルがダウンロードされます．</p>
@@ -1977,7 +1983,7 @@ Mathlib のビルド済みファイルも，このときに取得されます．
 </tr>
 <tr>
 <td><code>lake build</code></td>
-<td>プロジェクト全体をビルドする</td>
+<td>ルートモジュールと，そこから読み込まれるモジュールをビルドする（5.5 節）</td>
 </tr>
 <tr>
 <td><code>lake build MyProject.Lemmas</code></td>

@@ -1782,8 +1782,9 @@ AI は検査に通るまで何度でも証明を書き直せます．
 同社の説明によれば，このコードは，人間が書いた公開ライブラリをもとにして，同社の AI である Claude が書いたものです．
 使われたのは非公開の研究用モデルで，その性能は Claude Fable 5.1 と同程度と説明されています．
 同じ月に，OpenAI が，Navier–Stokes 方程式と Euler 方程式の解の爆発に関する結果と，その形式化を公開しました（<a href="https://github.com/openai/NavierStokesAndEuler">https://github.com/openai/NavierStokesAndEuler</a>）．
+Navier–Stokes 方程式についての結果は，外力を加えた設定でのものです．
 同社の説明によれば，証明を見つけたのは非公開のモデルで，Lean による形式化には GPT-6 Astra が使われました．
-2026 年 11 月には，Riemann 予想の証明が，約 1,750 万行の Lean のコードとして公開されました．
+2026 年 11 月には，Riemann 予想の証明が，1,700 万行を超える Lean のコードとして公開されました．
 公開した Levent Alpöge 氏の説明によれば，この証明は Claude との共同作業で見つけられ，形式化も Claude とともに行われました．
 この説明には，モデルの版は書かれていません．
 Lean で書かれたこれらの形式化は，いずれも Mathlib をもとにしています．
@@ -2043,6 +2044,7 @@ Hyp は仮定（hypothesis）の略です．
 量化子 <span class="arithmatex">\(\forall\)</span>，<span class="arithmatex">\(\exists\)</span> と等号 <span class="arithmatex">\(=\)</span> の規則は，第 1 章で説明します．
 分配法則は，自然数についての既知の事実として，証明なしに使っています．
 仮定規則 <span class="arithmatex">\((\mathrm{Hyp})\)</span> と分配法則の段を除いて数えると，規則の適用は 16 回あります．
+<span class="arithmatex">\(m\)</span>，<span class="arithmatex">\(n\)</span>，<span class="arithmatex">\(k\)</span> が自然数であることの確認は，図からも回数からも省いています．
 図 0.3 の下段の矢印は，この 16 回を表していました．
 ラベルの色は，図 0.3 の上段のどの言葉にあたるかを示します．</p>
 <p>ここで注目してほしいのは，証明図には，曖昧な記述も，省略された推論もないことです．
@@ -2057,7 +2059,7 @@ Lean で証明を書くとは，証明図を計算機が読める形で書くこ
 <p>計算機に任せられる理由は，照合が機械的な作業だからでした．
 計算機に任せる必要がある理由は，量にあります．
 1 行で書けた証明が，図 0.4 の大きさになりました．
-0.1 節で見た Riemann 予想の証明は，約 1,750 万行でした．
+0.1 節で見た Riemann 予想の証明は，1,700 万行を超えていました．
 長い証明図を人間が誤りなく書き，照合しつづけることは，現実的ではありません．</p>
 <p>証明図の <span class="arithmatex">\(\Gamma \vdash P\)</span> は，Lean のゴールに対応します．
 <span class="arithmatex">\(\Gamma\)</span> が 0.1 節で見たローカルコンテキストに，<span class="arithmatex">\(P\)</span> がターゲットにあたります．
@@ -2095,7 +2097,8 @@ Infoview の表示は，証明図の 1 つの段をそのまま画面に出し�
 <p><strong>図 0.5</strong>　構文論と意味論（命題論理の場合）</p>
 <p>意味の与え方は，真理値表に限りません．
 記号に意味を与えることを，<strong>解釈</strong>（interpretation）と呼びます．
-命題論理の解釈は，命題への真か偽かの割り当てです．
+命題論理の解釈は，<span class="arithmatex">\(P\)</span> や <span class="arithmatex">\(Q\)</span> のような命題の記号への，真か偽かの割り当てです．
+<span class="arithmatex">\(P \land Q\)</span> のような組み立てた命題の真偽は，真理値表の規則で決まります．
 真と偽の 2 つの値は，<span class="arithmatex">\(\land\)</span>，<span class="arithmatex">\(\lor\)</span>，<span class="arithmatex">\(\lnot\)</span> を演算とするブール代数をなします．
 述語論理の解釈では，変数が動く範囲となる集合を決め，定数，関数，述語の記号がそれぞれ何を表すかを定めます．
 命題の真偽は，解釈に照らして決まります．
@@ -2125,8 +2128,8 @@ Infoview の表示は，証明図の 1 つの段をそのまま画面に出し�
 たとえば，ある形式体系で <span class="arithmatex">\(A\)</span> と <span class="arithmatex">\(\lnot A\)</span> の両方が証明できたとします．
 このとき <span class="arithmatex">\(\bot\)</span> が証明でき，そこから，<span class="arithmatex">\(1 = 2\)</span> のような命題まで証明できてしまいます．
 無矛盾性は，形式体系が意味をもつための最低限の条件です．
-健全性が成り立てば，無矛盾性も成り立ちます．
-<span class="arithmatex">\(\bot\)</span> はどの解釈でも偽なので，健全であれば <span class="arithmatex">\(\bot\)</span> は証明できないからです．</p>
+健全性が成り立ち，公理をすべて真にする解釈（モデル）が 1 つでもあれば，無矛盾性も成り立ちます．
+そのモデルで <span class="arithmatex">\(\bot\)</span> は偽なので，<span class="arithmatex">\(\bot\)</span> は証明できないからです．</p>
 <p>この区別は，Lean の証明を信頼する根拠に直接かかわります．
 Lean のカーネルが検査するのは，構文論の側だけです．
 カーネルは，証明が規則に従っているかどうかを確かめます．
@@ -2135,7 +2138,8 @@ Lean はプログラミング言語でもあるので，具体的な値を計算
 これは証明を探すための手がかりで，検査とは別の作業です．
 検査を通った命題を「正しい」と読んでよい根拠は，Lean の規則の健全性にあります．
 <span class="arithmatex">\(\bot\)</span> にあたる Lean の命題 <code>False</code> が証明されないことは，Lean の論理が無矛盾であることと同じです．
-無矛盾性は，Lean の中で証明されているものではなく，集合論の仮定のもとで示されています．
+無矛盾性は，Lean が自分自身について無条件に証明できるものではありません．
+集合論の仮定を置いたうえで，示されています．
 Lean の論理についてこれらの性質がどこまで分かっているかは，6.5 節で説明します．</p>
 <div class="admonition note">
 <p class="admonition-title">完全性定理と不完全性定理</p>
@@ -2149,7 +2153,7 @@ Lean の論理についてこれらの性質がどこまで分かっているか
 <ol>
 <li>Lean の命題は真偽値ではありません．Lean には真偽値の型 <code>Bool</code> がありますが，命題の型 <code>Prop</code> は <code>Bool</code> とは別のものです．Lean で命題を証明するとは，命題に真偽値を割り当てることではなく，その命題の証明を組み立てることです．証明の中で計算を使うことはあります（<code>rfl</code>，<code>decide</code>）．その計算も，証明の検査の一部として行われます．</li>
 <li>真理値表で自明な命題が，証明規則からは導けないことがあります．たとえば <span class="arithmatex">\(P \lor \lnot P\)</span> は，真理値表ではどの行でも真です．しかし，第 1 章で最初に扱う基本的な推論規則だけでは，<span class="arithmatex">\(P \lor \lnot P\)</span> は証明できません．この命題は<strong>排中律</strong>と呼ばれ，基本的な規則とは別の原理として追加されます．排中律を加えると，真理値表でどの行でも真になる命題が，すべて証明できるようになります．これが命題論理の完全性です．</li>
-<li>述語論理の命題の真偽は，有限の表では判定できません．「任意の実数 <span class="arithmatex">\(x\)</span> について <span class="arithmatex">\(x^2 \ge 0\)</span>」という命題の真偽を，すべての実数について表にすることはできません．一方，この命題の形式証明は有限の長さで書けます．数学の証明が有限の文章で無限個の場合を扱えるのは，証明が構文的な対象だからです．</li>
+<li>述語論理の命題の真偽は，一般には，有限の表では判定できません．「任意の実数 <span class="arithmatex">\(x\)</span> について <span class="arithmatex">\(x^2 \ge 0\)</span>」という命題の真偽を，すべての実数について表にすることはできません．一方，この命題の形式証明は有限の長さで書けます．数学の証明が有限の文章で無限個の場合を扱えるのは，証明が構文的な対象だからです．</li>
 </ol>
 <h3 id="lean_1">数学の文章と Lean のプログラム<a class="headerlink" href="#lean_1" title="Permanent link">&para;</a></h3>
 <p>標準的な数学の文章は定義・命題・証明の 3 種類の文からなります．
@@ -2250,7 +2254,7 @@ Lean ではこの関数を <code>fun x =&gt; x</code> と書きます．</p>
 <thead>
 <tr>
 <th>命題</th>
-<th>その証明とは</th>
+<th>証明の作り方（導入）</th>
 <th>型</th>
 <th>Lean の式</th>
 </tr>
@@ -2313,8 +2317,8 @@ Lean ではこの関数を <code>fun x =&gt; x</code> と書きます．</p>
 依存型理論のもとでは，述語論理の命題と証明も，型と式として表せます．</p>
 <p>この表が対応させているのは，証明の作り方です．
 証明の使い方には，データの組と異なる点があります．
-たとえば Lean では，<span class="arithmatex">\(\exists x,\ P(x)\)</span> の証明から <span class="arithmatex">\(x\)</span> をデータとして取り出す操作に制限があります．
-この制限は 1.8 節で扱います．</p>
+たとえば Lean では，<span class="arithmatex">\(\exists x,\ P(x)\)</span> の証明から <span class="arithmatex">\(x\)</span> を，<span class="arithmatex">\(P \lor Q\)</span> の証明から「どちらであるか」を，データとして取り出す操作に制限があります．
+この制限は，存在の場合について 1.8 節で扱います．</p>
 <p>排中律 <span class="arithmatex">\(P \lor \lnot P\)</span> は，表 0.3 の読み方では証明できません．
 <span class="arithmatex">\(P\)</span> の証明と <span class="arithmatex">\(\lnot P\)</span> の証明のどちらをもっているかを，一般には示せないからです．
 Lean は，排中律を公理から導きます（1.10 節）．</p>
@@ -2327,11 +2331,15 @@ Lean はこの型検査の仕組みを使って証明を検査します．
 推論規則の 1 つ 1 つがどの式に対応するかは，第 1 章で順に見ていきます．</p>
 <h3 id="_9">論理の用語を整理する<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
 <p>論理学の用語は，初めて学ぶ人には紛らわしく見えます．
-「〜論理」「〜体系」と呼ばれるものの中に，互いに独立な選択が混ざっているからです．
+「〜論理」「〜体系」と呼ばれるものの中に，観点の違うものが混ざっているからです．
 本書で使う用語の位置関係を，ここで整理しておきます．
 図 0.8 では，用語を 6 つの観点に分けて並べています．
 上の 4 つは，形式体系を決める選択です．
-どのような式を書けるか（言語），どの規則で証明するか（証明体系），何が導けるか（論理），何を証明なしに認めるか（公理系）を，それぞれ別々に選べます．
+言語は，どのような式を書けるかを定めます．
+証明体系は，仮定から命題を導く規則を定め，その結果として，何から何が導けるか（論理）が決まります．
+同じ論理を与える証明体系は，1 つとは限りません．
+公理系は，何を証明なしに認めるかを定めます．
+公理を加えると，その公理のもとで導けることを考えられます．
 下の 2 つは，証明支援系を作るときの選択です．
 どの観点にも，選択肢は 2 つより多くあります．
 図には，代表的なものだけを挙げました．
@@ -2351,7 +2359,8 @@ Lean では，述語や関数にも量化子を使えます．
 この 2 つは，命題をどの規則で証明するかを定める「証明体系」の区別です．
 同じ述語論理に対して，自然演繹で証明することも，シーケント計算で証明することもできます．
 ほかに，公理を多く置いて推論規則を少数に絞る，Hilbert 流の体系もあります．
-証明体系を取り替えても，導ける命題は変わりません．
+古典論理や直観主義論理は，これらのどの体系でも書き表せます．
+同じ論理を書き表しているかぎり，体系を取り替えても，導ける命題は変わりません．
 変わるのは，証明の書き方です．
 本書では，証明の説明に<strong>自然演繹</strong>（natural deduction）を使います．
 Lean の規則も，自然演繹と同じ形をしています．
@@ -2367,7 +2376,8 @@ Lean の規則も，自然演繹と同じ形をしています．
 逆は成り立ちません．
 通常の数学は古典論理を使います．
 論理は，この 2 つだけではありません．
-<strong>線形論理</strong>（linear logic）は，仮定をちょうど 1 回ずつ使うことを求める論理です．
+<strong>線形論理</strong>（linear logic）は，仮定を自由に捨てたり，複数回使ったりすることを制限する論理です．
+基本の形では，仮定をちょうど 1 回ずつ使います．
 使わない仮定を残せないので，上の注記で述べた単調性が成り立ちません．
 <strong>様相論理</strong>（modal logic）は，「必ず成り立つ」「成り立つことがありうる」といった言い方を表す記号を加えた論理です．
 時間の経過を扱う時相論理は，様相論理の一種で，プログラムや回路の検証に使われます．
@@ -2398,7 +2408,8 @@ Lean では，自然数の型を型理論の規則に従って定義するので
 ZFC で公理が担っている役割の多くを，Lean では型理論の規則が担っています．
 ZFC と比べるときの相手は，型理論の規則と 3 つの公理を合わせたものです．</p>
 <p><strong>数学の基礎：集合論と型理論．</strong>
-通常の数学の教科書は，選択公理を加えた Zermelo–Fraenkel 集合論（ZFC）を基礎に置いています．
+通常の数学の大部分は，選択公理を加えた Zermelo–Fraenkel 集合論（ZFC）の中で展開できます．
+教科書では，基礎にする体系を明示しないことも多くあります．
 ZFC ではすべての数学的対象を集合として扱います．
 Lean の基礎は ZFC ではなく依存型理論です．
 依存型理論では，すべての対象が型をもちます．
@@ -2417,10 +2428,14 @@ Lean は対話型の証明支援系です．
 Lean にも自動化されたタクティクはありますが，自動化の結果も最終的には証明項として検査されます．</p>
 <p><strong>Lean 自身の論理と，Lean の中で定義する論理．</strong>
 図 0.8 の言葉でまとめると，Lean 自身の形式体系は次のとおりです．
-言語は高階論理で，規則は自然演繹の形をしています．
-論理は古典論理で，排中律は公理から導きます．
+言語は高階論理にあたり，関数や述語についても「すべての」「ある」と述べられます．
+規則は自然演繹の形をしています．
+論理記号の基本的な規則は，直観主義論理のものです．
+3 つの公理から排中律が導かれるので，古典論理の推論ができます．
 基礎は依存型理論で，証明なしに認めるものは，型理論の規則と 3 つの公理です．
 カーネルは，この形式体系に従って証明を検査します．
+第 1 章で学ぶ自然演繹の規則は，この形式体系を論理の側から見たものです．
+カーネルが実際に使う規則は，第 6 章で見ます．
 図に挙げたほかの証明体系や論理も，Lean で扱えます．
 違うのは，扱い方です．
 Hilbert 流の体系やシーケント計算，線形論理や様相論理は，群や位相空間と同じように，Lean の中で定義します．
@@ -2486,6 +2501,11 @@ VS Code で <code>Test.lean</code> という名前のファイルを新しく作
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">#eval</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span>
 </code></pre></div>
 <p>Infoview に <code>2</code> と表示されれば，Lean は正しく動いています．</p>
+<p>Mathlib を使うには，Mathlib を含むプロジェクトが要ります（5.3 節と 5.4 節）．
+プロジェクトの中のファイルに次の 2 行を入力して，Infoview に <code>Real.sqrt (x : ℝ) : ℝ</code> と表示されれば，Mathlib を使う準備ができています．</p>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">import</span><span class="w"> </span><span class="n">Mathlib</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">#check</span><span class="w"> </span><span class="n">Real.sqrt</span>
+</code></pre></div>
 <h3 id="_12">困ったとき<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
 <p>インストールがうまくいかない場合は，次の資料を参照してください．</p>
 <ul>
@@ -2498,14 +2518,14 @@ VS Code で <code>Test.lean</code> という名前のファイルを新しく作
 </li>
 <li>
 <p>8 が偶数であることを，<code>six_is_even</code> にならって証明してください．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">eight_is_even</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">IsEven</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="gr">sorry</span>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">eight_is_even</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">IsEven</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="gr">sorry</span>
 </code></pre></div>
 </li>
 <li>
 <p>命題 <span class="arithmatex">\(P \land Q \to P\)</span> の証明図を，0.2 節の規則を使って紙に書いてください．次に，同じ証明を Lean の証明項として書いてください．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="gr">sorry</span>
+<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">  </span><span class="gr">sorry</span>
 </code></pre></div>
 </li>
 <li>

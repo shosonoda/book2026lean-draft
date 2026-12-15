@@ -2831,13 +2831,15 @@ Mathlib は，部分集合を「要素が属するかどうかを表す述語」
 </tr>
 <tr>
 <td><code>DecidableEq α</code></td>
-<td><code>α</code> の 2 つの要素が等しいかどうかを，計算で判定できる</td>
+<td><code>α</code> の 2 つの要素が等しいかどうかについて，真偽の値とその証明を与える</td>
 <td>有限集合の和集合や，<code>if i = j then … else …</code> のように，等しさで値を決める</td>
 </tr>
 </tbody>
 </table>
 <p><code>Fintype</code> と <code>DecidableEq</code> はデータをもつ型クラスで，<code>Finite</code> は命題です．
-証明の中でだけ等しさの判定が要るときには，定理の仮定には書かずに，<code>classical</code> というタクティクを使います（6.5 節）．</p>
+証明の中でだけ等しさの判定が要るときには，定理の仮定には書かずに，<code>classical</code> というタクティクを使います（6.5 節）．
+<code>classical</code> が与える判定は公理によるもので，計算はできません．
+<code>#eval</code> で実行するには，計算できるインスタンスが要ります．</p>
 <h2 id="48">4.8　数の体系と「便宜上の値」<a class="headerlink" href="#48" title="Permanent link">&para;</a></h2>
 <h3 id="_21">数の型<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h3>
 <p>Mathlib の主な数の型を，表 4.5 にまとめます．</p>
@@ -2899,6 +2901,7 @@ Mathlib は実数を有理数のコーシー列の同値類として構成して
 ただし，通常の証明でこの構成を直接使うことはありません．
 実数は完備な順序体としての性質を通じて使います．</p>
 <p><code>ℝ≥0</code> と <code>ℝ≥0∞</code> は測度論と確率論で使われます．
+この 2 つの記法は，それぞれ <code>open scoped NNReal</code>，<code>open scoped ENNReal</code> と書くと使えます（4.1 節）．
 測度の値は無限大になりうるので，Mathlib の測度は <code>ℝ≥0∞</code> に値を取ります．</p>
 <h3 id="_22">全域関数と便宜上の値<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h3>
 <p>Lean の関数は引数の型のすべての要素に対して値を返します．
@@ -2942,7 +2945,9 @@ Lean 本体の自然数の割り算も，<code>n / 0 = 0</code> と定義され�
 </code></pre></div>
 <p>0 での割り算は <code>0</code> を返します．
 負の数の平方根は <code>0</code> を返します．
-0 の対数は <code>0</code> を返します．</p>
+0 の対数は <code>0</code> を返します．
+便宜上の値は，<code>0</code> とは限りません．
+負の数の対数は，<code>Real.log (-x) = Real.log x</code> となるように定義されています（<code>Real.log_neg_eq_log</code>）．</p>
 <p>解析学の演算にも，同じ約束があります．
 微分可能でない点での微分係数，収束しない級数の和，可積分でない関数の積分は，いずれも <code>0</code> と定義されています．
 次の 2 つは Mathlib のもとで証明できる定理です．</p>
@@ -2957,6 +2962,8 @@ Lean 本体の自然数の割り算も，<code>n / 0 = 0</code> と定義され�
 <p>1 つ目は「絶対値関数の原点での微分係数は 0 である」と読めてしまいます．
 2 つ目は「調和級数の和は 0 である」と読めてしまいます．
 <code>∑'</code> は無限級数の和を表す記法です．
+添字は 0 から始まるので，最初の項は <code>1 / 0</code>，つまり便宜上の値 <code>0</code> です．
+2 番目以降が，通常の調和級数です．
 どちらも数学的には誤った主張に見えますが，Lean の定理としては正しく証明されています．
 <code>deriv</code> と <code>∑'</code> が微分可能でない場合と収束しない場合に <code>0</code> を返すと定義されているからです．</p>
 <h3 id="_23">便宜上の値とのつきあい方<a class="headerlink" href="#_23" title="Permanent link">&para;</a></h3>
@@ -3210,7 +3217,7 @@ Mathlib を使う証明では，<span class="arithmatex">\(\varepsilon\)</span> 
 </ul>
 <p>これらのタクティクは見つけた定理を「Try this:」という形で提案します．
 提案をクリックすると，タクティクが提案の内容に置き換わります．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">ha</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">a</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hb</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">ha</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">a</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hb</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a><span class="w">  </span><span class="n">exact</span><span class="bp">?</span>
 </code></pre></div>
 <p><code>exact?</code> などは，探索に時間がかかります．
@@ -3257,13 +3264,13 @@ Mathlib を使う証明では，<span class="arithmatex">\(\varepsilon\)</span> 
 <tr>
 <td><code>gcongr</code></td>
 <td>単調性による不等式</td>
-<td><code>x ≤ y → c * x ≤ c * y</code></td>
+<td><code>0 ≤ c → x ≤ y → c * x ≤ c * y</code></td>
 <td>4.9</td>
 </tr>
 <tr>
 <td><code>field_simp</code></td>
 <td>分数を含む等式の分母を払う</td>
-<td><code>a / b + c = (a + c * b) / b</code></td>
+<td><code>b ≠ 0 → a / b + c = (a + c * b) / b</code></td>
 <td>この節</td>
 </tr>
 <tr>
@@ -3316,7 +3323,7 @@ Mathlib を使う証明では，<span class="arithmatex">\(\varepsilon\)</span> 
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a><span class="w">  </span><span class="gr">sorry</span>
 </code></pre></div>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-50-2" name="__codelineno-50-2" href="#__codelineno-50-2"></a><span class="w">  </span><span class="gr">sorry</span>
 </code></pre></div>
 <p><strong>演習 4.7</strong>　次の不等式を証明してください．どの自動化タクティクが使えるかを考えてください．</p>

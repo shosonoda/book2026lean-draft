@@ -1811,14 +1811,21 @@ Mathlib の微分と積分には，第 4 章で見た便宜上の値がありま
 <h3 id="_2">級数の和<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <p>級数の和には，3 つの書き方があります．</p>
 <ul>
-<li><code>HasSum f a</code> は「級数 <span class="arithmatex">\(\sum_n f(n)\)</span> は収束し，和は <code>a</code> である」という命題です．</li>
-<li><code>Summable f</code> は「級数 <span class="arithmatex">\(\sum_n f(n)\)</span> は収束する」という命題です．</li>
+<li><code>HasSum f a</code> は「級数 <span class="arithmatex">\(\sum_n f(n)\)</span> は（足す順序によらずに）収束し，和は <code>a</code> である」という命題です．</li>
+<li><code>Summable f</code> は「級数 <span class="arithmatex">\(\sum_n f(n)\)</span> は（足す順序によらずに）収束する」という命題です．</li>
 <li><code>∑' n, f n</code> は級数の和です．収束しない場合には，便宜上 <code>0</code> です．</li>
 </ul>
 <p>第 4 章で，調和級数の和が <code>0</code> になる例を見ました．
 <code>∑'</code> は収束しない級数に対しても値を返します．
 級数の和についての主張は，<code>HasSum</code> で述べるのが安全です．
 <code>HasSum f a</code> は，収束することと，和の値の両方を述べるからです．</p>
+<p><code>HasSum</code> と <code>Summable</code> がいう収束は，足す順序によらない収束です．
+正確には，添字の有限集合 <span class="arithmatex">\(F\)</span> を大きくしていったときに，<span class="arithmatex">\(\sum_{i \in F} f(i)\)</span> が <code>a</code> に近づくことをいいます．
+実数の級数では，<code>Summable f</code> は絶対収束と同値です（<code>summable_abs_iff</code>）．
+教科書の「初めの <span class="arithmatex">\(n\)</span> 項の和が収束する」という条件は，これより弱い条件です．
+たとえば <span class="arithmatex">\(\sum_n (-1)^n / (n + 1)\)</span> は，初めの <span class="arithmatex">\(n\)</span> 項の和が <span class="arithmatex">\(\log 2\)</span> に収束しますが，絶対収束しないので，<code>Summable</code> ではありません．
+この級数の <code>∑'</code> の値は，便宜上の <code>0</code> です．
+初めの <span class="arithmatex">\(n\)</span> 項の和の収束は，<code>Tendsto (fun n =&gt; ∑ i ∈ Finset.range n, f i) atTop (𝓝 a)</code> と書きます．</p>
 <p>等比級数の和の公式は次のとおりです．</p>
 <blockquote>
 <p><strong>定理の主張</strong></p>
@@ -2013,7 +2020,8 @@ Rolle の定理は，教科書と仮定が異なります．</p>
 <p>教科書の Rolle の定理には，「開区間 <span class="arithmatex">\((a, b)\)</span> で微分可能」という仮定があります．
 Mathlib の定理には，この仮定がありません．
 <code>deriv</code> が便宜上の値をもつので，微分可能でない点では <code>deriv f c = 0</code> が自動的に成り立つからです．
-Mathlib の定理は，教科書の定理より弱い仮定で述べられていますが，その分，結論の意味に注意が必要です．</p>
+Mathlib の定理は，教科書の定理より弱い仮定で述べられていますが，その分，結論の意味に注意が必要です．
+たとえば <span class="arithmatex">\(f(x) = |x|\)</span> を <span class="arithmatex">\([-1, 1]\)</span> で考えると，<code>deriv f 0 = 0</code> は成り立ちますが（4.8 節），<span class="arithmatex">\(f\)</span> は原点で微分可能ではなく，水平な接線はありません．</p>
 <p><code>exists_deriv_eq_slope</code> が平均値の定理です．</p>
 <blockquote>
 <p><code>a &lt; b</code> で，<code>f</code> が <code>Set.Icc a b</code> の上で連続で，<code>Set.Ioo a b</code> の上で微分可能ならば，<code>deriv f c = (f b - f a) / (b - a)</code> となる <code>c ∈ Set.Ioo a b</code> が存在する．</p>
@@ -2069,7 +2077,10 @@ Mathlib の定理は，教科書の定理より弱い仮定で述べられてい
 <p>「和の積分は積分の和である」という公式は，高校では無条件に使います．
 Lean でこの公式を使うには，可積分性の証明を渡す必要があります．
 この公式は，可積分性の仮定のもとで成り立つ公式だからです．
-2 つの可積分でない関数の和が可積分になる例を考えると，左辺は意味のある値で，右辺は便宜上の値 <code>0 + 0</code> になります．</p>
+たとえば区間 <span class="arithmatex">\([0, 1]\)</span> で，<span class="arithmatex">\(f(x) = 1/x\)</span>，<span class="arithmatex">\(g(x) = 1 - 1/x\)</span> とします．
+どちらも可積分でないので，それぞれの積分は便宜上の値 <code>0</code> です．
+一方，<span class="arithmatex">\(f + g\)</span> は定数 1 で，積分は 1 です．
+可積分性の仮定を外した等式は，<span class="arithmatex">\(1 = 0 + 0\)</span> となって成り立ちません．</p>
 <h3 id="_10">微分積分学の基本定理<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
 <p>微分積分学の基本定理には，2 つの部分があります．</p>
 <p>1 つ目は「連続関数の積分を上端の関数とみると，その導関数は被積分関数である」という部分です．</p>
@@ -2216,7 +2227,7 @@ Lean でこの公式を使うには，可積分性の証明を渡す必要があ
 </tr>
 <tr>
 <td><code>IsCompact.exists_isMaxOn</code></td>
-<td>コンパクト集合の上で連続な関数は最大値をとる</td>
+<td>空でないコンパクト集合の上で，連続な実数値関数は最大値をとる</td>
 </tr>
 <tr>
 <td><code>hasDerivAt_iff_tendsto_slope</code></td>
@@ -2278,11 +2289,11 @@ Lean でこの公式を使うには，可積分性の証明を渡す必要があ
 <tr>
 <td>極限</td>
 <td><code>limUnder</code></td>
-<td>—</td>
+<td><code>∃ a, Tendsto f l (𝓝 a)</code></td>
 <td><code>Tendsto f l (𝓝 a)</code></td>
 </tr>
 <tr>
-<td>級数の和</td>
+<td>級数の和（足す順序によらない和）</td>
 <td><code>∑' n, f n</code></td>
 <td><code>Summable f</code></td>
 <td><code>HasSum f a</code></td>
@@ -2297,11 +2308,12 @@ Lean でこの公式を使うには，可積分性の証明を渡す必要があ
 <td>積分</td>
 <td><code>∫ x in a..b, f x</code></td>
 <td><code>IntervalIntegrable f volume a b</code></td>
-<td>—</td>
+<td><code>IntervalIntegrable f volume a b ∧ ∫ x in a..b, f x = c</code></td>
 </tr>
 </tbody>
 </table>
 <p>主張を書くときには，できるだけ右端の列の書き方を使ってください．
+積分には，値まで述べる専用の書き方がないので，可積分性と値の等式を並べて書きます．
 右端の列の書き方は存在することと値の両方を述べるので，便宜上の値による誤りが入り込みません．</p>
 <h2 id="_12">演習問題<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
 <p><strong>演習 11.1</strong>　はさみうちの原理を使って証明してください．</p>

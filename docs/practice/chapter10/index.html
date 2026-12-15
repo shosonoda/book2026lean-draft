@@ -1984,7 +1984,10 @@ Mathlib での主張は，次のとおりです．</p>
 </code></pre></div>
 <p><code>tendsto_nhds_unique</code> の主張には，<code>[T2Space X]</code> と <code>[l.NeBot]</code> という 2 つの型クラスの仮定があります．
 <code>T2Space X</code> は「<code>X</code> は Hausdorff 空間である」という条件です．
-<code>l.NeBot</code> は「フィルター <code>l</code> は自明でない」という条件です．
+<code>l.NeBot</code> は「フィルター <code>l</code> は自明でない」，つまり，空集合が <code>l</code> に属さないという条件です．
+空集合を含むフィルターは，すべての集合を含みます．
+このフィルターに沿っては，どの点も極限になるので，極限が 1 つに決まりません．
+<code>l.NeBot</code> は，この場合を除くための仮定です．
 実数は Hausdorff 空間であり，<code>atTop</code> は自明でないので，上の例では，どちらの仮定も自動的に満たされます．</p>
 <h2 id="104">10.4　連続性<a class="headerlink" href="#104" title="Permanent link">&para;</a></h2>
 <h3 id="_6">位相空間の定義<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
@@ -2107,7 +2110,8 @@ Mathlib はコンパクト性をフィルターを使って定義しています
 </code></pre></div>
 <p>この定義は「<code>s</code> を要素にもつ自明でないフィルターは，必ず <code>s</code> の中に集積点をもつ」という意味です．
 <code>f ≤ 𝓟 s</code> は，集合 <code>s</code> がフィルター <code>f</code> に属することと同値です．
-距離空間では，コンパクト性は「任意の点列が収束する部分列をもつ」ことと同値でした．
+<code>ClusterPt x f</code> は「<code>x</code> は <code>f</code> の集積点である」，つまり，<code>x</code> のどの近傍も，<code>f</code> に属するどの集合とも交わるという条件です．
+距離空間では，<span class="arithmatex">\(S\)</span> のコンパクト性は「<span class="arithmatex">\(S\)</span> の中の任意の点列が，<span class="arithmatex">\(S\)</span> の中の点に収束する部分列をもつ」ことと同値でした．
 Mathlib の定義は，この性質の点列をフィルターに，収束する部分列を集積点に置き換えた形をしています．
 一般の位相空間では，点列についての性質は，開被覆による定義と同値ではありません．
 フィルターについての上の条件は，一般の位相空間でも，開被覆による定義と同値です．

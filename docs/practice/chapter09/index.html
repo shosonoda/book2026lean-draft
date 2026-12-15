@@ -1906,7 +1906,7 @@ Lean と Mathlib も同じ順に数を構成していますが，構成の仕方
 </code></pre></div>
 <p>この定義は，「0 は自然数である」「<span class="arithmatex">\(n\)</span> が自然数ならば，その次の数も自然数である」という 2 つの規則で，自然数を定めています．
 教科書では自然数を Peano の公理で特徴づけます．
-Peano の公理のうち，上の 2 つの規則以外のものは，帰納型の一般的な性質として自動的に成り立ちます．</p>
+Peano の公理のうち，0 と「次の数」と帰納法についての公理は，帰納型の定義から得られます．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c">/-</span><span class="cm"> info: Nat.succ_ne_zero (n : ℕ) : n.succ ≠ 0 -/</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">#check</span><span class="w"> </span><span class="n">Nat.succ_ne_zero</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c">/-</span><span class="cm"> info: @Nat.succ.inj : ∀ {m n : ℕ}, m.succ = n.succ → m = n -/</span>
@@ -1915,11 +1915,14 @@ Peano の公理のうち，上の 2 つの規則以外のものは，帰納型�
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">Nat.rec</span>
 </code></pre></div>
 <ul>
-<li><code>Nat.succ_ne_zero</code> は，「0 は，どの自然数の次の数でもない」ことを述べます．異なるコンストラクタで作られた値は，常に異なります．</li>
-<li><code>Nat.succ.inj</code> は「次の数をとる操作は単射である」ことを述べます．コンストラクタは，常に単射です．</li>
+<li><code>Nat.succ_ne_zero</code> は，「0 は，どの自然数の次の数でもない」ことを述べます．自然数のようなデータの型では，異なるコンストラクタで作られた値は異なります．</li>
+<li><code>Nat.succ.inj</code> は「次の数をとる操作は単射である」ことを述べます．データの型では，コンストラクタは単射です．</li>
 <li><code>Nat.rec</code> は第 6 章で見た再帰子です．数学的帰納法の原理にあたります．</li>
 </ul>
-<p>Peano の公理は，Lean では公理ではなく帰納型の定義から得られる定理です．</p>
+<p>命題を定義する帰納型（1.4 節の選言，1.8 節の存在）には，この 2 つの性質がありません．
+6.4 節で見たように，1 つの命題の証明は，どれも等しいものとして扱われるからです．</p>
+<p>Peano の公理のうち，これらの性質は，Lean では公理ではなく，帰納型の定義から得られる定理です．
+足し算と掛け算についての式は，次に見る演算の定義から得られます．</p>
 <h3 id="_2">足し算の定義<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <p>足し算は 2 つ目の引数についての再帰で定義されています．</p>
 <blockquote>
@@ -2070,7 +2073,7 @@ Lean の定義は数学の「除法の定理」の慣習に合わせてありま
 <a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="c">/-</span><span class="cm"> info: 7 / 2 -/</span>
 <a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="k">#eval</span><span class="w"> </span><span class="o">(</span><span class="mi">7</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℚ</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span>
 </code></pre></div>
-<p>自然数と整数の割り算は，商の整数部分を返します．
+<p>自然数と整数の割り算は，9.3 節で見たように，余りが 0 以上になるように決めた商を返します．
 有理数の割り算は正確な商を返します．
 定理の主張に割り算が現れたら，その割り算がどの型の割り算であるかを確かめてください．
 型が明示されていない数字は，周囲の式から型が決まります．
@@ -2090,7 +2093,8 @@ Mathlib はコーシー列を使う方法を採用しています．</p>
 </code></pre></div>
 <p><code>abv</code> は絶対値にあたる関数で，実数の構成では有理数の絶対値 <code>abs</code> を使います．
 定義の本体は「任意の <span class="arithmatex">\(\varepsilon &gt; 0\)</span> に対して，ある番号 <span class="arithmatex">\(i\)</span> が存在して，<span class="arithmatex">\(j \ge i\)</span> ならば <span class="arithmatex">\(|f_j - f_i| &lt; \varepsilon\)</span>」です．
-教科書の定義「<span class="arithmatex">\(j, k \ge i\)</span> ならば <span class="arithmatex">\(|f_j - f_k| &lt; \varepsilon\)</span>」と形が少し違いますが，同値です．</p>
+教科書の定義「<span class="arithmatex">\(j, k \ge i\)</span> ならば <span class="arithmatex">\(|f_j - f_k| &lt; \varepsilon\)</span>」とは，形が少し違います．
+<code>abv</code> が絶対値のときには，三角不等式によって，2 つの定義は同値です．</p>
 <p>コーシー列の全体は部分型として定義されています．</p>
 <div class="language-lean highlight"><span class="filename">Mathlib/Algebra/Order/CauSeq/Basic.lean</span><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kd">def</span><span class="w"> </span><span class="n">CauSeq</span><span class="w"> </span><span class="o">{</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="bp">*</span><span class="o">}</span><span class="w"> </span><span class="o">[</span><span class="n">Field</span><span class="w"> </span><span class="n">α</span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="n">LinearOrder</span><span class="w"> </span><span class="n">α</span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="n">IsStrictOrderedRing</span><span class="w"> </span><span class="n">α</span><span class="o">]</span>
 <a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="o">(</span><span class="n">β</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="bp">*</span><span class="o">)</span><span class="w"> </span><span class="o">[</span><span class="n">Ring</span><span class="w"> </span><span class="n">β</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">abv</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">β</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">:=</span>
@@ -2102,16 +2106,17 @@ Mathlib はコーシー列を使う方法を採用しています．</p>
 <div class="language-lean highlight"><span class="filename">Mathlib/Algebra/Order/CauSeq/Completion.lean</span><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kd">def</span><span class="w"> </span><span class="n">Cauchy</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">  </span><span class="bp">@</span><span class="n">Quotient</span><span class="w"> </span><span class="o">(</span><span class="n">CauSeq</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="n">abv</span><span class="o">)</span><span class="w"> </span><span class="n">CauSeq.equiv</span>
 </code></pre></div>
-<p><code>Quotient</code> は第 6 章で説明した商型です．
+<p><code>Quotient</code> は，第 6 章で説明した商型 <code>Quot</code> を，同値関係について使うときの書き方です．
+同値関係は，関係と，それが同値関係であることの証明をまとめた <code>Setoid</code> という構造体として渡します．
 整数と有理数の定義では，同値類を避けて，代表を 1 つずつ選んでいました．
-実数では，同値なコーシー列の中から代表を 1 つ選ぶ自然な方法がありません．
-そのため，実数の定義には商型が使われています．</p>
+実数の定義では，代表を選びません．
+差が 0 に収束するコーシー列を同一視するために，商型を使います．</p>
 <p><strong>第 3 段階：実数．</strong>
 実数は有理数のコーシー列の同値類を，構造体で包んだものです．</p>
 <div class="language-lean highlight"><span class="filename">Mathlib/Basic/Real/Basic.lean</span><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kd">structure</span><span class="w"> </span><span class="n">Real</span><span class="w"> </span><span class="n">where</span><span class="w"> </span><span class="n">ofCauchy</span><span class="w"> </span><span class="o">::</span>
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">  </span><span class="n">cauchy</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">CauSeq.Completion.Cauchy</span><span class="w"> </span><span class="o">(</span><span class="n">abs</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℚ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℚ</span><span class="o">)</span>
 </code></pre></div>
-<p>構造体で包んでいるのは，実数についての計算の効率を保つための技術的な工夫です．
+<p>構造体で包んでいるのは，実装上の工夫です．
 数学的には，実数は有理数のコーシー列の同値類そのものです．</p>
 <h3 id="_11">コーシー列から実数を作る<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
 <blockquote>
@@ -2408,11 +2413,11 @@ Mathlib での実数の使い方は，それと同じです．</p>
 <a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="w">  </span><span class="gr">sorry</span>
 </code></pre></div>
 <p><strong>演習 9.2</strong>　次の主張は，自然数については成り立ちません．成り立たない例を挙げてください．次に，仮定を 1 つ加えて，成り立つ主張に直して証明してください．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">  </span><span class="gr">sorry</span>
 </code></pre></div>
 <p><strong>演習 9.3</strong>　次の 3 つの式の値を，実行する前に予想してください．次に，<code>#eval</code> で確かめてください．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="k">#eval</span><span class="w"> </span><span class="o">(</span><span class="bp">-</span><span class="mi">7</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℤ</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">3</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="k">#eval</span><span class="w"> </span><span class="o">(</span><span class="bp">-</span><span class="mi">7</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℤ</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">3</span>
 <a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="k">#eval</span><span class="w"> </span><span class="o">(</span><span class="bp">-</span><span class="mi">7</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℤ</span><span class="o">)</span><span class="w"> </span><span class="bp">%</span><span class="w"> </span><span class="mi">3</span>
 <a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="k">#eval</span><span class="w"> </span><span class="o">(</span><span class="mi">10</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℚ</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">4</span>
 </code></pre></div>

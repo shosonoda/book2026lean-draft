@@ -1693,7 +1693,10 @@
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">neg</span><span class="o">,</span><span class="w"> </span><span class="n">pos</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">neg</span>
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">neg</span><span class="o">,</span><span class="w"> </span><span class="n">neg</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">pos</span>
 </code></pre></div>
-<p><code>Sign.mul</code> は「正の符号を掛けても変わらない」「負の符号どうしを掛けると正になる」という規則で定義されています．</p>
+<p><code>Sign.mul</code> は「正の符号を掛けても変わらない」「負の符号どうしを掛けると正になる」という規則で定義されています．
+この <code>Sign</code> は，第 2 章の <code>Sign</code> とは別の型です．
+ここでは 0 を除いて，正と負の 2 つの値だけにしています．
+0 を入れると，0 に逆元がないので，掛け算について群になりません．</p>
 <p>次に，<code>Sign</code> が群であることを，<code>Group</code> のインスタンスとして登録します．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">instance</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Group</span><span class="w"> </span><span class="n">Sign</span><span class="w"> </span><span class="n">where</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="n">mul</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Sign.mul</span>
@@ -1859,7 +1862,9 @@
 <p>核の 1 つの剰余類に属する要素は，<span class="arithmatex">\(\varphi\)</span> によって，すべて同じ 1 つの要素に写ります．
 剰余類と像の要素とのこの対応が，同型写像 <code>QuotientGroup.quotientKerEquivRange φ</code> です．</p>
 <h3 id="fermat">Fermat の小定理<a class="headerlink" href="#fermat" title="Permanent link">&para;</a></h3>
-<p><code>ZMod n</code> は，整数を <code>n</code> で割った余りの全体がなす環 <span class="arithmatex">\(\mathbb{Z} / n\mathbb{Z}\)</span> です．</p>
+<p><code>ZMod n</code> は，整数を <code>n</code> で割った余りの全体がなす環 <span class="arithmatex">\(\mathbb{Z} / n\mathbb{Z}\)</span> です．
+<span class="arithmatex">\(n &gt; 0\)</span> のとき，<code>ZMod n</code> は <span class="arithmatex">\(n\)</span> 個の要素をもちます．
+<code>ZMod 0</code> は，整数の環 <code>ℤ</code> そのものです．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="mi">7</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ZMod</span><span class="w"> </span><span class="mi">5</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="n">decide</span>
 <a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
@@ -1867,7 +1872,7 @@
 <a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">  </span><span class="n">decide</span>
 </code></pre></div>
 <p><code>ZMod 5</code> の中では，<span class="arithmatex">\(7 = 2\)</span> であり，<span class="arithmatex">\(3 \times 2 = 1\)</span> です．
-<code>ZMod n</code> の要素は有限個なので，具体的な等式は <code>decide</code> で確かめられます．</p>
+<code>ZMod n</code> の要素の等しさは計算で判定できるので，具体的な等式は <code>decide</code> で確かめられます．</p>
 <p>Fermat の小定理は，次の定理です．</p>
 <blockquote>
 <p><strong>定理の主張</strong></p>

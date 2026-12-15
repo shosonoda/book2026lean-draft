@@ -1812,7 +1812,7 @@ Mathlib ではこの 3 つを次のように書きます．</p>
 </code></pre></div>
 <ul>
 <li><code>{Ω : Type*}</code>：標本空間 <span class="arithmatex">\(\Omega\)</span> は型である．</li>
-<li><code>[MeasurableSpace Ω]</code>：<span class="arithmatex">\(\Omega\)</span> の上に，<span class="arithmatex">\(\sigma\)</span>-加法族 <span class="arithmatex">\(\mathcal{F}\)</span> が与えられている．</li>
+<li><code>[MeasurableSpace Ω]</code>：<span class="arithmatex">\(\Omega\)</span> の上に，<span class="arithmatex">\(\sigma\)</span>-加法族 <span class="arithmatex">\(\mathcal{F}\)</span>（全体集合を含み，補集合と可算個の和集合について閉じた集合の集まり）が与えられている．</li>
 <li><code>{P : Measure Ω}</code>：<span class="arithmatex">\(P\)</span> は <span class="arithmatex">\(\Omega\)</span> の上の測度である．</li>
 <li><code>[IsProbabilityMeasure P]</code>：<span class="arithmatex">\(P\)</span> は確率測度である．すなわち，全体の測度が 1 である．</li>
 </ul>
@@ -1931,6 +1931,8 @@ Mathlib は，まず <code>ℝ≥0∞</code> に値をとる分散 <code>evarian
 <p>仮定 <code>AEMeasurable X P</code> は，<code>X</code> が測度 0 の集合を除いて可測関数に一致するという条件です．
 この条件のもとで，分散は教科書と同じ積分の式で表されます．
 分散が有限でないときには，右辺の積分は便宜上の値 0 になります．
+したがって，<code>Var[X; P] = 0</code> だけからは，<code>X</code> が測度 0 の集合を除いて定数である，とは言えません．
+次に見る <code>MemLp X 2 P</code> を合わせて仮定します．
 よく使う公式も，定理として用意されています．</p>
 <blockquote>
 <p><strong>示すこと</strong></p>
@@ -1945,6 +1947,8 @@ Mathlib は，まず <code>ℝ≥0∞</code> に値をとる分散 <code>evarian
 <a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">  </span><span class="n">variance_nonneg</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">P</span>
 </code></pre></div>
 <p>1 つ目の例の仮定 <code>MemLp X 2 P</code> は「<code>X</code> は 2 乗可積分である」という命題です．
+この命題が成り立つのは，<code>X</code> が測度 0 の集合を除いて可測関数に一致し，しかも <span class="arithmatex">\(|X|^2\)</span> の積分が有限であるときです．
+本章の定理では，可測性にあたる条件を，この仮定が担っています．
 確率論の言葉では，「<code>X</code> は有限な 2 次モーメントをもつ」ことにあたります．
 分散についての定理の多くは，この仮定を必要とします．</p>
 <p>確率測度のもとでは，2 乗可積分な確率変数は可積分です．</p>
@@ -2052,6 +2056,7 @@ Mathlib の定理は，弱いほうの仮定で述べられています．</p>
 <p>右の破線は，<span class="arithmatex">\(m = 1/2\)</span>，<span class="arithmatex">\(v = 1/4\)</span>，<span class="arithmatex">\(\varepsilon = 1/10\)</span> を定理に代入して得られる上界 <span class="arithmatex">\(25/n\)</span> です．
 この上界が抑えるのは，両裾に入る真の確率です．
 点の高さは，その確率を実験で推定した値です．
+<span class="arithmatex">\(n = 40\)</span> では，上界は 62.5%，真の確率は約 26.8%，実験で得た割合は約 26.4% です．
 実験は定理の内容を確かめる例であり，証明ではありません．
 Lean が検査するのは，以下で証明する一般の定理です．</p>
 <h3 id="_8">主張を書く<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
@@ -2432,14 +2437,14 @@ Chebyshev の不等式を適用するには，標本平均が 2 乗可積分で�
 <a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="w">  </span><span class="gr">sorry</span>
 </code></pre></div>
 <p><strong>演習 14.4</strong>　14.6 節の補題 <code>variance_sampleMean</code> の証明の中で，<code>hindep</code> が使われている箇所を特定してください．仮定 <code>hindep</code> を主張から取り除くと，どのようなエラーになるかを，実際に試して確かめてください．</p>
-<p><strong>演習 14.5</strong>　14.6 節の定理 <code>weak_law</code> を使って，次の主張を証明してください．分散が 1 の独立な確率変数 100 個の標本平均が，期待値から 1 以上離れる確率は，<span class="arithmatex">\(1/100\)</span> 以下です．</p>
+<p><strong>演習 14.5</strong>　14.6 節の定理 <code>weak_law</code> を使って，次の主張を証明してください．どの 2 つも独立で，共通の期待値 <span class="arithmatex">\(m\)</span> と分散 1 をもつ確率変数の列を考えます．初めの 100 個の標本平均が <span class="arithmatex">\(m\)</span> から 1 以上離れる確率は，<span class="arithmatex">\(1/100\)</span> 以下です．</p>
 <div class="language-lean needs-mathlib requires highlight"><span class="filename">open MeasureTheory ProbabilityTheory</span><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">[</span><span class="n">IsProbabilityMeasure</span><span class="w"> </span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">hX</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">i</span><span class="o">,</span><span class="w"> </span><span class="n">MemLp</span><span class="w"> </span><span class="o">(</span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="o">)</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="n">P</span><span class="o">)</span>
 <a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">    </span><span class="o">(</span><span class="n">hindep</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Pairwise</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">⟂ᵢ</span><span class="o">[</span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="n">j</span><span class="o">)</span>
 <a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="w">    </span><span class="o">(</span><span class="n">hm</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">i</span><span class="o">,</span><span class="w"> </span><span class="n">P</span><span class="o">[</span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">m</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hv</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">i</span><span class="o">,</span><span class="w"> </span><span class="n">Var</span><span class="o">[</span><span class="n">X</span><span class="w"> </span><span class="n">i</span><span class="bp">;</span><span class="w"> </span><span class="n">P</span><span class="o">]</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
 <a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="w">    </span><span class="n">P</span><span class="w"> </span><span class="o">{</span><span class="n">ω</span><span class="w"> </span><span class="bp">|</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="bp">|</span><span class="n">sampleMean</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="n">ω</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">m</span><span class="bp">|</span><span class="o">}</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">ENNReal.ofReal</span><span class="w"> </span><span class="o">(</span><span class="mi">1</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">100</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="w">  </span><span class="gr">sorry</span>
 </code></pre></div>
-<p><strong>演習 14.6</strong>　大数の強法則 <code>strong_law_ae</code> の主張と，14.6 節の <code>weak_law_tendsto</code> の主張を比べてください．仮定と結論のそれぞれについて，どちらが強いかを答えてください．</p>
+<p><strong>演習 14.6</strong>　大数の強法則 <code>strong_law_ae</code> の主張と，14.6 節の <code>weak_law_tendsto</code> の主張を比べてください．結論については，一方から他方が導かれるかどうかを答えてください．仮定については，一方の定理の仮定だけを満たす確率変数の列を，それぞれ 1 つ挙げてください．</p>
 
 
 

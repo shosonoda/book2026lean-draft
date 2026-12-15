@@ -2280,7 +2280,7 @@ Infoview に表示されるゴールは，証明図の中で，上がまだ埋�
 <p>エラーメッセージには，残っているゴールがそのまま表示されます．</p>
 <p><strong>型が合わない．</strong>
 与えた証明の型がターゲットと一致しない場合です．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">h</span>
 </code></pre></div>
 <div class="language-text highlight"><span class="filename">エラー</span><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Type mismatch
@@ -2294,7 +2294,7 @@ Infoview に表示されるゴールは，証明図の中で，上がまだ埋�
 このエラーが出たら，2 つの型を見比べて，どこが違うかを探します．</p>
 <p><strong>書き換える箇所が見つからない．</strong>
 後で説明する <code>rw</code> で，書き換えの対象がターゲットの中にない場合です．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">c</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">c</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">mul_comm</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="n">a</span><span class="o">]</span>
 </code></pre></div>
 <div class="language-text highlight"><span class="filename">エラー</span><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>Tactic `rewrite` failed: Did not find an occurrence of the pattern
@@ -2311,7 +2311,7 @@ Infoview に表示されるゴールは，証明図の中で，上がまだ埋�
 </code></pre></div>
 <p>正しい名前の探し方は第 4 章で説明します．</p>
 <p>エラーが出たときには，まずエラーメッセージに表示されたゴールを読んでください．
-ゴールの形が自分の想定と違っていれば，その 1 つ前のタクティクに原因があります．</p>
+ゴールの形が自分の想定と違っていれば，直前のタクティクから順にさかのぼって，ゴールが想定と初めて食い違った箇所を探します．</p>
 <h2 id="32">3.2　計算する<a class="headerlink" href="#32" title="Permanent link">&para;</a></h2>
 <h3 id="norm_num">数値の計算：<code>norm_num</code><a class="headerlink" href="#norm_num" title="Permanent link">&para;</a></h3>
 <p>具体的な数値の等式や不等式は，<code>norm_num</code> で示します．</p>
@@ -2367,7 +2367,7 @@ Infoview に表示されるゴールは，証明図の中で，上がまだ埋�
 最後の <code>ring</code> は次に説明するタクティクです．</p>
 <h3 id="ring">環の等式：<code>ring</code><a class="headerlink" href="#ring" title="Permanent link">&para;</a></h3>
 <p><code>ring</code> は可換環の公理だけから導かれる等式を証明するタクティクです．
-足し算，掛け算，引き算，自然数乗からなる等式であれば，<code>ring</code> が自動的に示します．</p>
+足し算，掛け算，引き算，自然数乗で書かれた式の間の等式が，どの可換環でも成り立つもの（多項式の恒等式）であれば，<code>ring</code> が自動的に示します．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">  </span><span class="n">ring</span>
 <a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>
@@ -2475,8 +2475,9 @@ Lean ではこの書き方を <code>calc</code> で再現できます．</p>
 <a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="w">  </span><span class="n">linarith</span>
 </code></pre></div>
 <p><code>linarith</code> は数学の証明で「これらの不等式を足し合わせれば分かる」と書く場面で使います．
-<code>linarith</code> が扱えるのは，一次式だけです．
-2 乗や積を含む不等式は，そのままでは示せません．</p>
+<code>linarith</code> は，仮定の不等式を定数倍して足し合わせます．
+<span class="arithmatex">\(x^2 \ge 0\)</span> のような，2 乗や積の性質は使いません．
+そのような性質が要る不等式では，その性質を仮定として渡します．</p>
 <p>次の例は相加平均と相乗平均の不等式の特別な形です．
 紙の上では <span class="arithmatex">\((a - b)^2 \ge 0\)</span> を展開して証明します．
 Lean でも同じ方針をとります．</p>
@@ -2922,7 +2923,7 @@ Mathlib には <code>x + 0 = x</code> や <code>x * 1 = x</code> のように，
 <h3 id="_10">自動化が何をしたかを確かめる<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
 <p><code>simp</code> は便利ですが，何が起きたのかが見えません．
 <code>simp?</code> と書くと，<code>simp</code> が実際に使った定理の一覧が表示されます．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-56-2" name="__codelineno-56-2" href="#__codelineno-56-2"></a><span class="w">  </span><span class="n">simp</span><span class="bp">?</span>
 </code></pre></div>
 <div class="language-text highlight"><span class="filename">出力</span><pre><span></span><code><a id="__codelineno-57-1" name="__codelineno-57-1" href="#__codelineno-57-1"></a>Try this:

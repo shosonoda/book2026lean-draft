@@ -1832,12 +1832,15 @@ Lean の文法がこのように拡張できることは，Mathlib が数学の�
 ほとんどのエラーはこの段階で起きます．
 第 3 章で見た <code>Type mismatch</code> や <code>unsolved goals</code> は，エラボレーションのエラーです．
 型クラス解決に失敗したときには，次のようなエラーが出ます．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="bp">#</span><span class="n">synth</span><span class="w"> </span><span class="n">Group</span><span class="w"> </span><span class="n">ℝ</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="bp">#</span><span class="n">synth</span><span class="w"> </span><span class="n">Group</span><span class="w"> </span><span class="n">ℝ</span>
 </code></pre></div>
 <div class="language-text highlight"><span class="filename">エラー</span><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>failed to synthesize
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>  Group ℝ
 </code></pre></div>
 <p>このエラーは，「<code>ℝ</code> に対する <code>Group</code> のインスタンスが見つからなかった」と読みます．
+<code>Group</code> は乗法についての群です．
+実数は，0 に逆元がないので，乗法について群になりません．
+加法についての群 <code>AddGroup ℝ</code> のインスタンスは，見つかります．
 このエラーが出たら，対象の型が必要な構造をもっているか，必要な型クラスの仮定を書き忘れていないかを確かめます．</p>
 <p><strong>カーネルのエラー．</strong>
 エラボレータが作った証明項が，カーネルの検査で拒否される場合です．
@@ -1879,8 +1882,8 @@ Lean の文法がこのように拡張できることは，Mathlib が数学の�
 <h3 id="_6">定義による等しさ<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <p>第 2 章で，<code>rfl</code> で証明できる等式と，できない等式があることを見ました．
 この違いはカーネルの検査の仕方から説明できます．</p>
-<p>カーネルは，2 つの式が簡約によって同じ式に行き着くかどうかを判定します．
-この関係が，第 2 章で見た<strong>定義による等しさ</strong>（definitional equality）です．
+<p>カーネルは，2 つの式が定義により等しいかどうかを判定します．
+第 2 章で見た<strong>定義による等しさ</strong>（definitional equality）の中心は，2 つの式が簡約によって同じ式に行き着くことです．
 簡約には，主に次の 3 種類があります．</p>
 <ul>
 <li>関数の適用を簡約する．<code>(fun x =&gt; x + 1) 2</code> は，<code>2 + 1</code> になる．</li>
@@ -1901,7 +1904,9 @@ Lean の文法がこのように拡張できることは，Mathlib が数学の�
 カーネルは <code>double 3 = 6</code> の両辺を簡約し，どちらも <code>6</code> になることを確かめたうえで，<code>rfl</code> をこの等式の証明として受け入れます．
 ただし，定義に <code>@[irreducible]</code> という印が付いていると，エラボレータはその定義を自動では展開しません．
 その場合は，展開すれば等しくなる式でも <code>rfl</code> が通らないので，<code>unfold</code> などで定義を明示的に展開します．</p>
-<p>定義による等しさには，もう 1 つ重要な規則があります．
+<p>定義による等しさには，簡約のほかにも規則があります．
+たとえば，関数 <code>f</code> と <code>fun x =&gt; f x</code> は，定義により等しいものとして扱われます．
+とくに重要なのが，次の規則です．
 同じ命題の 2 つの証明は，常に等しいとみなされます．
 この規則を<strong>証明の無関係性</strong>（proof irrelevance）と呼びます．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h₁</span><span class="w"> </span><span class="n">h₂</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">h₁</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">h₂</span><span class="w"> </span><span class="o">:=</span>
@@ -1917,7 +1922,7 @@ Lean の文法がこのように拡張できることは，Mathlib が数学の�
 この等式は，定理 <code>Nat.add_comm a b</code> で証明します．</p>
 <h3 id="_7">帰納型と再帰子<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <p>コア言語には <code>match</code> も再帰もありません．
-帰納型を定義すると，その型についての場合分けと再帰を表す関数が，1 つだけ自動的に作られます．
+帰納型を定義すると，その型についての場合分けと再帰を表す関数が，自動的に作られます．
 この関数を<strong>再帰子</strong>（recursor）と呼びます．
 自然数の再帰子は <code>Nat.rec</code> です．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c">/-</span><span class="cm"> info: @Nat.rec : {motive : ℕ → Sort u_1} → motive Nat.zero → ((n : ℕ) → motive n → motive n.succ) → (t : ℕ) → motive t -/</span>
@@ -1934,6 +1939,10 @@ Lean の文法がこのように拡張できることは，Mathlib が数学の�
 <p>コア言語の規則だけでは，通常の数学を展開するには足りません．
 <strong>公理</strong>（axiom）は，証明なしに正しいと認める命題です．
 Lean では，<code>axiom</code> というコマンドで宣言します．
+<code>axiom</code> は，中身を与えずに，指定した型をもつ名前を宣言するコマンドです．
+型が命題であれば，その命題を証明なしに認めることになります．
+型は命題に限りません．
+このあとに見る <code>Classical.choice</code> は，命題の証明ではなく，型の要素を返します．
 数学では，群の公理のように，ある構造が満たすべき条件も「公理」と呼びます．
 Lean では，そのような条件は構造体や型クラスの項目として書き，定理の中では <code>[Group G]</code> のような仮定として現れます（0.2 節）．
 この節で扱うのは，<code>axiom</code> で宣言された公理です．
@@ -1977,7 +1986,8 @@ Lean は次の 3 つの公理を前提にしています．
 </code></pre></div>
 <p><strong><code>Quot.sound</code></strong> は商型に関する公理です．
 数学では同値関係で割った商集合を頻繁に使います．
-整数の剰余類，有理数，実数は，いずれも商として構成されます．
+教科書では，整数の剰余類，有理数，実数を，いずれも商として構成します．
+Lean と Mathlib では，実数は商型で定義されていますが，有理数は既約分数の構造体として定義されています（第 9 章）．
 Lean では型 <code>α</code> と関係 <code>r</code> から，商型 <code>Quot r</code> を作れます．
 <code>Quot.sound</code> は，<code>r a b</code> が成り立つならば，<code>a</code> と <code>b</code> の属する類が等しいことを述べます．
 上の <code>#check</code> の出力のとおり，<code>r</code> は任意の 2 項関係でよく，同値関係であることは要求されません．
@@ -2002,7 +2012,8 @@ Lean では型 <code>α</code> と関係 <code>r</code> から，商型 <code>Qu
 <p><code>Classical.choice</code> で取り出した要素は，具体的に計算できません．
 「存在する」という事実から，要素を作り出しているからです．
 1.10 節の言葉で言えば，この操作は構成的ではありません．
-そのため，<code>Classical.choice</code> を使った定義には，<code>noncomputable</code> という印を付けます．</p>
+そのため，<code>Classical.choice</code> を使って値を作る定義には，<code>noncomputable</code> という印を付けます．
+証明の中で <code>Classical.choice</code> を使うだけなら，この印は要りません．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="sd">/-- 存在が保証された自然数を 1 つ選ぶ． -/</span>
 <a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="kd">noncomputable</span><span class="w"> </span><span class="kd">def</span><span class="w"> </span><span class="n">chosen</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">,</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">  </span><span class="n">Classical.choose</span><span class="w"> </span><span class="n">h</span>
@@ -2013,13 +2024,15 @@ Lean では型 <code>α</code> と関係 <code>r</code> から，商型 <code>Qu
 <p><code>Classical.choose h</code> は存在命題 <code>h</code> から証拠を 1 つ選びます．
 <code>Classical.choose_spec h</code> は，選んだ証拠が条件を満たすことの証明です．
 Mathlib の実数や積分に関する定義の多くは，<code>noncomputable</code> です．
-<code>noncomputable</code> は「この定義は <code>#eval</code> で計算できない」という意味であり，証明の正しさとは関係がありません．
+<code>noncomputable</code> は「この定義から，実行できるコードを作らない」という指定です．
+この印の付いた定義は <code>#eval</code> で計算できませんが，証明の正しさとは関係がありません．
 Mathlib のファイルには，<code>noncomputable section</code> という行もよく現れます．
 その <code>section</code> の中の定義のうち，計算できないものを，まとめて <code>noncomputable</code> として扱う指定です．</p>
 <p><code>Classical.choice</code> は，命題の真偽の判定にも使われます．
-2.6 節で述べたように，<code>if</code> の条件に使える命題は，真偽を判定する手続きが登録されているものです．
-<code>classical</code> というタクティクは，以降の証明の中で，すべての命題を判定できるものとして扱います．
-判定の手続きがない命題には，<code>Classical.choice</code> から作った手続きが使われます．</p>
+2.6 節で述べたように，<code>if</code> の条件に使える命題は，<code>Decidable</code> のインスタンスをもつものです．
+<code>classical</code> というタクティクは，以降の証明の中で，すべての命題がこのインスタンスをもつものとして扱います．
+計算できる判定の手続きがない命題には，<code>Classical.choice</code> から作ったインスタンスが使われます．
+このインスタンスは証明の中で使うためのもので，計算はできません．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">{</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="bp">*</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">s</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Finset</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Finset</span><span class="w"> </span><span class="n">α</span><span class="o">,</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="bp">⊆</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">  </span><span class="n">classical</span>
 <a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="o">⟨</span><span class="n">insert</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">s</span><span class="o">,</span><span class="w"> </span><span class="n">Finset.mem_insert_self</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">s</span><span class="o">,</span><span class="w"> </span><span class="n">Finset.subset_insert</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">s</span><span class="o">⟩</span>
@@ -2045,8 +2058,10 @@ Mathlib のファイルには，<code>noncomputable section</code> という行�
 この定理は第 1 章の基本的な規則だけで証明されているからです．
 <code>sq_nonneg'</code> は 3 つの公理すべてに依存しています．
 実数の構成に，商と選択公理が使われているからです．
-Mathlib の定理のほとんどは，この 3 つの公理に依存しています．</p>
+実数を使う Mathlib の定理の多くは，この 3 つの公理に依存しています．</p>
 <p>このように，出力に現れる公理の数は定理によって異なります．
+出力されるのは，その証明が実際に使っている公理です．
+別の証明を書けば，使う公理が減ることもあります．
 確かめるべきことは，出力が標準的な公理の範囲に収まっていることです．
 <code>#print axioms</code> の出力に，3 つの標準的な公理以外の名前が現れたら，注意が必要です．
 最も重要な例は <code>sorry</code> です．</p>
@@ -2059,7 +2074,8 @@ Mathlib の定理のほとんどは，この 3 つの公理に依存していま
 <p><code>sorry</code> を含む証明は <code>sorryAx</code> という特別な公理に依存します．
 <code>sorryAx</code> は任意の命題を証明済みとみなす公理です．
 上の <code>unfinished</code> は，「任意の命題 <code>P</code> が成り立つ」という偽の主張ですが，<code>sorry</code> を使えば受け入れられてしまいます．
-<code>#print axioms</code> の出力に <code>sorryAx</code> があれば，その定理の証明のどこかに <code>sorry</code> が残っています．
+<code>#print axioms</code> の出力に <code>sorryAx</code> があれば，その定理は <code>sorryAx</code> に依存しています．
+ほとんどの場合，証明のどこかに <code>sorry</code> が残っています．
 定理そのものに <code>sorry</code> が書かれていなくても，その定理が使っている補題に <code>sorry</code> があれば，<code>sorryAx</code> は出力に現れます．
 <code>sorryAx</code> が出力に現れるのは，調べている定理の依存先に <code>sorry</code> がある場合だけです．
 同じファイルの別の定理に <code>sorry</code> があっても，調べている定理の出力は変わりません．
@@ -2079,7 +2095,7 @@ Mathlib の定理のほとんどは，この 3 つの公理に依存していま
 コンパイルされたコードの誤りが，<code>native_decide</code> を通じて証明に入り込む例は，7.4 節で見ます．</p>
 <h3 id="_9">公理を追加できてしまうこと<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
 <p>Lean では，利用者が <code>axiom</code> コマンドで新しい公理を追加できます．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kd">axiom</span><span class="w"> </span><span class="n">my_axiom</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">,</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">x</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kd">axiom</span><span class="w"> </span><span class="n">my_axiom</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">,</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">x</span>
 </code></pre></div>
 <p>このように宣言すると，どんな命題でも，証明なしで使えるようになります．
 この例の公理に <code>x = 2</code> を代入すると，<code>4 = 2</code> が得られます．
@@ -2169,9 +2185,9 @@ Carneiro の結果では，この集合論は，通常の数学の基礎であ�
 con-leche の証明も，宇宙の階層を解釈するための仮定を置いています．
 こちらは，Grothendieck 宇宙と呼ばれる集合の無限の列が存在するという仮定です．
 仮定の正確な形は，結果ごとに異なります．</p>
-<p>Lean の無矛盾性は，ZFC の無矛盾性だけからは導けません．
-Lean の論理は ZFC よりも強いからです．
-実際，Lean の中で ZFC のモデルを構成できます．
+<p>上の構成はどれも，ZFC に仮定を加えた集合論を使っています．
+ZFC だけでは足りない事情は，Lean の側からも見てとれます．
+Lean の中で，ZFC のモデルを構成できるからです．
 Mathlib の <code>ZFSet</code>（<code>Mathlib/SetTheory/ZFC/Basic.lean</code>）は ZFC の集合を表す型です．
 この型について，対，和集合，冪集合，分出，置換，無限，正則性といった ZFC の公理にあたる性質が，定理として証明されています．</p>
 <p>無矛盾性が仮定つきで示されるという事情は，Lean の論理に特有のものではありません．
@@ -2241,11 +2257,15 @@ AI は，コードを書き，Lean を実行し，エラーメッセージを読
 問いごとに，答える者と，答えが依存するものが異なります．</p>
 <ol>
 <li><strong>証明項は，定理の主張を型としてもつか．</strong> カーネルが判定します．この判定は，カーネルが正しく実装されていることと，読み込んだ <code>.olean</code> ファイルが正しく検査されたものであることに依存します．</li>
-<li><strong>規則と公理から，矛盾が導かれないか．</strong> 6.5 節のモデルによる議論が答えます．この答えは，集合論の無矛盾性に依存します．</li>
+<li><strong>規則と公理は，意図した数学の解釈のもとで正しいか．</strong> 6.5 節のモデルによる議論が答えます．規則と公理がモデルで成り立てば，矛盾は導かれません．この答えは，集合論の仮定に依存します．</li>
 <li><strong>定理の主張は，意図した数学を表しているか．</strong> 人間が読んで判断します．これは次の項で扱います．</li>
 </ol>
-<p>タクティク，エラボレータ，Mathlib の証明の書き方は，どの問いにも現れません．
-それらに誤りがあっても，誤った証明項はカーネルに拒否されるからです．</p>
+<p>タクティク，エラボレータ，Mathlib の証明の書き方は，1 の問いには現れません．
+それらに誤りがあっても，誤った証明項はカーネルに拒否されるからです．
+ただし，カーネルが検査するのは，エラボレータが作った主張と証明項の組です．
+書いた主張が，記法や型強制の補われ方によって，意図と違う命題になっていれば，その命題が証明されるだけです．
+3 の問いで主張を読むときには，<code>#check</code> で，補われた後の主張を確かめます（7.3 節）．
+1 と 2 が依存するもの（カーネルの実装と，公理という数学的な原理）と，3 を担う人間の判断は，別のものです．</p>
 <p>1 の判定を確かめ直す方法も用意されています．
 Lean には <code>.olean</code> ファイルに保存された定義と定理を，カーネルで検査し直すプログラム <code>leanchecker</code> が付属しています．</p>
 <div class="language-bash highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>lake<span class="w"> </span>env<span class="w"> </span>leanchecker<span class="w"> </span>MyProject.Main

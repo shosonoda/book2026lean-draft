@@ -1891,13 +1891,13 @@ Lean の <code>Nat.add_comm</code> にも，同じ理由で <code>protected</cod
 <tbody>
 <tr>
 <td><code>[DecidableEq α]</code></td>
-<td><code>α</code> の 2 つの要素が等しいかどうかを，計算で判定できる</td>
+<td><code>α</code> の 2 つの要素が等しいかどうかについて，真偽の値とその証明を与える</td>
 <td>2.6，4.7</td>
 </tr>
 <tr>
 <td><code>[Decidable p]</code>，<code>[DecidablePred p]</code></td>
-<td>命題 <code>p</code> の真偽を，計算で判定できる</td>
-<td>2.7</td>
+<td>命題 <code>p</code>（述語 <code>p</code> では，各 <code>p x</code>）について，真偽の値とその証明を与える</td>
+<td>2.6，6.5</td>
 </tr>
 <tr>
 <td><code>[Fintype α]</code></td>
@@ -1928,6 +1928,7 @@ Lean の <code>Nat.add_comm</code> にも，同じ理由で <code>protected</cod
 </table>
 <p><code>Decidable</code> の仮定が付くのは，<code>if … then … else …</code> のように，真偽によって値を決める式が主張に現れるときです．
 証明の中でだけ判定可能性が要るときには，仮定を付けずに，<code>classical</code> を使います．
+<code>classical</code> が与えるインスタンスは公理によるもので，計算はできません．
 <code>open Classical in</code> は，次の宣言の中で同じことをする書き方です．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">open</span><span class="w"> </span><span class="n">Classical</span><span class="w"> </span><span class="k">in</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="sd">/-- 命題 `P` が成り立てば 1，成り立たなければ 0． -/</span>
@@ -1956,7 +1957,7 @@ Lean の <code>Nat.add_comm</code> にも，同じ理由で <code>protected</cod
 </tr>
 <tr>
 <td><code>axiom</code></td>
-<td>証明なしに認める命題を追加する</td>
+<td>中身を与えずに，指定した型をもつ名前を追加する．型が命題なら，証明なしに認める命題になる</td>
 <td>6.5</td>
 </tr>
 <tr>
@@ -1971,7 +1972,7 @@ Lean の <code>Nat.add_comm</code> にも，同じ理由で <code>protected</cod
 </tr>
 <tr>
 <td><code>unsafe</code></td>
-<td>型の検査を迂回できる定義．プログラム用で，定理には使えない</td>
+<td>通常の定義では使えない操作を書ける定義．プログラム用で，定理には使えない</td>
 <td>7.4</td>
 </tr>
 <tr>

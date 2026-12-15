@@ -2394,7 +2394,8 @@ Lean 本体と Mathlib では，引数を名前の後ろに並べる 2 つ目の
 </code></pre></div>
 <p><code>universe u</code> は，宇宙レベルの変数 <code>u</code> を宣言するコマンドです．
 <code>Type u</code> は，宇宙レベルが <code>u</code> である宇宙を表します．
-定義や定理に <code>(α : Type u)</code> と書かれていれば，「<code>α</code> はどの宇宙の型でもよい」と読みます．
+定義や定理に <code>(α : Type u)</code> と書かれていれば，「<code>α</code> は，どのレベルの <code>Type u</code> に属する型でもよい」と読みます．
+命題（<code>Prop</code> に属する型）は，ここには含まれません．
 Lean 本体や Mathlib のソースコードには，この書き方が多く現れます．
 Mathlib でよく使う <code>Type*</code> は，宇宙レベルの変数を Lean に用意させる書き方です（4.3 節）．</p>
 <p>命題にも型があります．</p>
@@ -2505,7 +2506,7 @@ Lean は，<code>3</code> の型から <code>α</code> が <code>Nat</code> で�
 </code></pre></div>
 <p><code>Sign</code> は <code>Sign.negative</code>，<code>Sign.zero</code>，<code>Sign.positive</code> の 3 つの値からなる型です．</p>
 <p>コンストラクタは引数を取れます．
-さらに，引数の型として，定義しようとしている型自身を使えます．
+さらに，定義しようとしている型自身を，そのまま引数の型として使えます．
 自然数の型 <code>Nat</code> はこの方法で定義されています．</p>
 <div class="language-lean highlight"><span class="filename">lean4/src/lean/Init/Prelude.lean</span><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kd">inductive</span><span class="w"> </span><span class="n">Nat</span><span class="w"> </span><span class="n">where</span>
 <a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">zero</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span>
@@ -2630,6 +2631,7 @@ Lean の証明では，この書き方が頻繁に現れます．
 </code></pre></div>
 <p>インスタンスを登録したので，<code>Point</code> の値に <code>+</code> を使えるようになりました．
 Lean は <code>p₁ + p₁</code> を見ると，<code>Add Point</code> のインスタンスを探し，その <code>add</code> を使います．
+正確には，<code>+</code> は <code>HAdd.hAdd</code> という関数の略記で，<code>Add</code> のインスタンスは，この関数を通して使われます（6.3 節）．
 この探索を<strong>型クラス解決</strong>と呼びます．</p>
 <h3 id="_12">型クラスを仮定する<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
 <p>型クラスは関数や定理の引数としても使えます．
@@ -2663,8 +2665,8 @@ Lean は <code>p₁ + p₁</code> を見ると，<code>Add Point</code> のイ�
 </code></pre></div>
 <p>命題の中には，真偽を計算で判定できるものがあります．
 自然数の大小比較はその例です．
-真偽を判定する手続きが登録されている命題は，<code>if</code> の条件に使えます．
-この登録にも，<code>Decidable</code> という型クラスが使われています．</p>
+<code>if</code> の条件に使える命題は，<code>Decidable</code> という型クラスのインスタンスをもつ命題です．
+このインスタンスは，命題の真偽を表す値と，その値が正しいことの証明からなります．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="kd">def</span><span class="w"> </span><span class="n">minWithTen</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="mi">10</span>
 <a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a>
@@ -2673,7 +2675,8 @@ Lean は <code>p₁ + p₁</code> を見ると，<code>Add Point</code> のイ�
 <a id="__codelineno-34-6" name="__codelineno-34-6" href="#__codelineno-34-6"></a><span class="c">/-</span><span class="cm"> info: 10 -/</span>
 <a id="__codelineno-34-7" name="__codelineno-34-7" href="#__codelineno-34-7"></a><span class="k">#eval</span><span class="w"> </span><span class="n">minWithTen</span><span class="w"> </span><span class="mi">20</span>
 </code></pre></div>
-<p>判定の手続きが登録されていない命題も，公理を使えば <code>if</code> の条件にできます．
+<p>計算できる判定の手続きがない命題にも，公理を使ってインスタンスを与えられます．
+この場合，定義は書けますが，<code>#eval</code> で実行することはできません．
 その書き方は，6.5 節で説明します．</p>
 <h2 id="27">2.7　命題を定義する<a class="headerlink" href="#27" title="Permanent link">&para;</a></h2>
 <h3 id="_14">述語<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>

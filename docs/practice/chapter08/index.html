@@ -2269,7 +2269,7 @@ Lean でも同じ手順をとります．</p>
 同値の形の定理を <code>rw</code> で使うと，両方の向きを一度に処理できます．</p>
 <h3 id="_5">解の公式<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
 <p>Mathlib には，二次方程式の解の公式が用意されています．
-係数と解は，実数のように，2 で割れる体の要素とします．</p>
+係数と解は，実数のように，<span class="arithmatex">\(2 \ne 0\)</span> である体の要素とします．</p>
 <blockquote>
 <p><strong>定理の主張</strong></p>
 <p><span class="arithmatex">\(a \ne 0\)</span>，<span class="arithmatex">\(b^2 - 4ac = s^2\)</span> のとき，</p>
@@ -2293,7 +2293,7 @@ Mathlib の定理は，平方根の代わりに，「2 乗すると判別式に�
 第 4 章で見たように，負の数の平方根は便宜上 0 と定義されているので，平方根を直接使うと，判別式が負の場合に誤った主張になるおそれがあります．
 この定理はその危険を仮定の書き方で避けています．</p>
 <p>型クラスの仮定 <code>[Field K] [NeZero 2]</code> は，「<code>K</code> は体で，<code>2</code> は <code>0</code> でない」という意味です．
-この公式は，実数に限らず，2 で割れる任意の体で成り立ちます．</p>
+この公式は，実数に限らず，<span class="arithmatex">\(2 \ne 0\)</span> である（標数が 2 でない）任意の体で成り立ちます．</p>
 <p>実数解をもたない方程式については，「解がない」ことを否定の形で述べます．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">≠</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="n">positivity</span>
@@ -2533,6 +2533,8 @@ Lean では，その証明の核心となる，自然数についての補題を
 <p><span class="arithmatex">\(m, n \in \mathbb{N}\)</span></p>
 <p><span class="arithmatex">\(\gcd(m, n) = 1 \Longrightarrow m^2 \ne 2n^2\)</span></p>
 </blockquote>
+<p>示すことは，<span class="arithmatex">\(m^2 \ne 2n^2\)</span> という否定の形をしています．
+そのため，高校数学で背理法と呼ぶこの証明は，Lean では，1.10 節の背理法（<code>by_contra</code>）ではなく，1.5 節の否定の導入（<code>intro</code>）として書きます．</p>
 <p>証明の中で，「<span class="arithmatex">\(m^2\)</span> が偶数ならば，<span class="arithmatex">\(m\)</span> も偶数である」という事実を 2 回使います．
 2 回使う事実は補題として先に証明しておきます．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">two_dvd_of_two_dvd_sq</span><span class="w"> </span><span class="o">{</span><span class="n">m</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">∣</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">∣</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
@@ -2583,8 +2585,8 @@ Lean では，その証明の核心となる，自然数についての補題を
 <p>紙の上の証明の 1 文が，Lean の 1 つの <code>have</code> に対応しています．
 Lean の証明のほうが長いのは，紙の上では 1 語で済ませている部分を，定理の名前を挙げて書いているからです．
 「<span class="arithmatex">\(m^2\)</span> は偶数なので」は <code>dvd_mul_right</code> に，「互いに素であることに反する」は <code>Nat.dvd_gcd</code> に対応します．</p>
-<p>この証明は，<code>by_contra</code> を使っていません．
-ターゲットが否定の形 <code>≠</code> なので，第 1 章の否定の導入 <code>intro</code> で足ります．
+<p>はじめに述べたように，この証明は <code>by_contra</code> を使っていません．
+ターゲットが否定の形 <code>≠</code> なので，否定の導入 <code>intro</code> で足ります．
 「背理法」と呼ばれる証明の多くは，Lean では否定の導入として書かれます．</p>
 <h3 id="mathlib">Mathlib の定理との関係<a class="headerlink" href="#mathlib" title="Permanent link">&para;</a></h3>
 <p>Mathlib の定理 <code>irrational_sqrt_two</code> の主張は，<code>Irrational √2</code> です．
@@ -2660,7 +2662,9 @@ Mathlib は，<span class="arithmatex">\(\cos\)</span> が区間 <span class="ar
 <code>two_mul</code> で <code>2 * x</code> を <code>x + x</code> に書き換え，<code>sin_add</code> で加法定理を適用します．
 ターゲットは <code>sin x * cos x + cos x * sin x = 2 * sin x * cos x</code> になり，<code>ring</code> で示せます．</p>
 <p>2 つ目の証明では，加法定理を適用した後のターゲットは <code>cos x * cos x - sin x * sin x = 1 - 2 * sin x ^ 2</code> です．
-このターゲットは恒等式ではありません．
+このターゲットは，すべての実数 <span class="arithmatex">\(x\)</span> について成り立ちます．
+しかし，<span class="arithmatex">\(\sin x\)</span> と <span class="arithmatex">\(\cos x\)</span> を独立な 2 つの変数とみなすと，多項式の恒等式ではありません．
+そのため，<code>ring</code> だけでは示せません．
 <span class="arithmatex">\(\sin^2 x + \cos^2 x = 1\)</span> という関係を使う必要があります．
 <code>have h := sin_sq_add_cos_sq x</code> でこの関係をローカルコンテキストに加えると，<code>linarith</code> が証明を完成させます．
 <code>linarith</code> は <span class="arithmatex">\(\sin^2 x\)</span> と <span class="arithmatex">\(\cos^2 x\)</span> をそれぞれ 1 つの変数とみなして，一次式として処理します．</p>
@@ -2805,7 +2809,7 @@ Lean の式は，この節の後半で説明します．</p>
 第 4 章で見たように，負の数の平方根は，便宜上 0 と定義されています．
 そのため，仮定の書き方に注意が必要です．</p>
 <p>仮定 <span class="arithmatex">\(a \ge 0\)</span>，<span class="arithmatex">\(b \ge 0\)</span> を書き忘れると，どうなるでしょうか．</p>
-<div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">am_gm_wrong</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">√</span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
+<div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">am_gm_wrong</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">√</span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">  </span><span class="gr">sorry</span>
 </code></pre></div>
 <p>この主張は偽です．

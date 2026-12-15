@@ -2321,6 +2321,8 @@ Lean でも <code>t u</code> と書きます．
 <span class="arithmatex">\(\lambda x.\, t\)</span> の <span class="arithmatex">\(x\)</span> のように，式の中で導入され，その式の中だけで意味をもつ変数を，<strong>束縛変数</strong>（bound variable）と呼びます．
 束縛変数の名前を付け替えても，式の意味は変わりません．
 <span class="arithmatex">\(\lambda x.\, x + 1\)</span> と <span class="arithmatex">\(\lambda y.\, y + 1\)</span> は同じ関数です．
+代入のときには，束縛変数の名前が，代入する式の変数と重ならないようにします．
+たとえば <span class="arithmatex">\((\lambda x.\, \lambda y.\, x)\, y\)</span> は，内側の <span class="arithmatex">\(y\)</span> を <span class="arithmatex">\(z\)</span> に付け替えてから代入して，<span class="arithmatex">\(\lambda z.\, y\)</span> に簡約されます．
 Lean も同じ計算をします．
 次の <code>rfl</code> は，両辺の定義を展開して計算すると同じ式になることによる証明です（1.9 節）．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">:=</span>
@@ -2523,7 +2525,8 @@ Lean の <code>True</code> は，第 2 章で説明する帰納型として定�
 選言 <span class="arithmatex">\(P \lor Q\)</span> の証明は，2 通りの印のどちらかを付けた値でした．
 それを使う式は，2 つの場合をもつ場合分けでした．
 <span class="arithmatex">\(\bot\)</span> は，0 個の命題の選言にあたります．
-<span class="arithmatex">\(\bot\)</span> には導入規則がないので，<span class="arithmatex">\(\bot\)</span> の証明を作る方法は 0 通りです．
+<span class="arithmatex">\(\bot\)</span> には導入規則がありません．
+つまり，<span class="arithmatex">\(\bot\)</span> の証明を直接作る規則は 0 個です．
 そこで，<span class="arithmatex">\(t : \bot\)</span> についての場合分けには，場合が 1 つもありません．
 場合が 1 つもなければ，結果の式を 1 つも用意しなくてよいので，この場合分けはどんな命題 <span class="arithmatex">\(P\)</span> の証明としても通用します．
 これが <span class="arithmatex">\(\mathrm{abort}\ t : P\)</span> です．</p>
@@ -2928,7 +2931,7 @@ Mathlib は古典論理を全面的に使っており，本書の実践編でも
 <a id="__codelineno-34-13" name="__codelineno-34-13" href="#__codelineno-34-13"></a><span class="w">    </span><span class="n">exact</span><span class="w"> </span><span class="n">hQ</span>
 </code></pre></div>
 <p>この証明は古典論理を使っていません．
-一方，「<span class="arithmatex">\(P\)</span> かつ <span class="arithmatex">\(Q\)</span>」が成り立たないことから「<span class="arithmatex">\(P\)</span> でない，または，<span class="arithmatex">\(Q\)</span> でない」を導くには，古典論理が必要です．</p>
+一方，「<span class="arithmatex">\(P\)</span> かつ <span class="arithmatex">\(Q\)</span>」が成り立たないことから「<span class="arithmatex">\(P\)</span> でない，または，<span class="arithmatex">\(Q\)</span> でない」を導くことは，直観主義論理の規則だけではできず，古典論理ではできます．</p>
 <h3 id="_24">存在と選言<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
 <p>存在命題を使う証明では，まず証拠を取り出し，それから他の規則を適用します．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">α</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span>
