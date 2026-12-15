@@ -970,7 +970,7 @@
   <a href="#_16" class="md-nav__link">
     <span class="md-ellipsis">
       
-        空でないこと
+        補題を探す
       
     </span>
   </a>
@@ -981,7 +981,7 @@
   <a href="#_17" class="md-nav__link">
     <span class="md-ellipsis">
       
-        上に有界であること
+        証明を書く
       
     </span>
   </a>
@@ -992,17 +992,6 @@
   <a href="#_18" class="md-nav__link">
     <span class="md-ellipsis">
       
-        上限の存在と評価
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_19" class="md-nav__link">
-    <span class="md-ellipsis">
-      
         この例題で示したことと，示していないこと
       
     </span>
@@ -1011,7 +1000,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_20" class="md-nav__link">
+  <a href="#_19" class="md-nav__link">
     <span class="md-ellipsis">
       
         この例題の要点
@@ -1038,7 +1027,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_21" class="md-nav__link">
+  <a href="#_20" class="md-nav__link">
     <span class="md-ellipsis">
       
         演習問題
@@ -1715,7 +1704,7 @@
   <a href="#_16" class="md-nav__link">
     <span class="md-ellipsis">
       
-        空でないこと
+        補題を探す
       
     </span>
   </a>
@@ -1726,7 +1715,7 @@
   <a href="#_17" class="md-nav__link">
     <span class="md-ellipsis">
       
-        上に有界であること
+        証明を書く
       
     </span>
   </a>
@@ -1737,17 +1726,6 @@
   <a href="#_18" class="md-nav__link">
     <span class="md-ellipsis">
       
-        上限の存在と評価
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_19" class="md-nav__link">
-    <span class="md-ellipsis">
-      
         この例題で示したことと，示していないこと
       
     </span>
@@ -1756,7 +1734,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_20" class="md-nav__link">
+  <a href="#_19" class="md-nav__link">
     <span class="md-ellipsis">
       
         この例題の要点
@@ -1783,7 +1761,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_21" class="md-nav__link">
+  <a href="#_20" class="md-nav__link">
     <span class="md-ellipsis">
       
         演習問題
@@ -1916,12 +1894,17 @@ Peano の公理のうち，上の 2 つの規則以外のものは，帰納型�
 <p>Peano の公理は，Lean では公理ではなく帰納型の定義から得られる定理です．</p>
 <h3 id="_2">足し算の定義<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <p>足し算は 2 つ目の引数についての再帰で定義されています．</p>
+<blockquote>
+<p><strong>数学での定義</strong></p>
+<p><span class="arithmatex">\(a + 0 = a\)</span></p>
+<p><span class="arithmatex">\(a + (b + 1) = (a + b) + 1\)</span></p>
+</blockquote>
 <div class="language-lean highlight"><span class="filename">lean4/src/lean/Init/Prelude.lean</span><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">protected</span><span class="w"> </span><span class="kd">def</span><span class="w"> </span><span class="n">Nat.add</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="bp">@&amp;</span><span class="w"> </span><span class="n">Nat</span><span class="o">)</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="o">(</span><span class="bp">@&amp;</span><span class="w"> </span><span class="n">Nat</span><span class="o">)</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Nat</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">a</span><span class="o">,</span><span class="w"> </span><span class="n">Nat.zero</span><span class="w">   </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">a</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">a</span><span class="o">,</span><span class="w"> </span><span class="n">Nat.succ</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">Nat.succ</span><span class="w"> </span><span class="o">(</span><span class="n">Nat.add</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="o">)</span>
 </code></pre></div>
 <p><code>(@&amp; Nat)</code> の <code>@&amp;</code> は実行効率のための印で，<code>Nat</code> と読んで構いません．
-この定義は <span class="arithmatex">\(a + 0 = a\)</span> と <span class="arithmatex">\(a + (b + 1) = (a + b) + 1\)</span> という 2 つの式で，足し算を定めています．</p>
+定義の 2 つの行が，上の 2 つの式にあたります．</p>
 <p>第 2 章で，<code>n + 0 = n</code> は <code>rfl</code> で証明できるが，<code>0 + n = n</code> は <code>rfl</code> では証明できないことを見ました．
 理由はこの定義にあります．
 <code>n + 0</code> は定義の 1 行目によって，ただちに <code>n</code> になります．
@@ -1978,6 +1961,10 @@ Lean の定義は，各同値類から代表を 1 つずつ選んだものと見
 <h3 id="_5">教科書の構成との対応<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
 <p>教科書の構成では，自然数の組 <span class="arithmatex">\((m, n)\)</span> が整数 <span class="arithmatex">\(m - n\)</span> を表します．
 Lean の定義でも，どの整数も 2 つの自然数の差として書けることを確かめます．</p>
+<blockquote>
+<p><strong>示すこと</strong></p>
+<p><span class="arithmatex">\(z \in \mathbb{Z} \Longrightarrow \exists m, n \in \mathbb{N},\ z = m - n\)</span>（右辺の引き算は，整数の引き算）</p>
+</blockquote>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">z</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℤ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">,</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="n">cases</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="k">with</span>
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">ofNat</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">exact</span><span class="w"> </span><span class="o">⟨</span><span class="n">k</span><span class="o">,</span><span class="w"> </span><span class="mi">0</span><span class="o">,</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">simp</span><span class="o">⟩</span>
@@ -2099,8 +2086,13 @@ Mathlib はコーシー列を使う方法を採用しています．</p>
 <p>構造体で包んでいるのは，実数についての計算の効率を保つための技術的な工夫です．
 数学的には，実数は有理数のコーシー列の同値類そのものです．</p>
 <h3 id="_11">コーシー列から実数を作る<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>数学での定義</strong></p>
+<p>有理数のコーシー列 <span class="arithmatex">\((a_n)\)</span>，<span class="arithmatex">\((b_n)\)</span> が同じ実数を表す <span class="arithmatex">\(\iff\)</span> <span class="arithmatex">\(a_n - b_n \to 0\)</span></p>
+</blockquote>
 <p>コーシー列から実数を作る関数は，<code>Real.mk</code> です．
-2 つのコーシー列が同じ実数を定めるのは，それらが同値であるとき，かつそのときに限ります．</p>
+2 つのコーシー列が同じ実数を定めるのは，それらが同値であるとき，かつそのときに限ります．
+この事実を述べる定理が，<code>Real.mk_eq</code> です．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c">/-</span><span class="cm"> info: Real.mk : CauSeq ℚ abs → ℝ -/</span>
 <a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">Real.mk</span>
 <a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="c">/-</span><span class="cm"> info: @Real.mk_eq : ∀ {f g : CauSeq ℚ abs}, Real.mk f = Real.mk g ↔ f ≈ g -/</span>
@@ -2134,7 +2126,11 @@ Mathlib での実数の使い方は，それと同じです．</p>
 完備性には，いくつかの同値な述べ方があります．
 ここでは，上限の存在と，アルキメデス性を取り上げます．</p>
 <h3 id="_13">上限の存在<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
-<p>「空でなく，上に有界な実数の集合は，上限をもつ」という性質は，Mathlib では次の定理です．</p>
+<p>「空でなく，上に有界な実数の集合は，上限をもつ」という性質は，Mathlib では定理 <code>Real.exists_isLUB</code> です．</p>
+<blockquote>
+<p><strong>定理の主張</strong></p>
+<p><span class="arithmatex">\(S \subseteq \mathbb{R}\)</span>，<span class="arithmatex">\(S \ne \varnothing\)</span>，<span class="arithmatex">\(S\)</span> は上に有界 <span class="arithmatex">\(\Longrightarrow\)</span> <span class="arithmatex">\(S\)</span> は上限をもつ</p>
+</blockquote>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="c">/-</span><span class="cm"> info: @Real.exists_isLUB : ∀ {s : Set ℝ}, s.Nonempty → BddAbove s → ∃ x, IsLUB s x -/</span>
 <a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">Real.exists_isLUB</span>
 </code></pre></div>
@@ -2182,8 +2178,11 @@ Mathlib での実数の使い方は，それと同じです．</p>
 <a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="w">  </span><span class="n">rfl</span>
 </code></pre></div>
 <p>引き算は，注意が必要です．
-自然数の引き算は，結果が負になるときに 0 を返します．
-そのため，自然数の引き算と整数の引き算が一致するのは，<code>n ≤ m</code> の場合だけです．</p>
+自然数の引き算は，結果が負になるときに 0 を返します．</p>
+<blockquote>
+<p><strong>示すこと</strong></p>
+<p><span class="arithmatex">\(m, n \in \mathbb{N}\)</span>，<span class="arithmatex">\(n \le m\)</span> のとき，自然数の引き算 <span class="arithmatex">\(m - n\)</span> を整数とみなしたものは，整数の引き算 <span class="arithmatex">\(m - n\)</span> に等しい．</p>
+</blockquote>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">m</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">m</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">((</span><span class="n">m</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℤ</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">m</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℤ</span><span class="o">)</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">  </span><span class="n">Nat.cast_sub</span><span class="w"> </span><span class="n">h</span>
 </code></pre></div>
@@ -2200,19 +2199,34 @@ Mathlib での実数の使い方は，それと同じです．</p>
 <h2 id="98">9.8　例題：上限の存在を使う<a class="headerlink" href="#98" title="Permanent link">&para;</a></h2>
 <p>完備性を使う例として，<span class="arithmatex">\(x^2 = 2\)</span> の正の解に関係する集合を調べます．</p>
 <blockquote>
+<p><strong>例題</strong></p>
 <p>集合 <span class="arithmatex">\(S = \{x \in \mathbb{R} \mid 0 \le x \text{ かつ } x^2 \le 2\}\)</span> は上限をもち，その上限 <span class="arithmatex">\(a\)</span> は <span class="arithmatex">\(1 \le a \le 2\)</span> を満たす．</p>
+<p><strong>証明</strong></p>
+<p><span class="arithmatex">\(0 \in S\)</span> なので，<span class="arithmatex">\(S\)</span> は空でない．
+<span class="arithmatex">\(x &gt; 2\)</span> ならば <span class="arithmatex">\(x^2 &gt; 4\)</span> なので，<span class="arithmatex">\(2\)</span> は <span class="arithmatex">\(S\)</span> の上界である．
+したがって，実数の完備性により，上限 <span class="arithmatex">\(a = \sup S\)</span> が存在する．
+<span class="arithmatex">\(1 \in S\)</span> で，上限は上界なので，<span class="arithmatex">\(1 \le a\)</span> である．
+<span class="arithmatex">\(2\)</span> は <span class="arithmatex">\(S\)</span> の上界で，上限は最小の上界なので，<span class="arithmatex">\(a \le 2\)</span> である．</p>
 </blockquote>
 <h3 id="_15">主張を書く<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
-<p>最初に，集合を定義します．</p>
+<p>最初に，集合を定義します．
+上限の存在と，上限の評価は，この集合についての定理として，後で 1 つずつ書きます．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="sd">/-- 2 乗が 2 以下の，非負の実数の集合． -/</span>
 <a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="kd">def</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Set</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="w">  </span><span class="o">{</span><span class="n">x</span><span class="w"> </span><span class="bp">|</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="mi">2</span><span class="o">}</span>
 </code></pre></div>
-<p>上限の存在を使うには，2 つの仮定を示す必要があります．
-<code>S</code> が空でないことと，<code>S</code> が上に有界であることです．
-この 2 つを，補題として別々に証明します．</p>
-<h3 id="_16">空でないこと<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
-<p><code>S</code> が空でないことを示すには，<code>S</code> の要素を 1 つ与えます．
+<h3 id="_16">補題を探す<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
+<p>紙の上の証明は，2 種類の事実を使っています．</p>
+<ul>
+<li>この例題に固有の事実：<code>S</code> が空でないことと，<code>S</code> が上に有界であること．</li>
+<li>上限についての一般の事実：空でなく上に有界な集合には上限が存在すること，上限は上界であること，上限は最小の上界であること．</li>
+</ul>
+<p>1 つ目の 2 つは，補題として別々に証明します．
+2 つ目は Mathlib の定理です．
+上限の存在には 9.6 節で見た <code>isLUB_csSup</code> を，上限の評価には <code>le_csSup</code> と <code>csSup_le</code> を使います．</p>
+<h3 id="_17">証明を書く<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
+<p><strong>空でないこと．</strong>
+<code>S</code> が空でないことを示すには，<code>S</code> の要素を 1 つ与えます．
 ここでは <code>0</code> を与えます．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">S_nonempty</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">S.Nonempty</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">  </span><span class="n">refine</span><span class="w"> </span><span class="o">⟨</span><span class="mi">0</span><span class="o">,</span><span class="w"> </span><span class="bp">?</span><span class="n">_</span><span class="o">⟩</span>
@@ -2221,8 +2235,8 @@ Mathlib での実数の使い方は，それと同じです．</p>
 <p><code>S.Nonempty</code> は <code>∃ x, x ∈ S</code> と定義されています．
 <code>refine ⟨0, ?_⟩</code> は証拠として <code>0</code> を与え，<code>0 ∈ S</code> の証明を次のゴールとして残します．
 <code>0 ∈ S</code> は定義を展開すると <code>0 ≤ 0 ∧ 0 ^ 2 ≤ 2</code> です．</p>
-<h3 id="_17">上に有界であること<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
-<p><code>S</code> が上に有界であることを示すには，上界を 1 つ与えます．
+<p><strong>上に有界であること．</strong>
+<code>S</code> が上に有界であることを示すには，上界を 1 つ与えます．
 ここでは <code>2</code> を与えます．
 <span class="arithmatex">\(x &gt; 2\)</span> ならば <span class="arithmatex">\(x^2 &gt; 4\)</span> となり，<span class="arithmatex">\(x^2 \le 2\)</span> に反するからです．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">S_bddAbove</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">BddAbove</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
@@ -2238,8 +2252,8 @@ Mathlib での実数の使い方は，それと同じです．</p>
 <code>by_contra</code> で <code>x ≤ 2</code> の否定を仮定し，<code>2 &lt; x</code> に直します．
 <code>2 &lt; x</code> と <code>x ^ 2 ≤ 2</code> は矛盾します．
 この矛盾は，<code>nlinarith</code> が見つけます．</p>
-<h3 id="_18">上限の存在と評価<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
-<p>2 つの補題から，上限の存在が従います．</p>
+<p><strong>上限の存在と評価．</strong>
+2 つの補題から，上限の存在が従います．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">S_isLUB</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">IsLUB</span><span class="w"> </span><span class="n">S</span><span class="w"> </span><span class="o">(</span><span class="n">sSup</span><span class="w"> </span><span class="n">S</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">  </span><span class="n">isLUB_csSup</span><span class="w"> </span><span class="n">S_nonempty</span><span class="w"> </span><span class="n">S_bddAbove</span>
 </code></pre></div>
@@ -2261,15 +2275,16 @@ Mathlib での実数の使い方は，それと同じです．</p>
 <a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a><span class="w">  </span><span class="n">nlinarith</span>
 </code></pre></div>
 <p><code>csSup_le</code> は，「<code>s</code> が空でなく，<code>s</code> のすべての要素が <code>a</code> 以下ならば，<code>sSup s ≤ a</code>」という定理です．</p>
-<h3 id="_19">この例題で示したことと，示していないこと<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
+<h3 id="_18">この例題で示したことと，示していないこと<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
 <p>この例題で示したのは，上限 <span class="arithmatex">\(a\)</span> が存在し，<span class="arithmatex">\(1 \le a \le 2\)</span> を満たすことです．
 <span class="arithmatex">\(a^2 = 2\)</span> であることは，示していません．
 <span class="arithmatex">\(a^2 = 2\)</span> を示すには，<span class="arithmatex">\(a^2 &lt; 2\)</span> と <span class="arithmatex">\(a^2 &gt; 2\)</span> のどちらも起こらないことを，さらに議論する必要があります．
 第 11 章では中間値の定理を使って，<span class="arithmatex">\(x^2 = 2\)</span> の解の存在を別の方法で示します．</p>
 <p>形式化では，証明したことと証明していないことの境界が，はっきりします．
 定理の主張に書かれていることだけが，証明されたことです．</p>
-<h3 id="_20">この例題の要点<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
+<h3 id="_19">この例題の要点<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <ul>
+<li>紙の上の証明を，例題に固有の事実と，Mathlib にある一般の事実に分ける．</li>
 <li><code>sSup</code> を使う前に，集合が空でないことと，上に有界であることを示す．</li>
 <li>2 つの仮定を補題として分けておくと，後の証明で繰り返し使える．</li>
 <li>上限の評価には <code>le_csSup</code>（下からの評価）と <code>csSup_le</code>（上からの評価）を使う．</li>
@@ -2358,7 +2373,7 @@ Mathlib での実数の使い方は，それと同じです．</p>
 </tr>
 </tbody>
 </table>
-<h2 id="_21">演習問題<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h2>
+<h2 id="_20">演習問題<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h2>
 <p><strong>演習 9.1</strong>　自然数の足し算について，<code>Nat.succ_add</code> にあたる定理を，帰納法で証明してください．
 ヒント：<code>Nat.add_succ</code> を使います．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">m</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="n">m</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">m</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">n</span><span class="o">)</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>

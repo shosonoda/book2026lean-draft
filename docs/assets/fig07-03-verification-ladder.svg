@@ -44,5 +44,5 @@
   <rect class="step" x="10" y="226" width="700" height="46" rx="8"/>
   <text class="b t-trust" x="26" y="255">1</text>
   <text class="code" x="48" y="255">lake build</text>
-  <text class="d" x="190" y="255">エラーと，<tspan class="code" style="font-weight: 400">sorry</tspan> の警告がない</text>
+  <text class="d" x="190" y="255">ビルドが成功し，<tspan class="code" style="font-weight: 400">sorry</tspan> の警告がない</text>
 </svg>

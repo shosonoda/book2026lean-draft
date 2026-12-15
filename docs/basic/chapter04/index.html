@@ -2200,12 +2200,9 @@ Mathlib には，次のものが含まれています．</p>
 <li><code>ring</code>，<code>linarith</code> などの<strong>タクティク</strong>と，<code>simp</code> が使う多数の補題</li>
 </ul>
 <p>Mathlib は，770 人あまりの貢献者が共同で書いてきたライブラリです．
-図 4.1 に，ソースコードの行数の推移を示します．</p>
-<p><img alt="Mathlib のソースコードの行数の推移を示す折れ線グラフ" src="../../assets/fig04-01-mathlib-growth.svg" /></p>
-<p><strong>図 4.1</strong>　Mathlib のソースコードの行数の推移（<a href="https://mathlib.org/mathlib_stats.html">https://mathlib.org/mathlib_stats.html</a> のデータから作成）</p>
-<p>Mathlib は，はじめ Lean 3 の上で開発されました．
+Mathlib は，はじめ Lean 3 の上で開発されました．
 2023 年に，その全体が Lean 4 へ移植されました．
-公開されている統計によれば，本書の執筆時点（2026 年 11 月）で，Mathlib は約 9,500 個のファイルと約 250 万行からなり，約 14 万件の定義と約 30 万件の定理を収めています．
+公開されている統計（<a href="https://mathlib.org/mathlib_stats.html">https://mathlib.org/mathlib_stats.html</a>）によれば，本書の執筆時点（2026 年 11 月）で，Mathlib は約 9,500 個のファイルと約 250 万行からなり，約 14 万件の定義と約 30 万件の定理を収めています．
 移植の後も，行数は年に 25 万行から 45 万行ほど増えています．
 Mathlib に加える変更は，メンテナによる査読を経ています．</p>
 <p>Mathlib の定理は，すべて Lean のカーネルで検査されています．
@@ -2287,11 +2284,11 @@ Mathlib の証明では，後者の書き方が好まれます．</p>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="n">hf.add</span><span class="w"> </span><span class="n">hg</span>
 </code></pre></div>
 <h3 id="_5">読むときの手順<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
-<p>Mathlib の定理の主張を読む手順を，図 4.2 にまとめます．
+<p>Mathlib の定理の主張を読む手順を，図 4.1 にまとめます．
 図は，<code>Continuous.add</code> の主張を，括弧の種類ごとに色分けしたものです．
 ① から ④ の順に，結論，丸括弧の仮定，角括弧の型クラス，波括弧の引数を読みます．</p>
-<p><img alt="Continuous.add の主張を，結論，丸括弧，角括弧，波括弧に色分けした図" src="../../assets/fig04-02-statement-anatomy.svg" /></p>
-<p><strong>図 4.2</strong>　定理の主張の解剖</p>
+<p><img alt="Continuous.add の主張を，結論，丸括弧，角括弧，波括弧に色分けした図" src="../../assets/fig04-01-statement-anatomy.svg" /></p>
+<p><strong>図 4.1</strong>　定理の主張の解剖</p>
 <p>ソースコードで定理を読むときには，もう 1 つ注意があります．
 Mathlib のソースコードでは，型クラスの仮定や暗黙の引数の多くが，定理の主張ではなくその上の <code>variable</code> に書かれています．
 ソースコード上の定理の主張が短く見えても，実際の仮定はそれより多いことがあります．

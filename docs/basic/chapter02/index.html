@@ -2241,7 +2241,11 @@
 Mathlib を読み込むと，<code>Nat</code> を <code>ℕ</code> と書けます．
 第 3 章以降は Mathlib を読み込むので，<code>ℕ</code> と書きます．
 Mathlib を使わないコード（第 0 章の最初の例，第 1 章，この章）では，<code>Nat</code> と書きます．</p>
-<p>型注釈を付けると，同じ <code>3</code> を，別の型をもつ式として書けます．</p>
+<p>式の型を自分で指定するには，<code>(式 : 型)</code> と書きます．
+この書き方を<strong>型注釈</strong>（type ascription）と呼びます．
+<code>3</code> は，何も指定しなければ <code>Nat</code> の式です．
+<code>(3 : Int)</code> と書くと，同じ <code>3</code> が，整数の型 <code>Int</code> の式になります．
+0.1 節の <code>(1 : ℝ)</code> も型注釈で，<code>1</code> を実数の式として指定していました．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c">/-</span><span class="cm"> info: 3 : Int -/</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">#check</span><span class="w"> </span><span class="o">(</span><span class="mi">3</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Int</span><span class="o">)</span>
 </code></pre></div>
@@ -2362,6 +2366,8 @@ Lean 本体と Mathlib では，引数を名前の後ろに並べる 2 つ目の
 </code></pre></div>
 <p><code>2 + 2 = 4</code> という命題の型は <code>Prop</code> です．
 <code>Prop</code> は，命題をすべて集めた型です．
+<code>Prop : Type</code> は，「<code>Prop</code> の型は <code>Type</code> である」と読みます．
+<code>Prop</code> も 1 つの型で，<code>Nat</code> と同じく <code>Type</code> に属します（図 0.6）．
 <code>Prop</code> も宇宙の 1 つです．
 第 0 章で述べたように，命題はそれ自身が型でもあります．
 命題 <code>2 + 2 = 4</code> を型としてもつ式が，この命題の証明です．</p>

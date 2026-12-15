@@ -2116,7 +2116,7 @@
 タクティクモードではタクティクを上から順に実行します．
 Lean は各タクティクの実行後に，残っているゴールを Infoview に表示します．
 ゴールがすべてなくなれば，証明は完了です．</p>
-<p>第 1 章の例をゴールの変化とともに読み直します．</p>
+<p>1.3 節の最後の例を，ゴールの変化とともに読み直します．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">and_swap</span><span class="w"> </span><span class="o">(</span><span class="n">P</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Q</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="n">intro</span><span class="w"> </span><span class="n">h</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="n">constructor</span>
@@ -2162,7 +2162,7 @@ Lean は各タクティクの実行後に，残っているゴールを Infoview
 2 つの <code>exact</code> は，残ったゴールをそれぞれ閉じます．
 Infoview に表示されるゴールは，証明図の中で，上がまだ埋まっていない段です．</p>
 <p>図の <span class="arithmatex">\(h : P \land Q \vdash Q\)</span> は，Infoview の <code>h : P ∧ Q</code> と <code>⊢ Q</code> を 1 行に書いたものです．
-図 0.8 の証明図では，この段の上に，仮定規則と連言の除去の 2 段がありました．
+図 0.7 の証明図では，この段の上に，仮定規則と連言の除去の 2 段がありました．
 <code>exact h.right</code> は，証明項 <code>h.right</code> を与えることで，この 2 段をまとめて埋めています．</p>
 <h3 id="_2">タクティクは証明項を作る<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <p>タクティクによる証明も，最終的には証明項に変換されます．

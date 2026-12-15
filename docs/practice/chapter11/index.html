@@ -1748,11 +1748,15 @@ Mathlib の微分と積分には，第 4 章で見た便宜上の値がありま
 <h3 id="_1">はさみうちの原理<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
 <p>はさみうちの原理は「<span class="arithmatex">\(a_n \le b_n \le c_n\)</span> で，<span class="arithmatex">\(a_n\)</span> と <span class="arithmatex">\(c_n\)</span> が同じ値に収束するならば，<span class="arithmatex">\(b_n\)</span> もその値に収束する」という定理です．
 0 に収束することを示す場合には，絶対値を上から押さえる形が便利です．</p>
+<blockquote>
+<p><strong>定理の主張</strong></p>
+<p>すべての <span class="arithmatex">\(n\)</span> について <span class="arithmatex">\(|u_n| \le v_n\)</span> で，<span class="arithmatex">\(v_n \to 0\)</span> ならば，<span class="arithmatex">\(u_n \to 0\)</span> である．</p>
+</blockquote>
 <div class="language-lean needs-mathlib requires highlight"><span class="filename">open Filter Topology</span><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c">/-</span><span class="cm"> info: @squeeze_zero_norm : ∀ {α : Type u_1} {E : Type u_2} [inst : SeminormedAddGroup E] {f : α → E} {a : α → ℝ}</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="cm">  {t₀ : Filter α}, (∀ (n : α), ‖f n‖ ≤ a n) → Tendsto a t₀ (𝓝 0) → Tendsto f t₀ (𝓝 0) -/</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">squeeze_zero_norm</span>
 </code></pre></div>
-<p><code>squeeze_zero_norm</code> は「<span class="arithmatex">\(\|f(n)\| \le a(n)\)</span> で，<span class="arithmatex">\(a(n) \to 0\)</span> ならば，<span class="arithmatex">\(f(n) \to 0\)</span>」という定理です．
+<p>Lean の主張では，<span class="arithmatex">\(u_n\)</span> が <code>f n</code>，<span class="arithmatex">\(v_n\)</span> が <code>a n</code> にあたります．
 <code>‖x‖</code> はノルムで，実数については絶対値です．</p>
 <p>例として，<span class="arithmatex">\(\dfrac{\sin n}{n} \to 0\)</span> を示します．
 <span class="arithmatex">\(|\sin n| \le 1\)</span> なので，<span class="arithmatex">\(\left|\dfrac{\sin n}{n}\right| \le \dfrac{1}{n}\)</span> です．</p>
@@ -1788,6 +1792,10 @@ Mathlib の微分と積分には，第 4 章で見た便宜上の値がありま
 級数の和についての主張は，<code>HasSum</code> で述べるのが安全です．
 <code>HasSum f a</code> は，収束することと，和の値の両方を述べるからです．</p>
 <p>等比級数の和の公式は次のとおりです．</p>
+<blockquote>
+<p><strong>定理の主張</strong></p>
+<p><span class="arithmatex">\(r \in \mathbb{R}\)</span>，<span class="arithmatex">\(0 \le r &lt; 1 \Longrightarrow \displaystyle \sum_{n=0}^{\infty} r^n = \frac{1}{1 - r}\)</span></p>
+</blockquote>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c">/-</span><span class="cm"> info: @hasSum_geometric_of_lt_one : ∀ {r : ℝ}, 0 ≤ r → r &lt; 1 → HasSum (fun n ↦ r ^ n) (1 - r)⁻¹ -/</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">hasSum_geometric_of_lt_one</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
@@ -1796,7 +1804,8 @@ Mathlib の微分と積分には，第 4 章で見た便宜上の値がありま
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="n">convert</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="n">using</span><span class="w"> </span><span class="mi">1</span>
 <a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span><span class="n">norm_num</span>
 </code></pre></div>
-<p><code>hasSum_geometric_of_lt_one</code> は <span class="arithmatex">\(0 \le r &lt; 1\)</span> のとき，<span class="arithmatex">\(\sum_n r^n = (1 - r)^{-1}\)</span> であることを述べます．
+<p><code>hasSum_geometric_of_lt_one</code> の仮定は，<span class="arithmatex">\(|r| &lt; 1\)</span> ではなく，<span class="arithmatex">\(0 \le r &lt; 1\)</span> です．
+Lean の主張では，和を <span class="arithmatex">\((1 - r)^{-1}\)</span> と書いています．
 <span class="arithmatex">\(r = 1/2\)</span> に適用すると，和は <span class="arithmatex">\((1 - 1/2)^{-1}\)</span> です．
 <code>convert h using 1</code> はターゲットと <code>h</code> を見比べて，食い違う部分だけを新しいゴールにします．
 ここでは，<span class="arithmatex">\(2 = (1 - 1/2)^{-1}\)</span> が新しいゴールになり，<code>norm_num</code> で示せます．</p>
@@ -1809,7 +1818,12 @@ Mathlib の微分と積分には，第 4 章で見た便宜上の値がありま
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="n">hf.continuousOn</span>
 </code></pre></div>
 <h3 id="_4">中間値の定理<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
-<p>中間値の定理は次のように述べられています．</p>
+<blockquote>
+<p><strong>定理の主張</strong></p>
+<p><span class="arithmatex">\(a \le b\)</span> で，<span class="arithmatex">\(f\)</span> が <span class="arithmatex">\([a, b]\)</span> の上で連続であるとする．
+<span class="arithmatex">\(f(a) \le y \le f(b)\)</span> ならば，<span class="arithmatex">\(f(x) = y\)</span> となる <span class="arithmatex">\(x \in [a, b]\)</span> が存在する．</p>
+</blockquote>
+<p>Mathlib では，中間値の定理は次のように述べられています．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c">/-</span><span class="cm"> info: @intermediate_value_Icc : ∀ {α : Type u_1} [inst : TopologicalSpace α] [inst_1 : ConditionallyCompleteLinearOrder α]</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="cm">  [OrderTopology α] [DenselyOrdered α] {δ : Type u_2} [inst_4 : LinearOrder δ] [inst_5 : TopologicalSpace δ]</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="cm">  [OrderClosedTopology δ] {a b : α},</span>
@@ -1821,7 +1835,7 @@ Mathlib の微分と積分には，第 4 章で見た便宜上の値がありま
 <p><code>a ≤ b</code> で，<code>f</code> が <code>Set.Icc a b</code> の上で連続ならば，<code>Set.Icc (f a) (f b) ⊆ f '' Set.Icc a b</code> である．</p>
 </blockquote>
 <p>結論は「<span class="arithmatex">\(f(a)\)</span> と <span class="arithmatex">\(f(b)\)</span> の間の値は，すべて <span class="arithmatex">\([a, b]\)</span> の像に含まれる」という包含関係です．
-「<span class="arithmatex">\(f(a) \le y \le f(b)\)</span> ならば，<span class="arithmatex">\(f(c) = y\)</span> となる <span class="arithmatex">\(c \in [a, b]\)</span> が存在する」という教科書の述べ方と同じ内容です．
+上に示した教科書の述べ方と，同じ内容です．
 包含関係 <code>s ⊆ t</code> は全称命題 <code>∀ x, x ∈ s → x ∈ t</code> でした．
 したがって，この結論は，「間の値」を受け取って「像に属することの証明」を返す関数として使えます．</p>
 <p>型クラスの仮定は，定義域が実数のような順序をもつ空間で，値をとる空間が順序をもつ位相空間であることを要求しています．
@@ -1879,6 +1893,11 @@ Mathlib では，関数の値の型を，実数から，順序と位相をもつ
 <p>この 3 つの関係は，級数の <code>HasSum</code>，<code>Summable</code>，<code>tsum</code> の関係と同じです．
 微分についての主張は，<code>HasDerivAt</code> で述べるのが安全です．</p>
 <p><code>HasDerivAt</code> は高校で学ぶ定義と同値です．</p>
+<blockquote>
+<p><strong>数学での定義</strong></p>
+<p><span class="arithmatex">\(f'(x) = d \iff \displaystyle \lim_{y \to x,\ y \ne x} \frac{f(y) - f(x)}{y - x} = d\)</span></p>
+</blockquote>
+<p>左辺の <span class="arithmatex">\(f'(x) = d\)</span> は，「<span class="arithmatex">\(f\)</span> は <span class="arithmatex">\(x\)</span> で微分可能で，微分係数は <span class="arithmatex">\(d\)</span> である」という意味です．</p>
 <div class="language-lean needs-mathlib requires highlight"><span class="filename">open Filter Topology</span><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c">/-</span><span class="cm"> info: @hasDerivAt_iff_tendsto_slope : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {F : Type u_2}</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="cm">  [inst_1 : NormedAddCommGroup F] [inst_2 : NormedSpace 𝕜 F] {f : 𝕜 → F} {f&#39; : F} {x : 𝕜},</span>
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="cm">  HasDerivAt f f&#39; x ↔ Tendsto (slope f x) (𝓝[≠] x) (𝓝 f&#39;) -/</span>
@@ -1903,6 +1922,10 @@ Mathlib では，関数の値の型を，実数から，順序と位相をもつ
 <p><code>HasDerivAt.add</code> は，「<code>f</code> の微分係数が <code>f'</code>，<code>g</code> の微分係数が <code>g'</code> ならば，<code>f + g</code> の微分係数は <code>f' + g'</code> である」という定理です．
 <code>HasDerivAt.mul</code> は積の微分の公式です．</p>
 <p>これらを使って，<span class="arithmatex">\(x^2 \sin x\)</span> の導関数を求めます．</p>
+<blockquote>
+<p><strong>示すこと</strong></p>
+<p><span class="arithmatex">\(\dfrac{d}{dx}\left(x^2 \sin x\right) = 2x \sin x + x^2 \cos x\)</span></p>
+</blockquote>
 <div class="language-lean needs-mathlib requires highlight"><span class="filename">open Real</span><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="n">HasDerivAt</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">cos</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">h₁</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">HasDerivAt</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
@@ -1924,15 +1947,28 @@ Mathlib では，関数の値の型を，実数から，順序と位相をもつ
 </code></pre></div>
 <h3 id="deriv">便宜上の値としての <code>deriv</code><a class="headerlink" href="#deriv" title="Permanent link">&para;</a></h3>
 <p><code>deriv f x</code> は，<code>f</code> が <code>x</code> で微分可能でないときには <code>0</code> です．</p>
+<blockquote>
+<p><strong>示すこと</strong></p>
+<p>絶対値関数 <span class="arithmatex">\(f(x) = |x|\)</span> は，原点で微分できない．
+以下で示すのは，この場合に Lean の <code>deriv f 0</code> が便宜上の値 <code>0</code> を返すことである．</p>
+</blockquote>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">deriv</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="bp">|</span><span class="n">x</span><span class="bp">|</span><span class="o">)</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="n">apply</span><span class="w"> </span><span class="n">deriv_zero_of_not_differentiableAt</span>
 <a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">not_differentiableAt_abs_zero</span>
 </code></pre></div>
-<p>この等式は，「絶対値関数の原点での微分係数は 0 である」という意味ではなく，「絶対値関数は原点で微分可能でないので，<code>deriv</code> は便宜上の値 0 を返す」という意味です．</p>
+<p>したがって，この等式を「絶対値関数の原点での微分係数は 0 である」と読むことはできません．</p>
 <p><code>deriv</code> を含む主張を読むときには，微分可能性の仮定を確かめてください．
 たとえば，「<code>deriv f x = 0</code> ならば…」という形の仮定は，<code>f</code> が <code>x</code> で微分可能でない場合にも満たされます．</p>
 <h2 id="115">11.5　平均値の定理<a class="headerlink" href="#115" title="Permanent link">&para;</a></h2>
-<p>Rolle の定理と平均値の定理は，次のように述べられています．</p>
+<blockquote>
+<p><strong>定理の主張</strong></p>
+<p><span class="arithmatex">\(a &lt; b\)</span> で，<span class="arithmatex">\(f\)</span> は <span class="arithmatex">\([a, b]\)</span> の上で連続，<span class="arithmatex">\((a, b)\)</span> の上で微分可能であるとする．</p>
+<p>Rolle の定理：<span class="arithmatex">\(f(a) = f(b) \Longrightarrow \exists c \in (a, b),\ f'(c) = 0\)</span></p>
+<p>平均値の定理：<span class="arithmatex">\(\exists c \in (a, b),\ f'(c) = \dfrac{f(b) - f(a)}{b - a}\)</span></p>
+</blockquote>
+<p>これは教科書の述べ方です．
+Mathlib では，次のように述べられています．
+Rolle の定理は，教科書と仮定が異なります．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c">/-</span><span class="cm"> info: @exists_deriv_eq_zero : ∀ {f : ℝ → ℝ} {a b : ℝ},</span>
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="cm">  a &lt; b → ContinuousOn f (Set.Icc a b) → f a = f b → ∃ c ∈ Set.Ioo a b, deriv f c = 0 -/</span>
 <a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">exists_deriv_eq_zero</span>
@@ -1985,6 +2021,10 @@ Mathlib の定理は，教科書の定理より弱い仮定で述べられてい
 区間の上で可積分であることを，<code>IntervalIntegrable f volume a b</code> と書きます．
 <code>volume</code> は実数の上の Lebesgue 測度です．</p>
 <p>積分の線形性を例にします．</p>
+<blockquote>
+<p><strong>定理の主張</strong></p>
+<p><span class="arithmatex">\(f\)</span>，<span class="arithmatex">\(g\)</span> が区間の上で可積分ならば，<span class="arithmatex">\(\displaystyle \int_a^b \bigl(f(x) + g(x)\bigr)\,dx = \int_a^b f(x)\,dx + \int_a^b g(x)\,dx\)</span></p>
+</blockquote>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c">/-</span><span class="cm"> info: @intervalIntegral.integral_add : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {a b : ℝ}</span>
 <a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="cm">  {f g : ℝ → E} {μ : MeasureTheory.Measure ℝ},</span>
 <a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="cm">  IntervalIntegrable f μ a b →</span>
@@ -2005,19 +2045,28 @@ Lean でこの公式を使うには，可積分性の証明を渡す必要があ
 <h3 id="_10">微分積分学の基本定理<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
 <p>微分積分学の基本定理には，2 つの部分があります．</p>
 <p>1 つ目は「連続関数の積分を上端の関数とみると，その導関数は被積分関数である」という部分です．</p>
+<blockquote>
+<p><strong>定理の主張</strong></p>
+<p><span class="arithmatex">\(f\)</span> が連続ならば，<span class="arithmatex">\(\displaystyle \frac{d}{db} \int_a^b f(x)\,dx = f(b)\)</span></p>
+</blockquote>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hf</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Continuous</span><span class="w"> </span><span class="n">f</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
 <a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="n">deriv</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="bp">∫</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">a</span><span class="bp">..</span><span class="n">u</span><span class="o">,</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">  </span><span class="n">Continuous.deriv_integral</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">hf</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">b</span>
 </code></pre></div>
 <p>2 つ目は，「導関数の積分は，もとの関数の両端での値の差である」という部分です．
 定積分の計算に使うのは，こちらです．</p>
+<blockquote>
+<p><strong>定理の主張</strong></p>
+<p><span class="arithmatex">\(F' = f\)</span> で，<span class="arithmatex">\(f\)</span> が区間の上で可積分ならば，<span class="arithmatex">\(\displaystyle \int_a^b f(x)\,dx = F(b) - F(a)\)</span></p>
+</blockquote>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c">/-</span><span class="cm"> info: @intervalIntegral.integral_eq_sub_of_hasDerivAt : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]</span>
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="cm">  [inst_1 : NormedSpace ℝ E] {a b : ℝ} [CompleteSpace E] {f f&#39; : ℝ → E},</span>
 <a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="cm">  (∀ x ∈ Set.uIcc a b, HasDerivAt f (f&#39; x) x) →</span>
 <a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="cm">    IntervalIntegrable f&#39; MeasureTheory.volume a b → ∫ (y : ℝ) in a..b, f&#39; y = f b - f a -/</span>
 <a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">intervalIntegral.integral_eq_sub_of_hasDerivAt</span>
 </code></pre></div>
-<p>主張は次のとおりです．</p>
+<p>Lean の主張では，原始関数 <span class="arithmatex">\(F\)</span> が <code>f</code>，導関数 <span class="arithmatex">\(f\)</span> が <code>f'</code> と書かれています．
+主張は次のとおりです．</p>
 <blockquote>
 <p>区間の各点 <code>x</code> で，<code>f</code> の微分係数が <code>f' x</code> であり，<code>f'</code> が区間の上で可積分ならば，<code>∫ y in a..b, f' y = f b - f a</code> である．</p>
 </blockquote>
@@ -2047,10 +2096,9 @@ Lean でこの公式を使うには，可積分性の証明を渡す必要があ
 <h2 id="117">11.7　例題<a class="headerlink" href="#117" title="Permanent link">&para;</a></h2>
 <h3 id="1">例題 1：方程式の解の存在<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
 <blockquote>
+<p><strong>例題</strong></p>
 <p>方程式 <span class="arithmatex">\(x^3 + x - 1 = 0\)</span> は，区間 <span class="arithmatex">\([0, 1]\)</span> に解をもつ．</p>
-</blockquote>
-<p>紙の上の証明は次のとおりです．</p>
-<blockquote>
+<p><strong>証明</strong></p>
 <p><span class="arithmatex">\(f(x) = x^3 + x - 1\)</span> は連続である．
 <span class="arithmatex">\(f(0) = -1 &lt; 0\)</span> かつ <span class="arithmatex">\(f(1) = 1 &gt; 0\)</span> なので，中間値の定理により，<span class="arithmatex">\(f(c) = 0\)</span> となる <span class="arithmatex">\(c \in [0, 1]\)</span> が存在する．</p>
 </blockquote>
@@ -2077,10 +2125,9 @@ Lean でこの公式を使うには，可積分性の証明を渡す必要があ
 解を数値として求めることと，解の存在を証明することは，別の作業です．</p>
 <h3 id="2">例題 2：導関数が有界な関数<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
 <blockquote>
+<p><strong>例題</strong></p>
 <p><span class="arithmatex">\(f\)</span> が微分可能で，すべての <span class="arithmatex">\(x\)</span> について <span class="arithmatex">\(|f'(x)| \le M\)</span> ならば，<span class="arithmatex">\(a &lt; b\)</span> のとき <span class="arithmatex">\(|f(b) - f(a)| \le M (b - a)\)</span> である．</p>
-</blockquote>
-<p>紙の上の証明は次のとおりです．</p>
-<blockquote>
+<p><strong>証明</strong></p>
 <p>平均値の定理により，<span class="arithmatex">\(f(b) - f(a) = f'(c)(b - a)\)</span> となる <span class="arithmatex">\(c \in (a, b)\)</span> が存在する．
 したがって，<span class="arithmatex">\(|f(b) - f(a)| = |f'(c)|(b - a) \le M(b - a)\)</span> である．</p>
 </blockquote>

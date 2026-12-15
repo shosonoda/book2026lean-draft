@@ -959,17 +959,6 @@
   <a href="#_12" class="md-nav__link">
     <span class="md-ellipsis">
       
-        証明の方針を立てる
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_13" class="md-nav__link">
-    <span class="md-ellipsis">
-      
         補題を探す
       
     </span>
@@ -978,7 +967,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_14" class="md-nav__link">
+  <a href="#_13" class="md-nav__link">
     <span class="md-ellipsis">
       
         証明を書く
@@ -1000,7 +989,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_15" class="md-nav__link">
+  <a href="#_14" class="md-nav__link">
     <span class="md-ellipsis">
       
         この例題の要点
@@ -1027,7 +1016,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_16" class="md-nav__link">
+  <a href="#_15" class="md-nav__link">
     <span class="md-ellipsis">
       
         演習問題
@@ -1637,17 +1626,6 @@
   <a href="#_12" class="md-nav__link">
     <span class="md-ellipsis">
       
-        証明の方針を立てる
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_13" class="md-nav__link">
-    <span class="md-ellipsis">
-      
         補題を探す
       
     </span>
@@ -1656,7 +1634,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_14" class="md-nav__link">
+  <a href="#_13" class="md-nav__link">
     <span class="md-ellipsis">
       
         証明を書く
@@ -1678,7 +1656,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_15" class="md-nav__link">
+  <a href="#_14" class="md-nav__link">
     <span class="md-ellipsis">
       
         この例題の要点
@@ -1705,7 +1683,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_16" class="md-nav__link">
+  <a href="#_15" class="md-nav__link">
     <span class="md-ellipsis">
       
         演習問題
@@ -1836,8 +1814,12 @@ Mathlib の位相空間論の定義は，教科書の定義と見かけが異な
 該当するコードブロックには，上に「前提　<code>open Filter Topology</code>」と示します．</p>
 <h2 id="102-cantor">10.2　集合と写像：Cantor の定理<a class="headerlink" href="#102-cantor" title="Permanent link">&para;</a></h2>
 <h3 id="_1">主張<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
-<p>Cantor の定理は，「どんな集合 <span class="arithmatex">\(X\)</span> についても，<span class="arithmatex">\(X\)</span> からその冪集合 <span class="arithmatex">\(\mathcal{P}(X)\)</span> への全射は存在しない」という定理です．
-第 4 章で見たように，型 <code>α</code> の冪集合にあたるものは，<code>Set α</code> という型です．
+<p>Cantor の定理は，集合からその冪集合への全射が存在しないことを述べます．</p>
+<blockquote>
+<p><strong>例題</strong></p>
+<p>どんな集合 <span class="arithmatex">\(X\)</span> についても，<span class="arithmatex">\(X\)</span> からその冪集合 <span class="arithmatex">\(\mathcal{P}(X)\)</span> への全射は存在しない．</p>
+</blockquote>
+<p>第 4 章で見たように，型 <code>α</code> の冪集合にあたるものは，<code>Set α</code> という型です．
 Mathlib での主張は，次のとおりです．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c">/-</span><span class="cm"> info: @Function.cantor_surjective : ∀ {α : Type u_1} (f : α → Set α), ¬Function.Surjective f -/</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">Function.cantor_surjective</span>
@@ -1848,6 +1830,7 @@ Mathlib での主張は，次のとおりです．</p>
 <p>この定理を，Mathlib の定理を使わずに証明します．
 紙の上の証明は次のとおりです．</p>
 <blockquote>
+<p><strong>証明</strong></p>
 <p><span class="arithmatex">\(f : X \to \mathcal{P}(X)\)</span> が全射であると仮定する．
 集合 <span class="arithmatex">\(D = \{x \in X \mid x \notin f(x)\}\)</span> を考える．
 <span class="arithmatex">\(f\)</span> は全射なので，<span class="arithmatex">\(f(a) = D\)</span> となる <span class="arithmatex">\(a \in X\)</span> が存在する．
@@ -1873,6 +1856,11 @@ Mathlib での主張は，次のとおりです．</p>
 </ul>
 <p>対角線論法の核心である「自分自身を含まないものの集まり」が，<code>{x | x ∉ f x}</code> という 1 つの式で書けています．</p>
 <h2 id="103">10.3　極限をフィルターで書く<a class="headerlink" href="#103" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>数学での定義</strong></p>
+<p><span class="arithmatex">\(s_n \to a \iff \forall \varepsilon &gt; 0,\ \exists N \in \mathbb{N},\ \forall n \ge N,\ |s_n - a| &lt; \varepsilon\)</span></p>
+</blockquote>
+<p>この節では，<span class="arithmatex">\(\varepsilon\)</span>-<span class="arithmatex">\(N\)</span> 論法によるこの定義が，Mathlib ではどのように書かれているかを読みます．</p>
 <h3 id="_3">フィルターの定義<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <p>第 4 章で，Mathlib が極限を <code>Tendsto f l₁ l₂</code> と書くことを見ました．
 <code>l₁</code> と <code>l₂</code> はフィルターと呼ばれる対象です．
@@ -1922,7 +1910,7 @@ Mathlib での主張は，次のとおりです．</p>
 <blockquote>
 <p>どの <span class="arithmatex">\(\varepsilon &gt; 0\)</span> についても，ある番号 <span class="arithmatex">\(N\)</span> から先のすべての <span class="arithmatex">\(n\)</span> で，<span class="arithmatex">\(|s_n - a| &lt; \varepsilon\)</span> である．</p>
 </blockquote>
-<p>これは <span class="arithmatex">\(\varepsilon\)</span>-<span class="arithmatex">\(N\)</span> 論法による収束の定義です．
+<p>これは，この節の最初に示した，<span class="arithmatex">\(\varepsilon\)</span>-<span class="arithmatex">\(N\)</span> 論法による収束の定義です．
 フィルターによる定義は，<span class="arithmatex">\(\varepsilon\)</span>-<span class="arithmatex">\(N\)</span> 論法の「十分大きい <span class="arithmatex">\(n\)</span> について」「<span class="arithmatex">\(a\)</span> の十分近くで」という言い回しを，フィルターという対象として取り出したものです．
 図 10.1 に，この読み方を示します．</p>
 <p><img alt="数列の項が，番号 N から先ですべて帯 U に入る様子を描いた図" src="../../assets/fig10-01-tendsto.svg" /></p>
@@ -1943,6 +1931,10 @@ Mathlib での主張は，次のとおりです．</p>
 </code></pre></div>
 <p><code>∀ᶠ x in atTop, p x</code> は，「ある <code>a</code> から先のすべての <code>b</code> で <code>p b</code> が成り立つ」ことと同値です．</p>
 <p>収束する数列は，十分先では極限の近くにあります．</p>
+<blockquote>
+<p><strong>示すこと</strong></p>
+<p><span class="arithmatex">\(s_n \to a \Longrightarrow \exists N \in \mathbb{N},\ \forall n \ge N,\ |s_n - a| &lt; 1\)</span></p>
+</blockquote>
 <div class="language-lean needs-mathlib requires highlight"><span class="filename">open Filter Topology</span><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">s</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Tendsto</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="n">atTop</span><span class="w"> </span><span class="o">(</span><span class="n">𝓝</span><span class="w"> </span><span class="n">a</span><span class="o">))</span><span class="w"> </span><span class="o">:</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="bp">∀ᶠ</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">atTop</span><span class="o">,</span><span class="w"> </span><span class="bp">|</span><span class="n">s</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">a</span><span class="bp">|</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">Metric.tendsto_atTop</span><span class="o">]</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="n">h</span>
@@ -1995,7 +1987,13 @@ Mathlib での主張は，次のとおりです．</p>
 半開区間は <code>Set.Ico</code> と <code>Set.Ioc</code>，無限区間は <code>Set.Ioi</code>，<code>Set.Ici</code>，<code>Set.Iio</code>，<code>Set.Iic</code> です．
 <code>i</code> は infinity を表します．</p>
 <h3 id="2">連続性の 2 つの定義<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
-<p>連続性は「開集合の逆像は開集合である」こととして定義されています．</p>
+<blockquote>
+<p><strong>数学での定義</strong></p>
+<p><span class="arithmatex">\(f\)</span> は連続である <span class="arithmatex">\(\iff\)</span> 開集合の逆像は開集合である．</p>
+<p>距離空間では，この条件は次の条件と同値である．</p>
+<p><span class="arithmatex">\(\forall b,\ \forall \varepsilon &gt; 0,\ \exists \delta &gt; 0,\ \forall a,\ d(a, b) &lt; \delta \Longrightarrow d(f(a), f(b)) &lt; \varepsilon\)</span></p>
+</blockquote>
+<p>Mathlib では，連続性は「開集合の逆像は開集合である」こととして定義されています．</p>
 <div class="language-lean highlight"><span class="filename">Mathlib/Topology/Defs/Basic.lean</span><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kd">structure</span><span class="w"> </span><span class="n">Continuous</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">Y</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="w"> </span><span class="n">where</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="n">isOpen_preimage</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">s</span><span class="o">,</span><span class="w"> </span><span class="n">IsOpen</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">IsOpen</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="bp">⁻¹&#39;</span><span class="w"> </span><span class="n">s</span><span class="o">)</span>
 </code></pre></div>
@@ -2070,7 +2068,11 @@ Mathlib での証明は，定義に戻るのではなく，すでに証明され
 <code>continuous_const</code> は，定数関数が連続であることの証明です．</p>
 <h2 id="105">10.5　コンパクト性<a class="headerlink" href="#105" title="Permanent link">&para;</a></h2>
 <h3 id="_9">定義<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
-<p>教科書では，コンパクト性を「任意の開被覆が有限部分被覆をもつ」こととして定義します．
+<blockquote>
+<p><strong>数学での定義</strong></p>
+<p><span class="arithmatex">\(S\)</span> がコンパクトであるとは，<span class="arithmatex">\(S\)</span> の任意の開被覆から，<span class="arithmatex">\(S\)</span> を覆う有限個の開集合を選べることをいう．</p>
+</blockquote>
+<p>教科書では，このように，コンパクト性を「任意の開被覆が有限部分被覆をもつ」こととして定義します．
 Mathlib はコンパクト性をフィルターを使って定義しています．</p>
 <div class="language-lean highlight"><span class="filename">Mathlib/Topology/Defs/Filter.lean</span><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kd">def</span><span class="w"> </span><span class="n">IsCompact</span><span class="w"> </span><span class="o">(</span><span class="n">s</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Set</span><span class="w"> </span><span class="n">X</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">  </span><span class="bp">∀</span><span class="w"> </span><span class="o">⦃</span><span class="n">f</span><span class="o">⦄</span><span class="w"> </span><span class="o">[</span><span class="n">NeBot</span><span class="w"> </span><span class="n">f</span><span class="o">],</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">𝓟</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">s</span><span class="o">,</span><span class="w"> </span><span class="n">ClusterPt</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="n">f</span>
@@ -2124,10 +2126,18 @@ Hausdorff 空間のコンパクト集合は，閉集合です．</p>
 無限次元のノルム空間は，この条件を満たしません．
 型クラスの仮定は，定理が成り立つ範囲を正確に示しています．</p>
 <h2 id="106-hausdorff">10.6　例題：コンパクト空間から Hausdorff 空間への連続な全単射<a class="headerlink" href="#106-hausdorff" title="Permanent link">&para;</a></h2>
-<p>この章のまとめとして，位相空間論の基本的な定理を証明します．</p>
+<p>この章のまとめとして，位相空間論の基本的な定理を証明します．
+はじめに紙の上の証明を読み，その後で，主張と証明を Lean で書きます．</p>
 <blockquote>
+<p><strong>例題</strong></p>
 <p><span class="arithmatex">\(X\)</span> をコンパクト空間，<span class="arithmatex">\(Y\)</span> を Hausdorff 空間とする．
 <span class="arithmatex">\(f : X \to Y\)</span> が連続な全単射ならば，逆写像 <span class="arithmatex">\(f^{-1}\)</span> も連続である．</p>
+<p><strong>証明</strong></p>
+<p><span class="arithmatex">\(f^{-1}\)</span> が連続であることを示すには，<span class="arithmatex">\(X\)</span> の任意の閉集合 <span class="arithmatex">\(C\)</span> について，<span class="arithmatex">\(f^{-1}\)</span> による逆像が <span class="arithmatex">\(Y\)</span> の閉集合であることを示せばよい．
+<span class="arithmatex">\(f^{-1}\)</span> による <span class="arithmatex">\(C\)</span> の逆像は，<span class="arithmatex">\(f\)</span> による <span class="arithmatex">\(C\)</span> の像 <span class="arithmatex">\(f(C)\)</span> に等しい．
+<span class="arithmatex">\(C\)</span> は，コンパクト空間 <span class="arithmatex">\(X\)</span> の閉集合なので，コンパクトである．
+<span class="arithmatex">\(f\)</span> は連続なので，<span class="arithmatex">\(f(C)\)</span> はコンパクトである．
+<span class="arithmatex">\(Y\)</span> は Hausdorff 空間なので，<span class="arithmatex">\(f(C)\)</span> は閉集合である．</p>
 </blockquote>
 <h3 id="_11">主張を書く<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
 <p>全単射を Lean で表す方法は，2 つあります．</p>
@@ -2152,16 +2162,8 @@ Hausdorff 空間のコンパクト集合は，閉集合です．</p>
 <li><code>(hf : Continuous f)</code>：<span class="arithmatex">\(f\)</span> は連続である．</li>
 <li><code>Continuous f.symm</code>：<span class="arithmatex">\(f\)</span> の逆写像は連続である．</li>
 </ul>
-<h3 id="_12">証明の方針を立てる<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
-<p>紙の上の証明は次のとおりです．</p>
-<blockquote>
-<p><span class="arithmatex">\(f^{-1}\)</span> が連続であることを示すには，<span class="arithmatex">\(X\)</span> の任意の閉集合 <span class="arithmatex">\(C\)</span> について，<span class="arithmatex">\(f^{-1}\)</span> による逆像が <span class="arithmatex">\(Y\)</span> の閉集合であることを示せばよい．
-<span class="arithmatex">\(f^{-1}\)</span> による <span class="arithmatex">\(C\)</span> の逆像は，<span class="arithmatex">\(f\)</span> による <span class="arithmatex">\(C\)</span> の像 <span class="arithmatex">\(f(C)\)</span> に等しい．
-<span class="arithmatex">\(C\)</span> は，コンパクト空間 <span class="arithmatex">\(X\)</span> の閉集合なので，コンパクトである．
-<span class="arithmatex">\(f\)</span> は連続なので，<span class="arithmatex">\(f(C)\)</span> はコンパクトである．
-<span class="arithmatex">\(Y\)</span> は Hausdorff 空間なので，<span class="arithmatex">\(f(C)\)</span> は閉集合である．</p>
-</blockquote>
-<p>この証明は 4 つの事実を使っています．</p>
+<h3 id="_12">補題を探す<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<p>紙の上の証明は，位相についての 4 つの事実を使っています．</p>
 <ol>
 <li>連続性は，閉集合の逆像が閉集合であることと同値である．</li>
 <li>コンパクト空間の閉集合は，コンパクトである．</li>
@@ -2170,7 +2172,6 @@ Hausdorff 空間のコンパクト集合は，閉集合です．</p>
 </ol>
 <p>2，3，4 は，10.5 節で見た <code>IsClosed.isCompact</code>，<code>IsCompact.image</code>，<code>IsCompact.isClosed</code> です．
 1 にあたる定理を探します．</p>
-<h3 id="_13">補題を探す<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <p>「連続性は，閉集合の逆像が閉集合であることと同値である」という定理の名前を推測します．
 <code>continuous_def</code> が開集合についての定理でした．
 閉集合についての定理は，<code>continuous_iff_isClosed</code> と推測できます．</p>
@@ -2184,7 +2185,7 @@ Hausdorff 空間のコンパクト集合は，閉集合です．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="c">/-</span><span class="cm"> info: @Equiv.image_eq_preimage_symm : ∀ {α : Type u_1} {β : Type u_2} (e : α ≃ β) (s : Set α), ⇑e &#39;&#39; s = ⇑e.symm ⁻¹&#39; s -/</span>
 <a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">Equiv.image_eq_preimage_symm</span>
 </code></pre></div>
-<h3 id="_14">証明を書く<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
+<h3 id="_13">証明を書く<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">continuous_symm_of_compact</span><span class="w"> </span><span class="o">{</span><span class="n">X</span><span class="w"> </span><span class="n">Y</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="bp">*</span><span class="o">}</span><span class="w"> </span><span class="o">[</span><span class="n">TopologicalSpace</span><span class="w"> </span><span class="n">X</span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="n">TopologicalSpace</span><span class="w"> </span><span class="n">Y</span><span class="o">]</span>
 <a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">    </span><span class="o">[</span><span class="n">CompactSpace</span><span class="w"> </span><span class="n">X</span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="n">T2Space</span><span class="w"> </span><span class="n">Y</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="bp">≃</span><span class="w"> </span><span class="n">Y</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hf</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Continuous</span><span class="w"> </span><span class="n">f</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Continuous</span><span class="w"> </span><span class="n">f.symm</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">continuous_iff_isClosed</span><span class="o">]</span>
@@ -2224,10 +2225,10 @@ Lean が型クラス解決によって自動的に補っています．
 <code>X ≃ₜ Y</code> は同相写像の型です．
 同相写像は，全単射と，両方向の連続性の証明をまとめた構造体です．
 第 4 章で説明した，束ねられた写像の一種です．</p>
-<h3 id="_15">この例題の要点<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
+<h3 id="_14">この例題の要点<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
 <ul>
-<li>主張を書くときに，対象の表し方（ここでは全単射）を，結論に合わせて選ぶ．</li>
 <li>紙の上の証明が使っている事実を数え上げ，それぞれに対応する Mathlib の定理を探す．</li>
+<li>主張を書くときに，対象の表し方（ここでは全単射）を，結論に合わせて選ぶ．</li>
 <li>型クラスの仮定は，証明の中に名前が現れなくても，使われている．</li>
 </ul>
 <h2 id="107">10.7　この章で使った定理<a class="headerlink" href="#107" title="Permanent link">&para;</a></h2>
@@ -2337,7 +2338,7 @@ Lean が型クラス解決によって自動的に補っています．
 </tr>
 </tbody>
 </table>
-<h2 id="_16">演習問題<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h2>
+<h2 id="_15">演習問題<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
 <p><strong>演習 10.1</strong>　単射の合成は単射であることを証明してください．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">{</span><span class="n">α</span><span class="w"> </span><span class="n">β</span><span class="w"> </span><span class="n">γ</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="bp">*</span><span class="o">}</span><span class="w"> </span><span class="o">{</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">α</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">β</span><span class="o">}</span><span class="w"> </span><span class="o">{</span><span class="n">g</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">β</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">γ</span><span class="o">}</span>
 <a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">    </span><span class="o">(</span><span class="n">hf</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Function.Injective</span><span class="w"> </span><span class="n">f</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hg</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Function.Injective</span><span class="w"> </span><span class="n">g</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>

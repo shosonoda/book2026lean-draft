@@ -1070,7 +1070,7 @@
   <a href="#_21" class="md-nav__link">
     <span class="md-ellipsis">
       
-        証明の方針を立てる
+        補題を探す
       
     </span>
   </a>
@@ -1081,17 +1081,6 @@
   <a href="#_22" class="md-nav__link">
     <span class="md-ellipsis">
       
-        補題を探す
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_23" class="md-nav__link">
-    <span class="md-ellipsis">
-      
         証明を書く
       
     </span>
@@ -1100,7 +1089,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_24" class="md-nav__link">
+  <a href="#_23" class="md-nav__link">
     <span class="md-ellipsis">
       
         この例題の要点
@@ -1127,7 +1116,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_25" class="md-nav__link">
+  <a href="#_24" class="md-nav__link">
     <span class="md-ellipsis">
       
         演習問題
@@ -1960,7 +1949,7 @@
   <a href="#_21" class="md-nav__link">
     <span class="md-ellipsis">
       
-        証明の方針を立てる
+        補題を探す
       
     </span>
   </a>
@@ -1971,17 +1960,6 @@
   <a href="#_22" class="md-nav__link">
     <span class="md-ellipsis">
       
-        補題を探す
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_23" class="md-nav__link">
-    <span class="md-ellipsis">
-      
         証明を書く
       
     </span>
@@ -1990,7 +1968,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_24" class="md-nav__link">
+  <a href="#_23" class="md-nav__link">
     <span class="md-ellipsis">
       
         この例題の要点
@@ -2017,7 +1995,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_25" class="md-nav__link">
+  <a href="#_24" class="md-nav__link">
     <span class="md-ellipsis">
       
         演習問題
@@ -2151,6 +2129,13 @@
 <p>展開や因数分解の公式は，文字にどんな値を入れても成り立つ等式です．
 このような等式を恒等式と呼びます．
 足し算，引き算，掛け算，自然数乗だけからなる恒等式は，<code>ring</code> で証明できます．</p>
+<blockquote>
+<p><strong>示すこと</strong></p>
+<p><span class="arithmatex">\(a, b, x \in \mathbb{R}\)</span></p>
+<p><span class="arithmatex">\((a + b)^2 = a^2 + 2ab + b^2\)</span></p>
+<p><span class="arithmatex">\(x^2 - 5x + 6 = (x - 2)(x - 3)\)</span></p>
+<p><span class="arithmatex">\(x^3 - 1 = (x - 1)(x^2 + x + 1)\)</span></p>
+</blockquote>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="n">ring</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
@@ -2170,8 +2155,12 @@ Lean は，その答えが正しいことを検査します．</p>
 どの方法で見つけた答えでも，Lean が検査を通せば正しいと分かります．</p>
 <h3 id="_2">条件のある等式<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <p>仮定のもとで成り立つ等式は，<code>ring</code> だけでは証明できません．
-<code>ring</code> は仮定を使わないからです．
-次の例は <span class="arithmatex">\(a + b = 1\)</span> のとき <span class="arithmatex">\(a^2 + b^2 = 1 - 2ab\)</span> であることを示します．</p>
+<code>ring</code> は仮定を使わないからです．</p>
+<blockquote>
+<p><strong>示すこと</strong></p>
+<p><span class="arithmatex">\(a, b \in \mathbb{R}\)</span></p>
+<p><span class="arithmatex">\(a + b = 1 \Longrightarrow a^2 + b^2 = 1 - 2ab\)</span></p>
+</blockquote>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">hb</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">linarith</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">hb</span><span class="o">]</span>
@@ -2197,6 +2186,11 @@ Lean は，その答えが正しいことを検査します．</p>
 <p>1 つ目は「解があるとすれば 2 だけである」ことを，2 つ目は「2 は実際に解である」ことを意味します．
 高校数学では 1 つ目だけを計算し，2 つ目は「代入すれば確かめられる」として省略することがよくあります．
 Lean では，両方を示して，同値として述べます．</p>
+<blockquote>
+<p><strong>示すこと</strong></p>
+<p><span class="arithmatex">\(x \in \mathbb{R}\)</span></p>
+<p><span class="arithmatex">\(2x + 3 = 7 \iff x = 2\)</span></p>
+</blockquote>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="bp">↔</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="n">constructor</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">intro</span><span class="w"> </span><span class="n">h</span>
@@ -2209,6 +2203,11 @@ Lean では，両方を示して，同値として述べます．</p>
 左から右は一次式の計算なので <code>linarith</code> で示せます．
 右から左は <code>x</code> に <code>2</code> を代入して，数値の計算を <code>norm_num</code> で確かめます．</p>
 <p>連立方程式も同じ型で書けます．</p>
+<blockquote>
+<p><strong>示すこと</strong></p>
+<p><span class="arithmatex">\(x, y \in \mathbb{R}\)</span></p>
+<p><span class="arithmatex">\(x + y = 5 \text{ かつ } x - y = 1 \iff x = 3 \text{ かつ } y = 2\)</span></p>
+</blockquote>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">↔</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="n">constructor</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="bp">·</span><span class="w"> </span><span class="n">rintro</span><span class="w"> </span><span class="o">⟨</span><span class="n">h₁</span><span class="o">,</span><span class="w"> </span><span class="n">h₂</span><span class="o">⟩</span>
@@ -2221,6 +2220,11 @@ Lean では，両方を示して，同値として述べます．</p>
 <p>二次方程式 <span class="arithmatex">\(x^2 - 5x + 6 = 0\)</span> を解きます．
 紙の上では左辺を <span class="arithmatex">\((x - 2)(x - 3)\)</span> と因数分解し，「積が 0 ならば，どちらかが 0 である」ことを使います．
 Lean でも同じ手順をとります．</p>
+<blockquote>
+<p><strong>示すこと</strong></p>
+<p><span class="arithmatex">\(x \in \mathbb{R}\)</span></p>
+<p><span class="arithmatex">\(x^2 - 5x + 6 = 0 \iff x = 2 \text{ または } x = 3\)</span></p>
+</blockquote>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">↔</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">3</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">ring</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">h</span><span class="o">,</span><span class="w"> </span><span class="n">mul_eq_zero</span><span class="o">,</span><span class="w"> </span><span class="n">sub_eq_zero</span><span class="o">,</span><span class="w"> </span><span class="n">sub_eq_zero</span><span class="o">]</span>
@@ -2236,14 +2240,20 @@ Lean でも同じ手順をとります．</p>
 この定理は実数のように「0 でない数どうしの積は 0 でない」という性質をもつ型で成り立ちます．
 同値の形の定理を <code>rw</code> で使うと，両方の向きを一度に処理できます．</p>
 <h3 id="_5">解の公式<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
-<p>Mathlib には，二次方程式の解の公式が用意されています．</p>
+<p>Mathlib には，二次方程式の解の公式が用意されています．
+係数と解は，実数のように，2 で割れる体の要素とします．</p>
+<blockquote>
+<p><strong>定理の主張</strong></p>
+<p><span class="arithmatex">\(a \ne 0\)</span>，<span class="arithmatex">\(b^2 - 4ac = s^2\)</span> のとき，</p>
+<p><span class="arithmatex">\(ax^2 + bx + c = 0 \iff x = \dfrac{-b + s}{2a} \text{ または } x = \dfrac{-b - s}{2a}\)</span></p>
+</blockquote>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c">/-</span><span class="cm"> info: @quadratic_eq_zero_iff : ∀ {K : Type u_1} [inst : Field K] [NeZero 2] {a b c : K},</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="cm">  a ≠ 0 →</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="cm">    ∀ {s : K},</span>
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="cm">      discrim a b c = s * s → ∀ (x : K), a * (x * x) + b * x + c = 0 ↔ x = (-b + s) / (2 * a) ∨ x = (-b - s) / (2 * a) -/</span>
 <a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">quadratic_eq_zero_iff</span>
 </code></pre></div>
-<p>この主張は次のように読みます．</p>
+<p>Lean の主張は，上の式と次のように対応します．</p>
 <ul>
 <li><code>a ≠ 0</code>：2 次の係数は 0 でない．</li>
 <li><code>discrim a b c = s * s</code>：判別式 <span class="arithmatex">\(b^2 - 4ac\)</span> が，ある数 <code>s</code> の 2 乗に等しい．</li>
@@ -2266,6 +2276,11 @@ Mathlib の定理は，平方根の代わりに，「2 乗すると判別式に�
 <p>高校で学ぶ不等式の証明の多くは，「実数の 2 乗は 0 以上である」という事実に帰着します．
 Lean ではこの事実を <code>sq_nonneg</code> という定理で使います．
 <code>nlinarith</code> に，鍵になる 2 乗の式を渡すのが定番の書き方です．</p>
+<blockquote>
+<p><strong>示すこと</strong></p>
+<p><span class="arithmatex">\(a, b \in \mathbb{R}\)</span></p>
+<p><span class="arithmatex">\(ab \le \dfrac{a^2 + b^2}{2}\)</span></p>
+</blockquote>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="n">nlinarith</span><span class="w"> </span><span class="o">[</span><span class="n">sq_nonneg</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">b</span><span class="o">)]</span>
 </code></pre></div>
@@ -2274,8 +2289,12 @@ Lean ではこの事実を <code>sq_nonneg</code> という定理で使います
 どの式の 2 乗を使うかは，人間が与えます．
 紙の上の証明で「<span class="arithmatex">\((a - b)^2 \ge 0\)</span> より」と書くところを，<code>[sq_nonneg (a - b)]</code> と書いていると考えてください．</p>
 <h3 id="_6">平方完成と最小値<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
-<p>二次関数 <span class="arithmatex">\(x^2 - 4x + 5\)</span> の最小値を求めます．
-紙の上では <span class="arithmatex">\((x - 2)^2 + 1\)</span> と平方完成して，最小値が 1 であることを読み取ります．</p>
+<p>二次関数 <span class="arithmatex">\(x^2 - 4x + 5\)</span> の最小値を求めます．</p>
+<blockquote>
+<p><strong>示すこと</strong></p>
+<p><span class="arithmatex">\(\displaystyle \min_{x \in \mathbb{R}}\, (x^2 - 4x + 5) = 1\)</span>（<span class="arithmatex">\(x = 2\)</span> のときに最小値をとる）</p>
+</blockquote>
+<p>紙の上では <span class="arithmatex">\((x - 2)^2 + 1\)</span> と平方完成して，最小値が 1 であることを読み取ります．</p>
 <p>「最小値が 1 である」という主張は，2 つの部分からなります．</p>
 <ul>
 <li>すべての <span class="arithmatex">\(x\)</span> について，<span class="arithmatex">\(x^2 - 4x + 5 \ge 1\)</span> である．</li>
@@ -2301,6 +2320,11 @@ Lean ではこの事実を <code>sq_nonneg</code> という定理で使います
 <code>IsLeast</code> を使って主張を書くと，値が実際に取られることの証明も求められるので，この誤りを防げます．</p>
 <h3 id="_7">絶対値を含む不等式<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <p>絶対値を含む不等式は <code>abs_lt</code> などの定理で，絶対値のない不等式に書き換えます．</p>
+<blockquote>
+<p><strong>示すこと</strong></p>
+<p><span class="arithmatex">\(x \in \mathbb{R}\)</span></p>
+<p><span class="arithmatex">\(|x - 1| &lt; 2 \iff -1 &lt; x &lt; 3\)</span></p>
+</blockquote>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">|</span><span class="n">x</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">1</span><span class="bp">|</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">↔</span><span class="w"> </span><span class="bp">-</span><span class="mi">1</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">abs_lt</span><span class="o">]</span>
 <a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">  </span><span class="n">constructor</span>
@@ -2324,8 +2348,15 @@ Lean ではこの事実を <code>sq_nonneg</code> という定理で使います
 より小さいすべての数についての仮定を使う完全帰納法の書き方は，3.6 節で紹介しました．</p>
 <h3 id="_8">和の公式<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
 <p>第 3 章で，<span class="arithmatex">\(0\)</span> から <span class="arithmatex">\(n\)</span> までの自然数の和の公式を，帰納法で証明しました．
-ここでは高校で学ぶ形 <span class="arithmatex">\(\sum_{i=0}^{n} i = \frac{n(n+1)}{2}\)</span> のまま証明します．
-右辺に割り算があるので，有理数の等式として述べます．</p>
+ここでは，高校で学ぶ形のまま証明します．
+2 乗の和の公式も，同じ型で証明します．
+右辺に割り算があるので，どちらも有理数の等式として述べます．</p>
+<blockquote>
+<p><strong>示すこと</strong></p>
+<p><span class="arithmatex">\(n \in \mathbb{N}\)</span>（等式は有理数で考える）</p>
+<p><span class="arithmatex">\(\displaystyle \sum_{i=0}^{n} i = \frac{n(n+1)}{2}\)</span></p>
+<p><span class="arithmatex">\(\displaystyle \sum_{i=0}^{n} i^2 = \frac{n(n+1)(2n+1)}{6}\)</span></p>
+</blockquote>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∑</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">Finset.range</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">),</span><span class="w"> </span><span class="o">(</span><span class="n">i</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℚ</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="n">induction</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">with</span>
 <a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">zero</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">simp</span>
@@ -2346,7 +2377,7 @@ Lean ではこの事実を <code>sq_nonneg</code> という定理で使います
 <li><code>push_cast</code> で，<code>((n + 1 : ℕ) : ℚ)</code> を <code>(n : ℚ) + 1</code> に直す．</li>
 <li>残った等式は <code>n</code> についての恒等式なので，<code>ring</code> で示す．</li>
 </ol>
-<p>2 乗の和の公式もまったく同じ証明で示せます．</p>
+<p>2 乗の和の公式も，まったく同じ証明で示せます．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="bp">∑</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">Finset.range</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">),</span><span class="w"> </span><span class="o">(</span><span class="n">i</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℚ</span><span class="o">)</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="o">(</span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">1</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">  </span><span class="n">induction</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">with</span>
@@ -2359,6 +2390,12 @@ Lean ではこの事実を <code>sq_nonneg</code> という定理で使います
 <p>和の公式の証明は「最後の項を取り出す，帰納法の仮定を使う，型強制を整理する，<code>ring</code> で仕上げる」という 4 つの手順で書けます．</p>
 <h3 id="_9">不等式と整除<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
 <p>帰納法は不等式や整除の証明にも使います．</p>
+<blockquote>
+<p><strong>示すこと</strong></p>
+<p><span class="arithmatex">\(n \in \mathbb{N}\)</span></p>
+<p><span class="arithmatex">\(n &lt; 2^n\)</span></p>
+<p><span class="arithmatex">\(3 \mid n^3 + 2n\)</span></p>
+</blockquote>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">&lt;</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span><span class="n">induction</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">with</span>
 <a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">  </span><span class="bp">|</span><span class="w"> </span><span class="n">zero</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">norm_num</span>
@@ -2407,6 +2444,12 @@ Lean ではこの事実を <code>sq_nonneg</code> という定理で使います
 <code>%</code> は割り算の余りを表す演算です．</p>
 <h3 id="_11">具体的な数の計算<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
 <p>具体的な整数についての主張は，計算で確かめられます．</p>
+<blockquote>
+<p><strong>示すこと</strong></p>
+<p><span class="arithmatex">\(\gcd(12, 18) = 6\)</span></p>
+<p><span class="arithmatex">\(17\)</span> を <span class="arithmatex">\(5\)</span> で割った余りは <span class="arithmatex">\(2\)</span> である</p>
+<p><span class="arithmatex">\(97\)</span> は素数である</p>
+</blockquote>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Nat.gcd</span><span class="w"> </span><span class="mi">12</span><span class="w"> </span><span class="mi">18</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">  </span><span class="n">decide</span>
 <a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
@@ -2429,6 +2472,10 @@ Lean ではこの事実を <code>sq_nonneg</code> という定理で使います
 <h2 id="87">8.7　背理法<a class="headerlink" href="#87" title="Permanent link">&para;</a></h2>
 <h3 id="_13">素数は無限に存在する<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <p>「素数は無限に存在する」という定理は，Mathlib では次のように述べられています．</p>
+<blockquote>
+<p><strong>定理の主張</strong></p>
+<p><span class="arithmatex">\(\forall n \in \mathbb{N},\ \exists p,\ n \le p \text{ かつ } p \text{ は素数}\)</span></p>
+</blockquote>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="c">/-</span><span class="cm"> info: Nat.exists_infinite_primes (n : ℕ) : ∃ p, n ≤ p ∧ Nat.Prime p -/</span>
 <a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="k">#check</span><span class="w"> </span><span class="n">Nat.exists_infinite_primes</span>
 </code></pre></div>
@@ -2452,7 +2499,12 @@ Lean では，その証明の核心となる，自然数についての補題を
 </blockquote>
 <p>この証明の核心は「互いに素な自然数 <span class="arithmatex">\(m\)</span>，<span class="arithmatex">\(n\)</span> について，<span class="arithmatex">\(m^2 = 2n^2\)</span> は成り立たない」という主張です．
 平方根も分数も使わない，自然数だけの主張です．
-まず，この主張を証明します．</p>
+紙の上の証明は <span class="arithmatex">\(\sqrt{2}\)</span> が有理数でないことまで示しますが，以下で Lean に書くのは，この自然数の主張です．</p>
+<blockquote>
+<p><strong>示すこと</strong></p>
+<p><span class="arithmatex">\(m, n \in \mathbb{N}\)</span></p>
+<p><span class="arithmatex">\(\gcd(m, n) = 1 \Longrightarrow m^2 \ne 2n^2\)</span></p>
+</blockquote>
 <p>証明の中で，「<span class="arithmatex">\(m^2\)</span> が偶数ならば，<span class="arithmatex">\(m\)</span> も偶数である」という事実を 2 回使います．
 2 回使う事実は補題として先に証明しておきます．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">two_dvd_of_two_dvd_sq</span><span class="w"> </span><span class="o">{</span><span class="n">m</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">}</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">∣</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">∣</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
@@ -2542,7 +2594,13 @@ Mathlib は，<span class="arithmatex">\(\cos\)</span> が区間 <span class="ar
 <p>この節からは，実数の関数を短く書くために，<code>Real</code> の名前空間を開きます．
 <code>Real.sin</code> を <code>sin</code>，<code>Real.cos</code> を <code>cos</code> と書けます．
 該当するコードブロックには，上に「前提　<code>open Real</code>」と示します．</p>
-<p>三角関数の加法定理は次の名前で用意されています．</p>
+<p>三角関数の加法定理と，正弦と余弦の 2 乗の和の公式は，定理として用意されています．</p>
+<blockquote>
+<p><strong>定理の主張</strong></p>
+<p><span class="arithmatex">\(\sin(x + y) = \sin x \cos y + \cos x \sin y\)</span></p>
+<p><span class="arithmatex">\(\cos(x + y) = \cos x \cos y - \sin x \sin y\)</span></p>
+<p><span class="arithmatex">\(\sin^2 x + \cos^2 x = 1\)</span></p>
+</blockquote>
 <div class="language-lean needs-mathlib requires highlight"><span class="filename">open Real</span><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="c">/-</span><span class="cm"> info: Real.sin_add (x y : ℝ) : sin (x + y) = sin x * cos y + cos x * sin y -/</span>
 <a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="k">#check</span><span class="w"> </span><span class="n">Real.sin_add</span>
 <a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="c">/-</span><span class="cm"> info: Real.cos_add (x y : ℝ) : cos (x + y) = cos x * cos y - sin x * sin y -/</span>
@@ -2550,13 +2608,17 @@ Mathlib は，<span class="arithmatex">\(\cos\)</span> が区間 <span class="ar
 <a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="c">/-</span><span class="cm"> info: Real.sin_sq_add_cos_sq (x : ℝ) : sin x ^ 2 + cos x ^ 2 = 1 -/</span>
 <a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="k">#check</span><span class="w"> </span><span class="n">Real.sin_sq_add_cos_sq</span>
 </code></pre></div>
-<p>3 つ目は <span class="arithmatex">\(\sin^2 x + \cos^2 x = 1\)</span> です．
-Lean では，<code>sin x ^ 2</code> は <code>(sin x) ^ 2</code> を表します．</p>
+<p>Lean では，<code>sin x ^ 2</code> は <code>(sin x) ^ 2</code> を表します．</p>
 <p>Mathlib での加法定理の証明は，指数法則 <span class="arithmatex">\(e^{z + w} = e^z e^w\)</span> からの計算です．
 三角関数を指数関数で定義しておくと，加法定理が指数法則から直ちに導かれます．
 これが，Mathlib がこの定義を採用している理由の 1 つです．</p>
 <h3 id="_16">公式を導く<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
 <p>加法定理から，倍角の公式を導きます．</p>
+<blockquote>
+<p><strong>示すこと</strong></p>
+<p><span class="arithmatex">\(\sin 2x = 2 \sin x \cos x\)</span></p>
+<p><span class="arithmatex">\(\cos 2x = 1 - 2 \sin^2 x\)</span></p>
+</blockquote>
 <div class="language-lean needs-mathlib requires highlight"><span class="filename">open Real</span><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="o">(</span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">cos</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">two_mul</span><span class="o">,</span><span class="w"> </span><span class="n">sin_add</span><span class="o">]</span>
 <a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="w">  </span><span class="n">ring</span>
@@ -2576,6 +2638,10 @@ Lean では，<code>sin x ^ 2</code> は <code>(sin x) ^ 2</code> を表しま�
 <code>linarith</code> は <span class="arithmatex">\(\sin^2 x\)</span> と <span class="arithmatex">\(\cos^2 x\)</span> をそれぞれ 1 つの変数とみなして，一次式として処理します．</p>
 <p>倍角の公式そのものも，Mathlib に <code>Real.sin_two_mul</code>，<code>Real.cos_two_mul</code> として用意されています．
 これらを使って，3 倍角の公式を導きます．</p>
+<blockquote>
+<p><strong>示すこと</strong></p>
+<p><span class="arithmatex">\(\sin 3x = 3 \sin x - 4 \sin^3 x\)</span></p>
+</blockquote>
 <div class="language-lean needs-mathlib requires highlight"><span class="filename">open Real</span><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="o">(</span><span class="mi">3</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">h3</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="mi">3</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span><span class="w"> </span><span class="n">ring</span>
 <a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">h3</span><span class="o">,</span><span class="w"> </span><span class="n">sin_add</span><span class="o">,</span><span class="w"> </span><span class="n">sin_two_mul</span><span class="o">,</span><span class="w"> </span><span class="n">cos_two_mul</span><span class="o">]</span>
@@ -2591,6 +2657,10 @@ Lean では，<code>sin x ^ 2</code> は <code>(sin x) ^ 2</code> を表しま�
 <p>三角関数の等式の証明は，「加法定理などで展開する，<span class="arithmatex">\(\sin^2 x + \cos^2 x = 1\)</span> を使って整理する」という 2 段階で書けます．</p>
 <h3 id="_17">特殊角の値<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
 <p>特殊角での値は定理として用意されています．</p>
+<blockquote>
+<p><strong>示すこと</strong></p>
+<p><span class="arithmatex">\(\sin \dfrac{\pi}{6} = \dfrac{1}{2}\)</span>，<span class="arithmatex">\(\quad \cos \dfrac{\pi}{3} = \dfrac{1}{2}\)</span>，<span class="arithmatex">\(\quad \sin \pi = 0\)</span></p>
+</blockquote>
 <div class="language-lean needs-mathlib requires highlight"><span class="filename">open Real</span><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">sin</span><span class="w"> </span><span class="o">(</span><span class="n">π</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">6</span><span class="o">)</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span>
 <a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">  </span><span class="n">Real.sin_pi_div_six</span>
 <a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>
@@ -2606,6 +2676,13 @@ Lean では，<code>sin x ^ 2</code> は <code>(sin x) ^ 2</code> を表しま�
 <h3 id="_18">導関数の計算<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
 <p>Mathlib では関数 <code>f</code> の点 <code>x</code> での微分係数を <code>deriv f x</code> と書きます．
 多項式や三角関数の導関数は，<code>simp</code> で計算できます．</p>
+<blockquote>
+<p><strong>示すこと</strong></p>
+<p><span class="arithmatex">\((x^3 + x^2)' = 3x^2 + 2x\)</span></p>
+<p><span class="arithmatex">\((\sin x \cdot e^x)' = \cos x \cdot e^x + \sin x \cdot e^x\)</span></p>
+<p><span class="arithmatex">\((\sin(x^2))' = \cos(x^2) \cdot 2x\)</span></p>
+<p><span class="arithmatex">\((\sin x)' = \cos x\)</span></p>
+</blockquote>
 <div class="language-lean needs-mathlib requires highlight"><span class="filename">open Real</span><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">deriv</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">  </span><span class="n">simp</span>
 <a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>
@@ -2646,7 +2723,13 @@ Lean では，<code>sin x ^ 2</code> は <code>(sin x) ^ 2</code> を表しま�
 <h3 id="_19">定積分の計算<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <p>Mathlib では定積分 <span class="arithmatex">\(\int_a^b f(x)\,dx\)</span> を <code>∫ x in a..b, f x</code> と書きます．
 <code>∫</code> は <code>\int</code> で入力します．
-べき関数や三角関数の定積分には，公式が用意されています．</p>
+べき関数や三角関数の定積分には，公式が用意されています．
+公式の主張を確かめてから，次の 2 つの定積分を計算します．</p>
+<blockquote>
+<p><strong>示すこと</strong></p>
+<p><span class="arithmatex">\(\displaystyle \int_0^1 x^2\,dx = \frac{1}{3}\)</span></p>
+<p><span class="arithmatex">\(\displaystyle \int_0^{\pi} \sin x\,dx = 2\)</span></p>
+</blockquote>
 <div class="language-lean needs-mathlib requires highlight"><span class="filename">open Real</span><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="c">/-</span><span class="cm"> info: @integral_pow : ∀ {a b : ℝ} (n : ℕ), ∫ (x : ℝ) in a..b, x ^ n = (b ^ (n + 1) - a ^ (n + 1)) / (↑n + 1) -/</span>
 <a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">integral_pow</span>
 <a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="c">/-</span><span class="cm"> info: @integral_sin : ∀ {a b : ℝ}, ∫ (x : ℝ) in a..b, sin x = cos a - cos b -/</span>
@@ -2670,12 +2753,26 @@ Lean では，<code>sin x ^ 2</code> は <code>(sin x) ^ 2</code> を表しま�
 <code>integral_pow</code> や <code>integral_sin</code> は微分積分学の基本定理を使って，あらかじめ証明されています．
 微分積分学の基本定理そのものは，第 11 章で扱います．</p>
 <h2 id="810">8.10　例題：相加平均と相乗平均の不等式<a class="headerlink" href="#810" title="Permanent link">&para;</a></h2>
-<p>この章のまとめとして，相加平均と相乗平均の不等式を証明します．</p>
+<p>この章のまとめとして，相加平均と相乗平均の不等式を証明します．
+はじめに紙の上の証明を読み，その後で，主張と証明を Lean で書きます．</p>
 <blockquote>
+<p><strong>例題</strong></p>
 <p>非負の実数 <span class="arithmatex">\(a\)</span>，<span class="arithmatex">\(b\)</span> について，<span class="arithmatex">\(\sqrt{ab} \le \dfrac{a + b}{2}\)</span> が成り立つ．</p>
+<p><strong>証明</strong></p>
+<p>両辺は非負なので，両辺を 2 乗した不等式 <span class="arithmatex">\(ab \le \left(\dfrac{a + b}{2}\right)^2\)</span> を示せば十分である．
+この不等式は，<span class="arithmatex">\((a - b)^2 \ge 0\)</span> から従う．</p>
 </blockquote>
+<p>図 8.2 の左は，この不等式を面積で説明したものです．
+一辺 <span class="arithmatex">\(a + b\)</span> の正方形から，面積 <span class="arithmatex">\(ab\)</span> の長方形を 4 つ取り除きます．
+中央に残る正方形の一辺は <span class="arithmatex">\(|a - b|\)</span> です．
+残る面積 <span class="arithmatex">\((a - b)^2\)</span> は 0 以上なので，<span class="arithmatex">\((a + b)^2 \ge 4ab\)</span> が成り立ちます．
+<span class="arithmatex">\(a = b\)</span> のときには，残る面積が 0 になり，もとの不等式で等号が成り立ちます．</p>
+<p><img alt="一辺 a + b の正方形を，面積 ab の長方形 4 つと，中央の面積 (a − b)² の正方形に分けた図．右に，面積の差が 0 以上であること，平方根の単調性，2 乗の平方根を外すことに対応する Lean の式を並べる" src="../../assets/fig08-02-am-gm-area.svg" /></p>
+<p><strong>図 8.2</strong>　相加・相乗平均の不等式を，面積と Lean の証明で読む</p>
+<p>図の右には，証明の 3 つの段と，それぞれで使う Lean の式を並べました．
+Lean の式は，この節の後半で説明します．</p>
 <h3 id="_20">主張を書く<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
-<p>最初に，主張を Lean で書きます．
+<p>例題の主張を Lean で書きます．
 この主張には平方根が現れます．
 第 4 章で見たように，負の数の平方根は，便宜上 0 と定義されています．
 そのため，仮定の書き方に注意が必要です．</p>
@@ -2692,24 +2789,11 @@ Lean では，<code>sin x ^ 2</code> は <code>(sin x) ^ 2</code> を表しま�
 <p>正しい主張は次のとおりです．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">am_gm</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">ha</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">a</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hb</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">√</span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span>
 </code></pre></div>
-<h3 id="_21">証明の方針を立てる<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h3>
-<p>紙の上の証明を確認します．</p>
-<blockquote>
-<p>両辺は非負なので，両辺を 2 乗した不等式 <span class="arithmatex">\(ab \le \left(\dfrac{a + b}{2}\right)^2\)</span> を示せば十分である．
-この不等式は，<span class="arithmatex">\((a - b)^2 \ge 0\)</span> から従う．</p>
-</blockquote>
-<p>図 8.2 の左は，この不等式を面積で説明したものです．
-一辺 <span class="arithmatex">\(a + b\)</span> の正方形から，面積 <span class="arithmatex">\(ab\)</span> の長方形を 4 つ取り除きます．
-中央に残る正方形の一辺は <span class="arithmatex">\(|a - b|\)</span> です．
-残る面積 <span class="arithmatex">\((a - b)^2\)</span> は 0 以上なので，<span class="arithmatex">\((a + b)^2 \ge 4ab\)</span> が成り立ちます．
-<span class="arithmatex">\(a = b\)</span> のときには，残る面積が 0 になり，もとの不等式で等号が成り立ちます．</p>
-<p><img alt="一辺 a + b の正方形を，面積 ab の長方形 4 つと，中央の面積 (a − b)² の正方形に分けた図．右に，面積の差が 0 以上であること，平方根の単調性，2 乗の平方根を外すことに対応する Lean の式を並べる" src="../../assets/fig08-02-am-gm-area.svg" /></p>
-<p><strong>図 8.2</strong>　相加・相乗平均の不等式を，面積と Lean の証明で読む</p>
-<p>図の右には，証明の 3 つの段と，それぞれで使う Lean の式を並べました．
-1 段目の 2 乗した不等式は，8.4 節の型で示せます．
+<h3 id="_21">補題を探す<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h3>
+<p>紙の上の証明は，2 乗した不等式を示す段と，そこからもとの不等式に戻る段に分かれます．
+図 8.2 の右の 1 段目にあたる 2 乗した不等式は，8.4 節の型で示せます．
 2 段目と 3 段目で，もとの不等式に戻ります．
 そのために，平方根についての定理を探します．</p>
-<h3 id="_22">補題を探す<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h3>
 <p>「<span class="arithmatex">\(x \le y\)</span> ならば <span class="arithmatex">\(\sqrt{x} \le \sqrt{y}\)</span>」という定理が必要です．
 命名規則から，名前は <code>Real.sqrt_le_sqrt</code> と推測できます．</p>
 <div class="language-lean needs-mathlib requires highlight"><span class="filename">open Real</span><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="c">/-</span><span class="cm"> info: @sqrt_le_sqrt : ∀ {x y : ℝ}, x ≤ y → √x ≤ √y -/</span>
@@ -2726,7 +2810,7 @@ Lean では，<code>sin x ^ 2</code> は <code>(sin x) ^ 2</code> を表しま�
 <div class="arithmatex">\[
 \sqrt{ab} \le \sqrt{\left(\frac{a + b}{2}\right)^2} = \frac{a + b}{2}
 \]</div>
-<h3 id="_23">証明を書く<a class="headerlink" href="#_23" title="Permanent link">&para;</a></h3>
+<h3 id="_22">証明を書く<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h3>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">am_gm</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">ha</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">a</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hb</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">√</span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">≤</span><span class="w"> </span><span class="o">((</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="w">    </span><span class="n">nlinarith</span><span class="w"> </span><span class="o">[</span><span class="n">sq_nonneg</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">b</span><span class="o">)]</span>
@@ -2745,10 +2829,10 @@ Lean では，<code>sin x ^ 2</code> は <code>(sin x) ^ 2</code> を表しま�
 仮定が使われたのは，最後の <code>positivity</code> だけです．
 つまり，この定理の仮定は，<span class="arithmatex">\(a + b \ge 0\)</span> まで弱められます．
 形式化の過程で，仮定がどこで必要になるかが明確になり，定理を強められることがあります．</p>
-<h3 id="_24">この例題の要点<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<h3 id="_23">この例題の要点<a class="headerlink" href="#_23" title="Permanent link">&para;</a></h3>
 <ul>
+<li>紙の上の証明を先に書き，独立した部分に分ける．</li>
 <li>主張を書くときに，便宜上の値をもつ演算（ここでは平方根）に注意する．</li>
-<li>紙の上の証明を独立した部分に分ける．</li>
 <li>必要な定理の名前を命名規則から推測する．定理の仮定を確かめる．</li>
 <li>機械的な計算は <code>nlinarith</code> や <code>positivity</code> に任せる．</li>
 </ul>
@@ -2895,7 +2979,7 @@ Lean では，<code>sin x ^ 2</code> は <code>(sin x) ^ 2</code> を表しま�
 </tr>
 </tbody>
 </table>
-<h2 id="_25">演習問題<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h2>
+<h2 id="_24">演習問題<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h2>
 <p><strong>演習 8.1</strong>　因数分解を自分で見つけて，方程式を解いてください．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">↔</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">∨</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="bp">-</span><span class="mi">3</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">  </span><span class="gr">sorry</span>

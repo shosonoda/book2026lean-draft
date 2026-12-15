@@ -1705,11 +1705,12 @@ Lean には，証明の未完成の箇所を <code>sorry</code> という印で�
 <h3 id="_1">対話的に証明する<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
 <p>Lean の証明は，計算機と対話しながら書きます．
 図 0.1 は，この定義と定理をブラウザ上の Lean で開いた画面です．
-画面の右側の領域を <strong>Infoview</strong> と呼びます．
+画面の右側の，青い枠で囲んだ領域を <strong>Infoview</strong> と呼びます．
 Infoview には，カーソルのある位置で「いま何が分かっていて，何を示せばよいか」が表示されます．</p>
 <p><img alt="ブラウザ上で Lean を実行している画面" src="../../assets/fig00-01-lean4web.png" /></p>
-<p><strong>図 0.1</strong>　対話的な証明の画面（右側が Infoview．Lean 4.36.0 での表示）</p>
+<p><strong>図 0.1</strong>　対話的な証明の画面（青い枠が Infoview，赤い印がカーソルの位置．Lean 4.36.0 での表示）</p>
 <p>図では，カーソルを 6 行目の <code>:= by</code> の直後に置いています．
+青い枠と赤い印は，説明のために描き足したものです．
 証明を始めたこの時点で，Infoview には次のように表示されます．</p>
 <div class="language-text highlight"><span class="filename">ゴール</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>⊢ IsEven 6
 </code></pre></div>
@@ -1744,10 +1745,7 @@ AI は検査に通るまで何度でも証明を書き直せます．
 証明を見つける作業を，証明の<strong>探索</strong>と呼びます．
 探索は難しい作業ですが，与えられた証明の検査は機械的な作業です．
 そのため，証明を誰がどのように見つけたかは問われません．
-図 0.2 にこの分業を示します．
-図の上段にある人間の役割は，この節の最後に説明します．</p>
-<p><img alt="AI が証明を書き，Lean が検査し，人間が主張を読む" src="../../assets/fig00-02-ai-lean-human.svg" /></p>
-<p><strong>図 0.2</strong>　AI が証明を書き，Lean が検査する</p>
+この分業の中で人間が受け持つ役割は，この節の最後に，図 0.2 で説明します．</p>
 <p>2024 年には，Google DeepMind の AI システム AlphaProof が，Lean の上で証明を探索して，国際数学オリンピックの 6 問のうち 3 問を解きました（<a href="https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/">https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/</a>）．
 幾何の 1 問を解いた同社の AlphaGeometry 2 と合わせた得点は，銀メダルに相当しました．
 ただし，問題文を Lean の主張に書き直す作業は人間が行いました．
@@ -1811,21 +1809,23 @@ Lean FRO と Mathlib Initiative の共同声明も，証明に含まれる新し
 Lean が保証するのは，「書かれた定理の主張が，書かれた定義のもとで証明されたこと」だけです．
 書かれた主張が自分の意図した主張であるかどうかは，Lean には判定できません．
 そのため，AI が証明を書き，Lean が検査するようになっても，人間は Lean を読める必要があります．
-図 0.3 にこの範囲を示します．</p>
-<p><img alt="意図した数学，Lean の主張と定義，Lean の証明の関係" src="../../assets/fig00-03-two-gaps.svg" /></p>
-<p><strong>図 0.3</strong>　Lean が保証する範囲と，人間が確かめる範囲</p>
+図 0.2 にこの範囲を示します．</p>
+<p><img alt="意図した数学，Lean の主張と定義，Lean の証明の関係" src="../../assets/fig00-02-two-gaps.svg" /></p>
+<p><strong>図 0.2</strong>　Lean が保証する範囲と，人間が確かめる範囲</p>
 <p>図の右側の矢印は，証明が主張に到達しているかどうかを表します．
 これは Lean が検査します．
 図の左側の矢印は，Lean で書かれた主張が，意図した数学と一致しているかどうかを表します．
 これは人間が読んで確かめます．
-図 0.2 で人間が主張と定義を読んでいたのは，このためです．</p>
+AI が証明を書き，Lean が検査する分業の中で，人間が受け持つのは，この左側です．</p>
 <p>左側の食い違いの例を 1 つ挙げます．
-次の主張は Mathlib のもとで証明できます．
+次のコードは，「実数の 1 を 0 で割ると 0 になる」という主張を，Mathlib のもとで証明しています．
 コードブロックの右上の「Mathlib」という印は，このコードが Mathlib を読み込んだ状態で動くことを表します．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="n">simp</span>
 </code></pre></div>
-<p>これは Mathlib の定義どおりの結果です．
+<p><code>(1 : ℝ)</code> は，「この <code>1</code> は実数である」という指定です（2.1 節）．
+<code>simp</code> は，登録された定理を使って，式を単純な形に書き換えるタクティクです（3.8 節）．
+この主張が証明できるのは，Mathlib の定義どおりの結果です．
 Mathlib では，実数の割り算を「すべての実数の組に対して値が決まる演算」として定義しています．
 0 で割った値は便宜上 0 と決められています．
 このため，割り算を含む Lean の主張は，分母が 0 の場合についても何かを述べています．
@@ -1912,9 +1912,9 @@ Mathlib では，実数の割り算を「すべての実数の組に対して値
 このように省略された推論を，証明の<strong>行間</strong>と呼びます．
 行間が正しく埋まるかどうかの判断は，読者に委ねられています．</p>
 <p>形式証明は行間を 1 つも残さない証明です．
-図 0.4 に，同じ証明を 2 通りに描きます．</p>
-<p><img alt="ふつうの証明の行間と，形式証明での推論規則の列" src="../../assets/fig00-04-gaps-in-proof.svg" /></p>
-<p><strong>図 0.4</strong>　ふつうの証明の行間と，形式証明での推論規則の適用（下段は，規則の適用を上段の言葉ごとにまとめて並べたもの）</p>
+図 0.3 に，同じ証明を 2 通りに描きます．</p>
+<p><img alt="ふつうの証明の行間と，形式証明での推論規則の列" src="../../assets/fig00-03-gaps-in-proof.svg" /></p>
+<p><strong>図 0.3</strong>　ふつうの証明の行間と，形式証明での推論規則の適用（下段は，規則の適用を上段の言葉ごとにまとめて並べたもの）</p>
 <p>上段はふつうの証明で，下段は形式証明です．
 下段の矢印 1 本が，あらかじめ決めた推論規則 1 回の適用を表します．
 1 行だった証明は，この書き方では 16 回の規則の適用になりました．
@@ -1991,18 +1991,23 @@ Hyp は仮定（hypothesis）の略です．
 \end{prooftree}\]</div>
 <p>この図を<strong>証明図</strong>と呼びます．
 証明図は上から下へ読みます．
-まず <span class="arithmatex">\(P \land Q\)</span> を仮定します．
-この仮定から <span class="arithmatex">\(Q\)</span> と <span class="arithmatex">\(P\)</span> をそれぞれ取り出します．
-取り出した <span class="arithmatex">\(Q\)</span> と <span class="arithmatex">\(P\)</span> を組にして <span class="arithmatex">\(Q \land P\)</span> を得ます．
-最後に，「<span class="arithmatex">\(P \land Q\)</span> を仮定すれば <span class="arithmatex">\(Q \land P\)</span> が示せる」ことから，仮定のない主張 <span class="arithmatex">\(P \land Q \to Q \land P\)</span> を得ます．</p>
+いちばん上では，左右とも <span class="arithmatex">\((\mathrm{Hyp})\)</span> で <span class="arithmatex">\(P \land Q\)</span> を仮定します．
+その下を，次の順に読みます．</p>
+<ul>
+<li>① 左では，<span class="arithmatex">\((\land E_2)\)</span> で <span class="arithmatex">\(Q\)</span> を取り出します．</li>
+<li>② 右では，<span class="arithmatex">\((\land E_1)\)</span> で <span class="arithmatex">\(P\)</span> を取り出します．</li>
+<li>③ 取り出した <span class="arithmatex">\(Q\)</span> と <span class="arithmatex">\(P\)</span> を，<span class="arithmatex">\((\land I)\)</span> でこの順に組にして，<span class="arithmatex">\(Q \land P\)</span> を得ます．</li>
+<li>④ 最後に <span class="arithmatex">\((\to I)\)</span> を使います．「<span class="arithmatex">\(P \land Q\)</span> を仮定すれば <span class="arithmatex">\(Q \land P\)</span> が示せる」ことから，仮定のない主張 <span class="arithmatex">\(P \land Q \to Q \land P\)</span> を得ます．</li>
+</ul>
 <p>数学の定理の証明も，同じ書き方で書けます．
 ここまでの例は命題論理でした．
 数学の定理には「すべての」「ある」と等号が現れるので，使う規則が増えます．
-図 0.5 は，この節の最初に見た「偶数と偶数の和は偶数である」の証明図です．
+図 0.4 は，この節の最初に見た「偶数と偶数の和は偶数である」の証明図です．
 この図では，規則の細部ではなく，証明図の大きさを見てください．</p>
-<p><img alt="「偶数と偶数の和は偶数である」の証明図" src="../../assets/fig00-05-proof-tree.svg" /></p>
-<p><strong>図 0.5</strong>　「偶数と偶数の和は偶数である」の証明図</p>
-<p>図の <span class="arithmatex">\(\mathrm{Even}(n)\)</span> は，<span class="arithmatex">\(\exists k,\ n = 2k\)</span> の略記です．
+<p><img alt="「偶数と偶数の和は偶数である」の証明図" src="../../assets/fig00-04-proof-tree.svg" /></p>
+<p><strong>図 0.4</strong>　「偶数と偶数の和は偶数である」の証明図</p>
+<p>図の <span class="arithmatex">\(\forall m\)</span> は「すべての <span class="arithmatex">\(m\)</span> について」，<span class="arithmatex">\(\exists a\)</span> は「ある <span class="arithmatex">\(a\)</span> が存在して」と読みます．
+<span class="arithmatex">\(\mathrm{Even}(n)\)</span> は，<span class="arithmatex">\(\exists k,\ n = 2k\)</span> の略記です．
 <span class="arithmatex">\(\Gamma\)</span>，<span class="arithmatex">\(\Gamma'\)</span>，<span class="arithmatex">\(\Delta\)</span> は，図の中に示した仮定の集まりです．
 横線 1 本が，推論規則 1 回の適用を表します．
 「×3」のように回数を添えた横線は，同じ規則を続けて適用した段を，1 本にまとめたものです．
@@ -2010,8 +2015,8 @@ Hyp は仮定（hypothesis）の略です．
 量化子 <span class="arithmatex">\(\forall\)</span>，<span class="arithmatex">\(\exists\)</span> と等号 <span class="arithmatex">\(=\)</span> の規則は，第 1 章で説明します．
 分配法則は，自然数についての既知の事実として，証明なしに使っています．
 仮定規則 <span class="arithmatex">\((\mathrm{Hyp})\)</span> と分配法則の段を除いて数えると，規則の適用は 16 回あります．
-図 0.4 の下段の矢印は，この 16 回を表していました．
-ラベルの色は，図 0.4 の上段のどの言葉にあたるかを示します．</p>
+図 0.3 の下段の矢印は，この 16 回を表していました．
+ラベルの色は，図 0.3 の上段のどの言葉にあたるかを示します．</p>
 <p>ここで注目してほしいのは，証明図には，曖昧な記述も，省略された推論もないことです．
 そのため，証明図が正しいかどうかは，各段が決められた規則のどれかの形に一致しているかを，順に照合するだけで検査できます．
 証明を見つけるには工夫が要りますが，検査に数学的な判断は要りません．
@@ -2023,7 +2028,7 @@ Lean で証明を書くとは，証明図を計算機が読める形で書くこ
 しかし，形式証明という考え方そのものは，計算機がなくても成り立っています．</p>
 <p>計算機に任せられる理由は，照合が機械的な作業だからでした．
 計算機に任せる必要がある理由は，量にあります．
-1 行で書けた証明が，図 0.5 の大きさになりました．
+1 行で書けた証明が，図 0.4 の大きさになりました．
 0.1 節で見た Riemann 予想の証明は，約 1,750 万行でした．
 長い証明図を人間が誤りなく書き，照合しつづけることは，現実的ではありません．</p>
 <p>証明図の <span class="arithmatex">\(\Gamma \vdash P\)</span> は，Lean のゴールに対応します．
@@ -2056,10 +2061,10 @@ Infoview の表示は，証明図の 1 つの段をそのまま画面に出し�
 <li>真理値表は命題に「真」「偽」という<strong>意味</strong>を割り当てて，命題が常に真になるかどうかを調べます．この見方を<strong>意味論</strong>（semantics）と呼びます．</li>
 <li>形式証明は命題を記号の並びとして扱い，推論規則に従って式と証明を組み立てます．この見方を<strong>構文論</strong>（syntax）と呼びます．形式証明の各段を照合するときに，命題に真偽を割り当てる必要はありません．</li>
 </ul>
-<p>図 0.6 に，同じ命題 <span class="arithmatex">\(P \land Q \to Q \land P\)</span> を 2 つの見方で確かめた様子を並べます．
+<p>図 0.5 に，同じ命題 <span class="arithmatex">\(P \land Q \to Q \land P\)</span> を 2 つの見方で確かめた様子を並べます．
 左が証明図，右が真理値表です．</p>
-<p><img alt="構文論の証明図と，意味論の真理値表" src="../../assets/fig00-06-syntax-semantics.svg" /></p>
-<p><strong>図 0.6</strong>　構文論と意味論（命題論理の場合）</p>
+<p><img alt="構文論の証明図と，意味論の真理値表" src="../../assets/fig00-05-syntax-semantics.svg" /></p>
+<p><strong>図 0.5</strong>　構文論と意味論（命題論理の場合）</p>
 <p>意味の与え方は，真理値表に限りません．
 記号に意味を与えることを，<strong>解釈</strong>（interpretation）と呼びます．
 命題論理の解釈は，命題への真か偽かの割り当てです．
@@ -2088,7 +2093,9 @@ Infoview の表示は，証明図の 1 つの段をそのまま画面に出し�
 これに対して，構文論の側だけで述べられる性質に，無矛盾性があります．
 記号 <span class="arithmatex">\(\bot\)</span> は矛盾を表す命題です．
 <span class="arithmatex">\(\bot\)</span> の形式証明が存在しないことを，<strong>無矛盾性</strong>（consistency）と呼びます．
-<span class="arithmatex">\(\bot\)</span> が証明できると，そこからどんな命題でも証明できてしまいます．
+<span class="arithmatex">\(\bot\)</span> が証明できると，そこからどんな命題でも証明できてしまいます（1.5 節）．
+たとえば，ある形式体系で <span class="arithmatex">\(A\)</span> と <span class="arithmatex">\(\lnot A\)</span> の両方が証明できたとします．
+このとき <span class="arithmatex">\(\bot\)</span> が証明でき，そこから，<span class="arithmatex">\(1 = 2\)</span> のような命題まで証明できてしまいます．
 無矛盾性は，形式体系が意味をもつための最低限の条件です．
 健全性が成り立てば，無矛盾性も成り立ちます．
 <span class="arithmatex">\(\bot\)</span> はどの解釈でも偽なので，健全であれば <span class="arithmatex">\(\bot\)</span> は証明できないからです．</p>
@@ -2130,11 +2137,11 @@ Mathlib を読み込むと，<code>Nat</code> を <code>ℕ</code> と書けま�
 Lean では，命題も型の一種として扱います．
 命題 <code>IsEven 6</code> は型であり，<code>IsEven 6</code> の証明とは，型 <code>IsEven 6</code> をもつ式のことです．
 型の一種である命題はそれ自身も <code>Prop</code> という型をもちます．</p>
-<p>図 0.7 に，この見方を集合の絵として描きます．
+<p>図 0.6 に，この見方を集合の絵として描きます．
 型を集合に，式をその要素に見立てています．
 型を集合として解釈する方法は，6.5 節で改めて扱います．</p>
-<p><img alt="Type の枠の中に，データの型 ℕ，Bool と並んで Prop があり，Prop の中に命題が並ぶ" src="../../assets/fig00-07-prop-as-type.svg" /></p>
-<p><strong>図 0.7</strong>　命題は型，証明はその要素（型を集合に見立てた絵）</p>
+<p><img alt="Type の枠の中に，データの型 ℕ，Bool と並んで Prop があり，Prop の中に命題が並ぶ" src="../../assets/fig00-06-prop-as-type.svg" /></p>
+<p><strong>図 0.6</strong>　命題は型，証明はその要素（型を集合に見立てた絵）</p>
 <p><code>Prop</code> に属する命題は，それぞれが型です．
 証明がある命題は，その証明を要素にもちます．
 証明がない命題は，要素のない型です．
@@ -2159,6 +2166,7 @@ Lean は，差し出された式が本当にその型の要素であるかどう
 <p>今度の証明には <code>by</code> もタクティクもありません．
 右辺の <code>⟨3, rfl⟩</code> は「自然数 <code>3</code>」と「<code>6 = 2 * 3</code> の証明 <code>rfl</code>」を組にした式です．
 <code>rfl</code> は，「両辺の定義を展開して計算すると同じ式になる」ことによる等式の証明です．
+ここでは，右辺の <code>2 * 3</code> を計算すると <code>6</code> になり，左辺の <code>6</code> と同じ式になるので，<code>rfl</code> が使えます．
 Lean は，この式が型 <code>IsEven 6</code> をもつことを検査します．
 検査に通れば，<code>IsEven 6</code> は証明されたことになります．</p>
 <p>命題 <code>P</code> を型としてもつ式 <code>h : P</code> を，<code>P</code> の<strong>証明項</strong>（proof term）と呼びます．
@@ -2172,10 +2180,11 @@ Lean は，この式が型 <code>IsEven 6</code> をもつことを検査しま�
 この証明項は「<span class="arithmatex">\(P \land Q\)</span> の証明 <code>h</code> を受け取り，<code>h</code> の第 2 成分と第 1 成分をこの順に組にして返す関数」です．
 証明図と見比べてください．
 証明図の <span class="arithmatex">\((\to I)\)</span> が <code>fun h =&gt;</code> に，<span class="arithmatex">\((\land I)\)</span> が <code>⟨ , ⟩</code> に対応しています．
-図 0.8 は，この対応を色で示したものです．
+図 0.7 は，この対応を，色と丸数字で示したものです．
+丸数字は，証明図を上から読んだときの ①〜④ です．
 <span class="arithmatex">\((\land E_2)\)</span> と <span class="arithmatex">\((\land E_1)\)</span> に対応する部分は，図の中で探してください．</p>
-<p><img alt="証明図と証明項の対応" src="../../assets/fig00-08-tree-and-term.svg" /></p>
-<p><strong>図 0.8</strong>　証明図と証明項の対応</p>
+<p><img alt="証明図と証明項の対応" src="../../assets/fig00-07-tree-and-term.svg" /></p>
+<p><strong>図 0.7</strong>　証明図と証明項の対応</p>
 <p>証明図と証明項は同じ証明の 2 通りの書き方です．</p>
 <h3 id="curryhoward">Curry–Howard 対応<a class="headerlink" href="#curryhoward" title="Permanent link">&para;</a></h3>
 <p>命題を型とみなし，証明を式とみなす対応は，Lean だけのものではありません．
@@ -2292,15 +2301,15 @@ Lean はこの型検査の仕組みを使って証明を検査します．
 <p>論理学の用語は，初めて学ぶ人には紛らわしく見えます．
 「〜論理」「〜体系」と呼ばれるものの中に，互いに独立な選択が混ざっているからです．
 本書で使う用語の位置関係を，ここで整理しておきます．
-図 0.9 では，用語を 6 つの観点に分けて並べています．
+図 0.8 では，用語を 6 つの観点に分けて並べています．
 上の 4 つは，形式体系を決める選択です．
 どのような式を書けるか（言語），どの規則で証明するか（証明体系），何が導けるか（論理），何を証明なしに認めるか（公理系）を，それぞれ別々に選べます．
 下の 2 つは，証明支援系を作るときの選択です．
 どの観点にも，選択肢は 2 つより多くあります．
 図には，代表的なものだけを挙げました．
 青い太枠が，Lean での選択です．</p>
-<p><img alt="論理学の用語を 6 つの観点で整理した図" src="../../assets/fig00-09-logic-map.svg" /></p>
-<p><strong>図 0.9</strong>　論理の用語の整理（青い太枠が Lean での選択）</p>
+<p><img alt="論理学の用語を 6 つの観点で整理した図" src="../../assets/fig00-08-logic-map.svg" /></p>
+<p><strong>図 0.8</strong>　論理の用語の整理（青い太枠が Lean での選択）</p>
 <p>以下，図の上の行から順に説明します．</p>
 <p><strong>言語：命題論理と述語論理．</strong>
 この 2 つはどのような式を書けるかを定める「言語」の区別です．
@@ -2370,9 +2379,9 @@ Lean は対話型の証明支援系です．
 2 つの間には，さまざまな中間の形があります．
 Lean にも自動化されたタクティクはありますが，自動化の結果も最終的には証明項として検査されます．</p>
 <h3 id="lean_2">Lean による証明の検査<a class="headerlink" href="#lean_2" title="Permanent link">&para;</a></h3>
-<p>Lean が証明を検査する流れを，図 0.10 に示します．</p>
-<p><img alt="ソースコードがエラボレータとカーネルを通って検査済みの定理になる流れ" src="../../assets/fig00-10-pipeline.svg" /></p>
-<p><strong>図 0.10</strong>　Lean が証明を検査する流れ</p>
+<p>Lean が証明を検査する流れを，図 0.9 に示します．</p>
+<p><img alt="ソースコードがエラボレータとカーネルを通って検査済みの定理になる流れ" src="../../assets/fig00-09-pipeline.svg" /></p>
+<p><strong>図 0.9</strong>　Lean が証明を検査する流れ</p>
 <p>利用者が書いたコードは，まず<strong>エラボレータ</strong>（elaborator）と呼ばれる部分で処理されます．
 エラボレータはタクティクを実行し，省略された情報を補って，証明項を作ります．
 作られた証明項は，定理の主張とともに，0.1 節で触れたカーネルに渡されます．
@@ -2385,7 +2394,7 @@ Lean にも自動化されたタクティクはありますが，自動化の結
 しかし，エラボレータが誤った証明項を作ったとしても，その証明項はカーネルの検査で拒否されます．
 カーネルは小さく，推論規則に相当する検査だけを行います．
 Lean のプログラムのうち，証明を信頼するために信頼しなければならない部分は，カーネルだけです．
-図 0.10 では，信頼しなくてよい部分（誤りがあっても，誤った証明の受理にはつながらない部分）を橙色の破線で，信頼しなければならない部分（誤りがあると，誤った証明が受理されうる部分）を青色の太線で囲みました．
+図 0.9 では，信頼しなくてよい部分（誤りがあっても，誤った証明の受理にはつながらない部分）を橙色の破線で，信頼しなければならない部分（誤りがあると，誤った証明が受理されうる部分）を青色の太線で囲みました．
 この描き分けは，第 6 章の図でも使います．</p>
 <p>カーネルの検査が何を前提にしているかは，第 6 章で説明します．
 前提には，公理，読み込んだライブラリ，カーネルの実装が含まれます．</p>

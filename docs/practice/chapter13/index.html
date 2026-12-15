@@ -971,7 +971,7 @@
   <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       
-        証明の方針を立てる
+        補題を探す
       
     </span>
   </a>
@@ -982,17 +982,6 @@
   <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       
-        補題を探す
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_10" class="md-nav__link">
-    <span class="md-ellipsis">
-      
         証明を書く
       
     </span>
@@ -1001,7 +990,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_11" class="md-nav__link">
+  <a href="#_10" class="md-nav__link">
     <span class="md-ellipsis">
       
         この例題の要点
@@ -1028,7 +1017,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_12" class="md-nav__link">
+  <a href="#_11" class="md-nav__link">
     <span class="md-ellipsis">
       
         演習問題
@@ -1482,7 +1471,7 @@
   <a href="#_8" class="md-nav__link">
     <span class="md-ellipsis">
       
-        証明の方針を立てる
+        補題を探す
       
     </span>
   </a>
@@ -1493,17 +1482,6 @@
   <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       
-        補題を探す
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_10" class="md-nav__link">
-    <span class="md-ellipsis">
-      
         証明を書く
       
     </span>
@@ -1512,7 +1490,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_11" class="md-nav__link">
+  <a href="#_10" class="md-nav__link">
     <span class="md-ellipsis">
       
         この例題の要点
@@ -1539,7 +1517,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_12" class="md-nav__link">
+  <a href="#_11" class="md-nav__link">
     <span class="md-ellipsis">
       
         演習問題
@@ -1668,8 +1646,12 @@
 部分群も，<code>Subgroup</code> と <code>AddSubgroup</code> の 2 つがあります．</p>
 <h2 id="132">13.2　群を定義する<a class="headerlink" href="#132" title="Permanent link">&para;</a></h2>
 <h3 id="_1">群であることを示す<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
-<p>符号 <span class="arithmatex">\(+\)</span> と <span class="arithmatex">\(-\)</span> の 2 つの要素からなる集合は，符号の掛け算について群になります．
-この群を Lean で定義します．
+<p>符号 <span class="arithmatex">\(+\)</span> と <span class="arithmatex">\(-\)</span> の 2 つの要素からなる集合は，符号の掛け算について群になります．</p>
+<blockquote>
+<p><strong>数学での定義</strong></p>
+<p><span class="arithmatex">\(G = \{+1, -1\}\)</span>（演算は符号の掛け算）</p>
+</blockquote>
+<p>この群を Lean で定義します．
 最初に，型と演算を定義します．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="sd">/-- 符号． -/</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kd">inductive</span><span class="w"> </span><span class="n">Sign</span><span class="w"> </span><span class="n">where</span>
@@ -1775,7 +1757,13 @@
 </ul>
 <h3 id="_5">核と像<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
 <p>準同型の核は <code>double.ker</code>，像は <code>double.range</code> です．
-どちらも部分群です．</p>
+どちらも部分群です．
+2 倍する写像について，核と像を求めます．</p>
+<blockquote>
+<p><strong>示すこと</strong></p>
+<p><span class="arithmatex">\(d : \mathbb{Z} \to \mathbb{Z}\)</span>，<span class="arithmatex">\(d(n) = 2n\)</span> について，</p>
+<p><span class="arithmatex">\(\ker d = \{0\}\)</span>，<span class="arithmatex">\(\quad \operatorname{im} d = 2\mathbb{Z}\)</span></p>
+</blockquote>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">n</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℤ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">double.ker</span><span class="w"> </span><span class="bp">↔</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">AddMonoidHom.mem_ker</span><span class="o">]</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="n">change</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="bp">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="bp">↔</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span>
@@ -1804,7 +1792,10 @@
 <h2 id="134-mathlib">13.4　Mathlib の定理を読む<a class="headerlink" href="#134-mathlib" title="Permanent link">&para;</a></h2>
 <p>群論の基本的な定理について，Mathlib での主張を読みます．</p>
 <h3 id="lagrange">Lagrange の定理<a class="headerlink" href="#lagrange" title="Permanent link">&para;</a></h3>
-<p>「有限群の部分群の位数は，群の位数を割り切る」という定理です．</p>
+<blockquote>
+<p><strong>定理の主張</strong></p>
+<p><span class="arithmatex">\(G\)</span> が有限群で，<span class="arithmatex">\(H\)</span> がその部分群ならば，<span class="arithmatex">\(|H|\)</span> は <span class="arithmatex">\(|G|\)</span> を割り切る．</p>
+</blockquote>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c">/-</span><span class="cm"> info: @Subgroup.card_subgroup_dvd_card : ∀ {α : Type u_1} [inst : Group α] (s : Subgroup α), Nat.card ↥s ∣ Nat.card α -/</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">Subgroup.card_subgroup_dvd_card</span>
 </code></pre></div>
@@ -1815,7 +1806,10 @@
 群が無限のとき，右辺は <code>0</code> で，どんな自然数も <code>0</code> を割り切るので，主張は自明に成り立ちます．
 便宜上の値のおかげで，仮定のない形で述べられています．</p>
 <h3 id="_6">準同型定理<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
-<p>「準同型 <span class="arithmatex">\(\varphi : G \to H\)</span> について，<span class="arithmatex">\(G / \ker \varphi\)</span> は <span class="arithmatex">\(\varphi\)</span> の像と同型である」という定理です．</p>
+<blockquote>
+<p><strong>定理の主張</strong></p>
+<p>群の準同型 <span class="arithmatex">\(\varphi : G \to H\)</span> について，<span class="arithmatex">\(G / \ker \varphi \cong \operatorname{im} \varphi\)</span> である．</p>
+</blockquote>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c">/-</span><span class="cm"> info: @QuotientGroup.quotientKerEquivRange : {G : Type u_1} →</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="cm">  [inst : Group G] → {H : Type u_2} → [inst_1 : Group H] → (φ : G →* H) → G ⧸ φ.ker ≃* ↥φ.range -/</span>
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">QuotientGroup.quotientKerEquivRange</span>
@@ -1846,8 +1840,12 @@
 </code></pre></div>
 <p><code>ZMod 5</code> の中では，<span class="arithmatex">\(7 = 2\)</span> であり，<span class="arithmatex">\(3 \times 2 = 1\)</span> です．
 <code>ZMod n</code> の要素は有限個なので，具体的な等式は <code>decide</code> で確かめられます．</p>
-<p>Fermat の小定理は，「<span class="arithmatex">\(p\)</span> が素数で，<span class="arithmatex">\(a\)</span> が <span class="arithmatex">\(p\)</span> の倍数でなければ，<span class="arithmatex">\(a^{p-1} \equiv 1 \pmod{p}\)</span>」という定理です．
-Mathlib では <code>ZMod p</code> の中の等式として述べられています．</p>
+<p>Fermat の小定理は，次の定理です．</p>
+<blockquote>
+<p><strong>定理の主張</strong></p>
+<p><span class="arithmatex">\(p\)</span> が素数で，<span class="arithmatex">\(a\)</span> が <span class="arithmatex">\(p\)</span> の倍数でなければ，<span class="arithmatex">\(a^{p-1} \equiv 1 \pmod{p}\)</span> である．</p>
+</blockquote>
+<p>Mathlib では <code>ZMod p</code> の中の等式として述べられています．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c">/-</span><span class="cm"> info: @ZMod.pow_card_sub_one_eq_one : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {a : ZMod p}, a ≠ 0 → a ^ (p - 1) = 1 -/</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">ZMod.pow_card_sub_one_eq_one</span>
 </code></pre></div>
@@ -1864,8 +1862,18 @@ Mathlib では <code>ZMod p</code> の中の等式として述べられていま
 その後で定理を使うと，Lean が <code>p</code> として <code>7</code> を選び，<code>7 - 1</code> を <code>6</code> と計算します．</p>
 <h2 id="135">13.5　例題：偶数のなす部分群による商<a class="headerlink" href="#135" title="Permanent link">&para;</a></h2>
 <blockquote>
+<p><strong>例題</strong></p>
 <p>偶数の全体 <span class="arithmatex">\(2\mathbb{Z}\)</span> は，整数の加法群 <span class="arithmatex">\(\mathbb{Z}\)</span> の部分群であり，剰余群 <span class="arithmatex">\(\mathbb{Z} / 2\mathbb{Z}\)</span> は 2 つの要素からなる．</p>
+<p><strong>証明</strong></p>
+<p>偶数と偶数の和，<span class="arithmatex">\(0\)</span>，偶数の符号を反転した数は，どれも偶数なので，<span class="arithmatex">\(2\mathbb{Z}\)</span> は部分群である．
+どの整数も偶数か奇数なので，<span class="arithmatex">\(0\)</span> か <span class="arithmatex">\(1\)</span> のどちらかと同じ剰余類に属する．
+<span class="arithmatex">\(1 - 0\)</span> は偶数でないので，<span class="arithmatex">\(0\)</span> の剰余類と <span class="arithmatex">\(1\)</span> の剰余類は異なる．
+したがって，剰余類はちょうど 2 つである．</p>
 </blockquote>
+<p>図 13.2 の左で，<span class="arithmatex">\(-1\)</span> と <span class="arithmatex">\(3\)</span> から出る線をたどってください．
+この 2 つの整数は，差が偶数なので，同じ剰余類に入ります．</p>
+<p><img alt="負の整数も含む数直線から，偶数と奇数をそれぞれ 1 つの剰余類にまとめ，ZMod 2 の 0 と 1 に対応させる図" src="../../assets/fig13-02-integer-parity-quotient.svg" /></p>
+<p><strong>図 13.2</strong>　偶数による商の 2 つの剰余類と <code>ZMod 2</code></p>
 <p>偶数の全体が部分群であることは，13.3 節で <code>evens</code> を定義したときに示しました．
 残っているのは，剰余群の要素の個数が 2 であることです．</p>
 <h3 id="_7">主張を書く<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
@@ -1873,19 +1881,14 @@ Mathlib では <code>ZMod p</code> の中の等式として述べられていま
 </code></pre></div>
 <p><code>ℤ ⧸ evens</code> は剰余群です．
 <code>Nat.card</code> で，その要素の個数をとります．</p>
-<h3 id="_8">証明の方針を立てる<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
-<p>紙の上では，「どの整数も，偶数か奇数のどちらかである．したがって，剰余類は 2 つである」と証明します．
-図 13.2 の左で，<span class="arithmatex">\(-1\)</span> と <span class="arithmatex">\(3\)</span> から出る線をたどってください．
-この 2 つの整数は，差が偶数なので，同じ剰余類に入ります．</p>
-<p><img alt="負の整数も含む数直線から，偶数と奇数をそれぞれ 1 つの剰余類にまとめ，ZMod 2 の 0 と 1 に対応させる図" src="../../assets/fig13-02-integer-parity-quotient.svg" /></p>
-<p><strong>図 13.2</strong>　偶数による商の 2 つの剰余類と <code>ZMod 2</code></p>
-<p>この証明を，剰余類を 1 つずつ数える形で Lean に書くと，長くなります．
+<h3 id="_8">補題を探す<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>紙の上の証明は，剰余類を 1 つずつ数えています．
+この数え上げを，そのままの形で Lean に書くと，長くなります．
 そこで，Mathlib の定理に帰着します．
 まず，自分で定義した <code>evens</code> が，Mathlib の定義による <span class="arithmatex">\(2\mathbb{Z}\)</span> と等しいことを示します．
-すると，図の右の同型が使えて，<span class="arithmatex">\(\mathbb{Z} / 2\mathbb{Z}\)</span> は <code>ZMod 2</code> と同型です．
+すると，図 13.2 の右の同型が使えて，<span class="arithmatex">\(\mathbb{Z} / 2\mathbb{Z}\)</span> は <code>ZMod 2</code> と同型です．
 最後に，<code>ZMod 2</code> の要素の個数が 2 であることを使います．
 自分で定義した対象を Mathlib の対象に結びつけて，Mathlib の定理を使えるようにする方針は，形式化でよく使います．</p>
-<h3 id="_9">補題を探す<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
 <p>Mathlib では <span class="arithmatex">\(n\mathbb{Z}\)</span> を <code>AddSubgroup.zmultiples n</code> と書きます．
 <code>zmultiples</code> は，1 つの要素が生成する部分群です．
 <span class="arithmatex">\(\mathbb{Z} / n\mathbb{Z}\)</span> と <code>ZMod n</code> の同型は，次の名前で用意されています．</p>
@@ -1901,8 +1904,10 @@ Mathlib では <code>ZMod p</code> の中の等式として述べられていま
 </code></pre></div>
 <p><code>Int.mem_zmultiples_iff</code> は，「<code>b</code> が <code>a</code> の生成する部分群に属することは，<code>a</code> が <code>b</code> を割り切ることと同値である」という定理です．
 <code>even_iff_two_dvd</code> は「偶数であることは，2 で割り切れることと同値である」という定理です．</p>
-<h3 id="_10">証明を書く<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
-<p>第 1 段階として，<code>evens</code> が <code>zmultiples 2</code> と等しいことを示します．</p>
+<h3 id="_9">証明を書く<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p>Lean の証明は，紙の上の数え上げをそのまま写したものではありません．
+<code>ZMod 2</code> との同型を使って，3 つの段階で書きます．
+第 1 段階として，<code>evens</code> が <code>zmultiples 2</code> と等しいことを示します．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">evens_eq</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">evens</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">AddSubgroup.zmultiples</span><span class="w"> </span><span class="o">(</span><span class="mi">2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℤ</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">  </span><span class="n">ext</span><span class="w"> </span><span class="n">n</span>
 <a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">  </span><span class="n">change</span><span class="w"> </span><span class="n">Even</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">↔</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">AddSubgroup.zmultiples</span><span class="w"> </span><span class="o">(</span><span class="mi">2</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℤ</span><span class="o">)</span>
@@ -1925,7 +1930,7 @@ Mathlib では <code>ZMod p</code> の中の等式として述べられていま
 <li><code>rw [Nat.card_congr e.toEquiv]</code>：全単射がある 2 つの型は，要素の個数が等しい．<code>Nat.card_congr</code> はこの事実を述べる定理で，<code>e.toEquiv</code> は同型写像 <code>e</code> を全単射とみなしたものである．ターゲットは <code>Nat.card (ZMod 2) = 2</code> になる．</li>
 <li><code>simp</code>：<code>ZMod 2</code> の要素の個数を計算する．</li>
 </ul>
-<h3 id="_11">この例題の要点<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<h3 id="_10">この例題の要点<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
 <ul>
 <li>自分で定義した対象が Mathlib の対象と等しいことを示せば，Mathlib の定理が使える．</li>
 <li>「同型である」という事実は，同型写像という値として与えられる．その値を，他の定理の引数として使う．</li>
@@ -2016,7 +2021,7 @@ Mathlib では <code>ZMod p</code> の中の等式として述べられていま
 </table>
 <p>必要なフィールドが分からないときには，<code>where</code> の後ろで改行し，エディタの補完機能を使ってください．
 不足しているフィールドは，エラーメッセージにも表示されます．</p>
-<h2 id="_12">演習問題<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
+<h2 id="_11">演習問題<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h2>
 <p><strong>演習 13.1</strong>　3 の倍数の全体を，整数の加法部分群として定義してください．
 ヒント：<code>3 ∣ n</code> についての定理 <code>dvd_add</code>，<code>dvd_zero</code>，<code>dvd_neg</code> を使います．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="sd">/-- 3 の倍数の全体． -/</span>
