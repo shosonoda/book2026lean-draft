@@ -1912,35 +1912,12 @@ Mathlib のファイルを読むときには，これらの行は読み飛ばし
 Mathlib では，定理の名前が変わったり，定義が変更されたりすることが日常的にあります．
 あるバージョンで検査を通った証明が，別のバージョンでは通らないことが，よくあります．
 そのため，形式化の成果を公開するときには，使用した Lean と Mathlib のバージョンを固定します．</p>
-<p>バージョンは次の 3 つのファイルで固定されます．</p>
-<p><strong>表 5.3</strong>　バージョンを固定するファイル</p>
-<table>
-<thead>
-<tr>
-<th>ファイル</th>
-<th>固定するもの</th>
-<th>例</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>lean-toolchain</code></td>
-<td>Lean のバージョン</td>
-<td><code>leanprover/lean4:v4.35.0</code></td>
-</tr>
-<tr>
-<td><code>lakefile.toml</code></td>
-<td>依存するライブラリのバージョンの指定</td>
-<td><code>rev = "v4.35.0"</code></td>
-</tr>
-<tr>
-<td><code>lake-manifest.json</code></td>
-<td>依存するライブラリの正確なコミット</td>
-<td>自動生成</td>
-</tr>
-</tbody>
-</table>
-<p>この 3 つのファイルをバージョン管理の対象にしておけば，他の人が同じバージョンでプロジェクトをビルドできます．</p>
+<p>バージョンは，図 5.2 の 3 つのファイルで固定されます．</p>
+<p><img alt="lean-toolchain と lakefile.toml は人間が編集し，lake-manifest.json は lake update が書き換える．3 つのファイルがそろえば，別の計算機でも同じ Lean と同じライブラリで証明を検査できる" src="../../assets/fig05-02-version-files.svg" /></p>
+<p><strong>図 5.2</strong>　バージョンを固定する 3 つのファイル</p>
+<p><code>lake-manifest.json</code> には，依存するライブラリごとに，コミットが 1 つずつ記録されます．
+図に示した値は，Mathlib <code>v4.35.0</code> のコミットの先頭部分です．
+この 3 つのファイルをバージョン管理の対象にしておけば，他の人が同じバージョンでプロジェクトをビルドできます．</p>
 <h3 id="lean-mathlib">Lean と Mathlib のバージョンの対応<a class="headerlink" href="#lean-mathlib" title="Permanent link">&para;</a></h3>
 <p>Mathlib の各バージョンは，特定のバージョンの Lean を前提にしています．
 Lean のバージョンと Mathlib のバージョンが対応していないと，ビルドは失敗します．
@@ -1966,9 +1943,9 @@ Mathlib のビルド済みファイルも，このときに取得されます．
 <p>本書のコードは Lean <code>v4.35.0</code> と Mathlib <code>v4.35.0</code> で検査しています．
 本書のコードが手元で通らないときには，まず <code>lean-toolchain</code> の内容を確かめてください．</p>
 <h2 id="57-lake">5.7　Lake の基本操作<a class="headerlink" href="#57-lake" title="Permanent link">&para;</a></h2>
-<p>よく使う <code>lake</code> のコマンドを，表 5.4 にまとめます．
+<p>よく使う <code>lake</code> のコマンドを，表 5.3 にまとめます．
 どのコマンドも，<code>lakefile.toml</code> があるディレクトリで実行します．</p>
-<p><strong>表 5.4</strong>　Lake のコマンド</p>
+<p><strong>表 5.3</strong>　Lake のコマンド</p>
 <table>
 <thead>
 <tr>

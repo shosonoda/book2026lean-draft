@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 324" role="img" aria-labelledby="title desc">
+  <title id="title">√x ^ 2 = x が成り立つ範囲</title>
+  <desc id="desc">横軸を x，縦軸を √x の 2 乗とするグラフ．x が 0 以上の範囲では，グラフは直線 y = x に一致する．x が負の範囲では，√x が便宜上 0 なので，グラフは横軸に重なり，直線 y = x から離れる．x が −2 のとき，√x の 2 乗は 0 で，−2 ではない．定理 Real.sq_sqrt の仮定 0 ≤ x は，2 つが一致する範囲を表す．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .h { font-size: 16px; font-weight: 700; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; font-size: 14px; }
+    .math { font-family: "STIX Two Text", "STIXGeneral", "Cambria Math", "Times New Roman", serif; font-size: 17px; }
+    .v { font-style: italic; }
+    .plain { fill: #ffffff; stroke: #9aa1ab; stroke-width: 1.5; }
+    .panel { fill: #f6f7f9; stroke: #9aa1ab; stroke-width: 1.5; }
+    .axis { stroke: #4a4f57; stroke-width: 1.5; fill: none; }
+    .ref { stroke: #9aa1ab; stroke-width: 1.8; stroke-dasharray: 5 4; }
+    .good { stroke: #17803d; stroke-width: 4; fill: none; stroke-linecap: round; }
+    .junk { stroke: #a8325e; stroke-width: 4; fill: none; stroke-dasharray: 2 7; stroke-linecap: round; }
+    .gap { stroke: #a8325e; stroke-width: 1.5; fill: none; }
+    .t-good { fill: #17803d; }
+    .t-junk { fill: #a8325e; }
+    .gbox { fill: #e6f4ea; stroke: #17803d; stroke-width: 2; }
+    .jbox { fill: #fbeaf0; stroke: #a8325e; stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a4f57"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a8325e"/></marker>
+  </defs>
+
+  <!-- 軸．原点 (190,186)，1 目盛 52 -->
+  <line class="axis" x1="30" y1="186" x2="388" y2="186" marker-end="url(#a)"/>
+  <line class="axis" x1="190" y1="314" x2="190" y2="14" marker-end="url(#a)"/>
+  <text class="math v" x="384" y="206">x</text>
+  <text class="math" x="200" y="24">(√<tspan class="v">x</tspan>)²</text>
+  <text class="math" x="196" y="204" style="font-size: 15px">0</text>
+
+  <!-- 直線 y = x（x < 0） -->
+  <line class="ref" x1="190" y1="186" x2="70" y2="306"/>
+  <text class="s" x="104" y="306">直線 <tspan class="math" style="font-size: 16px"><tspan class="v">y</tspan> = <tspan class="v">x</tspan></tspan></text>
+
+  <!-- グラフ -->
+  <line class="junk" x1="38" y1="186" x2="180" y2="186"/>
+  <line class="good" x1="190" y1="186" x2="336" y2="40"/>
+  <circle cx="190" cy="186" r="5" fill="#17803d"/>
+
+  <!-- x = -2 -->
+  <line class="gap" x1="86" y1="195" x2="86" y2="284" marker-start="url(#g)" marker-end="url(#g)"/>
+  <circle cx="86" cy="186" r="5.5" fill="#ffffff" stroke="#a8325e" stroke-width="2.4"/>
+  <circle cx="86" cy="290" r="4.5" fill="#9aa1ab"/>
+  <text class="c math" x="86" y="172" style="font-size: 16px"><tspan class="v">x</tspan> = −2</text>
+  <text class="e t-junk b" x="78" y="244">ずれ</text>
+
+  <!-- 右 -->
+  <rect class="gbox" x="410" y="18" width="300" height="104" rx="10"/>
+  <text class="h t-good" x="426" y="45">仮定 <tspan class="code t-good" style="font-size: 15px">0 ≤ x</tspan> が成り立つ範囲</text>
+  <text x="426" y="74"><tspan class="code">√x ^ 2</tspan> は <tspan class="code">x</tspan> に等しい</text>
+  <text class="code" x="426" y="104">Real.sq_sqrt が使える</text>
+
+  <rect class="jbox" x="410" y="140" width="300" height="104" rx="10"/>
+  <text class="h t-junk" x="426" y="167">仮定が成り立たない範囲</text>
+  <text x="426" y="196"><tspan class="code">√x</tspan> は便宜上の値 <tspan class="code">0</tspan></text>
+  <text x="426" y="226"><tspan class="code">√(-2) ^ 2 = 0</tspan> で，<tspan class="code">-2</tspan> ではない</text>
+
+  <text class="s" x="410" y="274">どの <tspan class="code">x</tspan> でも <tspan class="code">√x ^ 2</tspan> は値をもつ．</text>
+  <text class="s" x="410" y="296">値が意味をもつ範囲は，定理の仮定が示す</text>
+</svg>

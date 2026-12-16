@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 366" role="img" aria-labelledby="title desc">
+  <title id="title">足す順序を変えると極限が変わる級数</title>
+  <desc id="desc">級数 1 − 1/2 + 1/3 − 1/4 + … の，初めの n 項の和のグラフ．もとの順序では log 2 に近づく．正の項を 2 つ，負の項を 1 つずつ足す順序に並べ替えると，log 2 の 3/2 倍に近づく．極限が足す順序によって変わるので，この級数は Summable ではない．Lean の ∑′ の値は，便宜上の 0 である．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .h { font-size: 16px; font-weight: 700; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; font-size: 14px; }
+    .math { font-family: "STIX Two Text", "STIXGeneral", "Cambria Math", "Times New Roman", serif; font-size: 17px; }
+    .v { font-style: italic; }
+    .plain { fill: #ffffff; stroke: #9aa1ab; stroke-width: 1.5; }
+    .panel { fill: #f6f7f9; stroke: #9aa1ab; stroke-width: 1.5; }
+    .axis { stroke: #4a4f57; stroke-width: 1.5; fill: none; }
+    .p1 { stroke: #21598a; stroke-width: 2; fill: none; }
+    .p2 { stroke: #905505; stroke-width: 2; fill: none; stroke-dasharray: 6 4; }
+    .l1 { stroke: #21598a; stroke-width: 1.3; stroke-dasharray: 3 4; }
+    .l2 { stroke: #905505; stroke-width: 1.3; stroke-dasharray: 3 4; }
+    .d1 { fill: #21598a; }
+    .d2 { fill: #905505; }
+    .junk { stroke: #a8325e; stroke-width: 4; stroke-dasharray: 2 7; stroke-linecap: round; }
+    .t-junk { fill: #a8325e; }
+    .t-ok { fill: #17803d; }
+    .t-ng { fill: #c62828; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a4f57"/></marker>
+  </defs>
+
+  <!-- 極限 -->
+  <line class="l1" x1="58" y1="123.4" x2="496.0" y2="123.4"/>
+  <line class="l2" x1="58" y1="72.1" x2="496.0" y2="72.1"/>
+  <!-- 軸 -->
+  <line class="axis" x1="58" y1="226" x2="512.0" y2="226" marker-end="url(#a)"/>
+  <line class="axis" x1="58" y1="226" x2="58" y2="10" marker-end="url(#a)"/>
+  <text class="math v" x="506.0" y="246">n</text>
+  <text class="e math" x="50" y="232" style="font-size: 16px">0</text>
+  <text class="e math" x="50" y="84.0" style="font-size: 16px">1</text>
+  <line class="axis" x1="54" y1="78.0" x2="58" y2="78.0"/>
+  <text class="c s" x="79.5" y="246">1</text>
+  <text class="c s" x="165.5" y="246">5</text>
+  <text class="c s" x="273.0" y="246">10</text>
+  <text class="c s" x="380.5" y="246">15</text>
+  <text class="c s" x="488.0" y="246">20</text>
+  <!-- 和 -->
+  <path class="p2" d="M79.5,78.0 L101.0,28.7 L122.5,102.7 L144.0,73.1 L165.5,51.9 L187.0,88.9 L208.5,72.5 L230.0,59.0 L251.5,83.7 L273.0,72.3 L294.5,62.4 L316.0,80.9 L337.5,72.2 L359.0,64.4 L380.5,79.2 L402.0,72.2 L423.5,65.8 L445.0,78.1 L466.5,72.2 L488.0,66.7"/>
+  <path class="d2" d="M79.5,73.0 l5,5 l-5,5 l-5,-5 z"/>
+  <path class="d2" d="M101.0,23.7 l5,5 l-5,5 l-5,-5 z"/>
+  <path class="d2" d="M122.5,97.7 l5,5 l-5,5 l-5,-5 z"/>
+  <path class="d2" d="M144.0,68.1 l5,5 l-5,5 l-5,-5 z"/>
+  <path class="d2" d="M165.5,46.9 l5,5 l-5,5 l-5,-5 z"/>
+  <path class="d2" d="M187.0,83.9 l5,5 l-5,5 l-5,-5 z"/>
+  <path class="d2" d="M208.5,67.5 l5,5 l-5,5 l-5,-5 z"/>
+  <path class="d2" d="M230.0,54.0 l5,5 l-5,5 l-5,-5 z"/>
+  <path class="d2" d="M251.5,78.7 l5,5 l-5,5 l-5,-5 z"/>
+  <path class="d2" d="M273.0,67.3 l5,5 l-5,5 l-5,-5 z"/>
+  <path class="d2" d="M294.5,57.4 l5,5 l-5,5 l-5,-5 z"/>
+  <path class="d2" d="M316.0,75.9 l5,5 l-5,5 l-5,-5 z"/>
+  <path class="d2" d="M337.5,67.2 l5,5 l-5,5 l-5,-5 z"/>
+  <path class="d2" d="M359.0,59.4 l5,5 l-5,5 l-5,-5 z"/>
+  <path class="d2" d="M380.5,74.2 l5,5 l-5,5 l-5,-5 z"/>
+  <path class="d2" d="M402.0,67.2 l5,5 l-5,5 l-5,-5 z"/>
+  <path class="d2" d="M423.5,60.8 l5,5 l-5,5 l-5,-5 z"/>
+  <path class="d2" d="M445.0,73.1 l5,5 l-5,5 l-5,-5 z"/>
+  <path class="d2" d="M466.5,67.2 l5,5 l-5,5 l-5,-5 z"/>
+  <path class="d2" d="M488.0,61.7 l5,5 l-5,5 l-5,-5 z"/>
+  <path class="p1" d="M79.5,78.0 L101.0,152.0 L122.5,102.7 L144.0,139.7 L165.5,110.1 L187.0,134.7 L208.5,113.6 L230.0,132.1 L251.5,115.6 L273.0,130.4 L294.5,117.0 L316.0,129.3 L337.5,117.9 L359.0,128.5 L380.5,118.6 L402.0,127.9 L423.5,119.2 L445.0,127.4 L466.5,119.6 L488.0,127.0"/>
+  <circle class="d1" cx="79.5" cy="78.0" r="4"/>
+  <circle class="d1" cx="101.0" cy="152.0" r="4"/>
+  <circle class="d1" cx="122.5" cy="102.7" r="4"/>
+  <circle class="d1" cx="144.0" cy="139.7" r="4"/>
+  <circle class="d1" cx="165.5" cy="110.1" r="4"/>
+  <circle class="d1" cx="187.0" cy="134.7" r="4"/>
+  <circle class="d1" cx="208.5" cy="113.6" r="4"/>
+  <circle class="d1" cx="230.0" cy="132.1" r="4"/>
+  <circle class="d1" cx="251.5" cy="115.6" r="4"/>
+  <circle class="d1" cx="273.0" cy="130.4" r="4"/>
+  <circle class="d1" cx="294.5" cy="117.0" r="4"/>
+  <circle class="d1" cx="316.0" cy="129.3" r="4"/>
+  <circle class="d1" cx="337.5" cy="117.9" r="4"/>
+  <circle class="d1" cx="359.0" cy="128.5" r="4"/>
+  <circle class="d1" cx="380.5" cy="118.6" r="4"/>
+  <circle class="d1" cx="402.0" cy="127.9" r="4"/>
+  <circle class="d1" cx="423.5" cy="119.2" r="4"/>
+  <circle class="d1" cx="445.0" cy="127.4" r="4"/>
+  <circle class="d1" cx="466.5" cy="119.6" r="4"/>
+  <circle class="d1" cx="488.0" cy="127.0" r="4"/>
+  <line class="junk" x1="64" y1="226" x2="496.0" y2="226"/>
+
+  <!-- 右のラベル -->
+  <path class="d2" d="M532,32.1 l5,5 l-5,5 l-5,-5 z"/>
+  <text class="b d2" x="544" y="42.1">並べ替えた順序</text>
+  <text class="math" x="526" y="67.1" style="font-size: 16px">1 + 1/3 − 1/2 + 1/5 + …</text>
+  <text class="math" x="526" y="90.1" style="font-size: 16px">→ (3/2) log 2 ≈ 1.04</text>
+  <circle class="d1" cx="532" cy="126.4" r="4.5"/>
+  <text class="b d1" x="544" y="131.4">もとの順序</text>
+  <text class="math" x="526" y="156.4" style="font-size: 16px">1 − 1/2 + 1/3 − 1/4 + …</text>
+  <text class="math" x="526" y="179.4" style="font-size: 16px">→ log 2 ≈ 0.69</text>
+  <text class="b t-junk" x="526" y="232"><tspan class="code t-junk">∑'</tspan> の値は <tspan class="code t-junk">0</tspan></text>
+
+  <!-- Lean の命題 -->
+  <rect class="panel" x="10" y="264" width="700" height="94" rx="10"/>
+  <text class="b t-ok" x="24" y="289">成り立つ</text>
+  <text class="code" x="132" y="289">Tendsto (fun n =&gt; ∑ i ∈ Finset.range n, f i) atTop (𝓝 (log 2))</text>
+  <text class="b t-ng" x="24" y="317">成り立たない</text>
+  <text class="code" x="132" y="317">Summable f</text>
+  <text class="s" x="240" y="317">足す順序によらずに収束する，という命題</text>
+  <text class="b t-junk" x="24" y="345">便宜上の値</text>
+  <text class="code" x="132" y="345">∑' n, f n = 0</text>
+  <text class="s" x="264" y="345"><tspan class="code">f n</tspan> は <tspan class="code">(-1) ^ n / (n + 1)</tspan></text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 352" role="img" aria-labelledby="title desc">
+  <title id="title">deriv f 0 = 0 となる 2 つの関数</title>
+  <desc id="desc">左は x の 2 乗のグラフで，原点に水平な接線がある．右は x の絶対値のグラフで，原点で左からの傾きが −1，右からの傾きが 1 なので，接線がない．どちらの関数についても，Lean では deriv f 0 = 0 が成り立つ．左では微分係数が 0 であることを表し，右では便宜上の値である．HasDerivAt f 0 0 は，左では成り立ち，右では成り立たない．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .h { font-size: 16px; font-weight: 700; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; font-size: 14px; }
+    .math { font-family: "STIX Two Text", "STIXGeneral", "Cambria Math", "Times New Roman", serif; font-size: 17px; }
+    .v { font-style: italic; }
+    .plain { fill: #ffffff; stroke: #9aa1ab; stroke-width: 1.5; }
+    .panel { fill: #f6f7f9; stroke: #9aa1ab; stroke-width: 1.5; }
+    .axis { stroke: #9aa1ab; stroke-width: 1.4; fill: none; }
+    .curve { stroke: #1b1d21; stroke-width: 2.8; fill: none; stroke-linejoin: round; }
+    .tan { stroke: #17803d; stroke-width: 4; stroke-linecap: round; }
+    .side { stroke: #a8325e; stroke-width: 2; stroke-dasharray: 6 4; }
+    .t-ok { fill: #17803d; }
+    .t-junk { fill: #a8325e; }
+    .ok { fill: #e6f4ea; stroke: #17803d; stroke-width: 2; }
+    .junk { fill: #fbeaf0; stroke: #a8325e; stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; }
+    .same { fill: #ffffff; stroke: #4a4f57; stroke-width: 2; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa1ab"/></marker>
+  </defs>
+
+  <!-- 左：x^2 -->
+  <text class="c math" x="180" y="24" style="font-size: 19px"><tspan class="v">f</tspan>(<tspan class="v">x</tspan>) = <tspan class="v">x</tspan>²</text>
+  <line class="axis" x1="50" y1="160" x2="316" y2="160" marker-end="url(#a)"/>
+  <line class="axis" x1="180" y1="176" x2="180" y2="36" marker-end="url(#a)"/>
+  <path class="curve" d="M80,60 Q180,260 280,60"/>
+  <line class="tan" x1="120" y1="160" x2="240" y2="160"/>
+  <circle cx="180" cy="160" r="5" fill="#1b1d21"/>
+  <text class="c t-ok b" x="180" y="196">原点に水平な接線がある</text>
+
+  <!-- 右：|x| -->
+  <text class="c math" x="540" y="24" style="font-size: 19px"><tspan class="v">f</tspan>(<tspan class="v">x</tspan>) = |<tspan class="v">x</tspan>|</text>
+  <line class="axis" x1="410" y1="160" x2="676" y2="160" marker-end="url(#a)"/>
+  <line class="axis" x1="540" y1="176" x2="540" y2="36" marker-end="url(#a)"/>
+  <path class="curve" d="M440,60 L540,160 L640,60"/>
+  <circle cx="540" cy="160" r="5" fill="#1b1d21"/>
+  <text class="t-junk" x="408" y="122">傾き −1</text>
+  <text class="t-junk" x="622" y="122">傾き 1</text>
+  <text class="c t-junk b" x="540" y="196">原点に接線がない</text>
+
+  <!-- 同じ等式 -->
+  <rect class="same" x="10" y="212" width="700" height="38" rx="9"/>
+  <text class="c" x="360" y="236">どちらでも <tspan class="code b">deriv f 0 = 0</tspan> が成り立つ</text>
+
+  <!-- 意味 -->
+  <rect class="ok" x="10" y="264" width="340" height="80" rx="10"/>
+  <text x="26" y="292">微分係数が <tspan class="code">0</tspan> である</text>
+  <text x="26" y="324"><tspan class="code b">HasDerivAt f 0 0</tspan>：<tspan class="b t-ok">成り立つ</tspan></text>
+  <rect class="junk" x="370" y="264" width="340" height="80" rx="10"/>
+  <text x="386" y="292">便宜上の値が <tspan class="code">0</tspan> である</text>
+  <text x="386" y="324"><tspan class="code b">HasDerivAt f 0 0</tspan>：<tspan class="b t-junk">成り立たない</tspan></text>
+</svg>

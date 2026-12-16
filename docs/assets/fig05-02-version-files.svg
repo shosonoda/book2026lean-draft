@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 296" role="img" aria-labelledby="title desc">
+  <title id="title">バージョンを固定する 3 つのファイル</title>
+  <desc id="desc">人間が編集するファイルは 2 つある．lean-toolchain は Lean のバージョンを固定する．lakefile.toml は，依存するライブラリのバージョンを指定する．lake update を実行すると，lakefile.toml の指定をもとに，3 つ目の lake-manifest.json が自動で書き換えられ，依存するライブラリの正確なコミットが記録される．3 つがそろっていれば，別の計算機で lake build を実行したときに，同じ Lean と同じライブラリで証明を検査できる．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .h { font-size: 16px; font-weight: 700; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; font-size: 14px; }
+    .math { font-family: "STIX Two Text", "STIXGeneral", "Cambria Math", "Times New Roman", serif; font-size: 17px; }
+    .v { font-style: italic; }
+    .plain { fill: #ffffff; stroke: #9aa1ab; stroke-width: 1.5; }
+    .panel { fill: #f6f7f9; stroke: #9aa1ab; stroke-width: 1.5; }
+    .human { fill: #f3ecfc; stroke: #7b3fc4; stroke-width: 2; }
+    .auto { fill: #f6f7f9; stroke: #4a4f57; stroke-width: 2; stroke-dasharray: 7 5; }
+    .ok { fill: #e6f4ea; stroke: #17803d; stroke-width: 2.4; }
+    .t-human { fill: #6a2fb0; }
+    .t-ok { fill: #17803d; }
+    .flow { stroke: #4a4f57; stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a4f57"/></marker>
+  </defs>
+
+  <text class="b t-human" x="10" y="22">人間が編集する</text>
+  <text class="b" x="288" y="22">固定するもの</text>
+
+  <!-- 1 -->
+  <rect class="human" x="10" y="34" width="250" height="62" rx="10"/>
+  <text class="code b" x="26" y="59">lean-toolchain</text>
+  <text class="code" x="26" y="83">leanprover/lean4:v4.35.0</text>
+  <line class="flow" x1="262" y1="65" x2="281" y2="65" marker-end="url(#a)"/>
+  <text x="288" y="70">Lean のバージョン</text>
+
+  <!-- 2 -->
+  <rect class="human" x="10" y="110" width="250" height="62" rx="10"/>
+  <text class="code b" x="26" y="135">lakefile.toml</text>
+  <text class="code" x="26" y="159">rev = "v4.35.0"</text>
+  <line class="flow" x1="262" y1="141" x2="281" y2="141" marker-end="url(#a)"/>
+  <text x="288" y="136">依存するライブラリの</text>
+  <text x="288" y="158">バージョンの指定</text>
+
+  <!-- update -->
+  <line class="flow" x1="54" y1="174" x2="54" y2="221" marker-end="url(#a)"/>
+  <text class="s" x="68" y="203"><tspan class="code b">lake update</tspan> が書き換える</text>
+
+  <!-- 3 -->
+  <rect class="auto" x="10" y="226" width="250" height="62" rx="10"/>
+  <text class="code b" x="26" y="251">lake-manifest.json</text>
+  <text class="code" x="26" y="275">"rev": "56a005855ea1…"</text>
+  <line class="flow" x1="262" y1="257" x2="281" y2="257" marker-end="url(#a)"/>
+  <text x="288" y="252">依存するライブラリの</text>
+  <text x="288" y="274">正確なコミット</text>
+
+  <!-- 右 -->
+  <path class="flow" d="M452,65 H478 V161"/>
+  <path class="flow" d="M452,257 H478 V161"/>
+  <line class="flow" x1="452" y1="141" x2="478" y2="141"/>
+  <line class="flow" x1="477" y1="161" x2="501" y2="161" marker-end="url(#a)"/>
+  <rect class="ok" x="506" y="76" width="204" height="170" rx="14"/>
+  <text class="h t-ok" x="522" y="106">別の計算機</text>
+  <text class="code b" x="522" y="138">lake build</text>
+  <text x="522" y="172">同じ Lean と</text>
+  <text x="522" y="195">同じライブラリで，</text>
+  <text x="522" y="218">証明を検査し直せる</text>
+</svg>

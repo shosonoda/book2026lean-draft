@@ -2735,7 +2735,12 @@ Lean の <code>let</code> には <code>in</code> を書きません．
 <a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="o">⟨</span><span class="n">y</span><span class="o">,</span><span class="w"> </span><span class="n">hPQ</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="n">hy</span><span class="o">⟩</span>
 </code></pre></div>
 <p>上の例では取り出した <code>y</code> を，結論の存在命題の証拠として使っています．
-結論 <code>∃ x, Q x</code> そのものには <code>y</code> が現れていないので，固有変数条件は満たされています．</p>
+結論 <code>∃ x, Q x</code> そのものには <code>y</code> が現れていないので，固有変数条件は満たされています．
+<code>y</code> を使える範囲を，図 1.2 に示します．</p>
+<p><img alt="存在命題から取り出した y と hy を使える範囲を枠で示し，y が現れない結論の証明は枠の外に出せ，y が残っている結論の証明は出せないことを示した図" src="../../assets/fig01-02-witness-scope.svg" /></p>
+<p><strong>図 1.2</strong>　存在の除去で取り出した <code>y</code> を使える範囲</p>
+<p>枠の中では，<code>Q y</code> の証明 <code>hPQ y hy</code> も作れます．
+しかし，<code>y</code> は枠の外では意味をもたないので，<code>Q y</code> をこの証明全体の結論にすることはできません．</p>
 <p>Lean の存在命題には，データの組と異なる点が 1 つあります．
 存在の除去で示せる結論 <span class="arithmatex">\(R\)</span> は，命題に限られます．
 <code>h : ∃ x, P x</code> から証拠 <code>x</code> そのものを値として取り出す関数は，この規則では書けません．

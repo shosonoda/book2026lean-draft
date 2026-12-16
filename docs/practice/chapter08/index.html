@@ -2794,15 +2794,6 @@ Mathlib は，<span class="arithmatex">\(\cos\)</span> が区間 <span class="ar
 <p>両辺は非負なので，両辺を 2 乗した不等式 <span class="arithmatex">\(ab \le \left(\dfrac{a + b}{2}\right)^2\)</span> を示せば十分である．
 この不等式は，<span class="arithmatex">\((a - b)^2 \ge 0\)</span> から従う．</p>
 </blockquote>
-<p>図 8.2 の左は，この不等式を面積で説明したものです．
-一辺 <span class="arithmatex">\(a + b\)</span> の正方形から，面積 <span class="arithmatex">\(ab\)</span> の長方形を 4 つ取り除きます．
-中央に残る正方形の一辺は <span class="arithmatex">\(|a - b|\)</span> です．
-残る面積 <span class="arithmatex">\((a - b)^2\)</span> は 0 以上なので，<span class="arithmatex">\((a + b)^2 \ge 4ab\)</span> が成り立ちます．
-<span class="arithmatex">\(a = b\)</span> のときには，残る面積が 0 になり，もとの不等式で等号が成り立ちます．</p>
-<p><img alt="一辺 a + b の正方形を，面積 ab の長方形 4 つと，中央の面積 (a − b)² の正方形に分けた図．右に，面積の差が 0 以上であること，平方根の単調性，2 乗の平方根を外すことに対応する Lean の式を並べる" src="../../assets/fig08-02-am-gm-area.svg" /></p>
-<p><strong>図 8.2</strong>　相加・相乗平均の不等式を，面積と Lean の証明で読む</p>
-<p>図の右には，証明の 3 つの段と，それぞれで使う Lean の式を並べました．
-Lean の式は，この節の後半で説明します．</p>
 <h3 id="_20">主張を書く<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
 <p>例題の主張を Lean で書きます．
 この主張には平方根が現れます．
@@ -2823,9 +2814,8 @@ Lean の式は，この節の後半で説明します．</p>
 </code></pre></div>
 <h3 id="_21">補題を探す<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h3>
 <p>紙の上の証明は，2 乗した不等式を示す段と，そこからもとの不等式に戻る段に分かれます．
-図 8.2 の右の 1 段目にあたる 2 乗した不等式は，8.4 節の型で示せます．
-2 段目と 3 段目で，もとの不等式に戻ります．
-そのために，平方根についての定理を探します．</p>
+2 乗した不等式は，8.4 節の型で示せます．
+もとの不等式に戻るために，平方根についての定理を探します．</p>
 <p>「<span class="arithmatex">\(x \le y\)</span> ならば <span class="arithmatex">\(\sqrt{x} \le \sqrt{y}\)</span>」という定理が必要です．
 命名規則から，名前は <code>Real.sqrt_le_sqrt</code> と推測できます．</p>
 <div class="language-lean needs-mathlib requires highlight"><span class="filename">open Real</span><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="c">/-</span><span class="cm"> info: @sqrt_le_sqrt : ∀ {x y : ℝ}, x ≤ y → √x ≤ √y -/</span>
@@ -2850,8 +2840,12 @@ Lean の式は，この節の後半で説明します．</p>
 <a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a><span class="w">      </span><span class="bp">≤</span><span class="w"> </span><span class="bp">√</span><span class="o">(((</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Real.sqrt_le_sqrt</span><span class="w"> </span><span class="n">h</span>
 <a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a><span class="w">    </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Real.sqrt_sq</span><span class="w"> </span><span class="o">(</span><span class="kd">by</span><span class="w"> </span><span class="n">positivity</span><span class="o">)</span>
 </code></pre></div>
-<p><code>have h</code> で，2 乗した不等式を示します．
-<code>calc</code> で，上の連鎖をそのまま書きます．
+<p>紙の上の証明の各文が，Lean の証明のどの行にあたるかを，図 8.2 に示します．</p>
+<p><img alt="紙の証明の 2 つの文と，Lean の証明の have h と calc を線で結んだ図．仮定 ha と hb を使うのは by positivity だけであることも示す" src="../../assets/fig08-02-paper-to-lean.svg" /></p>
+<p><strong>図 8.2</strong>　紙の証明の各文と，Lean の証明の各行</p>
+<p>紙の証明は，何を示せば十分かを先に述べ，その後で，それを示しています．
+Lean の証明では，後で使う 2 乗した不等式 <code>h</code> を，<code>have</code> で先に示します．
+<code>calc</code> には，上の連鎖をそのまま書きます．
 2 行目の <code>Real.sqrt_sq</code> には，<code>0 ≤ (a + b) / 2</code> の証明を渡す必要があります．
 この証明は <code>positivity</code> で作れます．
 <code>positivity</code> はローカルコンテキストの <code>ha</code> と <code>hb</code> を使って，<code>(a + b) / 2</code> が非負であることを示します．</p>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 370" role="img" aria-labelledby="title desc">
+  <title id="title">大数の弱法則の証明の構造と，仮定が使われる場所</title>
+  <desc id="desc">3 つの補題から，定理 weak_law を導き，さらに系 weak_law_tendsto を導く．紫の札は，そこで使われる仮定を表す．補題 1 は標本平均が 2 乗可積分であることで，仮定 hX を使う．補題 2 は標本平均の期待値が m であることで，hX，hm と，確率測度であることを使う．補題 3 は標本平均の分散が v / n であることで，hX，hindep，hv を使う．定理は Chebyshev の不等式により導かれ，確率測度であることを使う．独立性 hindep が使われるのは補題 3 だけである．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .h { font-size: 16px; font-weight: 700; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; font-size: 14px; }
+    .math { font-family: "STIX Two Text", "STIXGeneral", "Cambria Math", "Times New Roman", serif; font-size: 17px; }
+    .v { font-style: italic; }
+    .plain { fill: #ffffff; stroke: #9aa1ab; stroke-width: 1.5; }
+    .panel { fill: #f6f7f9; stroke: #9aa1ab; stroke-width: 1.5; }
+    .card { fill: #ffffff; stroke: #4a4f57; stroke-width: 1.8; }
+    .ok { fill: #e6f4ea; stroke: #17803d; stroke-width: 2.4; }
+    .t-ok { fill: #17803d; }
+    .use { fill: #f3ecfc; stroke: #7b3fc4; stroke-width: 1.6; }
+    .key { fill: #7b3fc4; stroke: #7b3fc4; stroke-width: 1.6; }
+    .t-use { fill: #6a2fb0; }
+    .t-key { fill: #ffffff; }
+    .flow { stroke: #4a4f57; stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a4f57"/></marker>
+  </defs>
+
+  <!-- 補題 1 -->
+  <rect class="card" x="10" y="10" width="212" height="174" rx="12"/>
+  <text class="h" x="24" y="36">補題 1</text>
+  <text class="code" x="24" y="62">memLp_sampleMean</text>
+  <text x="24" y="92">標本平均は 2 乗可積分</text>
+  <rect class="use" x="24" y="108" width="184" height="28" rx="7"/>
+  <text class="code b t-use" x="34" y="127">hX</text><text class="s t-use" x="60" y="127">2 乗可積分</text>
+
+  <!-- 補題 2 -->
+  <rect class="card" x="254" y="10" width="212" height="174" rx="12"/>
+  <text class="h" x="268" y="36">補題 2</text>
+  <text class="code" x="268" y="62">integral_sampleMean</text>
+  <text x="268" y="92">期待値は <tspan class="math v">m</tspan></text>
+  <rect class="use" x="268" y="108" width="184" height="28" rx="7"/>
+  <text class="code b t-use" x="278" y="127">hX</text><text class="s t-use" x="304" y="127">2 乗可積分</text>
+  <rect class="use" x="268" y="142" width="92" height="28" rx="7"/>
+  <text class="code b t-use" x="278" y="161">hm</text><text class="s t-use" x="304" y="161">期待値</text>
+  <rect class="use" x="366" y="142" width="86" height="28" rx="7"/>
+  <text class="c s t-use b" x="409" y="161">確率測度</text>
+
+  <!-- 補題 3 -->
+  <rect class="card" x="498" y="10" width="212" height="174" rx="12"/>
+  <text class="h" x="512" y="36">補題 3</text>
+  <text class="code" x="512" y="62">variance_sampleMean</text>
+  <text x="512" y="92">分散は <tspan class="math"><tspan class="v">v</tspan> / <tspan class="v">n</tspan></tspan></text>
+  <rect class="use" x="512" y="108" width="184" height="28" rx="7"/>
+  <text class="code b t-use" x="522" y="127">hX</text><text class="s t-use" x="548" y="127">2 乗可積分</text>
+  <rect class="use" x="512" y="142" width="78" height="28" rx="7"/>
+  <text class="code b t-use" x="520" y="161">hv</text><text class="s t-use" x="544" y="161">分散</text>
+  <rect class="key" x="596" y="142" width="100" height="28" rx="7"/>
+  <text class="code b t-key" x="603" y="161">hindep</text><text class="s t-key" x="660" y="161">独立</text>
+
+  <!-- 定理 -->
+  <line class="flow" x1="116" y1="186" x2="116" y2="217" marker-end="url(#a)"/>
+  <line class="flow" x1="360" y1="186" x2="360" y2="217" marker-end="url(#a)"/>
+  <line class="flow" x1="604" y1="186" x2="604" y2="217" marker-end="url(#a)"/>
+  <rect class="ok" x="10" y="222" width="700" height="62" rx="12"/>
+  <text class="h t-ok" x="24" y="247">定理</text>
+  <text class="code b" x="64" y="247">weak_law</text>
+  <text x="24" y="272">Chebyshev の不等式を使う</text>
+  <text class="c math" x="390" y="260" style="font-size: 18px"><tspan class="v">P</tspan>(|<tspan class="v">X̄</tspan><tspan class="v" dy="4" style="font-size: 13px">n</tspan><tspan dy="-4" dx="5">−</tspan><tspan class="v" dx="5">m</tspan>| ≥ <tspan class="v">ε</tspan>) ≤ <tspan class="v">v</tspan> / (<tspan class="v">nε</tspan>²)</text>
+  <rect class="use" x="604" y="239" width="92" height="28" rx="7"/>
+  <text class="c s t-use b" x="650" y="258">確率測度</text>
+
+  <!-- 系 -->
+  <line class="flow" x1="116" y1="286" x2="116" y2="311" marker-end="url(#a)"/>
+  <rect class="card" x="10" y="316" width="456" height="46" rx="12"/>
+  <text class="h" x="24" y="344">系</text>
+  <text class="code b" x="48" y="344">weak_law_tendsto</text>
+  <text x="196" y="344">はさみうちの原理で，確率 → 0</text>
+
+  <!-- 凡例 -->
+  <rect class="use" x="490" y="316" width="20" height="18" rx="4"/>
+  <text class="s" x="518" y="330">そこで使われる仮定</text>
+  <rect class="key" x="490" y="342" width="20" height="18" rx="4"/>
+  <text class="s" x="518" y="356">独立性は，ここだけで使う</text>
+</svg>

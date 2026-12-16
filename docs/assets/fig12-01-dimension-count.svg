@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-labelledby="title desc">
+  <title id="title">次元定理と，単射な線形変換</title>
+  <desc id="desc">次元を四角形の個数で表す．左は一般の線形写像 f で，V の次元 5 のうち，核の次元 2 は 0 につぶれ，残りの 3 が像の次元になる．像の次元と核の次元の和は，V の次元に等しい．右は V から V への単射な線形変換で，核の次元が 0 なので，像の次元は V の次元 5 に等しい．V の中で次元が 5 の部分空間は V 全体だけなので，f は全射である．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .h { font-size: 16px; font-weight: 700; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; font-size: 14px; }
+    .math { font-family: "STIX Two Text", "STIXGeneral", "Cambria Math", "Times New Roman", serif; font-size: 17px; }
+    .v { font-style: italic; }
+    .plain { fill: #ffffff; stroke: #9aa1ab; stroke-width: 1.5; }
+    .panel { fill: #f6f7f9; stroke: #9aa1ab; stroke-width: 1.5; }
+    .cell { fill: #e8eff7; stroke: #476e94; stroke-width: 1.8; }
+    .ker { fill: #ffffff; stroke: #95621d; stroke-width: 1.8; stroke-dasharray: 5 4; }
+    .t1 { fill: #21598a; }
+    .t2 { fill: #905505; }
+    .t-ok { fill: #17803d; }
+    .map { stroke: #476e94; stroke-width: 1.6; fill: none; }
+    .fall { stroke: #95621d; stroke-width: 1.6; fill: none; stroke-dasharray: 4 3; }
+    .frame { fill: none; stroke: #17803d; stroke-width: 2.6; }
+    .sep { stroke: #c3c8cf; stroke-width: 1.4; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#476e94"/></marker>
+    <marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#95621d"/></marker>
+  </defs>
+  <line class="sep" x1="360" y1="10" x2="360" y2="310"/>
+
+  <text class="h" x="14" y="24">線形写像（一般の場合）</text>
+  <text class="math" x="14" y="50"><tspan class="v">f</tspan> : <tspan class="v">V</tspan> → <tspan class="v">W</tspan></text>
+  <text class="c math v" x="26" y="104">V</text>
+  <rect class="cell" x="60" y="82" width="45" height="34" rx="5"/>
+  <rect class="cell" x="110" y="82" width="45" height="34" rx="5"/>
+  <rect class="cell" x="160" y="82" width="45" height="34" rx="5"/>
+  <rect class="ker" x="210" y="82" width="45" height="34" rx="5"/>
+  <rect class="ker" x="260" y="82" width="45" height="34" rx="5"/>
+  <line class="map" x1="82" y1="120" x2="82" y2="165" marker-end="url(#a)"/>
+  <rect class="cell" x="60" y="168" width="45" height="34" rx="5"/>
+  <line class="map" x1="132" y1="120" x2="132" y2="165" marker-end="url(#a)"/>
+  <rect class="cell" x="110" y="168" width="45" height="34" rx="5"/>
+  <line class="map" x1="182" y1="120" x2="182" y2="165" marker-end="url(#a)"/>
+  <rect class="cell" x="160" y="168" width="45" height="34" rx="5"/>
+  <line class="fall" x1="232" y1="120" x2="232" y2="150" marker-end="url(#k)"/>
+  <text class="c math t2" x="232" y="170">0</text>
+  <line class="fall" x1="282" y1="120" x2="282" y2="150" marker-end="url(#k)"/>
+  <text class="c math t2" x="282" y="170">0</text>
+  <text class="c s t2" x="257" y="74">核 <tspan class="code t2">ker f</tspan></text>
+  <text class="c s t1" x="133.0" y="222">像 <tspan class="code t1">range f</tspan></text>
+  <text class="s" x="14" y="256">像の次元 + 核の次元 = <tspan class="math v" style="font-size: 16px">V</tspan> の次元</text>
+  <text class="math" x="14" y="286" style="font-size: 20px">3 + 2 = 5</text>
+  <text class="h" x="376" y="24">単射な線形変換</text>
+  <text class="math" x="376" y="50"><tspan class="v">f</tspan> : <tspan class="v">V</tspan> → <tspan class="v">V</tspan></text>
+  <text class="c math v" x="388" y="104">V</text>
+  <rect class="cell" x="422" y="82" width="45" height="34" rx="5"/>
+  <rect class="cell" x="472" y="82" width="45" height="34" rx="5"/>
+  <rect class="cell" x="522" y="82" width="45" height="34" rx="5"/>
+  <rect class="cell" x="572" y="82" width="45" height="34" rx="5"/>
+  <rect class="cell" x="622" y="82" width="45" height="34" rx="5"/>
+  <line class="map" x1="444" y1="120" x2="444" y2="157" marker-end="url(#a)"/>
+  <rect class="cell" x="422" y="168" width="45" height="34" rx="5"/>
+  <line class="map" x1="494" y1="120" x2="494" y2="157" marker-end="url(#a)"/>
+  <rect class="cell" x="472" y="168" width="45" height="34" rx="5"/>
+  <line class="map" x1="544" y1="120" x2="544" y2="157" marker-end="url(#a)"/>
+  <rect class="cell" x="522" y="168" width="45" height="34" rx="5"/>
+  <line class="map" x1="594" y1="120" x2="594" y2="157" marker-end="url(#a)"/>
+  <rect class="cell" x="572" y="168" width="45" height="34" rx="5"/>
+  <line class="map" x1="644" y1="120" x2="644" y2="157" marker-end="url(#a)"/>
+  <rect class="cell" x="622" y="168" width="45" height="34" rx="5"/>
+  <rect class="frame" x="416" y="161" width="257" height="48" rx="8"/>
+  <text class="c s t2" x="545.0" y="74">核は <tspan class="code t2">⊥</tspan>（次元 0）</text>
+  <text class="c s t-ok b" x="545.0" y="228">像の次元が <tspan class="math v t-ok" style="font-size: 16px">V</tspan> の次元に等しい</text>
+  <text class="math" x="376" y="286" style="font-size: 20px">5 + 0 = 5</text>
+  <text class="b t-ok" x="478" y="285"><tspan class="code t-ok">range f = ⊤</tspan>，全射である</text>
+</svg>

@@ -2804,7 +2804,12 @@ Lean の <code>let</code> には <code>in</code> を書きません．
 <a id="__codelineno-33-9" name="__codelineno-33-9" href="#__codelineno-33-9"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="o">⟨</span><span class="n">y</span><span class="o">,</span><span class="w"> </span><span class="n">hPQ</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="n">hy</span><span class="o">⟩</span>
 </code></pre></div>
 <p>上の例では取り出した <code>y</code> を，結論の存在命題の証拠として使っています．
-結論 <code>∃ x, Q x</code> そのものには <code>y</code> が現れていないので，固有変数条件は満たされています．</p>
+結論 <code>∃ x, Q x</code> そのものには <code>y</code> が現れていないので，固有変数条件は満たされています．
+<code>y</code> を使える範囲を，図 1.2 に示します．</p>
+<p><img alt="存在命題から取り出した y と hy を使える範囲を枠で示し，y が現れない結論の証明は枠の外に出せ，y が残っている結論の証明は出せないことを示した図" src="../assets/fig01-02-witness-scope.svg" /></p>
+<p><strong>図 1.2</strong>　存在の除去で取り出した <code>y</code> を使える範囲</p>
+<p>枠の中では，<code>Q y</code> の証明 <code>hPQ y hy</code> も作れます．
+しかし，<code>y</code> は枠の外では意味をもたないので，<code>Q y</code> をこの証明全体の結論にすることはできません．</p>
 <p>Lean の存在命題には，データの組と異なる点が 1 つあります．
 存在の除去で示せる結論 <span class="arithmatex">\(R\)</span> は，命題に限られます．
 <code>h : ∃ x, P x</code> から証拠 <code>x</code> そのものを値として取り出す関数は，この規則では書けません．
@@ -5139,6 +5144,11 @@ Mathlib の定義は第 4 章で紹介します．</p>
 <li><code>have hn₁</code>，<code>have hn₂</code>：紙の上では省略した，「<span class="arithmatex">\(n \ge \max(N_1, N_2)\)</span> ならば <span class="arithmatex">\(n \ge N_1\)</span> かつ <span class="arithmatex">\(n \ge N_2\)</span>」という事実です．</li>
 <li><code>calc</code>：最後の不等式の連鎖です．</li>
 </ul>
+<p><span class="arithmatex">\(N\)</span> として <span class="arithmatex">\(\max(N_1, N_2)\)</span> を選ぶ理由を，図 3.2 に示します．</p>
+<p><img alt="N₁ から先で使える評価と，N₂ から先で使える評価を帯で示し，max N₁ N₂ から先では両方を使えることを示した図" src="../assets/fig03-02-max-index.svg" /></p>
+<p><strong>図 3.2</strong>　<code>max N₁ N₂</code> から先では，2 つの評価を同時に使える</p>
+<p><code>calc</code> の 3 行目では，<code>h₁</code> と <code>h₂</code> を同じ <code>n</code> に対して使います．
+そのため，<code>n ≥ N₁</code> と <code>n ≥ N₂</code> の両方が必要になります．</p>
 <p>2 つの <code>obtain</code> の後のローカルコンテキストは，次のようになっています．</p>
 <div class="language-text highlight"><span class="filename">ゴール</span><pre><span></span><code><a id="__codelineno-184-1" name="__codelineno-184-1" href="#__codelineno-184-1"></a>s t : ℕ → ℝ
 <a id="__codelineno-184-2" name="__codelineno-184-2" href="#__codelineno-184-2"></a>a b : ℝ
@@ -6053,7 +6063,11 @@ Lean 本体の自然数の割り算も，<code>n / 0 = 0</code> と定義され�
 </code></pre></div>
 <p><code>div_self</code> は「<code>a ≠ 0</code> ならば <code>a / a = 1</code>」という定理です．
 <code>Real.sq_sqrt</code> は「<code>0 ≤ x</code> ならば <code>√x ^ 2 = x</code>」という定理です．
-どちらも，数学で暗黙に仮定している条件を，明示的な仮定としてもっています．</p>
+どちらも，数学で暗黙に仮定している条件を，明示的な仮定としてもっています．
+<code>Real.sq_sqrt</code> の仮定が何を表しているかを，図 4.2 に示します．</p>
+<p><img alt="√x の 2 乗のグラフ．x が 0 以上の範囲では直線 y = x に重なり，x が負の範囲では便宜上の値のために 0 になって，直線から離れる" src="../assets/fig04-02-sqrt-junk-value.svg" /></p>
+<p><strong>図 4.2</strong>　<code>√x ^ 2 = x</code> が成り立つ範囲と，仮定 <code>0 ≤ x</code></p>
+<p>仮定を付けずに「すべての実数 <code>x</code> について <code>√x ^ 2 = x</code>」と書くと，偽の主張になります．</p>
 <p>便宜上の値について，読者が注意すべきことは次の 2 点です．</p>
 <ol>
 <li>Mathlib の定理を使うとき：定理の仮定を満たしていることを，自分で証明しなければなりません．「分母が 0 でない」「関数が可積分である」といった条件の証明を求められたら，それは便宜上の値を避けるために必要な条件です．</li>
@@ -6687,35 +6701,12 @@ Mathlib のファイルを読むときには，これらの行は読み飛ばし
 Mathlib では，定理の名前が変わったり，定義が変更されたりすることが日常的にあります．
 あるバージョンで検査を通った証明が，別のバージョンでは通らないことが，よくあります．
 そのため，形式化の成果を公開するときには，使用した Lean と Mathlib のバージョンを固定します．</p>
-<p>バージョンは次の 3 つのファイルで固定されます．</p>
-<p><strong>表 5.3</strong>　バージョンを固定するファイル</p>
-<table>
-<thead>
-<tr>
-<th>ファイル</th>
-<th>固定するもの</th>
-<th>例</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>lean-toolchain</code></td>
-<td>Lean のバージョン</td>
-<td><code>leanprover/lean4:v4.35.0</code></td>
-</tr>
-<tr>
-<td><code>lakefile.toml</code></td>
-<td>依存するライブラリのバージョンの指定</td>
-<td><code>rev = "v4.35.0"</code></td>
-</tr>
-<tr>
-<td><code>lake-manifest.json</code></td>
-<td>依存するライブラリの正確なコミット</td>
-<td>自動生成</td>
-</tr>
-</tbody>
-</table>
-<p>この 3 つのファイルをバージョン管理の対象にしておけば，他の人が同じバージョンでプロジェクトをビルドできます．</p>
+<p>バージョンは，図 5.2 の 3 つのファイルで固定されます．</p>
+<p><img alt="lean-toolchain と lakefile.toml は人間が編集し，lake-manifest.json は lake update が書き換える．3 つのファイルがそろえば，別の計算機でも同じ Lean と同じライブラリで証明を検査できる" src="../assets/fig05-02-version-files.svg" /></p>
+<p><strong>図 5.2</strong>　バージョンを固定する 3 つのファイル</p>
+<p><code>lake-manifest.json</code> には，依存するライブラリごとに，コミットが 1 つずつ記録されます．
+図に示した値は，Mathlib <code>v4.35.0</code> のコミットの先頭部分です．
+この 3 つのファイルをバージョン管理の対象にしておけば，他の人が同じバージョンでプロジェクトをビルドできます．</p>
 <h3 id="lean-mathlib">Lean と Mathlib のバージョンの対応<a class="headerlink" href="#lean-mathlib" title="Permanent link">&para;</a></h3>
 <p>Mathlib の各バージョンは，特定のバージョンの Lean を前提にしています．
 Lean のバージョンと Mathlib のバージョンが対応していないと，ビルドは失敗します．
@@ -6741,9 +6732,9 @@ Mathlib のビルド済みファイルも，このときに取得されます．
 <p>本書のコードは Lean <code>v4.35.0</code> と Mathlib <code>v4.35.0</code> で検査しています．
 本書のコードが手元で通らないときには，まず <code>lean-toolchain</code> の内容を確かめてください．</p>
 <h2 id="57-lake">5.7　Lake の基本操作<a class="headerlink" href="#57-lake" title="Permanent link">&para;</a></h2>
-<p>よく使う <code>lake</code> のコマンドを，表 5.4 にまとめます．
+<p>よく使う <code>lake</code> のコマンドを，表 5.3 にまとめます．
 どのコマンドも，<code>lakefile.toml</code> があるディレクトリで実行します．</p>
-<p><strong>表 5.4</strong>　Lake のコマンド</p>
+<p><strong>表 5.3</strong>　Lake のコマンド</p>
 <table>
 <thead>
 <tr>
@@ -9026,15 +9017,6 @@ Mathlib は，<span class="arithmatex">\(\cos\)</span> が区間 <span class="ar
 <p>両辺は非負なので，両辺を 2 乗した不等式 <span class="arithmatex">\(ab \le \left(\dfrac{a + b}{2}\right)^2\)</span> を示せば十分である．
 この不等式は，<span class="arithmatex">\((a - b)^2 \ge 0\)</span> から従う．</p>
 </blockquote>
-<p>図 8.2 の左は，この不等式を面積で説明したものです．
-一辺 <span class="arithmatex">\(a + b\)</span> の正方形から，面積 <span class="arithmatex">\(ab\)</span> の長方形を 4 つ取り除きます．
-中央に残る正方形の一辺は <span class="arithmatex">\(|a - b|\)</span> です．
-残る面積 <span class="arithmatex">\((a - b)^2\)</span> は 0 以上なので，<span class="arithmatex">\((a + b)^2 \ge 4ab\)</span> が成り立ちます．
-<span class="arithmatex">\(a = b\)</span> のときには，残る面積が 0 になり，もとの不等式で等号が成り立ちます．</p>
-<p><img alt="一辺 a + b の正方形を，面積 ab の長方形 4 つと，中央の面積 (a − b)² の正方形に分けた図．右に，面積の差が 0 以上であること，平方根の単調性，2 乗の平方根を外すことに対応する Lean の式を並べる" src="../assets/fig08-02-am-gm-area.svg" /></p>
-<p><strong>図 8.2</strong>　相加・相乗平均の不等式を，面積と Lean の証明で読む</p>
-<p>図の右には，証明の 3 つの段と，それぞれで使う Lean の式を並べました．
-Lean の式は，この節の後半で説明します．</p>
 <h3 id="_179">主張を書く<a class="headerlink" href="#_179" title="Permanent link">&para;</a></h3>
 <p>例題の主張を Lean で書きます．
 この主張には平方根が現れます．
@@ -9055,9 +9037,8 @@ Lean の式は，この節の後半で説明します．</p>
 </code></pre></div>
 <h3 id="_180">補題を探す<a class="headerlink" href="#_180" title="Permanent link">&para;</a></h3>
 <p>紙の上の証明は，2 乗した不等式を示す段と，そこからもとの不等式に戻る段に分かれます．
-図 8.2 の右の 1 段目にあたる 2 乗した不等式は，8.4 節の型で示せます．
-2 段目と 3 段目で，もとの不等式に戻ります．
-そのために，平方根についての定理を探します．</p>
+2 乗した不等式は，8.4 節の型で示せます．
+もとの不等式に戻るために，平方根についての定理を探します．</p>
 <p>「<span class="arithmatex">\(x \le y\)</span> ならば <span class="arithmatex">\(\sqrt{x} \le \sqrt{y}\)</span>」という定理が必要です．
 命名規則から，名前は <code>Real.sqrt_le_sqrt</code> と推測できます．</p>
 <div class="language-lean needs-mathlib requires highlight"><span class="filename">open Real</span><pre><span></span><code><a id="__codelineno-355-1" name="__codelineno-355-1" href="#__codelineno-355-1"></a><span class="c">/-</span><span class="cm"> info: @sqrt_le_sqrt : ∀ {x y : ℝ}, x ≤ y → √x ≤ √y -/</span>
@@ -9082,8 +9063,12 @@ Lean の式は，この節の後半で説明します．</p>
 <a id="__codelineno-356-5" name="__codelineno-356-5" href="#__codelineno-356-5"></a><span class="w">      </span><span class="bp">≤</span><span class="w"> </span><span class="bp">√</span><span class="o">(((</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="bp">^</span><span class="w"> </span><span class="mi">2</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Real.sqrt_le_sqrt</span><span class="w"> </span><span class="n">h</span>
 <a id="__codelineno-356-6" name="__codelineno-356-6" href="#__codelineno-356-6"></a><span class="w">    </span><span class="n">_</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="o">(</span><span class="n">a</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">Real.sqrt_sq</span><span class="w"> </span><span class="o">(</span><span class="kd">by</span><span class="w"> </span><span class="n">positivity</span><span class="o">)</span>
 </code></pre></div>
-<p><code>have h</code> で，2 乗した不等式を示します．
-<code>calc</code> で，上の連鎖をそのまま書きます．
+<p>紙の上の証明の各文が，Lean の証明のどの行にあたるかを，図 8.2 に示します．</p>
+<p><img alt="紙の証明の 2 つの文と，Lean の証明の have h と calc を線で結んだ図．仮定 ha と hb を使うのは by positivity だけであることも示す" src="../assets/fig08-02-paper-to-lean.svg" /></p>
+<p><strong>図 8.2</strong>　紙の証明の各文と，Lean の証明の各行</p>
+<p>紙の証明は，何を示せば十分かを先に述べ，その後で，それを示しています．
+Lean の証明では，後で使う 2 乗した不等式 <code>h</code> を，<code>have</code> で先に示します．
+<code>calc</code> には，上の連鎖をそのまま書きます．
 2 行目の <code>Real.sqrt_sq</code> には，<code>0 ≤ (a + b) / 2</code> の証明を渡す必要があります．
 この証明は <code>positivity</code> で作れます．
 <code>positivity</code> はローカルコンテキストの <code>ha</code> と <code>hb</code> を使って，<code>(a + b) / 2</code> が非負であることを示します．</p>
@@ -9476,7 +9461,12 @@ Lean の整数でも，2 つの差が等しいことは，この条件と同値�
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-373-1" name="__codelineno-373-1" href="#__codelineno-373-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">m</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="n">m&#39;</span><span class="w"> </span><span class="n">n&#39;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="n">m</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℤ</span><span class="o">)</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">m&#39;</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">n&#39;</span><span class="w"> </span><span class="bp">↔</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">n&#39;</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">m&#39;</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-373-2" name="__codelineno-373-2" href="#__codelineno-373-2"></a><span class="w">  </span><span class="n">lia</span>
 </code></pre></div>
-<p>この 2 つの事実を合わせると，教科書の同値類と Lean の整数が 1 対 1 に対応することが分かります．</p>
+<p>この 2 つの事実を合わせると，教科書の同値類と Lean の整数が 1 対 1 に対応することが分かります．
+この対応を，図 9.2 に示します．</p>
+<p><img alt="自然数の組を格子点で表し，差が等しい組が並ぶ斜線を教科書の整数，斜線の端の組を Lean の整数として描いた図" src="../assets/fig09-02-integer-pairs.svg" /></p>
+<p><strong>図 9.2</strong>　教科書の整数（斜線）と，Lean の整数（斜線の端の組）</p>
+<p>2 つの軸に沿って書いた数字は，その組から出る斜線が表す整数です．
+横軸の上の組が <code>Int.ofNat</code>，縦軸の上の組が <code>Int.negSucc</code> にあたります．</p>
 <p>整数についての証明で，コンストラクタによる場合分けを直接使うことは，あまりありません．
 整数の性質は Mathlib に定理として揃っているので，通常はそれらを使います．</p>
 <h3 id="_189">整数の割り算<a class="headerlink" href="#_189" title="Permanent link">&para;</a></h3>
@@ -10384,6 +10374,12 @@ Hausdorff 空間のコンパクト集合は，閉集合です．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-429-1" name="__codelineno-429-1" href="#__codelineno-429-1"></a><span class="c">/-</span><span class="cm"> info: @Equiv.image_eq_preimage_symm : ∀ {α : Type u_1} {β : Type u_2} (e : α ≃ β) (s : Set α), ⇑e &#39;&#39; s = ⇑e.symm ⁻¹&#39; s -/</span>
 <a id="__codelineno-429-2" name="__codelineno-429-2" href="#__codelineno-429-2"></a><span class="k">#check</span><span class="w"> </span><span class="bp">@</span><span class="n">Equiv.image_eq_preimage_symm</span>
 </code></pre></div>
+<p>見つけた定理をつなぐと，図 10.2 のようになります．
+丸数字は，上の一覧の番号です．</p>
+<p><img alt="X の閉集合 C から，C のコンパクト性，像のコンパクト性を経て，像が Y の閉集合であることに至る流れを描いた図．各矢印に，使う仮定と Mathlib の定理を添える" src="../assets/fig10-02-inverse-continuity.svg" /></p>
+<p><strong>図 10.2</strong>　逆写像の連続性を，閉集合をたどって示す</p>
+<p>示したいのは，破線の矢印です．
+実線の矢印をたどると，閉集合 <code>C</code> の，<code>f.symm</code> による逆像が閉集合であることが分かります．</p>
 <h3 id="_216">証明を書く<a class="headerlink" href="#_216" title="Permanent link">&para;</a></h3>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-430-1" name="__codelineno-430-1" href="#__codelineno-430-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">continuous_symm_of_compact</span><span class="w"> </span><span class="o">{</span><span class="n">X</span><span class="w"> </span><span class="n">Y</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="bp">*</span><span class="o">}</span><span class="w"> </span><span class="o">[</span><span class="n">TopologicalSpace</span><span class="w"> </span><span class="n">X</span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="n">TopologicalSpace</span><span class="w"> </span><span class="n">Y</span><span class="o">]</span>
 <a id="__codelineno-430-2" name="__codelineno-430-2" href="#__codelineno-430-2"></a><span class="w">    </span><span class="o">[</span><span class="n">CompactSpace</span><span class="w"> </span><span class="n">X</span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="n">T2Space</span><span class="w"> </span><span class="n">Y</span><span class="o">]</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="bp">≃</span><span class="w"> </span><span class="n">Y</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hf</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Continuous</span><span class="w"> </span><span class="n">f</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Continuous</span><span class="w"> </span><span class="n">f.symm</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
@@ -10722,7 +10718,11 @@ Mathlib の微分と積分には，第 4 章で見た便宜上の値がありま
 教科書の「初めの <span class="arithmatex">\(n\)</span> 項の和が収束する」という条件は，これより弱い条件です．
 たとえば <span class="arithmatex">\(\sum_n (-1)^n / (n + 1)\)</span> は，初めの <span class="arithmatex">\(n\)</span> 項の和が <span class="arithmatex">\(\log 2\)</span> に収束しますが，絶対収束しないので，<code>Summable</code> ではありません．
 この級数の <code>∑'</code> の値は，便宜上の <code>0</code> です．
-初めの <span class="arithmatex">\(n\)</span> 項の和の収束は，<code>Tendsto (fun n =&gt; ∑ i ∈ Finset.range n, f i) atTop (𝓝 a)</code> と書きます．</p>
+初めの <span class="arithmatex">\(n\)</span> 項の和の収束は，<code>Tendsto (fun n =&gt; ∑ i ∈ Finset.range n, f i) atTop (𝓝 a)</code> と書きます．
+図 11.1 に，この級数の和が，足す順序によって変わることを示します．</p>
+<p><img alt="級数 1 − 1/2 + 1/3 − … の初めの n 項の和のグラフ．もとの順序では log 2 に，並べ替えた順序では log 2 の 3/2 倍に近づく" src="../assets/fig11-01-sum-order.svg" /></p>
+<p><strong>図 11.1</strong>　足す順序によって極限が変わる級数と，それについての 3 つの書き方</p>
+<p>並べ替えた順序では，正の項を 2 つ足すごとに，負の項を 1 つ足しています．</p>
 <p>等比級数の和の公式は次のとおりです．</p>
 <blockquote>
 <p><strong>定理の主張</strong></p>
@@ -10888,7 +10888,12 @@ Mathlib では，関数の値の型を，実数から，順序と位相をもつ
 <a id="__codelineno-450-2" name="__codelineno-450-2" href="#__codelineno-450-2"></a><span class="w">  </span><span class="n">apply</span><span class="w"> </span><span class="n">deriv_zero_of_not_differentiableAt</span>
 <a id="__codelineno-450-3" name="__codelineno-450-3" href="#__codelineno-450-3"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">not_differentiableAt_abs_zero</span>
 </code></pre></div>
-<p>したがって，この等式を「絶対値関数の原点での微分係数は 0 である」と読むことはできません．</p>
+<p>したがって，この等式を「絶対値関数の原点での微分係数は 0 である」と読むことはできません．
+図 11.2 に，<code>deriv f 0 = 0</code> が成り立つ 2 つの関数を並べます．</p>
+<p><img alt="原点に水平な接線がある x² のグラフと，原点に接線がない |x| のグラフ．どちらも deriv f 0 = 0 が成り立つが，HasDerivAt f 0 0 が成り立つのは x² だけである" src="../assets/fig11-02-deriv-junk-value.svg" /></p>
+<p><strong>図 11.2</strong>　<code>deriv f 0 = 0</code> が成り立つ 2 つの関数</p>
+<p><code>deriv f 0 = 0</code> という等式だけでは，2 つの場合を区別できません．
+<code>HasDerivAt f 0 0</code> と書けば，区別できます．</p>
 <p><code>deriv</code> を含む主張を読むときには，微分可能性の仮定を確かめてください．
 たとえば，「<code>deriv f x = 0</code> ならば…」という形の仮定は，<code>f</code> が <code>x</code> で微分可能でない場合にも満たされます．</p>
 <h2 id="115">11.5　平均値の定理<a class="headerlink" href="#115" title="Permanent link">&para;</a></h2>
@@ -10918,18 +10923,15 @@ Rolle の定理は，教科書と仮定が異なります．</p>
 Mathlib の定理には，この仮定がありません．
 <code>deriv</code> が便宜上の値をもつので，微分可能でない点では <code>deriv f c = 0</code> が自動的に成り立つからです．
 Mathlib の定理は，教科書の定理より弱い仮定で述べられていますが，その分，結論の意味に注意が必要です．
-たとえば <span class="arithmatex">\(f(x) = |x|\)</span> を <span class="arithmatex">\([-1, 1]\)</span> で考えると，<code>deriv f 0 = 0</code> は成り立ちますが（4.8 節），<span class="arithmatex">\(f\)</span> は原点で微分可能ではなく，水平な接線はありません．</p>
+たとえば <span class="arithmatex">\(f(x) = |x|\)</span> を <span class="arithmatex">\([-1, 1]\)</span> で考えると，<code>deriv f 0 = 0</code> は成り立ちますが（図 11.2 の右），<span class="arithmatex">\(f\)</span> は原点で微分可能ではなく，水平な接線はありません．</p>
 <p><code>exists_deriv_eq_slope</code> が平均値の定理です．</p>
 <blockquote>
 <p><code>a &lt; b</code> で，<code>f</code> が <code>Set.Icc a b</code> の上で連続で，<code>Set.Ioo a b</code> の上で微分可能ならば，<code>deriv f c = (f b - f a) / (b - a)</code> となる <code>c ∈ Set.Ioo a b</code> が存在する．</p>
 </blockquote>
 <p>こちらには，微分可能性の仮定があります．
 <code>DifferentiableOn ℝ f s</code> は「<code>f</code> は <code>s</code> の各点で微分可能である」という命題です．
-図 11.1 に，この定理の内容と，仮定と結論の書き方を示します．</p>
-<p><img alt="関数のグラフと，2 点を結ぶ直線，それに平行な接線を描いた図" src="../assets/fig11-01-mean-value.svg" /></p>
-<p><strong>図 11.1</strong>　平均値の定理</p>
-<p>閉区間は <code>Set.Icc a b</code>，開区間は <code>Set.Ioo a b</code> と書きます．
-結論の右辺 <code>(f b - f a) / (b - a)</code> が，2 点を結ぶ直線の傾きです．</p>
+閉区間は <code>Set.Icc a b</code>，開区間は <code>Set.Ioo a b</code> と書きます．
+結論の右辺 <code>(f b - f a) / (b - a)</code> は，グラフの上の 2 点 <span class="arithmatex">\((a, f(a))\)</span>，<span class="arithmatex">\((b, f(b))\)</span> を結ぶ直線の傾きです．</p>
 <p>平均値の定理からは，多くの系が導かれます．
 「導関数が恒等的に 0 ならば，定数関数である」という定理は，その 1 つです．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-452-1" name="__codelineno-452-1" href="#__codelineno-452-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hf</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Differentiable</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="n">f</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">x</span><span class="o">,</span><span class="w"> </span><span class="n">deriv</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
@@ -11525,10 +11527,12 @@ Mathlib では，行列 <code>Matrix m n K</code> と線形写像 <code>V →ₗ
 像は部分空間ですが，Lean はそれを自動的に型に変換して，その次元をとっています．</p>
 <p>定義域 <code>V</code> が有限次元であるという仮定が付いています．
 写像の行き先の空間 <code>W</code>（終域）は，有限次元でなくても構いません．</p>
-<p>核と像と次元定理の関係を，図 12.1 に示します．</p>
-<p><img alt="線形写像の核が零ベクトルに写り，定義域の全体が像に写る様子を描いた図" src="../assets/fig12-01-rank-nullity.svg" /></p>
-<p><strong>図 12.1</strong>　線形写像の核と像，次元定理</p>
-<p>図では，<code>LinearMap.ker f</code> を <code>ker f</code>，<code>LinearMap.range f</code> を <code>range f</code>，<code>Module.finrank</code> を <code>finrank</code> と略記しています．</p>
+<p>図 12.1 は，<span class="arithmatex">\(V\)</span> の次元が 5 の場合について，次元を四角形の個数で表したものです．</p>
+<p><img alt="V の次元 5 のうち，核の次元の分が 0 につぶれ，残りが像の次元になることを，四角形の個数で示した図．右は核の次元が 0 の場合で，像の次元が V の次元に等しい" src="../assets/fig12-01-dimension-count.svg" /></p>
+<p><strong>図 12.1</strong>　次元定理と，単射な線形変換</p>
+<p>図では，<code>LinearMap.ker f</code> を <code>ker f</code>，<code>LinearMap.range f</code> を <code>range f</code> と略記しています．
+右は，終域が定義域と同じ <span class="arithmatex">\(V\)</span> で，<span class="arithmatex">\(f\)</span> が単射の場合です．
+このとき <span class="arithmatex">\(f\)</span> が全射であることを，12.5 節の例題で証明します．</p>
 <h3 id="_240">固有値<a class="headerlink" href="#_240" title="Permanent link">&para;</a></h3>
 <p>線形変換 <code>f : V →ₗ[K] V</code> の固有値と固有ベクトルは，次のように書きます．</p>
 <ul>
@@ -11566,7 +11570,10 @@ Cayley–Hamilton の定理は，次のように述べられています．</p>
 </blockquote>
 <p>この定理は有限次元に特有の性質です．
 無限次元では成り立ちません．
-たとえば，数列の空間で，各項を 1 つ右にずらす写像は，単射ですが全射ではありません．</p>
+たとえば，数列の空間で，各項を 1 つ右にずらす写像は，単射ですが全射ではありません．
+図 12.2 で，成分が有限個の場合と比べてください．</p>
+<p><img alt="成分を右へ 1 つずらす写像を，成分が 4 個の場合と無限個の場合で比べた図．4 個の場合は最後の成分が消えるので単射でなくなり，無限個の場合は単射のまま先頭が 0 になる" src="../assets/fig12-02-shift.svg" /></p>
+<p><strong>図 12.2</strong>　成分を右へ 1 つずらす写像</p>
 <h3 id="_241">主張を書く<a class="headerlink" href="#_241" title="Permanent link">&para;</a></h3>
 <p>例題の主張を Lean で書きます．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-482-1" name="__codelineno-482-1" href="#__codelineno-482-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">surjective_of_injective</span><span class="w"> </span><span class="o">{</span><span class="n">K</span><span class="w"> </span><span class="n">V</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="bp">*</span><span class="o">}</span><span class="w"> </span><span class="o">[</span><span class="n">Field</span><span class="w"> </span><span class="n">K</span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="n">AddCommGroup</span><span class="w"> </span><span class="n">V</span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="n">Module</span><span class="w"> </span><span class="n">K</span><span class="w"> </span><span class="n">V</span><span class="o">]</span>
@@ -11904,7 +11911,10 @@ Mathlib の定理は，この定理が成り立つ最も一般的な状況で述
 <p><code>mul_inv_rev</code> は任意の群で成り立つ定理です．
 <code>Sign</code> について，この定理を証明し直す必要はありません．
 4 つの公理を証明したことで，群論の定理のすべてが使えるようになります．
-これが，型クラスによる抽象化の利点です．</p>
+これが，型クラスによる抽象化の利点です．
+ここまでの流れを，図 13.1 にまとめます．</p>
+<p><img alt="Sign の掛け算の表を定義し，データ 3 つと公理の証明 4 つをまとめて Group Sign のインスタンスとして登録し，任意の群についての定理を Sign に使うまでの流れ" src="../assets/fig13-01-instance.svg" /></p>
+<p><strong>図 13.1</strong>　<code>Sign</code> を群として登録し，一般の定理を使う</p>
 <h2 id="133">13.3　部分群と準同型<a class="headerlink" href="#133" title="Permanent link">&para;</a></h2>
 <h3 id="_248">部分群を定義する<a class="headerlink" href="#_248" title="Permanent link">&para;</a></h3>
 <p>部分群は第 4 章で見たように，束ねられた構造体です．
@@ -12017,11 +12027,9 @@ Mathlib の定理は，この定理が成り立つ最も一般的な状況で述
 準同型の核 <code>φ.ker</code> は正規部分群なので，<code>G ⧸ φ.ker</code> は群になります．
 <code>⧸</code> は <code>\quot</code> で入力します．
 割り算の記号 <code>/</code> とは別の記号です．</p>
-<p>準同型定理の内容を，図 13.1 に示します．</p>
-<p><img alt="群を核の剰余類に分け，剰余類の 1 つ 1 つが像の要素の 1 つ 1 つに対応する様子を描いた図" src="../assets/fig13-01-first-isomorphism.svg" /></p>
-<p><strong>図 13.1</strong>　準同型定理</p>
 <p>核の 1 つの剰余類に属する要素は，<span class="arithmatex">\(\varphi\)</span> によって，すべて同じ 1 つの要素に写ります．
-剰余類と像の要素とのこの対応が，同型写像 <code>QuotientGroup.quotientKerEquivRange φ</code> です．</p>
+剰余類と像の要素とのこの対応が，同型写像 <code>QuotientGroup.quotientKerEquivRange φ</code> です．
+整数を 2 で割った余りをとる準同型の場合を，13.5 節の図 13.2 に描きます．</p>
 <h3 id="fermat">Fermat の小定理<a class="headerlink" href="#fermat" title="Permanent link">&para;</a></h3>
 <p><code>ZMod n</code> は，整数を <code>n</code> で割った余りの全体がなす環 <span class="arithmatex">\(\mathbb{Z} / n\mathbb{Z}\)</span> です．
 <span class="arithmatex">\(n &gt; 0\)</span> のとき，<code>ZMod n</code> は <span class="arithmatex">\(n\)</span> 個の要素をもちます．
@@ -12593,20 +12601,6 @@ Mathlib の定理は，弱いほうの仮定で述べられています．</p>
 <p>を得る．
 右辺は <span class="arithmatex">\(n \to \infty\)</span> のとき 0 に収束するので，左辺も 0 に収束する．</p>
 </blockquote>
-<p>図 14.2 は，この定理の内容を数値実験で確かめたものです．
-公平なコインを独立に <span class="arithmatex">\(n\)</span> 回投げ，表を 1，裏を 0 とします．
-標本平均は，表の割合です．
-左は，<span class="arithmatex">\(n = 40\)</span> としてこの実験を 2 万回繰り返した結果です．
-表の割合が 0.4 以下または 0.6 以上になったのは 5,275 回でした．
-斜線の棒の高さを足すと，右の最初の点（約 26.4%）になります．</p>
-<p><img alt="左はコインを 40 回投げたときの標本平均の頻度分布．右は試行回数ごとの両裾の頻度を点で，真の偏差確率の上界 25/n を破線で示す" src="../assets/fig14-02-weak-law.svg" /></p>
-<p><strong>図 14.2</strong>　公平なコインの標本平均が 0.5 から 0.1 以上離れる割合（各 <span class="arithmatex">\(n\)</span> で 2 万回の実験）</p>
-<p>右の破線は，<span class="arithmatex">\(m = 1/2\)</span>，<span class="arithmatex">\(v = 1/4\)</span>，<span class="arithmatex">\(\varepsilon = 1/10\)</span> を定理に代入して得られる上界 <span class="arithmatex">\(25/n\)</span> です．
-この上界が抑えるのは，両裾に入る真の確率です．
-点の高さは，その確率を実験で推定した値です．
-<span class="arithmatex">\(n = 40\)</span> では，上界は 62.5%，真の確率は約 26.8%，実験で得た割合は約 26.4% です．
-実験は定理の内容を確かめる例であり，証明ではありません．
-Lean が検査するのは，以下で証明する一般の定理です．</p>
 <h3 id="_264">主張を書く<a class="headerlink" href="#_264" title="Permanent link">&para;</a></h3>
 <p>最初に，標本平均を定義します．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-528-1" name="__codelineno-528-1" href="#__codelineno-528-1"></a><span class="sd">/-- 標本平均． -/</span>
@@ -12767,44 +12761,17 @@ Chebyshev の不等式を適用するには，標本平均が 2 乗可積分で�
 <p>この系の証明は，確率論の議論ではなく極限の議論です．
 <code>ℝ≥0∞</code> の中での極限を扱うので，証明は少し煩雑になります．</p>
 <h3 id="_267">仮定はどこで使われたか<a class="headerlink" href="#_267" title="Permanent link">&para;</a></h3>
-<p>4 つの仮定と，確率測度であるという仮定が，どこで使われたかを確かめます．</p>
-<p><strong>表 14.2</strong>　仮定が使われた場所</p>
-<table>
-<thead>
-<tr>
-<th>仮定</th>
-<th>使われた場所</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>2 乗可積分性 <code>hX</code></td>
-<td>補題 1，2，3 のすべて</td>
-</tr>
-<tr>
-<td>独立性 <code>hindep</code></td>
-<td>補題 3（分散の加法性）だけ</td>
-</tr>
-<tr>
-<td>期待値が等しい <code>hm</code></td>
-<td>補題 2 だけ</td>
-</tr>
-<tr>
-<td>分散が等しい <code>hv</code></td>
-<td>補題 3 だけ</td>
-</tr>
-<tr>
-<td>確率測度である</td>
-<td>補題 2（2 乗可積分ならば可積分）と，Chebyshev の不等式</td>
-</tr>
-</tbody>
-</table>
-<p>独立性は分散の計算にだけ使われています．
+<p>4 つの仮定と，確率測度であるという仮定が，証明のどこで使われたかを，図 14.2 に示します．
+<span class="arithmatex">\(n\)</span> と <span class="arithmatex">\(\varepsilon\)</span> が正であるという仮定は，図では省いています．</p>
+<p><img alt="3 つの補題から大数の弱法則の定理と系を導く流れの図．それぞれの補題と定理に，そこで使われる仮定の札を付ける．独立性の札は，補題 3 だけに付く" src="../assets/fig14-02-assumptions.svg" /></p>
+<p><strong>図 14.2</strong>　大数の弱法則の証明の構造と，仮定が使われる場所</p>
+<p>独立性 <code>hindep</code> は，補題 3 の中で，分散の加法性にだけ使われています．
 しかも，使われているのは「どの 2 つも独立である」という弱い形です．
 教科書では，大数の弱法則を「独立同分布で，分散が有限な確率変数列」について述べることが多いのですが，上の証明は，それより弱い仮定で成り立っています．
 同分布であることは使っておらず，期待値と分散が共通であることだけを使っています．</p>
 <p>確率測度であるという仮定も，そのままの形では使われていません．
-表の 2 か所で使われているのは，確率測度から得られる「有限な測度である」という性質だけです．
+使われているのは，確率測度から得られる「有限な測度である」という性質だけです．
+補題 2 では，2 乗可積分性から可積分性を導くために，定理では，Chebyshev の不等式のために使われています．
 実際，この節の定理の <code>[IsProbabilityMeasure P]</code> を <code>[IsFiniteMeasure P]</code> に書き換えても，証明はそのまま通ります．
 本書では，確率論の定理として読めるように，確率測度の仮定のまま述べています．</p>
 <p>形式化では仮定を主張に明示するので，証明に必要な仮定が何であるかが，このように明らかになります．</p>
@@ -12848,7 +12815,7 @@ Chebyshev の不等式を適用するには，標本平均が 2 乗可積分で�
 <li>確率の値は <code>ℝ≥0∞</code> なので，実数との変換に注意する．</li>
 </ul>
 <h2 id="147">14.7　この章で使った定理<a class="headerlink" href="#147" title="Permanent link">&para;</a></h2>
-<p><strong>表 14.3</strong>　この章で使った主な定理</p>
+<p><strong>表 14.2</strong>　この章で使った主な定理</p>
 <table>
 <thead>
 <tr>
@@ -12911,7 +12878,7 @@ Chebyshev の不等式を適用するには，標本平均が 2 乗可積分で�
 </tr>
 </tbody>
 </table>
-<p><strong>表 14.4</strong>　確率論の用語と Mathlib の書き方</p>
+<p><strong>表 14.3</strong>　確率論の用語と Mathlib の書き方</p>
 <table>
 <thead>
 <tr>
@@ -13166,15 +13133,9 @@ AI に主張を書かせたときには，紙の上の主張と並べて，1 つ
 警告は，補題 <code>memLp_sampleMean</code> がこの仮定を使っていないことを指摘しています．
 <code>variance_sampleMean</code> についても，同じ警告が出ました．
 エージェントは，この仮定を，必要な定理にだけ個別に書く形に直しました．
-図 15.2 に，直した後の 2 つの宣言を示します．</p>
-<p><img alt="共通の確率測度の仮定を見直し，2 乗可積分性の補題では取り除き，第 14 章の大数の弱法則では定理に明記した例" src="../assets/fig15-02-unused-assumption.svg" /></p>
-<p><strong>図 15.2</strong>　使われていない仮定についての警告と，修正後の 2 つの宣言</p>
-<p>左は，警告が出た補題です．
-各 <code>X i</code> が 2 乗可積分であれば，確率測度に限らず，どの測度 <code>P</code> についても，この補題が使えます．
-右は，第 14 章の主定理です．
-こちらには，確率測度であるという仮定を明記しました．
-残りの補題と定理が，確率測度の仮定から実際に使っているのは，測度が有限であるという性質だけです．
-この点は，14.6 節の表 14.2 で確かめました．</p>
+直した後の補題 <code>memLp_sampleMean</code> は，確率測度に限らず，どの測度 <code>P</code> についても使えます．
+主定理 <code>weak_law</code> には，確率測度であるという仮定を明記しました．
+それぞれの仮定がどこで使われているかは，14.6 節の図 14.2 で確かめました．</p>
 <p>Lean の警告には，書式についての注意のほかに，数学的な内容にかかわるものがあります．
 使われていない仮定についての警告は，定理を一般化できることを示唆します．
 AI に証明を書かせるときには，警告も解消するように指示してください．</p>
@@ -13305,50 +13266,11 @@ Mathlib に取り込まれた定理は，Mathlib の更新に合わせて保守�
 大数の弱法則そのものを，適切な一般性で述べ直せば，提供の候補になります．</p>
 <p>AI が書いた証明を Mathlib に提供する場合には，提供の前に，Mathlib の貢献の手引きで，AI を使って書いたコードの扱いを確かめてください．</p>
 <h2 id="157">15.7　振り返り<a class="headerlink" href="#157" title="Permanent link">&para;</a></h2>
-<p>この事例での，AI と人間の分担を，表 15.1 にまとめます．</p>
-<p><strong>表 15.1</strong>　各段階での分担</p>
-<table>
-<thead>
-<tr>
-<th>段階</th>
-<th>AI が行ったこと</th>
-<th>Lean が行ったこと</th>
-<th>人間が行ったこと</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>探す</td>
-<td>定理の名前を推測する</td>
-<td>名前の存在と，古い名前を報告する</td>
-<td>見つかった定理の主張を読む</td>
-</tr>
-<tr>
-<td>主張を書く</td>
-<td>定義と主張を書く</td>
-<td>主張が型として正しいかを検査する</td>
-<td>紙の上の主張と照合する．仮定の追加と削除を記録する</td>
-</tr>
-<tr>
-<td>証明を組み立てる</td>
-<td>補題に分けて証明を書き，エラーと警告を直す</td>
-<td>証明を検査する．使われていない仮定を警告する</td>
-<td>証明の方針を指定する</td>
-</tr>
-<tr>
-<td>読み解く</td>
-<td>証明を説明する</td>
-<td>公理を一覧する．使われた定理を表示する</td>
-<td>説明を確かめる</td>
-</tr>
-<tr>
-<td>公開する</td>
-<td>設定と文書を書く</td>
-<td>ビルドと検査を自動的に実行する</td>
-<td>「何が証明されたか」の記述を確認する</td>
-</tr>
-</tbody>
-</table>
+<p>この事例での，AI，Lean，人間の分担を，図 15.2 にまとめます．</p>
+<p><img alt="探す，主張を書く，証明を組み立てる，読み解く，公開する，の 5 つの段階について，AI，Lean，人間の仕事と，その受け渡しを矢印で示した図" src="../assets/fig15-02-five-stages.svg" /></p>
+<p><strong>図 15.2</strong>　5 つの段階での，AI，Lean，人間の分担</p>
+<p>矢印は，仕事の受け渡しを表します．
+証明を組み立てる段階では，人間が示した方針をもとに，AI と Lean の間の往復が，検査を通るまで続きます．</p>
 <p>どの段階でも，人間の仕事は，主張を読むことと，方針を決めることでした．
 証明の細部を書くことと，それを検査することは，AI と Lean に任せられました．</p>
 <p>この分担は本書の基礎編で学んだ内容に対応しています．

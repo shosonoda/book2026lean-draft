@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 286" role="img" aria-labelledby="title desc">
+  <title id="title">紙の証明の各文と，Lean の証明の各行</title>
+  <desc id="desc">左に紙の証明の 2 つの文，右に Lean の証明を置き，対応するものを線で結ぶ．1 文目「両辺は非負なので，2 乗した不等式を示せば十分である」は，Lean では後半の calc にあたる．2 文目「2 乗した不等式は，(a − b) の 2 乗が 0 以上であることから従う」は，前半の have h にあたる．線は交差していて，Lean では使う事実を先に示すことが分かる．仮定 ha と hb が使われるのは，calc の最後の行の by positivity だけである．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .h { font-size: 16px; font-weight: 700; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; font-size: 14px; }
+    .math { font-family: "STIX Two Text", "STIXGeneral", "Cambria Math", "Times New Roman", serif; font-size: 17px; }
+    .v { font-style: italic; }
+    .plain { fill: #ffffff; stroke: #9aa1ab; stroke-width: 1.5; }
+    .panel { fill: #f6f7f9; stroke: #9aa1ab; stroke-width: 1.5; }
+    .c1 { fill: #e8eff7; stroke: #476e94; stroke-width: 2; }
+    .c2 { fill: #fbf2e3; stroke: #95621d; stroke-width: 2; }
+    .l1 { stroke: #476e94; stroke-width: 2.4; fill: none; }
+    .l2 { stroke: #95621d; stroke-width: 2.4; fill: none; stroke-dasharray: 8 4; }
+    .t1 { fill: #21598a; }
+    .t2 { fill: #905505; }
+    .mark { fill: #f3ecfc; stroke: #7b3fc4; stroke-width: 1.8; }
+    .t-h { fill: #6a2fb0; }
+    .lh { stroke: #7b3fc4; stroke-width: 1.6; fill: none; }
+  </style>
+  <defs>
+    <marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7b3fc4"/></marker>
+  </defs>
+
+  <text class="h" x="10" y="22">紙の証明</text>
+  <text class="h" x="270" y="22">Lean の証明</text>
+
+  <!-- 紙 -->
+  <rect class="c1" x="10" y="36" width="206" height="88" rx="10"/>
+  <text class="b t1" x="24" y="61">①</text>
+  <text x="46" y="61">両辺は非負なので，</text>
+  <text x="46" y="85">2 乗した不等式を</text>
+  <text x="46" y="109">示せば十分である</text>
+
+  <rect class="c2" x="10" y="142" width="206" height="88" rx="10"/>
+  <text class="b t2" x="24" y="167">②</text>
+  <text x="46" y="167">2 乗した不等式は，</text>
+  <text x="46" y="191"><tspan class="math">(<tspan class="v">a</tspan> − <tspan class="v">b</tspan>)² ≥ 0</tspan> から</text>
+  <text x="46" y="215">従う</text>
+
+  <!-- 対応 -->
+  <path class="l1" d="M217,80 C248,80 238,171 269,171"/>
+  <path class="l2" d="M217,186 C248,186 238,66 269,66"/>
+
+  <!-- Lean -->
+  <rect class="c2" x="270" y="36" width="440" height="62" rx="10"/>
+  <text class="b t2" x="282" y="61">②</text>
+  <text class="code" x="304" y="61">have h : a * b ≤ ((a + b) / 2) ^ 2 := by</text>
+  <text class="code" x="304" y="85" dx="17">nlinarith [sq_nonneg (a - b)]</text>
+
+  <rect class="mark" x="571" y="186" width="119" height="26" rx="6" style="opacity: 1"/>
+  <rect class="c1" x="270" y="112" width="440" height="118" rx="10" style="fill: none"/>
+  <text class="b t1" x="282" y="138">①</text>
+  <text class="code" x="304" y="138">calc √(a * b)</text>
+  <text class="code" x="304" y="171" dx="17">≤ √(((a + b) / 2) ^ 2)</text>
+  <text class="code e t1" x="700" y="171">Real.sqrt_le_sqrt h</text>
+  <text class="code" x="304" y="204">_ = (a + b) / 2</text>
+  <text class="code t1" x="452" y="204">Real.sqrt_sq (</text>
+  <text class="code t-h b" x="576" y="204">by positivity</text>
+  <text class="code t1" x="692" y="204">)</text>
+
+  <!-- 仮定 -->
+  <path class="lh" d="M630,252 V216" marker-end="url(#h)"/>
+  <text class="e t-h b" x="710" y="270">仮定 <tspan class="code t-h">ha : 0 ≤ a</tspan>，<tspan class="code t-h">hb : 0 ≤ b</tspan> を使うのは，ここだけ</text>
+  <text class="s" x="10" y="270">Lean では，使う事実を先に示す</text>
+</svg>

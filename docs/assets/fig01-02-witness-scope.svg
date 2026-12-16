@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 286" role="img" aria-labelledby="title desc">
+  <title id="title">存在の除去で取り出した y を使える範囲</title>
+  <desc id="desc">仮定 h は「P x を満たす x が存在する」，仮定 hPQ は「P x ならば Q x」である．h から y と hy を取り出すと，その 2 つは枠の中でだけ使える．枠の中で作った証明のうち，結論に y が現れない「Q x を満たす x が存在する」の証明は枠の外に出せる．結論に y が残っている「Q y」の証明は枠の外に出せない．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .h { font-size: 16px; font-weight: 700; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; font-size: 14px; }
+    .math { font-family: "STIX Two Text", "STIXGeneral", "Cambria Math", "Times New Roman", serif; font-size: 17px; }
+    .v { font-style: italic; }
+    .plain { fill: #ffffff; stroke: #9aa1ab; stroke-width: 1.5; }
+    .panel { fill: #f6f7f9; stroke: #9aa1ab; stroke-width: 1.5; }
+    .scope { fill: #f6f7f9; stroke: #4a4f57; stroke-width: 2; }
+    .chip { fill: #ffffff; stroke: #9aa1ab; stroke-width: 1.4; }
+    .ok { fill: #e6f4ea; stroke: #17803d; stroke-width: 2; }
+    .ng { fill: #fdecea; stroke: #c62828; stroke-width: 2; stroke-dasharray: 6 4; }
+    .t-ok { fill: #17803d; }
+    .t-ng { fill: #c62828; }
+    .flow { stroke: #4a4f57; stroke-width: 1.8; fill: none; }
+    .f-ok { stroke: #17803d; stroke-width: 2.4; fill: none; }
+    .f-ng { stroke: #c62828; stroke-width: 2.4; fill: none; stroke-dasharray: 6 4; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a4f57"/></marker>
+    <marker id="a-ok" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#17803d"/></marker>
+  </defs>
+
+  <!-- 仮定 -->
+  <text class="s" x="10" y="29">仮定</text>
+  <rect class="plain" x="50" y="8" width="164" height="34" rx="8"/>
+  <text class="c code" x="132" y="30">h : ∃ x, P x</text>
+  <rect class="plain" x="230" y="8" width="226" height="34" rx="8"/>
+  <text class="c code" x="343" y="30">hPQ : ∀ x, P x → Q x</text>
+  <line class="flow" x1="132" y1="44" x2="132" y2="71" marker-end="url(#a)"/>
+
+  <!-- 範囲 -->
+  <rect class="scope" x="10" y="74" width="480" height="202" rx="14"/>
+  <text class="h" x="26" y="101"><tspan class="code" style="font-size: 15px">y</tspan> と <tspan class="code" style="font-size: 15px">hy</tspan> を使える範囲</text>
+  <text class="code" x="26" y="134">obtain ⟨y, hy⟩ := h</text>
+  <rect class="chip" x="26" y="152" width="76" height="32" rx="7"/>
+  <text class="c code" x="64" y="173">y : α</text>
+  <rect class="chip" x="112" y="152" width="100" height="32" rx="7"/>
+  <text class="c code" x="162" y="173">hy : P y</text>
+  <text class="s" x="26" y="212"><tspan class="code">y</tspan> について分かっているのは</text>
+  <text class="s" x="26" y="234"><tspan class="code">P y</tspan> だけ</text>
+
+  <rect class="chip" x="282" y="112" width="174" height="36" rx="7"/>
+  <text class="c code" x="369" y="135">⟨y, hPQ y hy⟩</text>
+  <rect class="chip" x="282" y="212" width="174" height="36" rx="7"/>
+  <text class="c code" x="369" y="235">hPQ y hy</text>
+
+  <!-- 外へ -->
+  <line class="f-ok" x1="458" y1="130" x2="521" y2="130" marker-end="url(#a-ok)"/>
+  <line class="f-ng" x1="458" y1="230" x2="484" y2="230"/>
+  <path d="M497,222 L513,238 M513,222 L497,238" stroke="#c62828" stroke-width="3" fill="none"/>
+
+  <text class="s" x="526" y="90">証明する結論</text>
+  <rect class="ok" x="526" y="100" width="184" height="60" rx="10"/>
+  <text class="c code b" x="618" y="124">∃ x, Q x</text>
+  <text class="c t-ok" x="618" y="148"><tspan class="code t-ok">y</tspan> が現れない</text>
+  <rect class="ng" x="526" y="200" width="184" height="60" rx="10"/>
+  <text class="c code b" x="618" y="224">Q y</text>
+  <text class="c t-ng" x="618" y="248"><tspan class="code t-ng">y</tspan> が残っている</text>
+  <text class="c t-ok b" x="618" y="180">外に出せる</text>
+  <text class="c t-ng b" x="618" y="280">外に出せない</text>
+</svg>

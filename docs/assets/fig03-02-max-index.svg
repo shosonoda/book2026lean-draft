@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 306" role="img" aria-labelledby="title desc">
+  <title id="title">max N₁ N₂ から先では，2 つの評価を同時に使える</title>
+  <desc id="desc">横軸は番号 n．1 段目の帯は N₁ から先で始まり，s n と a の差が ε / 2 より小さい範囲を表す．2 段目の帯は N₂ から先で始まり，t n と b の差が ε / 2 より小さい範囲を表す．図では N₂ が N₁ より大きい．3 段目の帯は max N₁ N₂ から先で始まり，2 つの評価が両方使えるので，和の差が ε より小さい．N₁ と N₂ の間の番号では，1 つ目の評価しか使えない．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .h { font-size: 16px; font-weight: 700; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; font-size: 14px; }
+    .math { font-family: "STIX Two Text", "STIXGeneral", "Cambria Math", "Times New Roman", serif; font-size: 17px; }
+    .v { font-style: italic; }
+    .plain { fill: #ffffff; stroke: #9aa1ab; stroke-width: 1.5; }
+    .panel { fill: #f6f7f9; stroke: #9aa1ab; stroke-width: 1.5; }
+    .r1 { fill: #e8eff7; stroke: #476e94; stroke-width: 1.6; }
+    .r2 { fill: #fbf2e3; stroke: #95621d; stroke-width: 1.6; }
+    .r3 { fill: #e6f4ea; stroke: #17803d; stroke-width: 2.6; }
+    .t1 { fill: #21598a; }
+    .t2 { fill: #905505; }
+    .t3 { fill: #17803d; }
+    .guide { stroke: #4a4f57; stroke-width: 1.3; stroke-dasharray: 4 4; }
+    .axis { stroke: #4a4f57; stroke-width: 1.8; fill: none; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a4f57"/></marker>
+  </defs>
+
+  <!-- 左の見出し -->
+  <text class="code b t1" x="12" y="33">h₁</text>
+  <text class="s" x="40" y="33"><tspan class="code">n ≥ N₁</tspan> で使える</text>
+  <text class="code b t2" x="12" y="87">h₂</text>
+  <text class="s" x="40" y="87"><tspan class="code">n ≥ N₂</tspan> で使える</text>
+  <text class="b t3" x="12" y="141">両方を使える</text>
+
+  <!-- 帯（右へ続く） -->
+  <path class="r1" d="M700,10 H262 a8,8 0 0 0 -8,8 V38 a8,8 0 0 0 8,8 H700"/>
+  <text class="code" x="272" y="33">|s n - a| &lt; ε / 2</text>
+  <path class="r2" d="M700,64 H436 a8,8 0 0 0 -8,8 V92 a8,8 0 0 0 8,8 H700"/>
+  <text class="code" x="446" y="87">|t n - b| &lt; ε / 2</text>
+  <path class="r3" d="M700,118 H436 a8,8 0 0 0 -8,8 V146 a8,8 0 0 0 8,8 H700"/>
+  <text class="code b" x="446" y="141">|s n + t n - (a + b)| &lt; ε</text>
+
+  <!-- 間 -->
+  <text class="c s" x="341" y="124">ここでは <tspan class="code t2">h₂</tspan> を</text>
+  <text class="c s" x="341" y="145">まだ使えない</text>
+
+  <!-- 番号の軸 -->
+  <line class="guide" x1="254" y1="48" x2="254" y2="184"/>
+  <line class="guide" x1="428" y1="102" x2="428" y2="116"/>
+  <line class="guide" x1="428" y1="156" x2="428" y2="180"/>
+  <line class="axis" x1="190" y1="186" x2="704" y2="186" marker-end="url(#a)"/>
+  <text class="math v" x="708" y="206" text-anchor="end">n</text>
+  <circle cx="254" cy="186" r="4.5" fill="#21598a"/>
+  <circle cx="428" cy="186" r="5.5" fill="#17803d"/>
+  <text class="c code t1 b" x="254" y="210">N₁</text>
+  <text class="c code t3 b" x="428" y="210">N₂ = max N₁ N₂</text>
+
+  <!-- 証明との対応 -->
+  <rect class="panel" x="10" y="226" width="700" height="72" rx="10"/>
+  <text class="code b" x="24" y="250">use max N₁ N₂</text>
+  <text class="s" x="200" y="250">遅いほうの番号を選ぶ（図は <tspan class="code">N₁ &lt; N₂</tspan> の場合）</text>
+  <text class="code b" x="24" y="280">hn₁, hn₂</text>
+  <text class="s" x="200" y="280"><tspan class="code">n ≥ max N₁ N₂</tspan> から，<tspan class="code">n ≥ N₁</tspan> と <tspan class="code">n ≥ N₂</tspan> の両方を取り出す</text>
+</svg>

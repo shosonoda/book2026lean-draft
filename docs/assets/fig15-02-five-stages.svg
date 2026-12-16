@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 336" role="img" aria-labelledby="title desc">
+  <title id="title">形式化の 5 つの段階と，AI，Lean，人間の仕事</title>
+  <desc id="desc">横に 5 つの段階（探す，主張を書く，証明を組み立てる，読み解く，公開する），縦に 3 つの担当（AI，Lean，人間）を並べ，仕事の受け渡しを矢印で示す．探す段階では，AI が名前を推測し，Lean が名前の有無を答え，人間が見つかった主張を読む．主張を書く段階では，AI が定義と主張を書き，Lean が型を検査し，人間が紙の主張と照合する．証明を組み立てる段階では，人間が方針を指定し，AI が証明を書き，Lean が検査してエラーと警告を返すことを繰り返す．読み解く段階では，AI が証明を説明し，Lean が公理を一覧し，人間がそれらを確かめる．公開する段階では，AI が設定と文書を書き，Lean がビルドのたびに検査し，人間が主張の説明を確かめる．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .h { font-size: 16px; font-weight: 700; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; font-size: 14px; }
+    .math { font-family: "STIX Two Text", "STIXGeneral", "Cambria Math", "Times New Roman", serif; font-size: 17px; }
+    .v { font-style: italic; }
+    .plain { fill: #ffffff; stroke: #9aa1ab; stroke-width: 1.5; }
+    .panel { fill: #f6f7f9; stroke: #9aa1ab; stroke-width: 1.5; }
+    .ai { fill: #fbf1dc; stroke: #b98400; stroke-width: 2; stroke-dasharray: 7 5; }
+    .lean { fill: #e8f0fc; stroke: #1f5fbf; stroke-width: 3; }
+    .human { fill: #f3ecfc; stroke: #7b3fc4; stroke-width: 2; }
+    .t-ai { fill: #8a5a00; }
+    .t-lean { fill: #1f5fbf; }
+    .t-human { fill: #6a2fb0; }
+    .flow { stroke: #4a4f57; stroke-width: 1.8; fill: none; }
+    .loop { stroke: #8a5a00; stroke-width: 1.8; fill: none; }
+    .lead { stroke: #7b3fc4; stroke-width: 2.2; fill: none; }
+    .stage { fill: #f6f7f9; stroke: none; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a4f57"/></marker>
+    <marker id="l" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a5a00"/></marker>
+    <marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7b3fc4"/></marker>
+  </defs>
+
+  <rect class="stage" x="62" y="4" width="125" height="328" rx="10"/>
+  <rect class="stage" x="193" y="4" width="125" height="328" rx="10"/>
+  <rect class="stage" x="324" y="4" width="125" height="328" rx="10"/>
+  <rect class="stage" x="455" y="4" width="125" height="328" rx="10"/>
+  <rect class="stage" x="586" y="4" width="125" height="328" rx="10"/>
+  <text class="h t-ai" x="8" y="97">AI</text>
+  <text class="h t-lean" x="8" y="199">Lean</text>
+  <text class="h t-human" x="8" y="301">人間</text>
+  <!-- 探す -->
+  <text class="c s" x="124.5" y="24">15.2 節</text>
+  <text class="c b" x="124.5" y="47">探す</text>
+  <rect class="ai" x="65" y="60" width="119" height="62" rx="9"/>
+  <text class="c" x="124.5" y="86">名前を</text>
+  <text class="c" x="124.5" y="108">推測する</text>
+  <rect class="lean" x="65" y="162" width="119" height="62" rx="9"/>
+  <text class="c" x="124.5" y="188">名前の有無を</text>
+  <text class="c" x="124.5" y="210">答える</text>
+  <rect class="human" x="65" y="264" width="119" height="62" rx="9"/>
+  <text class="c" x="124.5" y="290">見つかった</text>
+  <text class="c" x="124.5" y="312">主張を読む</text>
+  <line class="flow" x1="124.5" y1="125" x2="124.5" y2="158" marker-end="url(#a)"/>
+  <line class="flow" x1="124.5" y1="227" x2="124.5" y2="261" marker-end="url(#a)"/>
+  <!-- 主張を書く -->
+  <text class="c s" x="255.5" y="24">15.3 節</text>
+  <text class="c b" x="255.5" y="47">主張を書く</text>
+  <rect class="ai" x="196" y="60" width="119" height="62" rx="9"/>
+  <text class="c" x="255.5" y="86">定義と主張を</text>
+  <text class="c" x="255.5" y="108">書く</text>
+  <rect class="lean" x="196" y="162" width="119" height="62" rx="9"/>
+  <text class="c" x="255.5" y="188">型を</text>
+  <text class="c" x="255.5" y="210">検査する</text>
+  <rect class="human" x="196" y="264" width="119" height="62" rx="9"/>
+  <text class="c" x="255.5" y="290">紙の主張と</text>
+  <text class="c" x="255.5" y="312">照合する</text>
+  <line class="flow" x1="255.5" y1="125" x2="255.5" y2="158" marker-end="url(#a)"/>
+  <line class="flow" x1="255.5" y1="227" x2="255.5" y2="261" marker-end="url(#a)"/>
+  <!-- 証明を組み立てる -->
+  <text class="c s" x="386.5" y="24">15.4 節</text>
+  <text class="c b" x="386.5" y="47">証明を組み立てる</text>
+  <rect class="ai" x="327" y="60" width="119" height="62" rx="9"/>
+  <text class="c" x="386.5" y="86">証明を書き，</text>
+  <text class="c" x="386.5" y="108">直す</text>
+  <rect class="lean" x="353" y="162" width="93" height="62" rx="9"/>
+  <text class="c" x="399.5" y="188">証明を</text>
+  <text class="c" x="399.5" y="210">検査する</text>
+  <rect class="human" x="327" y="264" width="119" height="62" rx="9"/>
+  <text class="c" x="386.5" y="290">方針を</text>
+  <text class="c" x="386.5" y="312">指定する</text>
+  <line class="loop" x1="389.5" y1="125" x2="389.5" y2="158" marker-end="url(#l)"/>
+  <line class="loop" x1="409.5" y1="158" x2="409.5" y2="125" marker-end="url(#l)"/>
+  <line class="lead" x1="340" y1="262" x2="340" y2="125" marker-end="url(#h)"/>
+  <!-- 読み解く -->
+  <text class="c s" x="517.5" y="24">15.5 節</text>
+  <text class="c b" x="517.5" y="47">読み解く</text>
+  <rect class="ai" x="458" y="60" width="119" height="62" rx="9"/>
+  <text class="c" x="517.5" y="86">証明を</text>
+  <text class="c" x="517.5" y="108">説明する</text>
+  <rect class="lean" x="458" y="162" width="93" height="62" rx="9"/>
+  <text class="c" x="504.5" y="188">公理を</text>
+  <text class="c" x="504.5" y="210">一覧する</text>
+  <rect class="human" x="458" y="264" width="119" height="62" rx="9"/>
+  <text class="c" x="517.5" y="290">説明と公理を</text>
+  <text class="c" x="517.5" y="312">確かめる</text>
+  <line class="flow" x1="564" y1="125" x2="564" y2="261" marker-end="url(#a)"/>
+  <line class="flow" x1="504.5" y1="227" x2="504.5" y2="261" marker-end="url(#a)"/>
+  <!-- 公開する -->
+  <text class="c s" x="648.5" y="24">15.6 節</text>
+  <text class="c b" x="648.5" y="47">公開する</text>
+  <rect class="ai" x="589" y="60" width="119" height="62" rx="9"/>
+  <text class="c" x="648.5" y="86">設定と文書を</text>
+  <text class="c" x="648.5" y="108">書く</text>
+  <rect class="lean" x="589" y="162" width="119" height="62" rx="9"/>
+  <text class="c" x="648.5" y="188">ビルドのたび</text>
+  <text class="c" x="648.5" y="210">に検査する</text>
+  <rect class="human" x="589" y="264" width="119" height="62" rx="9"/>
+  <text class="c" x="648.5" y="290">主張の説明を</text>
+  <text class="c" x="648.5" y="312">確かめる</text>
+  <line class="flow" x1="648.5" y1="125" x2="648.5" y2="158" marker-end="url(#a)"/>
+  <line class="flow" x1="648.5" y1="227" x2="648.5" y2="261" marker-end="url(#a)"/>
+</svg>

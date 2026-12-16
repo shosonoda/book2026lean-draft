@@ -1896,10 +1896,12 @@ Mathlib では，行列 <code>Matrix m n K</code> と線形写像 <code>V →ₗ
 像は部分空間ですが，Lean はそれを自動的に型に変換して，その次元をとっています．</p>
 <p>定義域 <code>V</code> が有限次元であるという仮定が付いています．
 写像の行き先の空間 <code>W</code>（終域）は，有限次元でなくても構いません．</p>
-<p>核と像と次元定理の関係を，図 12.1 に示します．</p>
-<p><img alt="線形写像の核が零ベクトルに写り，定義域の全体が像に写る様子を描いた図" src="../../assets/fig12-01-rank-nullity.svg" /></p>
-<p><strong>図 12.1</strong>　線形写像の核と像，次元定理</p>
-<p>図では，<code>LinearMap.ker f</code> を <code>ker f</code>，<code>LinearMap.range f</code> を <code>range f</code>，<code>Module.finrank</code> を <code>finrank</code> と略記しています．</p>
+<p>図 12.1 は，<span class="arithmatex">\(V\)</span> の次元が 5 の場合について，次元を四角形の個数で表したものです．</p>
+<p><img alt="V の次元 5 のうち，核の次元の分が 0 につぶれ，残りが像の次元になることを，四角形の個数で示した図．右は核の次元が 0 の場合で，像の次元が V の次元に等しい" src="../../assets/fig12-01-dimension-count.svg" /></p>
+<p><strong>図 12.1</strong>　次元定理と，単射な線形変換</p>
+<p>図では，<code>LinearMap.ker f</code> を <code>ker f</code>，<code>LinearMap.range f</code> を <code>range f</code> と略記しています．
+右は，終域が定義域と同じ <span class="arithmatex">\(V\)</span> で，<span class="arithmatex">\(f\)</span> が単射の場合です．
+このとき <span class="arithmatex">\(f\)</span> が全射であることを，12.5 節の例題で証明します．</p>
 <h3 id="_10">固有値<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
 <p>線形変換 <code>f : V →ₗ[K] V</code> の固有値と固有ベクトルは，次のように書きます．</p>
 <ul>
@@ -1937,7 +1939,10 @@ Cayley–Hamilton の定理は，次のように述べられています．</p>
 </blockquote>
 <p>この定理は有限次元に特有の性質です．
 無限次元では成り立ちません．
-たとえば，数列の空間で，各項を 1 つ右にずらす写像は，単射ですが全射ではありません．</p>
+たとえば，数列の空間で，各項を 1 つ右にずらす写像は，単射ですが全射ではありません．
+図 12.2 で，成分が有限個の場合と比べてください．</p>
+<p><img alt="成分を右へ 1 つずらす写像を，成分が 4 個の場合と無限個の場合で比べた図．4 個の場合は最後の成分が消えるので単射でなくなり，無限個の場合は単射のまま先頭が 0 になる" src="../../assets/fig12-02-shift.svg" /></p>
+<p><strong>図 12.2</strong>　成分を右へ 1 つずらす写像</p>
 <h3 id="_11">主張を書く<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
 <p>例題の主張を Lean で書きます．</p>
 <div class="language-lean highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kd">theorem</span><span class="w"> </span><span class="n">surjective_of_injective</span><span class="w"> </span><span class="o">{</span><span class="n">K</span><span class="w"> </span><span class="n">V</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Type</span><span class="bp">*</span><span class="o">}</span><span class="w"> </span><span class="o">[</span><span class="n">Field</span><span class="w"> </span><span class="n">K</span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="n">AddCommGroup</span><span class="w"> </span><span class="n">V</span><span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="n">Module</span><span class="w"> </span><span class="n">K</span><span class="w"> </span><span class="n">V</span><span class="o">]</span>

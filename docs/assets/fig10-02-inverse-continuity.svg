@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 356" role="img" aria-labelledby="title desc">
+  <title id="title">逆写像の連続性を，閉集合をたどって示す</title>
+  <desc id="desc">左にコンパクト空間 X，右に Hausdorff 空間 Y を置く．X の閉集合 C から始める．X がコンパクトなので，C はコンパクトである．f が連続なので，f による像 f '' C はコンパクトである．Y が Hausdorff 空間なので，f '' C は閉集合である．f '' C は，f.symm による C の逆像に等しい．したがって，X のどの閉集合についても，f.symm による逆像が閉集合であり，f.symm は連続である．</desc>
+  <style>
+    text { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; font-size: 15px; fill: #1b1d21; }
+    .h { font-size: 16px; font-weight: 700; }
+    .s { font-size: 14px; fill: #4a4f57; }
+    .c { text-anchor: middle; }
+    .e { text-anchor: end; }
+    .b { font-weight: 700; }
+    .code { font-family: "SF Mono", "Menlo", "Consolas", "DejaVu Sans Mono", monospace; font-size: 14px; }
+    .math { font-family: "STIX Two Text", "STIXGeneral", "Cambria Math", "Times New Roman", serif; font-size: 17px; }
+    .v { font-style: italic; }
+    .plain { fill: #ffffff; stroke: #9aa1ab; stroke-width: 1.5; }
+    .panel { fill: #f6f7f9; stroke: #9aa1ab; stroke-width: 1.5; }
+    .x { fill: #e8eff7; stroke: #476e94; stroke-width: 2; }
+    .y { fill: #fbf2e3; stroke: #95621d; stroke-width: 2; }
+    .node { fill: #ffffff; stroke: #4a4f57; stroke-width: 1.5; }
+    .t-x { fill: #21598a; }
+    .t-y { fill: #905505; }
+    .flow { stroke: #4a4f57; stroke-width: 2.2; fill: none; }
+    .goal { stroke: #17803d; stroke-width: 2.6; fill: none; stroke-dasharray: 8 5; }
+    .ok { fill: #e6f4ea; stroke: #17803d; stroke-width: 2.4; }
+    .t-ok { fill: #17803d; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a4f57"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#17803d"/></marker>
+  </defs>
+
+  <!-- X -->
+  <rect class="x" x="10" y="8" width="238" height="256" rx="14"/>
+  <text class="h t-x" x="26" y="36"><tspan class="math v t-x" style="font-size: 19px">X</tspan>：コンパクト空間</text>
+  <rect class="node" x="26" y="52" width="206" height="42" rx="9"/>
+  <text class="c" x="129" y="78"><tspan class="code b">C</tspan> は閉集合</text>
+  <line class="flow" x1="56" y1="97" x2="56" y2="197" marker-end="url(#a)"/>
+  <text class="b" x="70" y="132">② <tspan class="math v">X</tspan> がコンパクト</text>
+  <text class="code" x="70" y="158">IsClosed.isCompact</text>
+  <rect class="node" x="26" y="202" width="206" height="42" rx="9"/>
+  <text class="c" x="129" y="228"><tspan class="code b">C</tspan> はコンパクト</text>
+
+  <!-- Y -->
+  <rect class="y" x="472" y="8" width="238" height="256" rx="14"/>
+  <text class="h t-y" x="488" y="36"><tspan class="math v t-y" style="font-size: 19px">Y</tspan>：Hausdorff 空間</text>
+  <rect class="node" x="488" y="202" width="206" height="42" rx="9"/>
+  <text class="c" x="591" y="228"><tspan class="code b">f '' C</tspan> はコンパクト</text>
+  <line class="flow" x1="518" y1="199" x2="518" y2="99" marker-end="url(#a)"/>
+  <text class="b" x="532" y="142">④ <tspan class="math v">Y</tspan> が Hausdorff</text>
+  <text class="code" x="532" y="168">IsCompact.isClosed</text>
+  <rect class="node" x="488" y="52" width="206" height="42" rx="9"/>
+  <text class="c" x="591" y="78"><tspan class="code b">f '' C</tspan> は閉集合</text>
+
+  <!-- f -->
+  <line class="flow" x1="235" y1="223" x2="483" y2="223" marker-end="url(#a)"/>
+  <text class="c b" x="360" y="188">③ <tspan class="math v">f</tspan> が連続</text>
+  <text class="c code" x="360" y="211">IsCompact.image</text>
+
+  <!-- f.symm による逆像 -->
+  <line class="goal" x1="235" y1="73" x2="481" y2="73" marker-end="url(#g)"/>
+  <text class="c t-ok b" x="360" y="32"><tspan class="code t-ok">f.symm</tspan> による逆像</text>
+  <text class="c code" x="360" y="57">f.symm ⁻¹' C = f '' C</text>
+
+  <!-- 結論 -->
+  <rect class="ok" x="10" y="284" width="700" height="62" rx="10"/>
+  <text x="26" y="309"><tspan class="b">①</tspan> どの閉集合 <tspan class="code b">C</tspan> についても，<tspan class="code">f.symm</tspan> による逆像が閉集合である</text>
+  <text class="b t-ok" x="46" y="334">したがって，<tspan class="code t-ok">f.symm</tspan> は連続である</text>
+  <text class="e code" x="698" y="334">continuous_iff_isClosed</text>
+</svg>

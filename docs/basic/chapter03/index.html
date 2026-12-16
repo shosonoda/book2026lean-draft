@@ -3078,6 +3078,11 @@ Mathlib の定義は第 4 章で紹介します．</p>
 <li><code>have hn₁</code>，<code>have hn₂</code>：紙の上では省略した，「<span class="arithmatex">\(n \ge \max(N_1, N_2)\)</span> ならば <span class="arithmatex">\(n \ge N_1\)</span> かつ <span class="arithmatex">\(n \ge N_2\)</span>」という事実です．</li>
 <li><code>calc</code>：最後の不等式の連鎖です．</li>
 </ul>
+<p><span class="arithmatex">\(N\)</span> として <span class="arithmatex">\(\max(N_1, N_2)\)</span> を選ぶ理由を，図 3.2 に示します．</p>
+<p><img alt="N₁ から先で使える評価と，N₂ から先で使える評価を帯で示し，max N₁ N₂ から先では両方を使えることを示した図" src="../../assets/fig03-02-max-index.svg" /></p>
+<p><strong>図 3.2</strong>　<code>max N₁ N₂</code> から先では，2 つの評価を同時に使える</p>
+<p><code>calc</code> の 3 行目では，<code>h₁</code> と <code>h₂</code> を同じ <code>n</code> に対して使います．
+そのため，<code>n ≥ N₁</code> と <code>n ≥ N₂</code> の両方が必要になります．</p>
 <p>2 つの <code>obtain</code> の後のローカルコンテキストは，次のようになっています．</p>
 <div class="language-text highlight"><span class="filename">ゴール</span><pre><span></span><code><a id="__codelineno-62-1" name="__codelineno-62-1" href="#__codelineno-62-1"></a>s t : ℕ → ℝ
 <a id="__codelineno-62-2" name="__codelineno-62-2" href="#__codelineno-62-2"></a>a b : ℝ

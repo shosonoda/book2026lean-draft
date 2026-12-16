@@ -1825,7 +1825,11 @@ Mathlib の微分と積分には，第 4 章で見た便宜上の値がありま
 教科書の「初めの <span class="arithmatex">\(n\)</span> 項の和が収束する」という条件は，これより弱い条件です．
 たとえば <span class="arithmatex">\(\sum_n (-1)^n / (n + 1)\)</span> は，初めの <span class="arithmatex">\(n\)</span> 項の和が <span class="arithmatex">\(\log 2\)</span> に収束しますが，絶対収束しないので，<code>Summable</code> ではありません．
 この級数の <code>∑'</code> の値は，便宜上の <code>0</code> です．
-初めの <span class="arithmatex">\(n\)</span> 項の和の収束は，<code>Tendsto (fun n =&gt; ∑ i ∈ Finset.range n, f i) atTop (𝓝 a)</code> と書きます．</p>
+初めの <span class="arithmatex">\(n\)</span> 項の和の収束は，<code>Tendsto (fun n =&gt; ∑ i ∈ Finset.range n, f i) atTop (𝓝 a)</code> と書きます．
+図 11.1 に，この級数の和が，足す順序によって変わることを示します．</p>
+<p><img alt="級数 1 − 1/2 + 1/3 − … の初めの n 項の和のグラフ．もとの順序では log 2 に，並べ替えた順序では log 2 の 3/2 倍に近づく" src="../../assets/fig11-01-sum-order.svg" /></p>
+<p><strong>図 11.1</strong>　足す順序によって極限が変わる級数と，それについての 3 つの書き方</p>
+<p>並べ替えた順序では，正の項を 2 つ足すごとに，負の項を 1 つ足しています．</p>
 <p>等比級数の和の公式は次のとおりです．</p>
 <blockquote>
 <p><strong>定理の主張</strong></p>
@@ -1991,7 +1995,12 @@ Mathlib では，関数の値の型を，実数から，順序と位相をもつ
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="n">apply</span><span class="w"> </span><span class="n">deriv_zero_of_not_differentiableAt</span>
 <a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">not_differentiableAt_abs_zero</span>
 </code></pre></div>
-<p>したがって，この等式を「絶対値関数の原点での微分係数は 0 である」と読むことはできません．</p>
+<p>したがって，この等式を「絶対値関数の原点での微分係数は 0 である」と読むことはできません．
+図 11.2 に，<code>deriv f 0 = 0</code> が成り立つ 2 つの関数を並べます．</p>
+<p><img alt="原点に水平な接線がある x² のグラフと，原点に接線がない |x| のグラフ．どちらも deriv f 0 = 0 が成り立つが，HasDerivAt f 0 0 が成り立つのは x² だけである" src="../../assets/fig11-02-deriv-junk-value.svg" /></p>
+<p><strong>図 11.2</strong>　<code>deriv f 0 = 0</code> が成り立つ 2 つの関数</p>
+<p><code>deriv f 0 = 0</code> という等式だけでは，2 つの場合を区別できません．
+<code>HasDerivAt f 0 0</code> と書けば，区別できます．</p>
 <p><code>deriv</code> を含む主張を読むときには，微分可能性の仮定を確かめてください．
 たとえば，「<code>deriv f x = 0</code> ならば…」という形の仮定は，<code>f</code> が <code>x</code> で微分可能でない場合にも満たされます．</p>
 <h2 id="115">11.5　平均値の定理<a class="headerlink" href="#115" title="Permanent link">&para;</a></h2>
@@ -2021,18 +2030,15 @@ Rolle の定理は，教科書と仮定が異なります．</p>
 Mathlib の定理には，この仮定がありません．
 <code>deriv</code> が便宜上の値をもつので，微分可能でない点では <code>deriv f c = 0</code> が自動的に成り立つからです．
 Mathlib の定理は，教科書の定理より弱い仮定で述べられていますが，その分，結論の意味に注意が必要です．
-たとえば <span class="arithmatex">\(f(x) = |x|\)</span> を <span class="arithmatex">\([-1, 1]\)</span> で考えると，<code>deriv f 0 = 0</code> は成り立ちますが（4.8 節），<span class="arithmatex">\(f\)</span> は原点で微分可能ではなく，水平な接線はありません．</p>
+たとえば <span class="arithmatex">\(f(x) = |x|\)</span> を <span class="arithmatex">\([-1, 1]\)</span> で考えると，<code>deriv f 0 = 0</code> は成り立ちますが（図 11.2 の右），<span class="arithmatex">\(f\)</span> は原点で微分可能ではなく，水平な接線はありません．</p>
 <p><code>exists_deriv_eq_slope</code> が平均値の定理です．</p>
 <blockquote>
 <p><code>a &lt; b</code> で，<code>f</code> が <code>Set.Icc a b</code> の上で連続で，<code>Set.Ioo a b</code> の上で微分可能ならば，<code>deriv f c = (f b - f a) / (b - a)</code> となる <code>c ∈ Set.Ioo a b</code> が存在する．</p>
 </blockquote>
 <p>こちらには，微分可能性の仮定があります．
 <code>DifferentiableOn ℝ f s</code> は「<code>f</code> は <code>s</code> の各点で微分可能である」という命題です．
-図 11.1 に，この定理の内容と，仮定と結論の書き方を示します．</p>
-<p><img alt="関数のグラフと，2 点を結ぶ直線，それに平行な接線を描いた図" src="../../assets/fig11-01-mean-value.svg" /></p>
-<p><strong>図 11.1</strong>　平均値の定理</p>
-<p>閉区間は <code>Set.Icc a b</code>，開区間は <code>Set.Ioo a b</code> と書きます．
-結論の右辺 <code>(f b - f a) / (b - a)</code> が，2 点を結ぶ直線の傾きです．</p>
+閉区間は <code>Set.Icc a b</code>，開区間は <code>Set.Ioo a b</code> と書きます．
+結論の右辺 <code>(f b - f a) / (b - a)</code> は，グラフの上の 2 点 <span class="arithmatex">\((a, f(a))\)</span>，<span class="arithmatex">\((b, f(b))\)</span> を結ぶ直線の傾きです．</p>
 <p>平均値の定理からは，多くの系が導かれます．
 「導関数が恒等的に 0 ならば，定数関数である」という定理は，その 1 つです．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">f</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hf</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Differentiable</span><span class="w"> </span><span class="n">ℝ</span><span class="w"> </span><span class="n">f</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">x</span><span class="o">,</span><span class="w"> </span><span class="n">deriv</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="mi">0</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">x</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℝ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>

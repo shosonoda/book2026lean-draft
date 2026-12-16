@@ -2012,7 +2012,12 @@ Lean の整数でも，2 つの差が等しいことは，この条件と同値�
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kd">example</span><span class="w"> </span><span class="o">(</span><span class="n">m</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="n">m&#39;</span><span class="w"> </span><span class="n">n&#39;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℕ</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="o">(</span><span class="n">m</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ℤ</span><span class="o">)</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">m&#39;</span><span class="w"> </span><span class="bp">-</span><span class="w"> </span><span class="n">n&#39;</span><span class="w"> </span><span class="bp">↔</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">n&#39;</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">m&#39;</span><span class="w"> </span><span class="bp">+</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="kd">by</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="n">lia</span>
 </code></pre></div>
-<p>この 2 つの事実を合わせると，教科書の同値類と Lean の整数が 1 対 1 に対応することが分かります．</p>
+<p>この 2 つの事実を合わせると，教科書の同値類と Lean の整数が 1 対 1 に対応することが分かります．
+この対応を，図 9.2 に示します．</p>
+<p><img alt="自然数の組を格子点で表し，差が等しい組が並ぶ斜線を教科書の整数，斜線の端の組を Lean の整数として描いた図" src="../../assets/fig09-02-integer-pairs.svg" /></p>
+<p><strong>図 9.2</strong>　教科書の整数（斜線）と，Lean の整数（斜線の端の組）</p>
+<p>2 つの軸に沿って書いた数字は，その組から出る斜線が表す整数です．
+横軸の上の組が <code>Int.ofNat</code>，縦軸の上の組が <code>Int.negSucc</code> にあたります．</p>
 <p>整数についての証明で，コンストラクタによる場合分けを直接使うことは，あまりありません．
 整数の性質は Mathlib に定理として揃っているので，通常はそれらを使います．</p>
 <h3 id="_6">整数の割り算<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>

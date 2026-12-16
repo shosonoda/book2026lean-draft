@@ -1743,7 +1743,10 @@
 <p><code>mul_inv_rev</code> は任意の群で成り立つ定理です．
 <code>Sign</code> について，この定理を証明し直す必要はありません．
 4 つの公理を証明したことで，群論の定理のすべてが使えるようになります．
-これが，型クラスによる抽象化の利点です．</p>
+これが，型クラスによる抽象化の利点です．
+ここまでの流れを，図 13.1 にまとめます．</p>
+<p><img alt="Sign の掛け算の表を定義し，データ 3 つと公理の証明 4 つをまとめて Group Sign のインスタンスとして登録し，任意の群についての定理を Sign に使うまでの流れ" src="../../assets/fig13-01-instance.svg" /></p>
+<p><strong>図 13.1</strong>　<code>Sign</code> を群として登録し，一般の定理を使う</p>
 <h2 id="133">13.3　部分群と準同型<a class="headerlink" href="#133" title="Permanent link">&para;</a></h2>
 <h3 id="_3">部分群を定義する<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <p>部分群は第 4 章で見たように，束ねられた構造体です．
@@ -1856,11 +1859,9 @@
 準同型の核 <code>φ.ker</code> は正規部分群なので，<code>G ⧸ φ.ker</code> は群になります．
 <code>⧸</code> は <code>\quot</code> で入力します．
 割り算の記号 <code>/</code> とは別の記号です．</p>
-<p>準同型定理の内容を，図 13.1 に示します．</p>
-<p><img alt="群を核の剰余類に分け，剰余類の 1 つ 1 つが像の要素の 1 つ 1 つに対応する様子を描いた図" src="../../assets/fig13-01-first-isomorphism.svg" /></p>
-<p><strong>図 13.1</strong>　準同型定理</p>
 <p>核の 1 つの剰余類に属する要素は，<span class="arithmatex">\(\varphi\)</span> によって，すべて同じ 1 つの要素に写ります．
-剰余類と像の要素とのこの対応が，同型写像 <code>QuotientGroup.quotientKerEquivRange φ</code> です．</p>
+剰余類と像の要素とのこの対応が，同型写像 <code>QuotientGroup.quotientKerEquivRange φ</code> です．
+整数を 2 で割った余りをとる準同型の場合を，13.5 節の図 13.2 に描きます．</p>
 <h3 id="fermat">Fermat の小定理<a class="headerlink" href="#fermat" title="Permanent link">&para;</a></h3>
 <p><code>ZMod n</code> は，整数を <code>n</code> で割った余りの全体がなす環 <span class="arithmatex">\(\mathbb{Z} / n\mathbb{Z}\)</span> です．
 <span class="arithmatex">\(n &gt; 0\)</span> のとき，<code>ZMod n</code> は <span class="arithmatex">\(n\)</span> 個の要素をもちます．

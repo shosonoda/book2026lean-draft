@@ -2045,20 +2045,6 @@ Mathlib の定理は，弱いほうの仮定で述べられています．</p>
 <p>を得る．
 右辺は <span class="arithmatex">\(n \to \infty\)</span> のとき 0 に収束するので，左辺も 0 に収束する．</p>
 </blockquote>
-<p>図 14.2 は，この定理の内容を数値実験で確かめたものです．
-公平なコインを独立に <span class="arithmatex">\(n\)</span> 回投げ，表を 1，裏を 0 とします．
-標本平均は，表の割合です．
-左は，<span class="arithmatex">\(n = 40\)</span> としてこの実験を 2 万回繰り返した結果です．
-表の割合が 0.4 以下または 0.6 以上になったのは 5,275 回でした．
-斜線の棒の高さを足すと，右の最初の点（約 26.4%）になります．</p>
-<p><img alt="左はコインを 40 回投げたときの標本平均の頻度分布．右は試行回数ごとの両裾の頻度を点で，真の偏差確率の上界 25/n を破線で示す" src="../../assets/fig14-02-weak-law.svg" /></p>
-<p><strong>図 14.2</strong>　公平なコインの標本平均が 0.5 から 0.1 以上離れる割合（各 <span class="arithmatex">\(n\)</span> で 2 万回の実験）</p>
-<p>右の破線は，<span class="arithmatex">\(m = 1/2\)</span>，<span class="arithmatex">\(v = 1/4\)</span>，<span class="arithmatex">\(\varepsilon = 1/10\)</span> を定理に代入して得られる上界 <span class="arithmatex">\(25/n\)</span> です．
-この上界が抑えるのは，両裾に入る真の確率です．
-点の高さは，その確率を実験で推定した値です．
-<span class="arithmatex">\(n = 40\)</span> では，上界は 62.5%，真の確率は約 26.8%，実験で得た割合は約 26.4% です．
-実験は定理の内容を確かめる例であり，証明ではありません．
-Lean が検査するのは，以下で証明する一般の定理です．</p>
 <h3 id="_8">主張を書く<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
 <p>最初に，標本平均を定義します．</p>
 <div class="language-lean needs-mathlib highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="sd">/-- 標本平均． -/</span>
@@ -2219,44 +2205,17 @@ Chebyshev の不等式を適用するには，標本平均が 2 乗可積分で�
 <p>この系の証明は，確率論の議論ではなく極限の議論です．
 <code>ℝ≥0∞</code> の中での極限を扱うので，証明は少し煩雑になります．</p>
 <h3 id="_11">仮定はどこで使われたか<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
-<p>4 つの仮定と，確率測度であるという仮定が，どこで使われたかを確かめます．</p>
-<p><strong>表 14.2</strong>　仮定が使われた場所</p>
-<table>
-<thead>
-<tr>
-<th>仮定</th>
-<th>使われた場所</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>2 乗可積分性 <code>hX</code></td>
-<td>補題 1，2，3 のすべて</td>
-</tr>
-<tr>
-<td>独立性 <code>hindep</code></td>
-<td>補題 3（分散の加法性）だけ</td>
-</tr>
-<tr>
-<td>期待値が等しい <code>hm</code></td>
-<td>補題 2 だけ</td>
-</tr>
-<tr>
-<td>分散が等しい <code>hv</code></td>
-<td>補題 3 だけ</td>
-</tr>
-<tr>
-<td>確率測度である</td>
-<td>補題 2（2 乗可積分ならば可積分）と，Chebyshev の不等式</td>
-</tr>
-</tbody>
-</table>
-<p>独立性は分散の計算にだけ使われています．
+<p>4 つの仮定と，確率測度であるという仮定が，証明のどこで使われたかを，図 14.2 に示します．
+<span class="arithmatex">\(n\)</span> と <span class="arithmatex">\(\varepsilon\)</span> が正であるという仮定は，図では省いています．</p>
+<p><img alt="3 つの補題から大数の弱法則の定理と系を導く流れの図．それぞれの補題と定理に，そこで使われる仮定の札を付ける．独立性の札は，補題 3 だけに付く" src="../../assets/fig14-02-assumptions.svg" /></p>
+<p><strong>図 14.2</strong>　大数の弱法則の証明の構造と，仮定が使われる場所</p>
+<p>独立性 <code>hindep</code> は，補題 3 の中で，分散の加法性にだけ使われています．
 しかも，使われているのは「どの 2 つも独立である」という弱い形です．
 教科書では，大数の弱法則を「独立同分布で，分散が有限な確率変数列」について述べることが多いのですが，上の証明は，それより弱い仮定で成り立っています．
 同分布であることは使っておらず，期待値と分散が共通であることだけを使っています．</p>
 <p>確率測度であるという仮定も，そのままの形では使われていません．
-表の 2 か所で使われているのは，確率測度から得られる「有限な測度である」という性質だけです．
+使われているのは，確率測度から得られる「有限な測度である」という性質だけです．
+補題 2 では，2 乗可積分性から可積分性を導くために，定理では，Chebyshev の不等式のために使われています．
 実際，この節の定理の <code>[IsProbabilityMeasure P]</code> を <code>[IsFiniteMeasure P]</code> に書き換えても，証明はそのまま通ります．
 本書では，確率論の定理として読めるように，確率測度の仮定のまま述べています．</p>
 <p>形式化では仮定を主張に明示するので，証明に必要な仮定が何であるかが，このように明らかになります．</p>
@@ -2300,7 +2259,7 @@ Chebyshev の不等式を適用するには，標本平均が 2 乗可積分で�
 <li>確率の値は <code>ℝ≥0∞</code> なので，実数との変換に注意する．</li>
 </ul>
 <h2 id="147">14.7　この章で使った定理<a class="headerlink" href="#147" title="Permanent link">&para;</a></h2>
-<p><strong>表 14.3</strong>　この章で使った主な定理</p>
+<p><strong>表 14.2</strong>　この章で使った主な定理</p>
 <table>
 <thead>
 <tr>
@@ -2363,7 +2322,7 @@ Chebyshev の不等式を適用するには，標本平均が 2 乗可積分で�
 </tr>
 </tbody>
 </table>
-<p><strong>表 14.4</strong>　確率論の用語と Mathlib の書き方</p>
+<p><strong>表 14.3</strong>　確率論の用語と Mathlib の書き方</p>
 <table>
 <thead>
 <tr>
